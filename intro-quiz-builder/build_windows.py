@@ -78,6 +78,11 @@ def main():
     for name in ASSETS:
         src = ROOT / name
         dst = target / name
+        if not src.exists():
+            print(f"[WARN] asset not found, skipped: {name}")
+            if "." not in name:
+                dst.mkdir(parents=True, exist_ok=True)
+            continue
         if src.is_dir():
             shutil.copytree(src, dst, dirs_exist_ok=True)
         else:
@@ -99,4 +104,5 @@ if __name__ == "__main__":
     except Exception:
         with LOG.open("a", encoding="utf-8") as f:
             traceback.print_exc(file=f)
+        traceback.print_exc()
         sys.exit(1)

@@ -11,7 +11,7 @@
 
 各ツールとも Windows 10/11、64bit Python 3.11または3.12 で、ツールフォルダ内の `BUILD_EXE.bat` を実行すると配布用ZIPが作られます。
 
-GitHub Actions でもビルドできます。Actionsタブから対象ツールのワークフロー（`Build Quiz Builder EXE` / `Build Intro Quiz Builder EXE`）を実行し、ArtifactsからWindows版ZIPを取得してください。対象フォルダを変更して main へ push したときも自動でビルドされます。
+GitHub Actions でもビルドできます。Actionsタブから対象ツールのワークフロー（`Build Quiz Builder EXE` / `Build Intro Quiz Builder EXE`）を手動で実行し、ArtifactsからWindows版ZIPを取得してください。push では自動でビルドされません。
 
 ## 配布時の注意（両ツール共通）
 
