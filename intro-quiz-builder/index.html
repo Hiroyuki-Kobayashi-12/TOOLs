@@ -1,39 +1,72 @@
 <!doctype html>
 <html lang="ja">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width">
-        <title>イントロ＆MVクイズ</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <main>
-            <h1>イントロ＆MVクイズ</h1>
-            <section id="cards"></section>
-            <section id="play" hidden>
-                <h2 id="prompt"></h2>
-                <div class="video">
-                    <div id="player"></div>
-                    <div id="curtain">♪ イントロを聴いて答えよう</div>
-                </div>
-                <p id="status">準備中</p>
-                <div>
-                    <button id="normal">通常 0〜20秒</button>
-                    <button id="hint">延長 0〜30秒</button>
-                    <button id="restart">最初から</button>
-                    <button id="answer">正解発表</button>
-                </div>
-            </section>
-            <section id="result" hidden>
-                <h2 id="title"></h2>
-                <p id="artist"></p>
-                <div class="video">
-                    <div id="answerPlayer"></div>
-                </div>
-                <button id="chorus">サビを再生</button>
-                <button id="back">曲選択へ</button>
-            </section>
-        </main>
-        <script src="app.js"></script>
-    </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>イントロクイズ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <h1>イントロクイズ</h1>
+    <div class="top-actions">
+      <span id="remaining" class="pill"></span>
+      <button id="fullscreenBtn" class="ghost" type="button">全画面</button>
+      <button id="resetBtn" class="ghost danger" type="button">リセット</button>
+    </div>
+  </header>
+
+  <section id="home" class="screen">
+    <h2 class="lead">ランダムで曲が出ます</h2>
+    <div class="start-actions">
+      <button id="startBtn" class="primary big" type="button">スタート</button>
+    </div>
+    <p class="note">一度出た曲は、リセットするまで出てきません。</p>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <h2 class="lead">イントロを聴いて答えよう</h2>
+    <div class="video">
+      <div id="playerHost"></div>
+      <div id="curtain">♪</div>
+    </div>
+    <p id="status" class="note">準備中</p>
+    <div class="controls">
+      <button id="normal" class="primary" type="button">再生</button>
+      <button id="hint" class="secondary" type="button">延長して再生</button>
+      <button id="restart" class="secondary" type="button">最初から</button>
+      <button id="answer" class="primary" type="button">正解発表</button>
+    </div>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <h2 id="songTitle" class="lead"></h2>
+    <p id="artist" class="artist"></p>
+    <div class="video">
+      <div id="answerHost"></div>
+    </div>
+    <div class="controls">
+      <button id="chorus" class="secondary" type="button">サビを再生</button>
+      <button id="next" class="primary" type="button">次の曲へ</button>
+      <button id="toHome" class="secondary" type="button">スタートへ戻る</button>
+    </div>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <h2 class="lead">全部の曲が終わりました</h2>
+    <p class="note">おつかれさまでした。もう一度遊ぶときはリセットしてください。</p>
+    <div class="controls">
+      <button class="secondary toHome" type="button">スタートへ戻る</button>
+    </div>
+  </section>
+
+  <section id="error" class="screen" hidden>
+    <h2 class="lead">データを読み込めませんでした</h2>
+    <p id="errorText" class="note"></p>
+    <p class="note">songs.json の内容とネット接続を確認してから、画面を再読み込みしてください。</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
 </html>

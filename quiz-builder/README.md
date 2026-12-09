@@ -1,17 +1,28 @@
-# Bonenkai Quiz Builder
+# クイズ
 
-エフネット忘年会クイズ2026！をWindows EXE化するためのGitHub用土台です。
+選択式・オープン形式の問題を出すクイズアプリです。Windows EXE化に対応しています。
+
+## 使い方
+
+- スタート画面で「ランダムで始める」か「選んで始める」を選びます。
+  - ランダム：全テーマから1問ずつランダムに出て、答え発表のあと「次の問題へ」で続けて進みます。
+  - 選んで始める：テーマを選んで、そのテーマの問題一覧から出します。
+- 一度開いた問題は使用済みになり、リセットするまで出てきません（アプリを再起動しても保持されます）。
+- リセットは画面右上のボタンから行います（確認が出ます）。
+- 矢印キー（→）や PageDown でも「答え発表／次へ」が進められます。プレゼンリモコン対応です。
+
+## 編集
+
+- 問題は `quiz.json`、写真は `image` フォルダで管理します。
+- 選択式の問題は `type: "choice"` と `choices`、`answer_index` を設定します。答え合わせの写真は `media.answer_image` に指定できます。
+- データを編集したら、ビルド前に `python validate.py` でチェックしてください（ID重複、答え番号の範囲外、画像ファイルの有無などを見ます）。
 
 ## ローカルビルド
-Windows 10/11、64bit Python 3.11または3.12で `BUILD_EXE.bat` を実行します。配布物は `dist/BonenkaiQuiz_Distribution.zip` です。
+
+Windows 10/11、64bit Python 3.11または3.12で `BUILD_EXE.bat` を実行します。配布物は `dist/Quiz_Distribution.zip` です。
 
 ## GitHub Actions
-Actionsタブから `Build Quiz Builder EXE` を実行し、ArtifactsからWindows版ZIPを取得できます。
 
-## ルール
-- 有効カテゴリーは3〜6件
-- 各カテゴリー内の問題数は無制限
-- 問題一覧だけ内部スクロール
-- 問題は `quiz.json`、写真は `image` で管理
+Actionsタブから `Build Quiz Builder EXE` を実行し、ArtifactsからWindows版ZIPを取得できます。
 
 サンプル画像はMicrosoft Copilotで生成した架空のビジュアルです。

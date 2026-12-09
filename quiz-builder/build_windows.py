@@ -5,7 +5,7 @@ import shutil, subprocess, sys, zipfile, traceback
 ROOT = Path(__file__).resolve().parent
 LOG = ROOT / "EXE_BUILD_LOG.txt"
 ASSETS = ['index.html', 'app.js', 'style.css', 'quiz.json', 'image']
-NAME = 'BonenkaiQuiz'
+NAME = 'Quiz'
 
 
 def run(a):

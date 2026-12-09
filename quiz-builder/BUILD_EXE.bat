@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
-title BonenkaiQuiz EXE Builder
+title Quiz EXE Builder
 set "LOG=BUILD_START_LOG.txt"
-echo ==== BonenkaiQuiz EXE Builder ==== > "%LOG%"
+echo ==== Quiz EXE Builder ==== > "%LOG%"
 echo Date: %DATE% %TIME% >> "%LOG%"
 set "PY_CMD="
 where py.exe >nul 2>nul

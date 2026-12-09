@@ -1,124 +1,181 @@
-let data,
-    song,
-    player,
-    ap,
-    timer,
-    ready = false;
-
+'use strict';
 const $ = s => document.querySelector(s);
+const STORE_KEY = 'intro-used-v1';
+const SCREENS = ['home', 'play', 'result', 'end', 'error'];
+
+let songs = [];
+let song = null;
+let player = null, answerPlayer = null;
+let playerReady = false, answerReady = false;
+let timer = null, answerTimer = null;
+let ytReady = false;
+let used = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+
+function saveUsed() { localStorage.setItem(STORE_KEY, JSON.stringify([...used])); }
+function show(id) { SCREENS.forEach(x => { $('#' + x).hidden = x !== id; }); }
+function remainingCount() { return songs.filter(s => !used.has(s.id)).length; }
+function updateRemaining() {
+  $('#remaining').textContent = songs.length ? `残り ${remainingCount()} / 全 ${songs.length} 曲` : '';
+}
+function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+function stopAnswerTimer() { if (answerTimer) { clearInterval(answerTimer); answerTimer = null; } }
+function destroyPlayer(p) {
+  if (!p) return null;
+  try { p.stopVideo(); } catch (e) { /* ignore */ }
+  try { p.destroy(); } catch (e) { /* ignore */ }
+  return null;
+}
+function resetHost(hostId, playerId) {
+  const host = $('#' + hostId);
+  host.innerHTML = '';
+  const div = document.createElement('div');
+  div.id = playerId;
+  host.appendChild(div);
+}
 
 window.onYouTubeIframeAPIReady = () => {
-    ready = true;
-    $('#status').textContent = '準備完了';
+  ytReady = true;
+  if (song && !$('#play').hidden && !player) createQuizPlayer();
+  if (song && !$('#result').hidden && !answerPlayer) createAnswerPlayer();
 };
-
 const api = document.createElement('script');
 api.src = 'https://www.youtube.com/iframe_api';
 document.head.appendChild(api);
 
-// Reload the data without relying on a cached copy.
 fetch('songs.json?' + Date.now(), { cache: 'no-store' })
-    .then(r => r.json())
-    .then(d => {
-        data = d;
-        render();
-    });
+  .then(r => { if (!r.ok) throw new Error('songs.json を取得できませんでした (' + r.status + ')'); return r.json(); })
+  .then(d => {
+    // 新形式 {songs:[...]} と旧形式 {sets:[{songs:[...]}]} の両対応
+    if (Array.isArray(d.songs)) songs = d.songs;
+    else if (Array.isArray(d.sets)) songs = d.sets.flatMap(s => s.songs || []);
+    updateRemaining();
+    show('home');
+  })
+  .catch(err => { $('#errorText').textContent = err.message; show('error'); });
 
-function render() {
-    $('#cards').innerHTML = '';
-
-    data.sets[0].songs.forEach((s, i) => {
-        let b = document.createElement('button');
-        b.className = 'card';
-        b.innerHTML = `<h2>${'ABC'[i]}</h2><p>${s.panel_name}</p>`;
-        b.onclick = () => openSong(s);
-        $('#cards').appendChild(b);
-    });
+function drawRandom() {
+  const pool = songs.filter(s => !used.has(s.id));
+  if (!pool.length) { show('end'); return; }
+  openSong(pool[Math.floor(Math.random() * pool.length)]);
 }
 
 function openSong(s) {
-    song = s;
-    $('#cards').hidden = true;
-    $('#play').hidden = false;
-    $('#result').hidden = true;
-    $('#prompt').textContent =
-        s.mode === 'intro' ? 'イントロを聴いて答えよう' : '音のないMVを見て答えよう';
-    $('#curtain').classList.toggle('off', s.mode !== 'intro');
+  song = s;
+  used.add(s.id); saveUsed(); updateRemaining(); // 開いた瞬間に使用済み
+  stopTimer(); stopAnswerTimer();
+  player = destroyPlayer(player); answerPlayer = destroyPlayer(answerPlayer);
+  playerReady = false; answerReady = false;
+  show('play');
+  $('#status').textContent = '準備中';
+  $('#normal').textContent = `再生 ${s.quiz_start}〜${s.quiz_end}秒`;
+  $('#hint').textContent = `延長 ${s.quiz_start}〜${s.hint_end}秒`;
+  createQuizPlayer();
+}
 
-    if (player?.destroy)
-        player.destroy();
-
-    if (ready)
-        player = new YT.Player('player', {
-            videoId: s.youtube_id,
-            playerVars: { controls: 0, rel: 0 },
-            events: {
-                onReady: e => {
-                    e.target.seekTo(0);
-                    s.mode === 'mv' ? e.target.mute() : e.target.unMute();
-                    $('#status').textContent = '準備完了';
-                }
-            }
-        });
+function createQuizPlayer() {
+  if (!ytReady || !song) return; // API準備ができ次第 onYouTubeIframeAPIReady から呼ばれる
+  resetHost('playerHost', 'player');
+  player = new YT.Player('player', {
+    videoId: song.youtube_id,
+    playerVars: { controls: 0, rel: 0 },
+    events: {
+      onReady: e => {
+        playerReady = true;
+        e.target.seekTo(song.quiz_start, true);
+        e.target.pauseVideo();
+        $('#status').textContent = '準備完了';
+      }
+    }
+  });
 }
 
 function segment(end) {
-    if (!player)
-        return;
-
-    // Start at zero and stop playback at the selected quiz boundary.
-    clearInterval(timer);
-    player.seekTo(0, true);
-    song.mode === 'mv' ? player.mute() : player.unMute();
-    player.playVideo();
-
-    timer = setInterval(() => {
-        if (player.getCurrentTime() >= end) {
-            player.pauseVideo();
-            clearInterval(timer);
-        }
-    }, 100);
+  if (!player || !playerReady) return;
+  stopTimer();
+  player.seekTo(song.quiz_start, true);
+  player.unMute();
+  player.playVideo();
+  timer = setInterval(() => {
+    try {
+      if (typeof player.getCurrentTime === 'function' && player.getCurrentTime() >= end) {
+        player.pauseVideo(); stopTimer();
+      }
+    } catch (e) { stopTimer(); }
+  }, 100);
 }
 
+function showAnswer() {
+  if (!song) return;
+  stopTimer();
+  if (player) { try { player.pauseVideo(); } catch (e) { /* ignore */ } }
+  show('result');
+  $('#songTitle').textContent = song.title;
+  $('#artist').textContent = song.artist;
+  $('#next').textContent = remainingCount() ? '次の曲へ' : 'おわりへ';
+  createAnswerPlayer();
+}
+
+function createAnswerPlayer() {
+  if (!ytReady || !song) return;
+  answerPlayer = destroyPlayer(answerPlayer);
+  resetHost('answerHost', 'answerPlayer');
+  answerPlayer = new YT.Player('answerPlayer', {
+    videoId: song.youtube_id,
+    playerVars: { controls: 1, rel: 0 },
+    events: { onReady: () => { answerReady = true; } }
+  });
+}
+
+function playChorus() {
+  if (!answerPlayer || !answerReady) return;
+  stopAnswerTimer();
+  answerPlayer.seekTo(song.answer_start, true);
+  answerPlayer.unMute();
+  answerPlayer.playVideo();
+  answerTimer = setInterval(() => {
+    try {
+      if (typeof answerPlayer.getCurrentTime === 'function' && answerPlayer.getCurrentTime() >= song.answer_end) {
+        answerPlayer.pauseVideo(); stopAnswerTimer();
+      }
+    } catch (e) { stopAnswerTimer(); }
+  }, 100);
+}
+
+function goHome() {
+  stopTimer(); stopAnswerTimer();
+  player = destroyPlayer(player); answerPlayer = destroyPlayer(answerPlayer);
+  playerReady = false; answerReady = false;
+  updateRemaining();
+  show('home');
+}
+
+$('#startBtn').onclick = drawRandom;
 $('#normal').onclick = () => segment(song.quiz_end);
 $('#hint').onclick = () => segment(song.hint_end);
 $('#restart').onclick = () => {
-    clearInterval(timer);
-    player?.pauseVideo();
-    player?.seekTo(0, true);
+  stopTimer();
+  if (player && playerReady) { player.pauseVideo(); player.seekTo(song.quiz_start, true); }
 };
-
-$('#answer').onclick = () => {
-    player?.pauseVideo();
-    $('#play').hidden = true;
-    $('#result').hidden = false;
-    $('#title').textContent = song.title;
-    $('#artist').textContent = song.artist;
-
-    if (ap?.destroy)
-        ap.destroy();
-
-    ap = new YT.Player('answerPlayer', {
-        videoId: song.youtube_id,
-        playerVars: { controls: 1, rel: 0 }
-    });
+$('#answer').onclick = showAnswer;
+$('#chorus').onclick = playChorus;
+$('#next').onclick = () => {
+  stopAnswerTimer();
+  answerPlayer = destroyPlayer(answerPlayer); answerReady = false;
+  player = destroyPlayer(player); playerReady = false;
+  drawRandom();
 };
-
-$('#chorus').onclick = () => {
-    ap.seekTo(song.answer_start, true);
-    ap.unMute();
-    ap.playVideo();
-    clearInterval(timer);
-
-    timer = setInterval(() => {
-        if (ap.getCurrentTime() >= song.answer_end) {
-            ap.pauseVideo();
-            clearInterval(timer);
-        }
-    }, 100);
+$('#toHome').onclick = goHome;
+document.querySelectorAll('.toHome').forEach(b => { b.onclick = goHome; });
+$('#resetBtn').onclick = () => {
+  if (!confirm('出た曲の記録をリセットしますか？')) return;
+  used.clear(); saveUsed(); goHome();
 };
-
-$('#back').onclick = () => {
-    $('#result').hidden = true;
-    $('#cards').hidden = false;
+$('#fullscreenBtn').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
 };
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'PageDown') return;
+  if (!$('#play').hidden) { e.preventDefault(); showAnswer(); }
+  else if (!$('#result').hidden) { e.preventDefault(); $('#next').click(); }
+});

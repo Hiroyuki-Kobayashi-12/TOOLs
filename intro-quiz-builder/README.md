@@ -1,12 +1,26 @@
-# Intro Quiz Builder
+# イントロクイズ
 
-イントロクイズ／音なしMVクイズをWindows EXE化するためのGitHub用土台です。
+YouTube の曲をランダムに出してイントロクイズをするアプリです。Windows EXE化に対応しています。再生にはネット接続が必要です。
+
+## 使い方
+
+- スタートを押すと、まだ出ていない曲からランダムで1曲出ます。
+- 「再生」でイントロ区間、「延長して再生」で少し長く流れます。曲の映像はカーテンで隠れ、音だけが流れます。
+- 「正解発表」で曲名・アーティストと映像が出ます。「サビを再生」でサビ区間を流せます。
+- 「次の曲へ」で次のランダムへ進みます。一度出た曲は、リセットするまで出てきません（アプリを再起動しても保持されます）。
+- リセットは画面右上のボタンから行います（確認が出ます）。
+- 矢印キー（→）や PageDown でも「正解発表／次の曲へ」が進められます。
+
+## 編集
+
+- 曲データは `songs.json` の `songs` 配列で管理します。各曲に YouTube 動画ID、イントロ区間（quiz_start〜quiz_end）、延長区間（hint_end）、サビ区間（answer_start〜answer_end）、曲名、アーティストを設定します。
+- データを編集したら、ビルド前に `python validate.py` でチェックしてください（ID重複、動画IDの形式、秒数の前後関係などを見ます）。
+- 本番前に、配布先のPCで1曲再生できることを確認してください。
 
 ## ローカルビルド
+
 Windows 10/11、64bit Python 3.11または3.12で `BUILD_EXE.bat` を実行します。配布物は `dist/IntroQuiz_Distribution.zip` です。
 
 ## GitHub Actions
-Actionsタブから `Build Intro Quiz Builder EXE` を実行し、ArtifactsからWindows版ZIPを取得できます。
 
-## 編集
-`songs.json`でYouTube動画ID、通常区間、延長区間、サビ区間、曲名、アーティストを変更します。YouTube接続が必要です。
+Actionsタブから `Build Intro Quiz Builder EXE` を実行し、ArtifactsからWindows版ZIPを取得できます。
