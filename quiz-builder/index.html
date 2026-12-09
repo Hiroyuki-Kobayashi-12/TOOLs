@@ -1,89 +1,142 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>クイズ</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fff8ef">
+  <title>エフネット忘年会クイズ2026！</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header class="topbar">
-    <h1 id="title">クイズ</h1>
-    <div class="top-actions">
-      <span id="remaining" class="pill"></span>
-      <button id="fullscreenBtn" class="ghost" type="button">全画面</button>
-      <button id="resetBtn" class="ghost danger" type="button">リセット</button>
-    </div>
-  </header>
+  <div class="ambient" aria-hidden="true">
+    <span class="wash wash-coral"></span>
+    <span class="wash wash-blue"></span>
+    <span class="wash wash-violet"></span>
+    <span class="wash wash-gold"></span>
+  </div>
 
-  <section id="home" class="screen festive">
-    <div class="garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <h2 class="big-title">クイズ</h2>
-    <p id="prompt" class="lead-sub"></p>
-    <div id="themeGrid" class="grid"></div>
-    <div class="start-actions">
-      <button id="randomStart" class="primary big" type="button">🎲 ランダムで始める</button>
-    </div>
-    <p class="note">テーマカードを選ぶと、そのテーマの問題から出せます。一度開いた問題は、リセットするまで出てきません。</p>
-  </section>
+  <main class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div class="brand-copy">
+          <small>F-NET YEAR-END PARTY 2026</small>
+          <h1 id="title">エフネット忘年会クイズ2026！</h1>
+        </div>
+      </div>
+      <nav class="top-actions" aria-label="アプリ操作">
+        <span id="remaining" class="pill" aria-live="polite"></span>
+        <button id="fullscreenBtn" class="ghost icon-button" type="button" title="全画面表示" aria-label="全画面表示"><span aria-hidden="true">⛶</span><span>全画面</span></button>
+        <button id="resetBtn" class="ghost danger icon-button" type="button" title="出題履歴をリセット" aria-label="出題履歴をリセット"><span aria-hidden="true">↻</span><span>リセット</span></button>
+      </nav>
+    </header>
 
-  <section id="quizzes" class="screen" hidden>
-    <h2 id="themeTitle" class="lead"></h2>
-    <div id="quizGrid" class="grid scroll"></div>
-    <div class="foot-actions">
-      <button id="themeBack" class="secondary" type="button">テーマへ戻る</button>
-    </div>
-  </section>
+    <!-- HOME: category cards are populated by app.js. -->
+    <section id="home" class="screen screen-home festive" aria-labelledby="homeTitle">
+      <div class="home-heading">
+        <span class="eyebrow">WELCOME TO THE QUIZ PARTY!</span>
+        <h2 id="homeTitle" class="big-title">エフネット忘年会<br><em>クイズ2026！</em></h2>
+        <p id="prompt" class="lead-sub">どのテーマを選びますか？</p>
+      </div>
+      <div class="home-main">
+        <div id="themeGrid" class="grid theme-grid" role="group" aria-label="カテゴリーを選ぶ"></div>
+      </div>
+      <div class="home-bottom">
+        <div class="start-actions">
+          <button id="randomStart" class="primary big" type="button"><span aria-hidden="true">🎲</span> ランダムで始める <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="note">テーマを選ぶと、そのカテゴリーの問題へ進みます。一度開いた問題はリセットまで再出題されません。</p>
+      </div>
+    </section>
 
-  <section id="reveal" class="screen festive" hidden>
-    <p class="reveal-lead">今回のカテゴリーは…</p>
-    <div id="revealCard" class="reveal-card">
-      <div id="revealIcon" class="reveal-icon"></div>
-      <h2 id="revealName"></h2>
-    </div>
-    <div class="foot-actions">
-      <button id="revealGo" class="primary big" type="button">ドドン！問題を見る</button>
-      <button id="revealBack" class="ghost" type="button">やっぱり戻る</button>
-    </div>
-  </section>
+    <!-- QUIZ LIST: only this card region is allowed to scroll. -->
+    <section id="quizzes" class="screen screen-quizzes" hidden aria-labelledby="themeTitle">
+      <div class="screen-heading">
+        <div><span class="eyebrow">CHOOSE YOUR QUIZ</span><h2 id="themeTitle" class="lead"></h2></div>
+        <span class="section-hint">挑戦するカードを選んでください</span>
+      </div>
+      <div id="quizGrid" class="grid scroll quiz-grid" role="group" aria-label="カテゴリー内のクイズ一覧" tabindex="0"></div>
+      <div class="foot-actions quiz-footer">
+        <button id="themeBack" class="secondary" type="button">← テーマへ戻る</button>
+      </div>
+    </section>
 
-  <section id="question" class="screen" hidden>
-    <p id="qtag" class="tag"></p>
-    <h2 id="qtext"></h2>
-    <img id="qimage" alt="" hidden>
-    <div id="choices"></div>
-    <p id="notice" class="notice" hidden>選択肢を選んでください</p>
-    <div class="foot-actions">
-      <button id="revealBtn" class="primary" type="button">答えを発表</button>
-    </div>
-  </section>
+    <!-- RANDOM CATEGORY REVEAL -->
+    <section id="reveal" class="screen screen-reveal festive" hidden aria-labelledby="revealName">
+      <span class="eyebrow">SURPRISE CATEGORY</span>
+      <p class="reveal-lead">今回のカテゴリーは…</p>
+      <div class="reveal-stage">
+        <div class="reveal-halo" aria-hidden="true"></div>
+        <div id="revealCard" class="reveal-card">
+          <div id="revealIcon" class="reveal-icon" aria-hidden="true"></div>
+          <h2 id="revealName"></h2>
+        </div>
+      </div>
+      <div class="foot-actions reveal-actions">
+        <button id="revealGo" class="primary big" type="button">ドドン！問題を見る <span aria-hidden="true">→</span></button>
+        <button id="revealBack" class="ghost" type="button">やっぱり戻る</button>
+      </div>
+    </section>
 
-  <section id="answer" class="screen festive" hidden>
-    <h2 class="lead">🎉 正解発表！</h2>
-    <h3 id="atext"></h3>
-    <img id="aimage" alt="" hidden>
-    <p id="explain"></p>
-    <div class="foot-actions">
-      <button id="answerPrimary" class="primary" type="button"></button>
-      <button class="secondary toHome" type="button">スタートへ戻る</button>
-    </div>
-  </section>
+    <!-- QUESTION: JS continues to control type, image, options and selection. -->
+    <section id="question" class="screen screen-question" hidden aria-labelledby="qtext">
+      <div class="question-heading">
+        <span id="qtag" class="tag"></span>
+        <span class="eyebrow">WHAT'S THE ANSWER?</span>
+        <h2 id="qtext"></h2>
+      </div>
+      <div class="question-content">
+        <div class="question-media"><img id="qimage" alt="" hidden></div>
+        <div id="choices" class="choices" role="group" aria-label="回答・選択肢"></div>
+      </div>
+      <div class="question-footer">
+        <p id="notice" class="notice" role="alert" hidden>選択肢を選んでください</p>
+        <div class="foot-actions"><button id="revealBtn" class="primary" type="button">答えを発表 <span aria-hidden="true">→</span></button></div>
+      </div>
+    </section>
 
-  <section id="end" class="screen festive" hidden>
-    <h2 class="lead">🎊 全部の問題が終わりました</h2>
-    <p class="note">おつかれさまでした。もう一度遊ぶときはリセットしてください。</p>
-    <div class="foot-actions">
-      <button class="secondary toHome" type="button">スタートへ戻る</button>
-    </div>
-  </section>
+    <!-- ANSWER -->
+    <section id="answer" class="screen screen-answer festive" hidden aria-labelledby="atext">
+      <div class="answer-heading"><span class="eyebrow">THE ANSWER IS...</span><h2 class="lead">🎉 正解発表！</h2></div>
+      <div class="answer-layout">
+        <div class="answer-media"><img id="aimage" alt="" hidden></div>
+        <div class="answer-copy">
+          <span class="answer-kicker">正解</span>
+          <h3 id="atext"></h3>
+          <section id="explanationBlock" class="explanation-block" aria-labelledby="explanationHeading" hidden>
+            <h4 id="explanationHeading">解説</h4>
+            <p id="explain"></p>
+          </section>
+        </div>
+      </div>
+      <div class="foot-actions answer-actions">
+        <button id="answerPrimary" class="primary" type="button"></button>
+        <button class="secondary toHome" type="button">スタートへ戻る</button>
+      </div>
+    </section>
 
-  <section id="error" class="screen" hidden>
-    <h2 class="lead">データを読み込めませんでした</h2>
-    <p id="errorText" class="note"></p>
-    <p class="note">quiz.json の内容を確認してから、画面を再読み込みしてください。</p>
-  </section>
-</main>
-<script src="app.js"></script>
+    <!-- ALL QUESTIONS COMPLETE -->
+    <section id="end" class="screen screen-end festive" hidden aria-labelledby="endTitle">
+      <div class="end-art" aria-hidden="true"><span>✦</span><b>✓</b><span>✧</span></div>
+      <span class="eyebrow">ALL QUIZZES COMPLETE</span>
+      <h2 id="endTitle" class="lead">🎊 全部の問題が終わりました！</h2>
+      <p class="end-message">ご参加ありがとうございました！</p>
+      <p class="note">もう一度遊ぶときは、右上の「リセット」で出題履歴を初期化してください。</p>
+      <div class="foot-actions"><button class="primary big toHome" type="button">スタートへ戻る <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <!-- CONFIG / LOAD ERROR -->
+    <section id="error" class="screen screen-error" hidden aria-labelledby="errorTitle">
+      <div class="error-mark" aria-hidden="true">!</div>
+      <h2 id="errorTitle" class="lead">データを読み込めませんでした</h2>
+      <p id="errorText" class="note" role="alert"></p>
+      <p class="note">quiz.jsonの内容を確認してから、アプリを再起動してください。</p>
+    </section>
+
+    <footer class="app-footer" aria-label="キーボード操作"><span><kbd>→</kbd> または <kbd>PageDown</kbd> で進行</span><span>クイズ一覧のみスクロール可能</span></footer>
+  </main>
+  <div id="celebration" class="celebration" aria-hidden="true"></div>
+  <script src="app.js"></script>
 </body>
 </html>

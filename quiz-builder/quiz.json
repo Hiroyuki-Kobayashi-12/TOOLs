@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "settings": {
-    "title": "クイズ",
+    "title": "エフネット忘年会クイズ2026！",
     "theme_prompt": "どのテーマを選びますか？",
     "ui": {
       "remember_completed": true
@@ -9,49 +9,85 @@
   },
   "themes": [
     {
-      "id": "year",
+      "id": "hrbrain",
       "order": 1,
       "enabled": true,
-      "name": "今年の出来事",
-      "icon": "✨",
-      "description": "クイズに挑戦！",
+      "name": "HRBrain・社員紹介",
+      "icon": "👥",
+      "description": "社員のプロフィールにまつわるクイズ",
       "colors": {
-        "primary": "#f29a70",
+        "primary": "#77a9d7",
         "secondary": "#9984cb"
       },
       "quizzes": [
         {
-          "id": "year-01",
+          "id": "hrbrain-01",
           "order": 1,
           "enabled": true,
-          "type": "choice",
-          "panel_name": "今年の出来事 01",
-          "question": "サンプル問題です。正しい答えはどれでしょう？",
-          "choices": [
-            "選択肢A",
-            "選択肢B",
-            "選択肢C",
-            "選択肢D"
-          ],
-          "answer_index": 0,
-          "answer": "選択肢A",
-          "explanation": "quiz.jsonで本番用の問題へ変更してください。",
-          "media": null
+          "type": "open",
+          "panel_name": "好きなアーティスト",
+          "question": "本年中途採用の嵯峨さんが好きな、神奈川県出身のアーティストは誰でしょう？",
+          "answer": "サザンオールスターズ",
+          "explanation": "正解はサザンオールスターズ！桑田佳祐さん率いる、神奈川県茅ヶ崎市ゆかりの国民的バンドです。1978年のデビュー以来、「いとしのエリー」「真夏の果実」「TSUNAMI」など、世代を超えた名曲だらけ。茅ヶ崎のサザンビーチには、サザンにちなんだモニュメントもあるんですよ。",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/hrbrain-01_southern-shonan.jpg",
+            "answer_image_alt": "湘南の海岸と江の島、遠くに見える富士山",
+            "fit": "contain",
+            "position": "center"
+          }
         },
         {
-          "id": "photo-01",
+          "id": "hrbrain-02",
           "order": 2,
           "enabled": true,
           "type": "open",
-          "panel_name": "写真クイズ",
-          "question": "この写真はどんな場面でしょう？",
-          "answer": "イベント開催時の記念写真",
-          "explanation": "imageフォルダーへ写真を保存して使用します。",
+          "panel_name": "生まれ変わったら？",
+          "question": "曾根社長がHRBrainの自己紹介（趣味）に記載している、生まれ変わったらなりたい職業は何でしょう？",
+          "answer": "騎手（ジョッキー）",
+          "explanation": "正解は騎手（ジョッキー）！HRBrainの自己紹介に、社長ご本人が書いていた答えです。ちなみに本物の騎手は体重管理が超シビアで、競馬学校を卒業したエリートしかなれない狭き門。スピードと度胸のいる、憧れの職業なんです。",
           "media": {
-            "question_image": "image/sample.png",
-            "question_image_alt": "イベントのサンプル写真",
-            "answer_image": "image/sample.png",
-            "answer_image_alt": "正解用サンプル写真",
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/hrbrain-02_jockey.jpg",
+            "answer_image_alt": "競馬で疾走する騎手と競走馬",
+            "fit": "contain",
+            "position": "center"
+          }
+        },
+        {
+          "id": "hrbrain-03",
+          "order": 3,
+          "enabled": true,
+          "type": "open",
+          "panel_name": "南条君の趣味",
+          "question": "一年目の南条君が祖父から引き継いだことをきっかけに始めた、○○集めとは何でしょう？",
+          "answer": "古銭集め",
+          "explanation": "正解は古銭集め！おじい様から引き継いだのがきっかけだそうです。写真は江戸時代の「寛永通宝」。古銭は年代や鋳造された場所で価値が全然違う奥深い世界で、身近なところではギザギザのある昔の10円玉「ギザ10」もコレクターに人気なんですよ。",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/hrbrain-03_kanei-tsuho.jpg",
+            "answer_image_alt": "江戸時代の古銭「寛永通宝」",
+            "fit": "contain",
+            "position": "center"
+          }
+        },
+        {
+          "id": "hrbrain-04",
+          "order": 4,
+          "enabled": true,
+          "type": "open",
+          "panel_name": "社員の出身地",
+          "question": "HRBrainに記載された社員の出身地都道府県で、3番目に多いのはどこでしょう？",
+          "answer": "静岡県",
+          "explanation": "正解は静岡県！ランキングで見ると、1位は神奈川県、2位は東京都、そして3位が静岡県でした。富士山にお茶にうなぎと、静岡は魅力もたっぷりです。なお集計は、HRBrainに登録された社員の出身地データをもとにしています。",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/hrbrain-04_shizuoka-fuji.jpg",
+            "answer_image_alt": "静岡県側から見える富士山",
             "fit": "contain",
             "position": "center"
           }
@@ -59,66 +95,138 @@
       ]
     },
     {
-      "id": "team",
-      "order": 2,
-      "enabled": true,
-      "name": "社内・チーム",
-      "icon": "🏢",
-      "description": "クイズに挑戦！",
-      "colors": {
-        "primary": "#77a9d7",
-        "secondary": "#9984cb"
-      },
-      "quizzes": [
-        {
-          "id": "team-01",
-          "order": 1,
-          "enabled": true,
-          "type": "choice",
-          "panel_name": "社内・チーム 01",
-          "question": "サンプル問題です。正しい答えはどれでしょう？",
-          "choices": [
-            "選択肢A",
-            "選択肢B",
-            "選択肢C",
-            "選択肢D"
-          ],
-          "answer_index": 0,
-          "answer": "選択肢A",
-          "explanation": "quiz.jsonで本番用の問題へ変更してください。",
-          "media": null
-        }
-      ]
-    },
-    {
       "id": "trivia",
-      "order": 3,
+      "order": 2,
       "enabled": true,
       "name": "雑学チャレンジ",
       "icon": "💡",
-      "description": "クイズに挑戦！",
+      "description": "日本の名所やスポーツにまつわるクイズ",
       "colors": {
         "primary": "#f2c969",
-        "secondary": "#9984cb"
+        "secondary": "#f29a70"
       },
       "quizzes": [
         {
           "id": "trivia-01",
           "order": 1,
           "enabled": true,
-          "type": "choice",
-          "panel_name": "雑学チャレンジ 01",
-          "question": "サンプル問題です。正しい答えはどれでしょう？",
-          "choices": [
-            "選択肢A",
-            "選択肢B",
-            "選択肢C",
-            "選択肢D"
-          ],
-          "answer_index": 0,
-          "answer": "選択肢A",
-          "explanation": "quiz.jsonで本番用の問題へ変更してください。",
-          "media": null
+          "type": "open",
+          "panel_name": "日本三景",
+          "question": "日本三景は松島・天橋立と、あと1つはどこでしょう？",
+          "answer": "宮島（広島県）",
+          "explanation": "正解は宮島（広島県）！日本三景は、宮城県の松島、京都府の天橋立、そして広島県の宮島。江戸時代の儒学者・林春斎が選んだとされています。宮島の厳島神社は世界遺産で、満潮のときに大鳥居が海に浮かんで見える絶景が有名です。",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/trivia-01_miyajima-torii.jpg",
+            "answer_image_alt": "宮島・厳島神社の海に立つ大鳥居",
+            "fit": "contain",
+            "position": "center"
+          }
+        },
+        {
+          "id": "trivia-02",
+          "order": 2,
+          "enabled": true,
+          "type": "open",
+          "panel_name": "日本の湖",
+          "question": "日本最大の湖は琵琶湖ですが、2番目に大きな湖はどこでしょう？",
+          "answer": "霞ヶ浦",
+          "explanation": "正解は霞ヶ浦（茨城県）！面積は約168平方キロで、1位の琵琶湖（約670平方キロ）のちょうど4分の1くらい。それでも関東にこんな大きな湖があるのは驚きです。ワカサギ釣りや、昔ながらの帆引き船でも知られています。",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/trivia-02_kasumigaura.jpg",
+            "answer_image_alt": "霞ヶ浦の湖畔の風景",
+            "fit": "contain",
+            "position": "center"
+          }
+        },
+        {
+          "id": "trivia-03",
+          "order": 3,
+          "enabled": true,
+          "type": "open",
+          "panel_name": "オリンピックの五輪",
+          "question": "オリンピックの5つの輪に使われている色は、青・黄色・緑・赤と、もう1つは何でしょう？",
+          "answer": "黒",
+          "explanation": "正解は黒！五輪の色は左から青・黄・黒・緑・赤です。この5色と地色の白を合わせると、当時の参加国の国旗に使われている色がすべて入る、という理由で選ばれたと言われています。5つの輪には世界の5大陸を表すという説も。",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/trivia-03_olympic-rings.jpg",
+            "answer_image_alt": "オリンピックの五輪マーク",
+            "fit": "contain",
+            "position": "center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fnet-it",
+      "order": 3,
+      "enabled": true,
+      "name": "エフネット・IT",
+      "icon": "💻",
+      "description": "ITの知識と会社の思い出をチェック",
+      "colors": {
+        "primary": "#62b7a5",
+        "secondary": "#77a9d7"
+      },
+      "quizzes": [
+        {
+          "id": "fnet-it-01",
+          "order": 1,
+          "enabled": true,
+          "type": "open",
+          "panel_name": "LANの正式名称",
+          "question": "LANケーブルや無線LANの『LAN』とは、何の略でしょう？",
+          "answer": "Local Area Network",
+          "explanation": "正解はLocal Area Network（ローカル・エリア・ネットワーク）！「限られた範囲のネットワーク」という意味で、オフィスや家庭の中のネットワークを指します。反対に広い範囲をつなぐのはWAN（Wide Area Network）。皆さんが毎日挿しているLANケーブルの、あのLANです！",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/fnet-it-01_lan-cable.jpg",
+            "answer_image_alt": "カラフルなLANケーブル",
+            "fit": "contain",
+            "position": "center"
+          }
+        },
+        {
+          "id": "fnet-it-02",
+          "order": 2,
+          "enabled": true,
+          "type": "open",
+          "panel_name": "ITの正式名称",
+          "question": "エフネットはIT企業ですが、『IT』とは何の略でしょう？",
+          "answer": "Information Technology",
+          "explanation": "正解はInformation Technology（インフォメーション・テクノロジー）、日本語では「情報技術」です。エフネットのど真ん中の言葉ですね。最近はDXやAIと一緒に語られることも多いですが、その土台はすべてこのITです！",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/fnet-it-02_server-room.jpg",
+            "answer_image_alt": "データセンターのサーバールーム",
+            "fit": "contain",
+            "position": "center"
+          }
+        },
+        {
+          "id": "fnet-it-03",
+          "order": 3,
+          "enabled": true,
+          "type": "open",
+          "panel_name": "2024年の社員旅行",
+          "question": "2024年の社員旅行の行き先はどこでしょう？",
+          "answer": "北海道",
+          "explanation": "正解は北海道！2024年の社員旅行の行き先でした。北海道は面積が日本の約22％を占める大きさで、海鮮にジンギスカン、ラーメンと、思い出すだけでお腹が空いてきます。写真は洞爺湖と羊蹄山です。",
+          "media": {
+            "question_image": null,
+            "question_image_alt": "",
+            "answer_image": "image/fnet-it-03_hokkaido.jpg",
+            "answer_image_alt": "北海道・洞爺湖と羊蹄山",
+            "fit": "contain",
+            "position": "center"
+          }
         }
       ]
     }

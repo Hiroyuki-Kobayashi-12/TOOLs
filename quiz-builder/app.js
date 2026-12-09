@@ -13,7 +13,11 @@ let selected = null;
 let used = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
 
 function saveUsed() { localStorage.setItem(STORE_KEY, JSON.stringify([...used])); }
-function show(id) { SCREENS.forEach(x => { $('#' + x).hidden = x !== id; }); }
+function show(id) {
+  SCREENS.forEach(x => { $('#' + x).hidden = x !== id; });
+  document.body.dataset.screen = id;
+  if (id === 'quizzes') $('#quizGrid').scrollTop = 0;
+}
 function allQuizzes() {
   if (!data) return [];
   return data.themes.filter(t => t.enabled !== false)
@@ -27,6 +31,8 @@ function updateRemaining() {
 function fitText(el, text) {
   el.classList.toggle('long', text.length > 60);
   el.classList.toggle('very-long', text.length > 120);
+  el.classList.toggle('text-medium', [...text].length > 40);
+  el.classList.toggle('text-long', [...text].length > 75);
 }
 function themeColor(t) { return (t.colors && t.colors.primary) || '#f2a06f'; }
 
@@ -54,6 +60,7 @@ function renderThemes() {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'card theme-card';
+      b.setAttribute('aria-label', `${t.name}、残り${left}問`);
       b.style.setProperty('--accent', themeColor(t));
       b.disabled = left === 0;
       const icon = document.createElement('span');
@@ -85,11 +92,12 @@ function openTheme(t) {
   $('#themeTitle').textContent = (t.icon ? t.icon + ' ' : '') + t.name;
   const grid = $('#quizGrid');
   grid.innerHTML = '';
+  grid.dataset.count = String(qs.length);
   qs.forEach((q, i) => {
     const done = used.has(q.id);
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'card';
+    b.className = 'card quiz-card';
     b.disabled = done;
     const h = document.createElement('h3');
     h.textContent = String(i + 1).padStart(2, '0');
@@ -126,6 +134,7 @@ function openQuiz(q, t) {
   const tag = $('#qtag');
   tag.textContent = t ? ((t.icon ? t.icon + ' ' : '') + t.name) : '';
   tag.style.color = t ? themeColor(t) : '';
+  $('#question').dataset.quizType = q.type === 'choice' ? 'choice' : 'open';
   const qt = $('#qtext');
   qt.textContent = q.question || '';
   fitText(qt, qt.textContent);
@@ -133,15 +142,19 @@ function openQuiz(q, t) {
   const img = $('#qimage');
   const path = q.media && q.media.question_image;
   img.hidden = !path;
-  if (path) { img.src = path; img.alt = q.media.question_image_alt || ''; img.onerror = () => { img.hidden = true; }; }
+  if (path) { img.alt = q.media.question_image_alt || ''; img.style.objectFit = q.media.fit === 'cover' ? 'cover' : 'contain'; img.style.objectPosition = q.media.position || 'center'; img.onerror = () => { img.hidden = true; }; img.src = path; }
   const box = $('#choices');
   box.innerHTML = '';
   if (q.type === 'choice' && Array.isArray(q.choices)) {
     box.className = 'choices';
+    box.style.gridTemplateColumns = '';
+    box.style.gridTemplateRows = '';
     q.choices.forEach((x, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'choice';
+      b.classList.toggle('text-medium', [...String(x)].length > 18);
+      b.classList.toggle('text-long', [...String(x)].length > 30);
       b.textContent = 'ABCD'[i] + '　' + x;
       b.onclick = () => {
         selected = i;
@@ -152,9 +165,12 @@ function openQuiz(q, t) {
       box.appendChild(b);
     });
   } else {
-    box.className = '';
+    box.className = 'choices open-choices';
+    box.style.gridTemplateColumns = 'minmax(0, 1fr)';
+    box.style.gridTemplateRows = 'minmax(0, 1fr)';
     const d = document.createElement('div');
     d.className = 'card plain';
+    d.style.cssText = 'display:grid;place-items:center;width:100%;height:100%;min-height:0;border-radius:24px;background:linear-gradient(135deg,#f0f7fb,#f5effa);font-size:clamp(20px,3.5vh,38px);font-weight:900;text-align:center;color:#62738c;padding:22px;';
     d.textContent = 'みんなで相談して答えてみよう';
     box.appendChild(d);
   }
@@ -164,12 +180,26 @@ function revealAnswer() {
   if (!quiz) return;
   if (quiz.type === 'choice' && selected === null) { $('#notice').hidden = false; return; }
   show('answer');
-  $('#atext').textContent = quiz.answer || '';
-  $('#explain').textContent = quiz.explanation || '';
+  const answer = String(quiz.answer || '');
+  const explanation = String(quiz.explanation || '').trim();
+  $('#atext').textContent = answer;
+  fitText($('#atext'), answer);
+  $('#explain').textContent = explanation;
+  fitText($('#explain'), explanation);
+  $('#explanationBlock').hidden = !explanation;
   const img = $('#aimage');
-  const path = quiz.media && (quiz.media.answer_image || quiz.media.question_image);
+  const media = quiz.media && typeof quiz.media === 'object' ? quiz.media : null;
+  const path = media && media.answer_image;
   img.hidden = !path;
-  if (path) { img.src = path; img.alt = quiz.media.answer_image_alt || ''; img.onerror = () => { img.hidden = true; }; }
+  img.removeAttribute('src');
+  if (path) {
+    img.alt = media.answer_image_alt || '';
+    img.style.objectFit = media.fit === 'cover' ? 'cover' : 'contain';
+    img.style.objectPosition = media.position || 'center';
+    img.onerror = () => { img.hidden = true; };
+    img.src = path;
+  }
+  celebrate();
   const primary = $('#answerPrimary');
   if (mode === 'random') {
     primary.textContent = remainingCount() ? '🎲 次の問題へ' : 'おわりへ';
@@ -198,7 +228,26 @@ $('#fullscreenBtn').onclick = () => {
 };
 document.addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'PageDown') return;
+  if (!$('#quizzes').hidden && e.key === 'PageDown') return;
   if (!$('#reveal').hidden) { e.preventDefault(); $('#revealGo').click(); }
   else if (!$('#question').hidden) { e.preventDefault(); revealAnswer(); }
   else if (!$('#answer').hidden) { e.preventDefault(); $('#answerPrimary').click(); }
 });
+
+
+// Presentation-only celebration. Does not alter quiz selection or used-state.
+function celebrate() {
+  const layer = $('#celebration');
+  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  layer.replaceChildren();
+  const colors = ['#e96971','#f3cb72','#78acd8','#9b89cc','#69b9a6'];
+  for (let i = 0; i < 48; i++) {
+    const piece = document.createElement('i');
+    piece.style.left = (Math.random() * 100) + 'vw';
+    piece.style.background = colors[i % colors.length];
+    piece.style.setProperty('--x', (Math.random() * 180 - 90) + 'px');
+    piece.style.animationDelay = (Math.random() * .5) + 's';
+    layer.appendChild(piece);
+  }
+  setTimeout(() => layer.replaceChildren(), 3300);
+}
