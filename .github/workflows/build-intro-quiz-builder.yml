@@ -1,11 +1,6 @@
 name: Build Intro Quiz Builder EXE
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
-    paths:
-      - 'intro-quiz-builder/**'
-      - '.github/workflows/build-intro-quiz-builder.yml'
 jobs:
   build:
     runs-on: windows-latest
