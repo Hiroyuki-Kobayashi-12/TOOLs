@@ -1,1 +1,89 @@
-*{box-sizing:border-box}body{margin:0;font-family:"Yu Gothic UI",sans-serif;background:linear-gradient(135deg,#fff8ee,#f4f0fa,#eaf7f7);color:#253149}main{width:min(1200px,94%);min-height:100vh;margin:auto;padding:28px}h1{text-align:center}.cards,#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card,button{border:0;border-radius:18px;padding:18px;background:white;box-shadow:0 12px 30px #35405c22;cursor:pointer;font-weight:800}.card{min-height:190px}.video{position:relative;width:min(960px,100%);aspect-ratio:16/9;margin:20px auto;background:#172038;border-radius:25px;overflow:hidden}.video iframe{width:100%;height:100%}#curtain{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#3c496b,#202a42);color:white;font-size:34px;font-weight:900}#curtain.off{display:none}section{text-align:center}button{margin:6px;background:linear-gradient(135deg,#e9686b,#f2a06f);color:white}@media(max-width:800px){#cards{grid-template-columns:1fr}}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic UI", sans-serif;
+    background: linear-gradient(135deg, #fff8ee, #f4f0fa, #eaf7f7);
+    color: #253149;
+}
+
+main {
+    width: min(1200px, 94%);
+    min-height: 100vh;
+    margin: auto;
+    padding: 28px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.cards,
+#cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card,
+button {
+    border: 0;
+    border-radius: 18px;
+    padding: 18px;
+    background: white;
+    box-shadow: 0 12px 30px #35405c22;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.card {
+    min-height: 190px;
+}
+
+.video {
+    position: relative;
+    width: min(960px, 100%);
+    aspect-ratio: 16/9;
+    margin: 20px auto;
+    background: #172038;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.video iframe {
+    width: 100%;
+    height: 100%;
+}
+
+#curtain {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #3c496b, #202a42);
+    color: white;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+#curtain.off {
+    display: none;
+}
+
+section {
+    text-align: center;
+}
+
+button {
+    margin: 6px;
+    background: linear-gradient(135deg, #e9686b, #f2a06f);
+    color: white;
+}
+
+@media (max-width: 800px) {
+    #cards {
+        grid-template-columns: 1fr;
+    }
+}

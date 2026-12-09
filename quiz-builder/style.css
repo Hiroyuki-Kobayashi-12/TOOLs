@@ -1,1 +1,92 @@
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:"Yu Gothic UI",sans-serif;color:#253149;background:linear-gradient(135deg,#fff8ef,#f7f2f8,#eaf6f6)}main{width:min(1400px,96%);height:100vh;margin:auto;padding:18px;display:grid;grid-template-rows:auto 1fr}header{text-align:center}section{min-height:0;background:#ffffffd8;border-radius:28px;padding:28px;box-shadow:0 20px 55px #30395424}#themeGrid,#quizGrid,#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}#quizGrid{max-height:calc(100vh - 230px);overflow-y:auto}.card,button{border:0;border-radius:20px;padding:18px;background:white;box-shadow:0 10px 28px #3039541c;cursor:pointer;font-weight:800}.card{min-height:170px}#choices{grid-template-columns:repeat(2,1fr);height:55vh}.choice.selected{outline:4px solid #77a9d7}#qimage{width:45%;max-height:48vh;object-fit:contain;float:left;margin-right:20px}button{background:linear-gradient(135deg,#e9686b,#f2a06f);color:white;margin:8px}@media(max-width:900px){#themeGrid,#quizGrid{grid-template-columns:repeat(2,1fr)}}
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Yu Gothic UI", sans-serif;
+    color: #253149;
+    background: linear-gradient(135deg, #fff8ef, #f7f2f8, #eaf6f6);
+}
+
+main {
+    width: min(1400px, 96%);
+    height: 100vh;
+    margin: auto;
+    padding: 18px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+header {
+    text-align: center;
+}
+
+section {
+    min-height: 0;
+    background: #ffffffd8;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 20px 55px #30395424;
+}
+
+#themeGrid,
+#quizGrid,
+#choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+#quizGrid {
+    max-height: calc(100vh - 230px);
+    overflow-y: auto;
+}
+
+.card,
+button {
+    border: 0;
+    border-radius: 20px;
+    padding: 18px;
+    background: white;
+    box-shadow: 0 10px 28px #3039541c;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.card {
+    min-height: 170px;
+}
+
+#choices {
+    grid-template-columns: repeat(2, 1fr);
+    height: 55vh;
+}
+
+.choice.selected {
+    outline: 4px solid #77a9d7;
+}
+
+#qimage {
+    width: 45%;
+    max-height: 48vh;
+    object-fit: contain;
+    float: left;
+    margin-right: 20px;
+}
+
+button {
+    background: linear-gradient(135deg, #e9686b, #f2a06f);
+    color: white;
+    margin: 8px;
+}
+
+@media (max-width: 900px) {
+    #themeGrid,
+    #quizGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
