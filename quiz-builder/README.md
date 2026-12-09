@@ -6,7 +6,7 @@
 Windows 10/11、64bit Python 3.11または3.12で `BUILD_EXE.bat` を実行します。配布物は `dist/BonenkaiQuiz_Distribution.zip` です。
 
 ## GitHub Actions
-Actionsタブから `Build Windows EXE` を実行し、ArtifactsからWindows版ZIPを取得できます。
+Actionsタブから `Build Quiz Builder EXE` を実行し、ArtifactsからWindows版ZIPを取得できます。
 
 ## ルール
 - 有効カテゴリーは3〜6件
