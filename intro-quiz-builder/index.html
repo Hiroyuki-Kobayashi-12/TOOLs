@@ -17,30 +17,37 @@
     </div>
   </header>
 
-  <section id="home" class="screen">
-    <h2 class="lead">ランダムで曲が出ます</h2>
+  <section id="home" class="screen festive">
+    <div class="deco-notes" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span><span>♬</span><span>♪</span></div>
+    <h2 class="big-title">イントロクイズ</h2>
+    <p class="lead-sub">ランダムで曲が出ます</p>
     <div class="start-actions">
-      <button id="startBtn" class="primary big" type="button">スタート</button>
+      <button id="startBtn" class="primary big" type="button">▶ スタート</button>
     </div>
     <p class="note">一度出た曲は、リセットするまで出てきません。</p>
   </section>
 
   <section id="play" class="screen" hidden>
     <h2 class="lead">イントロを聴いて答えよう</h2>
-    <div class="video">
+    <div class="video" id="stage">
       <div id="playerHost"></div>
-      <div id="curtain">♪</div>
+      <div id="curtain">
+        <div class="curtain-note">♪</div>
+        <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="curtain-text">イントロを聴いて答えよう</p>
+      </div>
     </div>
     <p id="status" class="note">準備中</p>
     <div class="controls">
-      <button id="normal" class="primary" type="button">再生</button>
-      <button id="hint" class="secondary" type="button">延長して再生</button>
-      <button id="restart" class="secondary" type="button">最初から</button>
-      <button id="answer" class="primary" type="button">正解発表</button>
+      <button id="normal" class="primary" type="button">▶ 再生</button>
+      <button id="hint" class="secondary" type="button">♪ 延長して再生</button>
+      <button id="restart" class="secondary" type="button">↩ 最初から</button>
+      <button id="answer" class="primary" type="button">🏆 正解発表</button>
     </div>
   </section>
 
-  <section id="result" class="screen" hidden>
+  <section id="result" class="screen festive" hidden>
+    <p class="reveal-lead">🎉 正解は…</p>
     <h2 id="songTitle" class="lead"></h2>
     <p id="artist" class="artist"></p>
     <div class="video">

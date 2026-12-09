@@ -63,12 +63,13 @@ function openSong(s) {
   song = s;
   used.add(s.id); saveUsed(); updateRemaining(); // 開いた瞬間に使用済み
   stopTimer(); stopAnswerTimer();
+  $('#stage').classList.remove('playing');
   player = destroyPlayer(player); answerPlayer = destroyPlayer(answerPlayer);
   playerReady = false; answerReady = false;
   show('play');
   $('#status').textContent = '準備中';
-  $('#normal').textContent = `再生 ${s.quiz_start}〜${s.quiz_end}秒`;
-  $('#hint').textContent = `延長 ${s.quiz_start}〜${s.hint_end}秒`;
+  $('#normal').textContent = `▶ 再生 ${s.quiz_start}〜${s.quiz_end}秒`;
+  $('#hint').textContent = `♪ 延長 ${s.quiz_start}〜${s.hint_end}秒`;
   createQuizPlayer();
 }
 
@@ -95,18 +96,21 @@ function segment(end) {
   player.seekTo(song.quiz_start, true);
   player.unMute();
   player.playVideo();
+  $('#stage').classList.add('playing');
   timer = setInterval(() => {
     try {
       if (typeof player.getCurrentTime === 'function' && player.getCurrentTime() >= end) {
         player.pauseVideo(); stopTimer();
+        $('#stage').classList.remove('playing');
       }
-    } catch (e) { stopTimer(); }
+    } catch (e) { stopTimer(); $('#stage').classList.remove('playing'); }
   }, 100);
 }
 
 function showAnswer() {
   if (!song) return;
   stopTimer();
+  $('#stage').classList.remove('playing');
   if (player) { try { player.pauseVideo(); } catch (e) { /* ignore */ } }
   show('result');
   $('#songTitle').textContent = song.title;
@@ -143,6 +147,8 @@ function playChorus() {
 
 function goHome() {
   stopTimer(); stopAnswerTimer();
+  $('#stage').classList.remove('playing');
+  $('#stage').classList.remove('playing');
   player = destroyPlayer(player); answerPlayer = destroyPlayer(answerPlayer);
   playerReady = false; answerReady = false;
   updateRemaining();
@@ -154,6 +160,7 @@ $('#normal').onclick = () => segment(song.quiz_end);
 $('#hint').onclick = () => segment(song.hint_end);
 $('#restart').onclick = () => {
   stopTimer();
+  $('#stage').classList.remove('playing');
   if (player && playerReady) { player.pauseVideo(); player.seekTo(song.quiz_start, true); }
 };
 $('#answer').onclick = showAnswer;

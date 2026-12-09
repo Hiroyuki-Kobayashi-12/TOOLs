@@ -17,21 +17,15 @@
     </div>
   </header>
 
-  <section id="home" class="screen">
-    <h2 class="lead">どちらで始めますか？</h2>
-    <div class="start-actions">
-      <button id="randomStart" class="primary big" type="button">ランダムで始める</button>
-      <button id="selectStart" class="secondary big" type="button">選んで始める</button>
-    </div>
-    <p class="note">一度開いた問題は、リセットするまで出てきません。</p>
-  </section>
-
-  <section id="themes" class="screen" hidden>
-    <h2 id="prompt" class="lead"></h2>
+  <section id="home" class="screen festive">
+    <div class="garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h2 class="big-title">クイズ</h2>
+    <p id="prompt" class="lead-sub"></p>
     <div id="themeGrid" class="grid"></div>
-    <div class="foot-actions">
-      <button class="secondary toHome" type="button">スタートへ戻る</button>
+    <div class="start-actions">
+      <button id="randomStart" class="primary big" type="button">🎲 ランダムで始める</button>
     </div>
+    <p class="note">テーマカードを選ぶと、そのテーマの問題から出せます。一度開いた問題は、リセットするまで出てきません。</p>
   </section>
 
   <section id="quizzes" class="screen" hidden>
@@ -42,6 +36,18 @@
     </div>
   </section>
 
+  <section id="reveal" class="screen festive" hidden>
+    <p class="reveal-lead">今回のカテゴリーは…</p>
+    <div id="revealCard" class="reveal-card">
+      <div id="revealIcon" class="reveal-icon"></div>
+      <h2 id="revealName"></h2>
+    </div>
+    <div class="foot-actions">
+      <button id="revealGo" class="primary big" type="button">ドドン！問題を見る</button>
+      <button id="revealBack" class="ghost" type="button">やっぱり戻る</button>
+    </div>
+  </section>
+
   <section id="question" class="screen" hidden>
     <p id="qtag" class="tag"></p>
     <h2 id="qtext"></h2>
@@ -49,12 +55,12 @@
     <div id="choices"></div>
     <p id="notice" class="notice" hidden>選択肢を選んでください</p>
     <div class="foot-actions">
-      <button id="reveal" class="primary" type="button">答えを発表</button>
+      <button id="revealBtn" class="primary" type="button">答えを発表</button>
     </div>
   </section>
 
-  <section id="answer" class="screen" hidden>
-    <h2 class="lead">正解発表！</h2>
+  <section id="answer" class="screen festive" hidden>
+    <h2 class="lead">🎉 正解発表！</h2>
     <h3 id="atext"></h3>
     <img id="aimage" alt="" hidden>
     <p id="explain"></p>
@@ -64,8 +70,8 @@
     </div>
   </section>
 
-  <section id="end" class="screen" hidden>
-    <h2 class="lead">全部の問題が終わりました</h2>
+  <section id="end" class="screen festive" hidden>
+    <h2 class="lead">🎊 全部の問題が終わりました</h2>
     <p class="note">おつかれさまでした。もう一度遊ぶときはリセットしてください。</p>
     <div class="foot-actions">
       <button class="secondary toHome" type="button">スタートへ戻る</button>

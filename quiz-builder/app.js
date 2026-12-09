@@ -2,12 +2,13 @@
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const STORE_KEY = 'quiz-used-v1';
-const SCREENS = ['home', 'themes', 'quizzes', 'question', 'answer', 'end', 'error'];
+const SCREENS = ['home', 'quizzes', 'reveal', 'question', 'answer', 'end', 'error'];
 
 let data = null;
 let mode = 'select'; // 'random' | 'select'
 let theme = null;
 let quiz = null;
+let pending = null; // ランダムで引いた {theme, quiz}（カテゴリー発表中）
 let selected = null;
 let used = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
 
@@ -27,6 +28,7 @@ function fitText(el, text) {
   el.classList.toggle('long', text.length > 60);
   el.classList.toggle('very-long', text.length > 120);
 }
+function themeColor(t) { return (t.colors && t.colors.primary) || '#f2a06f'; }
 
 fetch('quiz.json?' + Date.now(), { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error('quiz.json を取得できませんでした (' + r.status + ')'); return r.json(); })
@@ -36,12 +38,12 @@ fetch('quiz.json?' + Date.now(), { cache: 'no-store' })
     document.title = $('#title').textContent;
     $('#prompt').textContent = (d.settings && d.settings.theme_prompt) || 'どのテーマを選びますか？';
     updateRemaining();
+    renderThemes();
     show('home');
   })
   .catch(err => { $('#errorText').textContent = err.message; show('error'); });
 
 function renderThemes() {
-  show('themes');
   const grid = $('#themeGrid');
   grid.innerHTML = '';
   data.themes.filter(t => t.enabled !== false)
@@ -51,17 +53,27 @@ function renderThemes() {
       const left = qs.filter(q => !used.has(q.id)).length;
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'card';
+      b.className = 'card theme-card';
+      b.style.setProperty('--accent', themeColor(t));
       b.disabled = left === 0;
+      const icon = document.createElement('span');
+      icon.className = 'theme-icon';
+      icon.textContent = t.icon || '✦';
       const h = document.createElement('h3');
-      h.textContent = ((t.icon || '') + ' ' + t.name).trim();
+      h.textContent = t.name;
       const p = document.createElement('p');
       p.textContent = t.description || '';
       const s = document.createElement('span');
       s.className = 'card-sub';
-      s.textContent = left === 0 ? '済' : `残り ${left} 問`;
-      b.append(h, p, s);
-      b.onclick = () => openTheme(t);
+      s.textContent = left === 0 ? 'おわり' : `残り ${left} 問`;
+      b.append(icon, h, p, s);
+      if (left === 0) {
+        const stamp = document.createElement('span');
+        stamp.className = 'stamp';
+        stamp.textContent = '済';
+        b.appendChild(stamp);
+      }
+      b.onclick = () => { mode = 'select'; openTheme(t); };
       grid.appendChild(b);
     });
 }
@@ -70,7 +82,7 @@ function openTheme(t) {
   theme = t;
   const qs = t.quizzes.filter(q => q.enabled !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
   show('quizzes');
-  $('#themeTitle').textContent = t.name;
+  $('#themeTitle').textContent = (t.icon ? t.icon + ' ' : '') + t.name;
   const grid = $('#quizGrid');
   grid.innerHTML = '';
   qs.forEach((q, i) => {
@@ -85,10 +97,10 @@ function openTheme(t) {
     p.textContent = q.panel_name || '';
     b.append(h, p);
     if (done) {
-      const s = document.createElement('span');
-      s.className = 'card-sub';
-      s.textContent = '済';
-      b.appendChild(s);
+      const stamp = document.createElement('span');
+      stamp.className = 'stamp';
+      stamp.textContent = '済';
+      b.appendChild(stamp);
     }
     b.onclick = () => { mode = 'select'; openQuiz(q, t); };
     grid.appendChild(b);
@@ -98,15 +110,22 @@ function openTheme(t) {
 function drawRandom() {
   const pool = allQuizzes().filter(x => !used.has(x.quiz.id));
   if (!pool.length) { show('end'); return; }
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  openQuiz(pick.quiz, pick.theme);
+  pending = pool[Math.floor(Math.random() * pool.length)];
+  // まずカテゴリーだけを華やかに発表する（問題はまだ開かない＝使用済みにしない）
+  const t = pending.theme;
+  $('#revealCard').style.setProperty('--accent', themeColor(t));
+  $('#revealIcon').textContent = t.icon || '✦';
+  $('#revealName').textContent = t.name;
+  show('reveal');
 }
 
 function openQuiz(q, t) {
   quiz = q; theme = t; selected = null;
   used.add(q.id); saveUsed(); updateRemaining(); // 開いた瞬間に使用済み
   show('question');
-  $('#qtag').textContent = t ? t.name : '';
+  const tag = $('#qtag');
+  tag.textContent = t ? ((t.icon ? t.icon + ' ' : '') + t.name) : '';
+  tag.style.color = t ? themeColor(t) : '';
   const qt = $('#qtext');
   qt.textContent = q.question || '';
   fitText(qt, qt.textContent);
@@ -153,7 +172,7 @@ function revealAnswer() {
   if (path) { img.src = path; img.alt = quiz.media.answer_image_alt || ''; img.onerror = () => { img.hidden = true; }; }
   const primary = $('#answerPrimary');
   if (mode === 'random') {
-    primary.textContent = remainingCount() ? '次の問題へ' : 'おわりへ';
+    primary.textContent = remainingCount() ? '🎲 次の問題へ' : 'おわりへ';
     primary.onclick = drawRandom;
   } else {
     primary.textContent = '問題一覧へ戻る';
@@ -161,14 +180,17 @@ function revealAnswer() {
   }
 }
 
+function goHome() { pending = null; updateRemaining(); renderThemes(); show('home'); }
+
 $('#randomStart').onclick = () => { mode = 'random'; drawRandom(); };
-$('#selectStart').onclick = () => { mode = 'select'; renderThemes(); };
-$('#themeBack').onclick = renderThemes;
-$('#reveal').onclick = revealAnswer;
-$$('.toHome').forEach(b => { b.onclick = () => { updateRemaining(); show('home'); }; });
+$('#revealGo').onclick = () => { if (pending) { mode = 'random'; openQuiz(pending.quiz, pending.theme); pending = null; } };
+$('#revealBack').onclick = goHome;
+$('#themeBack').onclick = goHome;
+$('#revealBtn').onclick = revealAnswer;
+$$('.toHome').forEach(b => { b.onclick = goHome; });
 $('#resetBtn').onclick = () => {
   if (!confirm('出した問題の記録をリセットしますか？')) return;
-  used.clear(); saveUsed(); updateRemaining(); show('home');
+  used.clear(); saveUsed(); goHome();
 };
 $('#fullscreenBtn').onclick = () => {
   if (document.fullscreenElement) document.exitFullscreen();
@@ -176,6 +198,7 @@ $('#fullscreenBtn').onclick = () => {
 };
 document.addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'PageDown') return;
-  if (!$('#question').hidden) { e.preventDefault(); revealAnswer(); }
+  if (!$('#reveal').hidden) { e.preventDefault(); $('#revealGo').click(); }
+  else if (!$('#question').hidden) { e.preventDefault(); revealAnswer(); }
   else if (!$('#answer').hidden) { e.preventDefault(); $('#answerPrimary').click(); }
 });
