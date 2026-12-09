@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0",
+  "settings": {
+    "title": "エフネット忘年会クイズ2026！",
+    "theme_prompt": "どのテーマを選びますか？",
+    "ui": {
+      "remember_completed": true
+    }
+  },
+  "themes": [
+    {
+      "id": "year",
+      "order": 1,
+      "enabled": true,
+      "name": "今年の出来事",
+      "icon": "✨",
+      "description": "クイズに挑戦！",
+      "colors": {
+        "primary": "#f29a70",
+        "secondary": "#9984cb"
+      },
+      "quizzes": [
+        {
+          "id": "year-01",
+          "order": 1,
+          "enabled": true,
+          "type": "choice",
+          "panel_name": "今年の出来事 01",
+          "question": "サンプル問題です。正しい答えはどれでしょう？",
+          "choices": [
+            "選択肢A",
+            "選択肢B",
+            "選択肢C",
+            "選択肢D"
+          ],
+          "answer_index": 0,
+          "answer": "選択肢A",
+          "explanation": "quiz.jsonで本番用の問題へ変更してください。",
+          "media": null
+        },
+        {
+          "id": "photo-01",
+          "order": 2,
+          "enabled": true,
+          "type": "open",
+          "panel_name": "写真クイズ",
+          "question": "この写真はどんな場面でしょう？",
+          "answer": "イベント開催時の記念写真",
+          "explanation": "imageフォルダーへ写真を保存して使用します。",
+          "media": {
+            "question_image": "image/sample.png",
+            "question_image_alt": "イベントのサンプル写真",
+            "answer_image": "image/sample.png",
+            "answer_image_alt": "正解用サンプル写真",
+            "fit": "contain",
+            "position": "center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "order": 2,
+      "enabled": true,
+      "name": "社内・チーム",
+      "icon": "🏢",
+      "description": "クイズに挑戦！",
+      "colors": {
+        "primary": "#77a9d7",
+        "secondary": "#9984cb"
+      },
+      "quizzes": [
+        {
+          "id": "team-01",
+          "order": 1,
+          "enabled": true,
+          "type": "choice",
+          "panel_name": "社内・チーム 01",
+          "question": "サンプル問題です。正しい答えはどれでしょう？",
+          "choices": [
+            "選択肢A",
+            "選択肢B",
+            "選択肢C",
+            "選択肢D"
+          ],
+          "answer_index": 0,
+          "answer": "選択肢A",
+          "explanation": "quiz.jsonで本番用の問題へ変更してください。",
+          "media": null
+        }
+      ]
+    },
+    {
+      "id": "trivia",
+      "order": 3,
+      "enabled": true,
+      "name": "雑学チャレンジ",
+      "icon": "💡",
+      "description": "クイズに挑戦！",
+      "colors": {
+        "primary": "#f2c969",
+        "secondary": "#9984cb"
+      },
+      "quizzes": [
+        {
+          "id": "trivia-01",
+          "order": 1,
+          "enabled": true,
+          "type": "choice",
+          "panel_name": "雑学チャレンジ 01",
+          "question": "サンプル問題です。正しい答えはどれでしょう？",
+          "choices": [
+            "選択肢A",
+            "選択肢B",
+            "選択肢C",
+            "選択肢D"
+          ],
+          "answer_index": 0,
+          "answer": "選択肢A",
+          "explanation": "quiz.jsonで本番用の問題へ変更してください。",
+          "media": null
+        }
+      ]
+    }
+  ]
+}

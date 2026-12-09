@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.buildvenv/
+.venv/
+# PyInstaller
+build/
+dist/
+*.spec
+# Logs
+BUILD_START_LOG.txt
+EXE_BUILD_LOG.txt
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

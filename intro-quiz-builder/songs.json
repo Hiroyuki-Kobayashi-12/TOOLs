@@ -1,0 +1,52 @@
+{
+  "settings": {
+    "title": "イントロ＆MVクイズ"
+  },
+  "sets": [
+    {
+      "id": "set-1",
+      "name": "ミュージックセット 1",
+      "songs": [
+        {
+          "id": "song-a",
+          "mode": "intro",
+          "panel_name": "SONG A｜イントロ",
+          "youtube_id": "j7CDb610Bg0",
+          "quiz_start": 0,
+          "quiz_end": 20,
+          "hint_end": 30,
+          "answer_start": 65,
+          "answer_end": 90,
+          "title": "天体観測",
+          "artist": "BUMP OF CHICKEN"
+        },
+        {
+          "id": "song-b",
+          "mode": "mv",
+          "panel_name": "SONG B｜音なしMV",
+          "youtube_id": "j7CDb610Bg0",
+          "quiz_start": 0,
+          "quiz_end": 20,
+          "hint_end": 30,
+          "answer_start": 65,
+          "answer_end": 90,
+          "title": "天体観測",
+          "artist": "BUMP OF CHICKEN"
+        },
+        {
+          "id": "song-c",
+          "mode": "mv",
+          "panel_name": "SONG C｜編集用",
+          "youtube_id": "M7lc1UVf-VE",
+          "quiz_start": 0,
+          "quiz_end": 20,
+          "hint_end": 30,
+          "answer_start": 40,
+          "answer_end": 60,
+          "title": "サンプル曲",
+          "artist": "サンプルアーティスト"
+        }
+      ]
+    }
+  ]
+}
