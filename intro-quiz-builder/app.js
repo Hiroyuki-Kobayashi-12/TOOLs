@@ -12,7 +12,7 @@ let ytReady = false;
 let used = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
 
 function saveUsed() { localStorage.setItem(STORE_KEY, JSON.stringify([...used])); }
-function show(id) { SCREENS.forEach(x => { $('#' + x).hidden = x !== id; }); }
+function show(id) { SCREENS.forEach(x => { $('#' + x).hidden = x !== id; }); document.body.dataset.screen = id; }
 function remainingCount() { return songs.filter(s => !used.has(s.id)).length; }
 function updateRemaining() {
   $('#remaining').textContent = songs.length ? `残り ${remainingCount()} / 全 ${songs.length} 曲` : '';
@@ -67,9 +67,9 @@ function openSong(s) {
   player = destroyPlayer(player); answerPlayer = destroyPlayer(answerPlayer);
   playerReady = false; answerReady = false;
   show('play');
-  $('#status').textContent = '準備中';
-  $('#normal').textContent = `▶ 再生 ${s.quiz_start}〜${s.quiz_end}秒`;
-  $('#hint').textContent = `♪ 延長 ${s.quiz_start}〜${s.hint_end}秒`;
+  setStatus('準備中', 'loading');
+  setControlLabel('normal', `再生 ${s.quiz_start}〜${s.quiz_end}秒`);
+  setControlLabel('hint', `延長 ${s.quiz_start}〜${s.hint_end}秒`);
   createQuizPlayer();
 }
 
@@ -84,7 +84,7 @@ function createQuizPlayer() {
         playerReady = true;
         e.target.seekTo(song.quiz_start, true);
         e.target.pauseVideo();
-        $('#status').textContent = '準備完了';
+        setStatus('準備完了', 'ready');
       }
     }
   });
@@ -113,9 +113,13 @@ function showAnswer() {
   $('#stage').classList.remove('playing');
   if (player) { try { player.pauseVideo(); } catch (e) { /* ignore */ } }
   show('result');
+  celebrate();
   $('#songTitle').textContent = song.title;
   $('#artist').textContent = song.artist;
-  $('#next').textContent = remainingCount() ? '次の曲へ' : 'おわりへ';
+  setControlLabel('next', remainingCount() ? '次の曲へ' : 'おわりへ');
+  const titleLength = [...String(song.title || '')].length;
+  $('#songTitle').classList.toggle('medium-title', titleLength > 14 && titleLength <= 24);
+  $('#songTitle').classList.toggle('long-title', titleLength > 24);
   createAnswerPlayer();
 }
 
@@ -147,7 +151,6 @@ function playChorus() {
 
 function goHome() {
   stopTimer(); stopAnswerTimer();
-  $('#stage').classList.remove('playing');
   $('#stage').classList.remove('playing');
   player = destroyPlayer(player); answerPlayer = destroyPlayer(answerPlayer);
   playerReady = false; answerReady = false;
@@ -185,4 +188,39 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'PageDown') return;
   if (!$('#play').hidden) { e.preventDefault(); showAnswer(); }
   else if (!$('#result').hidden) { e.preventDefault(); $('#next').click(); }
+});
+
+
+// Presentation helpers: keep the HTML button structure intact.
+function setControlLabel(id, text) {
+  const button = $('#' + id);
+  const label = button.querySelector('.control-copy strong');
+  if (label) label.textContent = text;
+  else button.textContent = text;
+}
+function setStatus(message, state) {
+  const badge = $('#status');
+  badge.dataset.state = state;
+  const label = badge.querySelector('span:last-child');
+  if (label) label.textContent = message;
+  else badge.textContent = message;
+}
+function celebrate() {
+  const layer = $('#celebration');
+  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  layer.replaceChildren();
+  const colors = ['#e9686b','#f2c969','#77a9d7','#9984cb','#62b7a5'];
+  for (let i = 0; i < 48; i++) {
+    const piece = document.createElement('i');
+    piece.style.left = (Math.random() * 100) + 'vw';
+    piece.style.background = colors[i % colors.length];
+    piece.style.setProperty('--x', (Math.random() * 170 - 85) + 'px');
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    layer.appendChild(piece);
+  }
+  setTimeout(() => layer.replaceChildren(), 3400);
+}
+$('#brandHome')?.addEventListener('click', event => {
+  event.preventDefault();
+  goHome();
 });
