@@ -1,6 +1,5 @@
-import contextlib
+"""Windows desktop host for the existing local quiz UI, without pythonnet."""
 import http.server
-import socket
 import sys
 import threading
 import traceback
@@ -8,14 +7,14 @@ from pathlib import Path
 
 TITLE = 'クイズ'
 PREFERRED_PORT = 18765
-REQUIRED = ['index.html', 'app.js', 'style.css', 'quiz.json', 'image']
+REQUIRED = ('index.html', 'app.js', 'style.css', 'quiz.json', 'image')
 
 
-def root_dir():
-    return Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent
+def app_root():
+    return (Path(sys.executable) if getattr(sys, 'frozen', False) else Path(__file__)).resolve().parent
 
 
-ROOT = root_dir()
+ROOT = app_root()
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -49,22 +48,40 @@ def main():
     if missing:
         raise FileNotFoundError('必要なファイルが見つかりません: ' + ', '.join(missing))
 
-    # Bind once, rather than probing a port and racing another process.
+    # Qt WebEngine is Chromium-based and does not import pythonnet / clr.
+    from PySide6.QtCore import QUrl
+    from PySide6.QtWidgets import QApplication, QMainWindow
+    from PySide6.QtWebEngineCore import QWebEngineProfile
+    from PySide6.QtWebEngineWidgets import QWebEngineView
+
     try:
         server = http.server.ThreadingHTTPServer(('127.0.0.1', PREFERRED_PORT), Handler)
     except OSError:
         server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
-
     port = server.server_address[1]
     threading.Thread(target=server.serve_forever, daemon=True).start()
+
     try:
-        import webview
-        webview.create_window(
-            TITLE, f'http://127.0.0.1:{port}/',
-            width=1440, height=900, min_size=(1024, 700),
-            resizable=True, text_select=False,
-        )
-        webview.start(gui='edgechromium', debug=False)
+        app = QApplication(sys.argv)
+        app.setApplicationName('FnetBonenkaiQuiz')
+        # Persist localStorage so the existing used-question state survives restarts.
+        profile = QWebEngineProfile.defaultProfile()
+        storage_root = Path.home() / 'AppData' / 'Local' / 'FnetBonenkaiQuiz'
+        (storage_root / 'WebEngineStorage').mkdir(parents=True, exist_ok=True)
+        (storage_root / 'WebEngineCache').mkdir(parents=True, exist_ok=True)
+        profile.setPersistentStoragePath(str(storage_root / 'WebEngineStorage'))
+        profile.setCachePath(str(storage_root / 'WebEngineCache'))
+        profile.setPersistentCookiesPolicy(QWebEngineProfile.PersistentCookiesPolicy.AllowPersistentCookies)
+
+        window = QMainWindow()
+        window.setWindowTitle(TITLE)
+        window.resize(1440, 900)
+        window.setMinimumSize(1024, 700)
+        view = QWebEngineView(window)
+        window.setCentralWidget(view)
+        view.setUrl(QUrl(f'http://127.0.0.1:{port}/'))
+        window.show()
+        return app.exec()
     finally:
         server.shutdown()
         server.server_close()
@@ -72,6 +89,7 @@ def main():
 
 if __name__ == '__main__':
     try:
-        main()
+        sys.exit(main())
     except Exception:
         show_error('起動に失敗しました。\n\n' + traceback.format_exc())
+        sys.exit(1)

@@ -1,108 +1,76 @@
+"""Build an onedir Windows IntroQuiz.exe using Qt WebEngine."""
 from pathlib import Path
-import shutil, subprocess, sys, zipfile, traceback
-
+import shutil
+import subprocess
+import sys
+import traceback
+import zipfile
 
 ROOT = Path(__file__).resolve().parent
-LOG = ROOT / "EXE_BUILD_LOG.txt"
-ASSETS = ['index.html', 'app.js', 'style.css', 'songs.json']
+LOG = ROOT / 'EXE_BUILD_LOG.txt'
+ASSETS = ('index.html', 'app.js', 'style.css', 'songs.json')
 NAME = 'IntroQuiz'
 
 
-def run(a):
-    with LOG.open("a", encoding="utf-8") as f:
-        f.write("\n> " + " ".join(map(str, a)) + "\n")
-        f.flush()
-        p = subprocess.run(
-            a,
-            cwd=ROOT,
-            stdout=f,
-            stderr=subprocess.STDOUT,
-        )
-
-    if p.returncode:
-        raise RuntimeError(f"command failed: {a[0]} ({p.returncode})")
+def run(args):
+    with LOG.open('a', encoding='utf-8') as output:
+        output.write('\n> ' + ' '.join(map(str, args)) + '\n')
+        output.flush()
+        result = subprocess.run(args, cwd=ROOT, stdout=output, stderr=subprocess.STDOUT)
+    if result.returncode:
+        raise RuntimeError(f'Command failed ({result.returncode}): {args[0]}')
 
 
 def main():
-    LOG.write_text("Build log\nPython: " + sys.version + "\n", encoding="utf-8")
+    LOG.write_text('IntroQuiz Qt WebEngine build\nPython: ' + sys.version + '\n', encoding='utf-8')
+    if sys.platform != 'win32':
+        raise RuntimeError('Windows用EXEはWindowsでビルドしてください。')
 
-    # Keep build dependencies isolated from the user's Python environment.
-    v = ROOT / ".buildvenv"
-    if not v.exists():
-        run([sys.executable, "-m", "venv", str(v)])
+    venv = ROOT / '.buildvenv'
+    shutil.rmtree(venv, ignore_errors=True)
+    run([sys.executable, '-m', 'venv', str(venv)])
+    python = venv / 'Scripts' / 'python.exe'
+    run([str(python), '-m', 'pip', 'install', '--upgrade', 'pip', 'setuptools', 'wheel'])
+    run([str(python), '-m', 'pip', 'install', '-r', 'requirements-build.txt'])
+    run([str(python), '-c',
+         'from PySide6.QtWebEngineWidgets import QWebEngineView; '
+         'from PySide6.QtWebEngineCore import QWebEngineProfile; print("Qt WebEngine OK")'])
+    run([str(python), '-m', 'pip', 'freeze'])
 
-    py = v / "Scripts" / "python.exe"
-    run(
-        [
-            str(py),
-            "-m",
-            "pip",
-            "install",
-            "--upgrade",
-            "pip",
-            "setuptools",
-            "wheel",
-        ]
-    )
-    run([str(py), "-m", "pip", "install", "-r", "requirements-build.txt"])
-
-    for n in ["build", "dist"]:
-        shutil.rmtree(ROOT / n, ignore_errors=True)
-
-    spec = ROOT / (NAME + ".spec")
-    if spec.exists():
-        spec.unlink()
-
-    run(
-        [
-            str(py),
-            "-m",
-            "PyInstaller",
-            "--noconfirm",
-            "--clean",
-            "--windowed",
-            "--onedir",
-            "--collect-all",
-            "webview",
-            "--name",
-            NAME,
-            "app_entry.py",
-        ]
-    )
-
-    target = ROOT / "dist" / NAME
-    if not (target / (NAME + ".exe")).exists():
-        raise RuntimeError("EXE was not generated")
-
-    # The app serves these files from beside the executable.
+    for folder in ('build', 'dist'):
+        shutil.rmtree(ROOT / folder, ignore_errors=True)
+    (ROOT / (NAME + '.spec')).unlink(missing_ok=True)
+    run([
+        str(python), '-m', 'PyInstaller', '--noconfirm', '--clean',
+        '--windowed', '--onedir', '--name', NAME,
+        '--collect-all', 'PySide6', '--collect-all', 'shiboken6',
+        'app_entry.py',
+    ])
+    target = ROOT / 'dist' / NAME
+    if not (target / (NAME + '.exe')).is_file():
+        raise RuntimeError('IntroQuiz.exeが生成されませんでした。')
     for name in ASSETS:
-        src = ROOT / name
-        dst = target / name
-        if not src.exists():
-            print(f"[WARN] asset not found, skipped: {name}")
-            if "." not in name:
-                dst.mkdir(parents=True, exist_ok=True)
-            continue
-        if src.is_dir():
-            shutil.copytree(src, dst, dirs_exist_ok=True)
-        else:
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+        source = ROOT / name
+        if not source.is_file():
+            raise FileNotFoundError(f'必要な配布ファイルがありません: {name}')
+        shutil.copy2(source, target / name)
+    if (ROOT / 'README.md').is_file():
+        shutil.copy2(ROOT / 'README.md', target / 'README.md')
 
-    shutil.copy2(ROOT / "README.md", target / "README.md")
-
-    z = ROOT / "dist" / (NAME + "_Distribution.zip")
-    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
-        for x in target.rglob("*"):
-            if x.is_file():
-                f.write(x, arcname=f"{NAME}/{x.relative_to(target)}")
+    destination = ROOT / 'dist' / (NAME + '_Distribution.zip')
+    with zipfile.ZipFile(destination, 'w', zipfile.ZIP_DEFLATED) as archive:
+        for file in target.rglob('*'):
+            if file.is_file():
+                archive.write(file, arcname=f'{NAME}/{file.relative_to(target)}')
+    with LOG.open('a', encoding='utf-8') as output:
+        output.write(f'\nSUCCESS: {destination}\n')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     try:
         main()
     except Exception:
-        with LOG.open("a", encoding="utf-8") as f:
-            traceback.print_exc(file=f)
+        with LOG.open('a', encoding='utf-8') as output:
+            traceback.print_exc(file=output)
         traceback.print_exc()
         sys.exit(1)
