@@ -139,10 +139,24 @@ function openQuiz(q, t) {
   qt.textContent = q.question || '';
   fitText(qt, qt.textContent);
   $('#notice').hidden = true;
+  // 画像はクイズ形式と独立して使用できる。
   const img = $('#qimage');
-  const path = q.media && q.media.question_image;
+  const media = q.media && typeof q.media === 'object' ? q.media : null;
+  const path = media && media.question_image;
   img.hidden = !path;
-  if (path) { img.alt = q.media.question_image_alt || ''; img.style.objectFit = q.media.fit === 'cover' ? 'cover' : 'contain'; img.style.objectPosition = q.media.position || 'center'; img.onerror = () => { img.hidden = true; }; img.src = path; }
+  img.removeAttribute('src');
+  img.alt = media?.question_image_alt || '';
+  img.style.objectFit = media?.fit === 'cover' ? 'cover' : 'contain';
+  img.style.objectPosition = media?.position || 'center';
+  if (path) {
+    img.onerror = () => { img.hidden = true; };
+    img.src = path;
+  }
+  const questionScreen = $('#question');
+  questionScreen.classList.toggle('has-question-image', Boolean(path));
+  const message = $('#questionMessage');
+  message.textContent = String(q.question_message || 'みんなで相談して答えてみよう！');
+  message.hidden = q.type === 'choice';
   const box = $('#choices');
   box.innerHTML = '';
   if (q.type === 'choice' && Array.isArray(q.choices)) {
@@ -170,7 +184,7 @@ function openQuiz(q, t) {
     box.style.gridTemplateRows = 'minmax(0, 1fr)';
     const d = document.createElement('div');
     d.className = 'card plain';
-    d.style.cssText = 'display:grid;place-items:center;width:100%;height:100%;min-height:0;border-radius:24px;background:linear-gradient(135deg,#f0f7fb,#f5effa);font-size:clamp(20px,3.5vh,38px);font-weight:900;text-align:center;color:#62738c;padding:22px;';
+    d.hidden = true; // 回答型のメッセージは下部のquestionMessageへ移動。
     d.textContent = 'みんなで相談して答えてみよう';
     box.appendChild(d);
   }
@@ -180,26 +194,15 @@ function revealAnswer() {
   if (!quiz) return;
   if (quiz.type === 'choice' && selected === null) { $('#notice').hidden = false; return; }
   show('answer');
-  const answer = String(quiz.answer || '');
-  const explanation = String(quiz.explanation || '').trim();
-  $('#atext').textContent = answer;
-  fitText($('#atext'), answer);
-  $('#explain').textContent = explanation;
-  fitText($('#explain'), explanation);
-  $('#explanationBlock').hidden = !explanation;
-  const img = $('#aimage');
-  const media = quiz.media && typeof quiz.media === 'object' ? quiz.media : null;
-  const path = media && media.answer_image;
-  img.hidden = !path;
-  img.removeAttribute('src');
-  if (path) {
-    img.alt = media.answer_image_alt || '';
-    img.style.objectFit = media.fit === 'cover' ? 'cover' : 'contain';
-    img.style.objectPosition = media.position || 'center';
-    img.onerror = () => { img.hidden = true; };
-    img.src = path;
-  }
+  $('#atext').textContent = quiz.answer || '';
+  fitText($('#atext'), $('#atext').textContent);
+  fitText($('#explain'), quiz.explanation || '');
   celebrate();
+  $('#explain').textContent = quiz.explanation || '';
+  const img = $('#aimage');
+  const path = quiz.media && (quiz.media.answer_image || quiz.media.question_image);
+  img.hidden = !path;
+  if (path) { img.src = path; img.alt = quiz.media.answer_image_alt || ''; img.onerror = () => { img.hidden = true; }; }
   const primary = $('#answerPrimary');
   if (mode === 'random') {
     primary.textContent = remainingCount() ? '🎲 次の問題へ' : 'おわりへ';

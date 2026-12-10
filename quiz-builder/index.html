@@ -86,10 +86,11 @@
         <span class="eyebrow">WHAT'S THE ANSWER?</span>
         <h2 id="qtext"></h2>
       </div>
-      <div class="question-content">
+      <div class="question-content" id="questionContent">
         <div class="question-media"><img id="qimage" alt="" hidden></div>
         <div id="choices" class="choices" role="group" aria-label="回答・選択肢"></div>
       </div>
+      <p id="questionMessage" class="question-message" hidden></p>
       <div class="question-footer">
         <p id="notice" class="notice" role="alert" hidden>選択肢を選んでください</p>
         <div class="foot-actions"><button id="revealBtn" class="primary" type="button">答えを発表 <span aria-hidden="true">→</span></button></div>
@@ -104,10 +105,7 @@
         <div class="answer-copy">
           <span class="answer-kicker">正解</span>
           <h3 id="atext"></h3>
-          <section id="explanationBlock" class="explanation-block" aria-labelledby="explanationHeading" hidden>
-            <h4 id="explanationHeading">解説</h4>
-            <p id="explain"></p>
-          </section>
+          <p id="explain"></p>
         </div>
       </div>
       <div class="foot-actions answer-actions">

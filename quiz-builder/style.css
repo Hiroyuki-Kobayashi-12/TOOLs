@@ -965,24 +965,88 @@ kbd {
     }
 }
 
-/* Answer explanation: large readable text, no presenter-comment section. */
-.answer-layout { align-items: stretch; }
-.answer-copy { height: 100%; min-height: 0; max-height: 100%; overflow: hidden; justify-content: center; gap: clamp(14px,2.4vh,26px); }
-.answer-copy h3 { flex: 0 0 auto; }
-.explanation-block { min-width: 0; min-height: 0; padding: clamp(22px,3.5vh,38px) clamp(25px,3vw,46px); border: 1px solid #e2eaf2; border-radius: 24px; background: linear-gradient(135deg,#f0f5fa,#f5f7fb); text-align: left; }
-.explanation-block[hidden] { display: none !important; }
-.explanation-block h4 { margin: 0 0 clamp(10px,1.6vh,16px); color: #47788d; font-size: clamp(18px,2.7vh,27px); line-height: 1.25; font-weight: 900; }
-.answer-copy .explanation-block p { margin: 0; padding: 0; background: transparent; border-radius: 0; color: #35465e; font-size: clamp(19px,min(1.55vw,2.9vh),28px); font-weight: 750; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
-.answer-copy .explanation-block p.text-medium { font-size: clamp(17px,min(1.4vw,2.5vh),24px); }
-.answer-copy .explanation-block p.text-long { font-size: clamp(15px,min(1.25vw,2.15vh),21px); }
-.answer-copy .explanation-block p.very-long { font-size: clamp(14px,min(1.1vw,1.9vh),18px); }
-.answer-copy h3.text-medium { font-size: clamp(27px,4.6vh,48px); }
-.answer-copy h3.text-long { font-size: clamp(22px,3.7vh,38px); }
-.answer-copy h3.very-long { font-size: clamp(18px,3vh,30px); }
-.answer-layout:not(:has(#aimage:not([hidden]))) .answer-copy { width: min(1160px,100%); margin: auto; }
+/* 回答型の画像付き問題: 上に問題、中央に画像、下にメッセージと操作。 */
+.screen-question[data-quiz-type="open"] .question-content { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); min-height:0; }
+.screen-question[data-quiz-type="open"] #choices { display:none; }
+.screen-question[data-quiz-type="open"] .question-media { display:none; }
+.screen-question[data-quiz-type="open"].has-question-image .question-media { display:grid; place-items:center; min-width:0; min-height:0; width:100%; height:100%; overflow:hidden; padding:clamp(9px,1.4vh,16px); }
+.screen-question[data-quiz-type="open"].has-question-image .question-content { grid-template-columns:minmax(0,1fr); }
+.screen-question[data-quiz-type="open"].has-question-image #qimage { display:block; width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; }
+.question-message { flex:0 0 auto; margin:0; padding:clamp(12px,2vh,21px) clamp(20px,2.5vw,32px); border:1px solid #dceaf2; border-radius:19px; color:#536b82; background:linear-gradient(135deg,#eaf5fb,#f3eefb); font-size:clamp(19px,min(2.1vw,3.2vh),30px); font-weight:900; line-height:1.35; text-align:center; overflow-wrap:anywhere; }
+.question-message[hidden] {display:none!important;}
+.screen-question[data-quiz-type="open"] .question-heading { flex:0 0 auto; }
+.screen-question[data-quiz-type="open"] .question-footer { min-height:clamp(46px,6.5vh,62px); }
+.screen-question[data-quiz-type="open"]:not(.has-question-image) .question-content { display:none; }
+.screen-question[data-quiz-type="open"]:not(.has-question-image) .question-message { flex:1 1 auto; display:grid; place-items:center; font-size:clamp(25px,min(3vw,5vh),46px); }
+/* 画像あり4択は既存の左右分割を維持。 */
 @media(max-height:719px) {
-  .answer-copy { gap: 10px; }
-  .explanation-block { padding: 15px 20px; }
-  .explanation-block h4 { margin-bottom: 7px; font-size: 17px; }
-  .answer-copy .explanation-block p { font-size: clamp(16px,2.5vh,21px); line-height: 1.45; }
+ .question-message {padding:10px 16px;font-size:clamp(17px,2.8vh,23px);}
+ .screen-question[data-quiz-type="open"] .question-heading h2 {font-size:clamp(19px,3.6vh,30px);}
+}
+
+/* 回答型＋関連画像：中央に大きく配置（左右分割ルールを上書き） */
+.screen-question[data-quiz-type="open"].has-question-image .question-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+}
+.screen-question[data-quiz-type="open"].has-question-image .question-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  align-self: stretch;
+  width: min(100%, 1100px);
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(8px, 1.2vh, 14px);
+  overflow: hidden;
+}
+.screen-question[data-quiz-type="open"].has-question-image #qimage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* 最終修正: 回答型の中央画像エリアを全幅1列にする。
+   既存の :has(#qimage) 2列指定より高い詳細度で上書き。 */
+#question.screen-question[data-quiz-type="open"].has-question-image .question-content:has(#qimage:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  justify-items: center;
+  align-items: stretch;
+}
+#question.screen-question[data-quiz-type="open"].has-question-image .question-media:has(#qimage:not([hidden])) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(8px, 1.2vh, 14px);
+  overflow: hidden;
+}
+#question.screen-question[data-quiz-type="open"].has-question-image #qimage:not([hidden]) {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  margin: auto;
 }
