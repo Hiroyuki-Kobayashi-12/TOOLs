@@ -17,6 +17,19 @@ GitHub Copilot のクレジットを節約しながら、深層学習モデル�
 
 時間がない場合は 1 → 2 → 3 の順で読む。
 
+### 実践編（Qiita・Zenn等の実務者ソース、2026-12-17追加）
+
+9. `10-practical-summary.md` — 実践編の結論
+10. `11-agent-workflow.md` — agent mode／coding agentの実践ワークフロー
+11. `12-credit-saving-practice.md` — 節約ハックと実コスト報告
+12. `13-agents-md-examples.md` — AGENTS.md実例の良し悪し
+13. `14-ml-agent-practice.md` — MLでの活用実践（Kaggle含む）
+14. `15-ms365-copilot-practice.md` — M365 Copilotを計画役に使う実践
+15. `16-roi-measurement.md` — ROI測定・日本企業事例
+16. `17-failure-patterns.md` — 失敗事例とガード策
+17. `18-templates.md` — 再利用テンプレート8点
+18. `19-unverified-and-sources.md` — 未検証主張のフラグと出典
+
 ## ファイル一覧
 
 | ファイル | 内容 |
@@ -29,8 +42,9 @@ GitHub Copilot のクレジットを節約しながら、深層学習モデル�
 | `05-playbook.md` | タスク選定、指示テンプレート、AGENTS.md、台帳、報告の型 |
 | `06-action-recognition-papers.md` | 行動認識・効率的CNNに関する補足論文 |
 | `07-uncertainty-and-sources.md` | 未確認事項、変動しやすい数値、出典一覧 |
-| `../ai-credit-template.md` | 業務情報を含まない空の土台。すり合わせで埋める用 |
-| `../research-2026-12-17.md` | 上記知識ファイルの元になった調査レポート全文 |
+| `../template.md` | 業務情報を含まない空の土台。すり合わせで埋める用 |
+| `../research-2026-12-17.md` | 理論編（公式・論文）の調査レポート全文 |
+| `../research-practical-2026-12-17.md` | 実践編（Qiita・Zenn等）の調査レポート全文 |
 | `../ms365-handoff.md` | Microsoft 365 Copilot へ渡すためのすり合わせ用パッケージ |
 
 ## 注意
