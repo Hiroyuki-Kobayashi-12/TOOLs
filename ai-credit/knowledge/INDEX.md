@@ -30,6 +30,16 @@ GitHub Copilot のクレジットを節約しながら、深層学習モデル�
 17. `18-templates.md` — 再利用テンプレート8点
 18. `19-unverified-and-sources.md` — 未検証主張のフラグと出典
 
+### 解説編（hook・deny・用語、2026-12-17追加）
+
+19. `20-hooks.md` — hookとは何か、Copilotでの使い方
+20. `21-deny-permissions.md` — deny・権限システム、真の遮断の仕方
+21. `22-skills-mcp-etc.md` — Skills／MCP／prompt files／custom agents／instructionsの違い
+22. `23-context-engineering.md` — コンテキストの設計とセッション衛生
+23. `24-glossary.md` — 用語集22語（MLの具体例つき）
+24. `25-enforcement-example.md` — ML評価リポジトリの強制設計ワークドエグザンプル（コードつき）
+25. `26-hooks-unverified-sources.md` — 未確認事項と出典
+
 ## ファイル一覧
 
 | ファイル | 内容 |
@@ -45,6 +55,7 @@ GitHub Copilot のクレジットを節約しながら、深層学習モデル�
 | `../template.md` | 業務情報を含まない空の土台。すり合わせで埋める用 |
 | `../research-2026-12-17.md` | 理論編（公式・論文）の調査レポート全文 |
 | `../research-practical-2026-12-17.md` | 実践編（Qiita・Zenn等）の調査レポート全文 |
+| `../research-hooks-glossary-2026-12-17.md` | 解説編（hook・deny・用語集）の調査レポート全文 |
 | `../ms365-handoff.md` | Microsoft 365 Copilot へ渡すためのすり合わせ用パッケージ |
 
 ## 注意
