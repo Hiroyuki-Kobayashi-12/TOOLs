@@ -40,6 +40,12 @@ GitHub Copilot のクレジットを節約しながら、深層学習モデル�
 24. `25-enforcement-example.md` — ML評価リポジトリの強制設計ワークドエグザンプル（コードつき）
 25. `26-hooks-unverified-sources.md` — 未確認事項と出典
 
+### 深掘り編（評価統計・アノテーション品質・月末報告、2026-12-17追加）
+
+26. `27-evaluation-statistics.md` — 精度差が誤差かの判定、McNemar・対応ブートストラップ・Wilson区間、必要サンプル数、採用/棄却ルール（検算済み数値例・Pythonスニペットつき）
+27. `28-annotation-quality.md` — 一致度κ/αの使い分けと限界、gold set、ラベルノイズ検出、裁定フロー、品質とコストの配分
+28. `29-month-end-report.md` — クレジット台帳から無制限化判断材料を作る報告書テンプレート（1枚サマリ＋詳細版）、反論想定Q&A、1月以降の運用分岐
+
 ## ファイル一覧
 
 | ファイル | 内容 |
@@ -52,6 +58,9 @@ GitHub Copilot のクレジットを節約しながら、深層学習モデル�
 | `05-playbook.md` | タスク選定、指示テンプレート、AGENTS.md、台帳、報告の型 |
 | `06-action-recognition-papers.md` | 行動認識・効率的CNNに関する補足論文 |
 | `07-uncertainty-and-sources.md` | 未確認事項、変動しやすい数値、出典一覧 |
+| `27-evaluation-statistics.md` | モデル評価の統計（実務編）：検定・区間・必要n・判定ルール |
+| `28-annotation-quality.md` | アノテーション品質の測り方：κ/α・gold set・裁定・能動学習 |
+| `29-month-end-report.md` | 12月末報告の型：台帳から判断材料を作るテンプレート |
 | `../template.md` | 業務情報を含まない空の土台。すり合わせで埋める用 |
 | `../research-2026-12-17.md` | 理論編（公式・論文）の調査レポート全文 |
 | `../research-practical-2026-12-17.md` | 実践編（Qiita・Zenn等）の調査レポート全文 |
