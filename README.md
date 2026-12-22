@@ -7,6 +7,11 @@
 - [quiz-builder](quiz-builder/) — クイズ（問題は `quiz.json`、写真は `image` フォルダで管理）
 - [intro-quiz-builder](intro-quiz-builder/) — イントロクイズ（曲データは `songs.json` で管理、YouTube接続が必要）
 
+## 資料
+
+- [study-group](study-group/) — 勉強会（DLC26）の土台とナレッジ。ワークショップ型の進め方、来年の顔検出に向けた導線、実験台帳の型
+- [ai-credit](ai-credit/) — AI活用の第1歩（クレジット実証）と暗黙知集約の資料
+
 ## ビルド
 
 各ツールとも Windows 10/11、64bit Python 3.11または3.12 で、ツールフォルダ内の `BUILD_EXE.bat` を実行すると配布用ZIPが作られます。
