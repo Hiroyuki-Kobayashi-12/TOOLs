@@ -9,173 +9,258 @@ style: |
   section {
     background-color: #fdfdfe;
     background-image:
+      linear-gradient(90deg, #f2c230, #f2c230),
       repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, rgba(255,255,255,0) 2px 14px),
       linear-gradient(115deg, rgba(14,40,65,0.97) 0%, rgba(21,96,130,0.93) 38%, rgba(15,158,213,0.8) 62%, rgba(21,96,130,0.5) 80%, rgba(255,255,255,0) 97%);
-    background-size: 100% 84px, 100% 84px;
+    background-size: 100% 5px, 100% 84px, 100% 84px;
+    background-position: 0 84px, 0 0, 0 0;
     background-repeat: no-repeat;
     color: #14202e;
-    font-family: "Yu Gothic", "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif;
-    font-size: 25px;
-    line-height: 1.7;
-    padding: 90px 56px 70px 56px;
+    font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    font-size: 28px;
+    line-height: 1.65;
+    padding: 100px 48px 76px 48px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    height: 720px; box-sizing: border-box;
   }
-  li { margin-bottom: 8px; }
+  /* タイトル領域は固定高さ。1行でも2行でも本文の開始位置は変わらない */
+  .body {
+    flex: 1 1 auto; min-height: 0; width: 100%;
+    display: flex; flex-direction: column; justify-content: space-evenly;
+    /* タイトル下端と結論行の間で見た目の真ん中に置くための光学補正 */
+    transform: translateY(-18px);
+  }
+  .body > :first-child { margin-top: 0; }
+  .body > :last-child { margin-bottom: 0; }
+  li { margin-bottom: 10px; }
   header {
     position: absolute; top: 20px; left: 44px;
-    color: #ffffff; font-size: 27px; font-weight: 800; letter-spacing: 2px;
+    color: #ffffff; font-size: 29px; font-weight: 800; letter-spacing: 2px;
   }
   footer {
-    position: absolute; left: 56px; right: 56px; bottom: 20px;
+    position: absolute; left: 48px; right: 48px; bottom: 20px;
     border-top: 2px solid transparent;
     border-image: linear-gradient(90deg, #156082, rgba(185,198,214,0.4)) 1;
     padding-top: 9px;
-    color: #0033cc; font-size: 21px; font-weight: 700;
+    color: #0033cc; font-size: 23px; font-weight: 700;
   }
-  footer::before { content: "■ "; color: #0f9ed5; font-size: 15px; vertical-align: 3px; }
+  footer::before { content: "■ "; color: #0f9ed5; font-size: 16px; vertical-align: 3px; }
   section::after { color: #333333; font-size: 16px; font-weight: 700; }
-  h1 { color: #156082; font-size: 27px; font-weight: 800; text-align: left; letter-spacing: 1px; margin: 0 0 2px 0; }
-  h2 { color: #14202e; font-size: 36px; font-weight: 800; text-align: left; margin: 2px 0 20px 0; border: none; }
-  h2::after {
-    content: ""; display: block; width: 64px; height: 4px; border-radius: 2px;
-    background: linear-gradient(90deg, #156082, #0f9ed5);
-    margin: 12px 0 0 0;
+  h1 { color: #156082; font-size: 30px; font-weight: 800; text-align: left; letter-spacing: 1px; margin: 0 0 2px 0; }
+  h2 {
+    color: #14202e; font-size: 40px; font-weight: 800; text-align: left;
+    line-height: 1.3; margin: 0; border: none;
+    flex: 0 0 184px; height: 184px; box-sizing: border-box; padding-top: 56px;
+    display: flex; flex-direction: column; justify-content: flex-start;
   }
+  /* タイトル＋リード文の領域。右側の隙間に1〜2行の補足を置ける。
+     リード文があってもなくても本文の開始位置は変わらない */
+  .title-area {
+    flex: 0 0 184px; height: 184px; box-sizing: border-box; padding-top: 56px;
+    display: flex; align-items: flex-start; gap: 36px; width: 100%;
+  }
+  .title-area h2 { flex: 0 1 auto; height: auto; padding-top: 0; max-width: 54%; }
+  .lead {
+    flex: 1 1 0; min-width: 0;
+    font-size: 22px; line-height: 1.5; font-weight: 500; color: #445364;
+    border-left: 4px solid #f2c230; padding: 12px 0 0 16px;
+  }
+  h2::after {
+    content: ""; display: block; width: 88px; height: 5px; border-radius: 3px;
+    background: linear-gradient(90deg, #156082, #0f9ed5 65%, #f2c230);
+    margin: 12px 0 0 0; flex: 0 0 auto;
+  }
+  h3 { font-size: 30px; font-weight: 800; }
   strong { color: #0033cc; }
   .red { color: #c81e3a; font-weight: 800; }
-  table { font-size: 21px; line-height: 1.45; margin: 0 auto; border-collapse: separate; border-spacing: 0; }
+  table { font-size: 23px; line-height: 1.45; margin: 0 auto; border-collapse: separate; border-spacing: 0; width: 1184px; display: table; }
   th { background: #d9e4f2; color: #14202e; font-weight: 800; border-bottom: 2.5px solid #0e2841; }
-  td, th { border: 1px solid #b9c6d6; padding: 5px 12px; }
+  td, th { border: 1px solid #b9c6d6; padding: 13px 16px; }
   tr:nth-child(even) td { background: #f4f8fc; }
   code { background: #eef3fa; color: #0e2841; }
-  pre { background: #eef3fa; font-size: 20px; line-height: 1.5; border: 1.5px solid #156082; border-radius: 8px; }
+  pre { background: #eef3fa; font-size: 21px; line-height: 1.5; border: 1.5px solid #156082; border-radius: 10px; }
   .src {
-    font-size: 15px; color: #666666; margin-top: 18px;
-    border-left: 3.5px solid #156082; padding-left: 9px; line-height: 1.5;
+    font-size: 20px; color: #555f6b; margin-top: 12px;
+    border-left: 4px solid #156082; padding-left: 10px; line-height: 1.5;
   }
-  .big { font-size: 31px; font-weight: 800; text-align: center; }
+  .big { font-size: 36px; font-weight: 800; text-align: center; line-height: 1.55; }
   .point {
-    background: #f7f0dc; color: #6e5f1e; font-weight: 700;
-    padding: 13px 20px 13px 16px; margin-top: 18px;
-    border-left: 6px solid #c9a227; border-radius: 0 10px 10px 0;
+    background: #f7f0dc; color: #6e5f1e; font-weight: 700; font-size: 26px;
+    padding: 15px 22px 15px 18px; margin-top: 0;
+    border-left: 7px solid #c9a227; border-radius: 0 12px 12px 0;
   }
-  .flow { display: flex; align-items: stretch; gap: 10px; margin: 18px 0; }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .box {
     flex: 1; border: 2px solid #156082; background: #eaf2fa; color: #0e2841;
-    font-weight: 700; text-align: center; padding: 13px 8px; font-size: 22px;
-    border-radius: 10px; box-shadow: 0 1.5px 4px rgba(14,40,65,0.13);
+    font-weight: 700; text-align: center; padding: 28px 10px; font-size: 27px;
+    border-radius: 12px; box-shadow: 0 1.5px 4px rgba(14,40,65,0.13);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
   .box.dark { background: linear-gradient(135deg, #0e2841, #156082); border-color: #0e2841; color: #ffffff; }
-  .arrow { align-self: center; color: #156082; font-size: 26px; font-weight: 800; }
-  .cols { display: flex; gap: 22px; }
+  .box.yuzu { background: #fff3d6; border-color: #d9a91f; }
+  .box small { font-size: 20px; font-weight: 500; margin-top: 6px; }
+  .arrow { align-self: center; color: #156082; font-size: 30px; font-weight: 800; }
+  .cols { display: flex; gap: 24px; }
   .col { flex: 1; }
-  .col h3 { font-size: 24px; font-weight: 800; text-align: center; margin: 4px 0 12px 0; }
-  .lane { display: flex; align-items: stretch; gap: 9px; margin: 19px 0; }
+  .col h3 { text-align: center; margin: 4px 0 12px 0; }
+  .cards { display: flex; gap: 22px; margin: 0; }
+  .card {
+    flex: 1; background: #ffffff; border: 2px solid #b9c6d6; border-top: 10px solid #156082;
+    border-radius: 16px; padding: 28px 26px; font-size: 26px; min-height: 200px;
+    box-shadow: 0 2px 6px rgba(14,40,65,0.10);
+  }
+  .card.yuzu { border-top-color: #f2c230; }
+  .card h3 { margin: 0 0 10px 0; font-size: 28px; }
+  .lane { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .tag {
-    flex: 0 0 96px; display: flex; align-items: center; justify-content: center;
-    background: #0e2841; color: #ffffff; font-size: 18px; font-weight: 800;
-    border-radius: 8px; letter-spacing: 1px; text-align: center;
+    flex: 0 0 110px; display: flex; align-items: center; justify-content: center;
+    background: #0e2841; color: #ffffff; font-size: 21px; font-weight: 800;
+    border-radius: 10px; letter-spacing: 1px; text-align: center;
   }
   .tag.llm { background: #156082; }
   .tag.env { background: #5b7a8c; }
-  .lane .box { font-size: 21px; padding: 13px 6px; }
+  .lane .box { font-size: 25px; padding: 24px 8px; }
   .num {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 25px; height: 25px; border-radius: 50%;
-    background: #0f9ed5; color: #ffffff; font-size: 16px; font-weight: 800;
-    margin-right: 6px; vertical-align: 2px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #0f9ed5; color: #ffffff; font-size: 19px; font-weight: 800;
+    margin-right: 7px; vertical-align: 2px;
   }
-  .box.dark .num { background: #ffd166; color: #0e2841; }
+  .box.dark .num { background: #f2c230; color: #0e2841; }
   .discard {
-    flex: 1; border: 2px dashed #9aa7b4; background: #f4f6f8; color: #66707c;
-    font-weight: 700; text-align: center; padding: 13px 6px; font-size: 21px; border-radius: 10px;
+    flex: 1; border: 2px dashed #9aa7b4; background: #f4f6f8; color: #5c6672;
+    font-weight: 700; text-align: center; padding: 16px 8px; font-size: 24px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
   }
   .loop {
-    margin-top: 20px; background: #eef6fb; border: 1.5px solid #b9d6ea; border-radius: 10px;
-    color: #0e4da4; font-weight: 800; font-size: 21px; text-align: center; padding: 9px 10px;
+    margin-top: 0; background: #eef6fb; border: 1.5px solid #b9d6ea; border-radius: 12px;
+    color: #0e4da4; font-weight: 800; font-size: 24px; text-align: center; padding: 12px;
   }
+  .layers { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+  .layer {
+    display: flex; align-items: center; gap: 18px;
+    border: 2px solid #156082; background: #eaf2fa; border-radius: 12px;
+    padding: 18px 22px; font-size: 26px; font-weight: 700; color: #0e2841;
+  }
+  .layer .tag { flex: 0 0 150px; padding: 8px 0; }
+  .imgframe {
+    border: 2px dashed #9aa7b4; background: #f7fafc; border-radius: 16px;
+    min-height: 280px; display: flex; align-items: center; justify-content: center;
+    color: #5c6672; font-size: 26px; font-weight: 700; text-align: center; padding: 24px;
+  }
+  .caption { font-size: 20px; color: #555f6b; text-align: center; margin-top: 10px; }
   section.title {
     background-size: cover;
-    background-image: linear-gradient(125deg, #0e2841 0%, #123f6e 34%, #156082 58%, #0f9ed5 82%, #7cc4e8 100%);
-    color: #ffffff; text-align: center; padding-top: 170px;
+    background-image:
+      radial-gradient(circle at 88% 18%, rgba(242,194,48,0.55) 0 54px, rgba(242,194,48,0) 56px),
+      linear-gradient(125deg, #0e2841 0%, #123f6e 34%, #156082 58%, #0f9ed5 82%, #7cc4e8 100%);
+    color: #ffffff; text-align: center; padding: 0 48px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
-  section.title h1 { color: #ffffff; font-size: 46px; text-align: center; }
-  section.title h2 { color: #eaf6ff; font-size: 28px; text-align: center; }
+  section.title h1 { color: #ffffff; font-size: 54px; text-align: center; }
+  section.title h2 { color: #eaf6ff; font-size: 31px; text-align: center; flex: 0 0 auto; height: auto; display: block; margin: 10px 0 18px 0; }
   section.title h2::after { display: none; }
   section.title strong { color: #ffd166; }
   section.title header, section.title footer { display: none; }
+  section.title ul { list-style: none; padding: 0; text-align: center; font-size: 26px; }
   section.divider {
     background-size: cover;
-    background-image: linear-gradient(125deg, #0e2841 0%, #156082 60%, #0f9ed5 100%);
-    color: #ffffff; padding-top: 250px;
+    background-image:
+      radial-gradient(circle at 90% 82%, rgba(242,194,48,0.5) 0 44px, rgba(242,194,48,0) 46px),
+      linear-gradient(125deg, #0e2841 0%, #156082 60%, #0f9ed5 100%);
+    color: #ffffff; padding: 0 48px;
+    display: flex; flex-direction: column; justify-content: center;
   }
-  section.divider h1 { color: #ffffff; font-size: 44px; text-align: left; }
+  section.divider h1 { color: #ffffff; font-size: 48px; text-align: left; }
   section.divider header, section.divider footer { display: none; }
+  /* この資料だけの微調整：表を作業領域に収める／2x2カード */
+  td, th { padding: 8px 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: 100%; }
+  .grid2 .card { min-height: 0; padding: 16px 24px; font-size: 24px; }
+  .grid2 .card h3 { font-size: 27px; margin-bottom: 6px; }
+  .lane .box { padding: 18px 8px; }
 ---
 
 <!-- _class: title -->
 <!-- _header: "" -->
 <!-- _footer: "" -->
 
-# DLC26 勉強会の土台
+# 顔検出DLC26リポジトリで
+# できること
 
 ## 考えを形にする、ワークショップ型の勉強会
 
-現状のリポジトリでできることの紹介
+- 現状のリポジトリでできることの紹介
+- 会社や周りの都合に合わせて調整できます
 
 ---
 
 <!-- _header: "目的" -->
 <!-- _footer: "1年を通して、3つの力を少しずつ深める" -->
 
-## 1年で深めたい3つ
+<div class="title-area">
+<h2>1年で深めたい3つ</h2>
+<div class="lead">テーマは顔検出。ただし育てたいのは、テーマを超えて使える力です。</div>
+</div>
 
-<div class="cols">
-<div class="col">
+<div class="body">
 
-### コミュニケーション
-
+<div class="cards">
+<div class="card">
+<h3>コミュニケーション</h3>
 話して、聞いて、違いを比べる力
-
 </div>
-<div class="col">
-
-### 分析
-
+<div class="card yuzu">
+<h3>分析</h3>
 結果を見て、理由を考え、次を決める力
-
 </div>
-<div class="col">
-
-### 深層学習への興味
-
+<div class="card">
+<h3>深層学習への興味</h3>
 自分でもっと色々なことをやりたい気持ち
-
 </div>
 </div>
 
-<div class="point">テーマは顔検出。ただし育てたいのは、テーマを超えて使える力です。</div>
+<div class="point">知識を入れるだけでなく、考えて、形にして、伝えるまでを体験します。</div>
+
+</div>
 
 ---
 
 <!-- _header: "体験の核" -->
 <!-- _footer: "影響を与えるから、考える理由になる" -->
 
-## 自分で考えたことが、モデルに影響を与える
+<div class="title-area">
+<h2>考えがモデルに影響を与える</h2>
+<div class="lead">精度が上がるかどうかだけが、実験の価値ではありません。</div>
+</div>
 
-- 自分で考えた結果は、モデルの精度に**しっかり影響を与えます**
-- 良くなるかもしれないし、悪くなるかもしれません。でも、それは**悪くありません**
-- 影響を与えるということは、**考える理由になる**からです
+<div class="body">
 
-<div class="big">その影響を自分の目で見て、<span class="red">楽しい</span>と思えること</div>
+<div class="flow">
+<div class="box">自分の考え<small>施策を1つ選ぶ</small></div>
+<div class="arrow">→</div>
+<div class="box dark">実験する<small>学習して評価する</small></div>
+<div class="arrow">→</div>
+<div class="box">精度が変わる<small>良くても、悪くても</small></div>
+<div class="arrow">→</div>
+<div class="box yuzu">なぜ？を考える<small>次の実験につながる</small></div>
+</div>
 
-- 自分でもっと色々なことをやりたい、と思える体験を目指します
+<div class="big">影響を自分の目で見て、<span class="red">楽しい</span>と思えること</div>
+
+</div>
 
 ---
 
 <!-- _header: "進め方" -->
 <!-- _footer: "考えを形にすることが重要" -->
 
-## 考えを形にする流れ
+<div class="title-area">
+<h2>考えを形にする流れ</h2>
+<div class="lead">その人ならではのアイデアは、AIを使って出してもかまいません。</div>
+</div>
+
+<div class="body">
 
 <div class="flow">
 <div class="box">話す</div>
@@ -186,19 +271,24 @@ style: |
 <div class="arrow">→</div>
 <div class="box">結果を出す</div>
 <div class="arrow">→</div>
-<div class="box">発表する</div>
+<div class="box yuzu">発表する</div>
 </div>
 
-- その人ならではのアイデアは、**AIを使って出してもかまいません**
-- 一緒に話して出た結果だからです
-- 大事なのは、実施して、結果を出して、**発表するところまで**が1セット
+<div class="point">一緒に話して出た結果だから、発表するところまでが1セットです。</div>
+
+</div>
 
 ---
 
 <!-- _header: "メソッド" -->
 <!-- _footer: "環境構築 → 理解 → 実践 → まとめ" -->
 
-## 6か月メソッド（実際にやった流れ）
+<div class="title-area">
+<h2>6か月メソッド</h2>
+<div class="lead">実際にやった流れです。やるだけでなく、形にして残すところまでが1セットです。</div>
+</div>
+
+<div class="body">
 
 | 時期 | 実施内容 | 提出物 |
 |---|---|---|
@@ -209,109 +299,208 @@ style: |
 | 5か月目 | ONNX化、実装、モデル分析 | 学習結果、ONNXモデル |
 | 6か月目 | 最終まとめ、実装 | 最終まとめ、実装環境 |
 
-- やるだけでなく、**形にして残す**ところまでが1セットです
+</div>
 
 ---
 
 <!-- _header: "初学者への広げ方" -->
 <!-- _footer: "ゴールを下げるのではなく、入口を広げる" -->
 
-## 初学者用に優しく広げる
+<div class="title-area">
+<h2>初学者用に優しく広げる</h2>
+<div class="lead">詰まったら聞ける場所と、後から追いつける記録を残します。</div>
+</div>
 
-- **用語は図と直感でそろえる**：AP、IoU、難易度の意味を絵でつかむ
-- **評価手法を具体的に**：TP／FP／FN、Precision／Recallの意味から
-- **ハイパーパラメータを示す**：「これをいじったら変わる」が分かれば実験できる
-- **最初の実験は小さく1つだけ変える**。記録と見方はテンプレートとビューアでそろえる
-- **挑戦課題**：評価スクリプトなど、自分で必要だと思った技術を実践してもよい
+<div class="body">
 
-<div class="point">詰まったら聞ける場所と、後から追いつける記録を残します。</div>
+<div class="grid2">
+<div class="card">
+<h3>用語は図と直感で</h3>
+AP、IoU、難易度の意味を絵でつかむ
+</div>
+<div class="card yuzu">
+<h3>評価手法を具体的に</h3>
+TP／FP／FN、Precision／Recallの意味から
+</div>
+<div class="card">
+<h3>ハイパーパラメータを示す</h3>
+「これをいじったら変わる」が分かれば実験できる
+</div>
+<div class="card yuzu">
+<h3>挑戦課題も選べる</h3>
+評価スクリプトなど、自分で必要だと思った技術を実践
+</div>
+</div>
+
+<div class="point">最初の実験は小さく1つだけ。記録はテンプレートとビューアでそろえます。</div>
+
+</div>
 
 ---
 
 <!-- _header: "土台" -->
 <!-- _footer: "現状のリポジトリで、ここまでできる" -->
 
-## 現状のリポジトリでできること
+<div class="title-area">
+<h2>リポジトリでできること</h2>
+<div class="lead">DLC-FaceDetectionに、実験台帳とビューアの土台があります。</div>
+</div>
+
+<div class="body">
 
 <div class="lane">
 <div class="tag">書く</div>
 <div class="box">VS Codeで変更</div>
 <div class="arrow">→</div>
-<div class="box">GitHubへPush</div>
+<div class="box">GitHubへPush<small>各自の実験Branch</small></div>
 </div>
-
 <div class="lane">
 <div class="tag llm">学ぶ</div>
-<div class="box">Kaggleで学習</div>
+<div class="box">Kaggleで学習<small>冒頭確認 → Save Version</small></div>
 <div class="arrow">→</div>
 <div class="box dark">ローカルで評価・記録</div>
 </div>
-
 <div class="lane">
 <div class="tag env">比べる</div>
 <div class="box">ビューアで比較</div>
 <div class="arrow">→</div>
-<div class="box">ディスカッション</div>
+<div class="box yuzu">ディスカッション</div>
 </div>
 
-- DLC-FaceDetectionに、実験台帳とビューアの土台があります
+</div>
+
+---
+
+<!-- _header: "実験の回し方" -->
+<!-- _footer: "実験1回＝1コミット、記録が自動で残る" -->
+
+<div class="title-area">
+<h2>実験の回し方</h2>
+<div class="lead">GitHubとKaggleを扱うこと自体も、学びの一部です。</div>
+</div>
+
+<div class="body">
+
+<div class="flow">
+<div class="box">GitHub<small>実験BranchにPush</small></div>
+<div class="arrow">→</div>
+<div class="box">Kaggle<small>冒頭確認して本学習</small></div>
+<div class="arrow">→</div>
+<div class="box dark">評価・記録<small>EXP自動採番</small></div>
+<div class="arrow">→</div>
+<div class="box yuzu">比較・考察<small>ビューアで見る</small></div>
+</div>
+
+<div class="loop">変えるのは1つずつ。影響が見えるから、次に試すことが考えられます。</div>
+
+</div>
 
 ---
 
 <!-- _header: "評価・分析" -->
 <!-- _footer: "評価は採点ではなく、自分の考えの影響を見ること" -->
 
-## 評価・分析に重きを置く理由
+<div class="title-area">
+<h2>評価・分析に重きを置く理由</h2>
+<div class="lead">答えはAIが出してくれる時代だからこそ、問いの立て方と結果の読み方が残ります。</div>
+</div>
 
-- AI時代において、**考えることが重要**になります
-- その考えたこと、その人の知が、**これからの価値**になります
-- 手を動かして実現させる力を身につけるにも、深層学習の精度向上という
-  **答えのない研究的な取り組み**は効果的です
-- 自分で評価する仕組みも作ることになります
+<div class="body">
 
-<div class="point">だから、評価と分析に重きを置きます。</div>
+<div class="cards">
+<div class="card">
+<h3>考える力</h3>
+AI時代に重要になるのは、考えること
+</div>
+<div class="card yuzu">
+<h3>その人の知</h3>
+考えたことが、これからの価値になる
+</div>
+<div class="card">
+<h3>実現する力</h3>
+答えのない取り組みで、手を動かして形にする
+</div>
+</div>
 
----
+<div class="point">自分で評価する仕組みも作ることになります。それ自体が実現力の訓練です。</div>
 
-<!-- _header: "ディスカッション" -->
-<!-- _footer: "全員が話せる環境と、残る記録" -->
-
-## ディスカッションの仕組み
-
-- 毎回テーマを決め、**人数次第でグループ分け**して全員が話せる環境にする
-- 別々のチームの考えは、発表ではなく**比較で共有**する
-  （「あっちと何が違ったか」を話す）
-- 出力は**知のカード**に残す：決まったこと・割れた意見・次に試すこと・根拠
-- GitHubでナレッジ管理し、Teamsでも随時展開する
-  （Teamsは入口、GitHubが正本）
-
-<div class="loop">話す → 言語化される → カードに残る → 次の人が引ける</div>
+</div>
 
 ---
 
 <!-- _header: "実験台帳" -->
 <!-- _footer: "影響が見えるから、次を考えたくなる" -->
 
-## 実験台帳とビューア
+<div class="title-area">
+<h2>実験台帳とビューア</h2>
+<div class="lead">「どこで、どう影響が出たか」まで分かる形にしています。</div>
+</div>
 
-- 実験は **EXP001、EXP002** と自動採番。実験1回＝1コミット
-- GitHubには軽量記録、ローカルには詳細分析とモデル
-- **カテゴリ別評価**：場面61種 × 難易度で AP／Precision／Recall／TP／FP／FN
-- ビューアの**行列ビュー**で、全体・難易度別／カテゴリ別を切り替えて比較
-- PR曲線は難易度3本を同時に表示。苦手画像と差分も見られます
+<div class="body">
 
-<div class="point">「どこで、どう影響が出たか」まで分かるから、次に試すことが考えられます。</div>
+<div class="layers">
+<div class="layer"><span class="tag">GitHub</span>軽量記録だけを共有（EXP001、EXP002と自動採番）</div>
+<div class="layer"><span class="tag llm">ローカル</span>詳細分析とモデルは手元に置く</div>
+<div class="layer"><span class="tag env">ビューア</span>行列ビューで全体・難易度別／カテゴリ別を切り替えて比較</div>
+</div>
+
+<div class="point">カテゴリ別評価は場面61種 × 難易度。PR曲線は難易度3本同時、苦手画像と差分も見られます。</div>
+
+</div>
+
+---
+
+<!-- _header: "ディスカッション" -->
+<!-- _footer: "全員が話せる環境と、残る記録" -->
+
+<div class="title-area">
+<h2>ディスカッションの仕組み</h2>
+<div class="lead">毎回テーマを決め、人数次第でグループ分けして全員が話せる環境にします。</div>
+</div>
+
+<div class="body">
+
+<div class="flow">
+<div class="box">テーマを決める</div>
+<div class="arrow">→</div>
+<div class="box">グループで話す</div>
+<div class="arrow">→</div>
+<div class="box dark">比較で共有<small>あっちと何が違ったか</small></div>
+<div class="arrow">→</div>
+<div class="box yuzu">知のカードに残す</div>
+</div>
+
+<div class="loop">決まったこと・割れた意見・次に試すこと・根拠を残し、Teamsでも随時展開します（Teamsは入口、GitHubが正本）</div>
+
+</div>
 
 ---
 
 <!-- _header: "締め" -->
 <!-- _footer: "会社や周りの都合に合わせて調整できます" -->
 
-## 調整相談
+<div class="title-area">
+<h2>調整相談</h2>
+<div class="lead">これは要望ではなく、現状のリポジトリでできることの提示です。</div>
+</div>
 
-- これは「これをやりたい」という要望ではなく、
-  **現状のリポジトリでできること**の提示です
-- 時期、人数、進め方は、会社や周りの都合で**調整できます**
-- 6か月メソッドを土台に、初学者用に優しく広げる形を考えています
+<div class="body">
+
+<div class="cards">
+<div class="card">
+<h3>時期</h3>
+開始時期と間隔を相談できます
+</div>
+<div class="card yuzu">
+<h3>人数</h3>
+人数次第でグループ分けを調整します
+</div>
+<div class="card">
+<h3>進め方</h3>
+6か月メソッドを土台に、入口を広げます
+</div>
+</div>
 
 <div class="big">まずは、どう進めるか一緒に相談させてください</div>
+
+</div>
