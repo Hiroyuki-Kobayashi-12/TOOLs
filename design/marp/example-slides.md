@@ -19,8 +19,17 @@ style: |
     font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
     font-size: 28px;
     line-height: 1.65;
-    padding: 104px 48px 80px 48px;
+    padding: 100px 48px 76px 48px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    height: 720px; box-sizing: border-box;
   }
+  /* タイトル領域は固定高さ。1行でも2行でも本文の開始位置は変わらない */
+  .body {
+    flex: 1 1 auto; min-height: 0; width: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .body > :first-child { margin-top: 0; }
+  .body > :last-child { margin-bottom: 0; }
   li { margin-bottom: 10px; }
   header {
     position: absolute; top: 20px; left: 44px;
@@ -36,11 +45,16 @@ style: |
   footer::before { content: "■ "; color: #0f9ed5; font-size: 16px; vertical-align: 3px; }
   section::after { color: #333333; font-size: 16px; font-weight: 700; }
   h1 { color: #156082; font-size: 30px; font-weight: 800; text-align: left; letter-spacing: 1px; margin: 0 0 2px 0; }
-  h2 { color: #14202e; font-size: 40px; font-weight: 800; text-align: left; margin: 2px 0 22px 0; border: none; }
+  h2 {
+    color: #14202e; font-size: 40px; font-weight: 800; text-align: left;
+    line-height: 1.3; margin: 0; border: none;
+    flex: 0 0 128px; height: 128px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
   h2::after {
     content: ""; display: block; width: 88px; height: 5px; border-radius: 3px;
     background: linear-gradient(90deg, #156082, #0f9ed5 65%, #f2c230);
-    margin: 13px 0 0 0;
+    margin: 12px 0 0 0; flex: 0 0 auto;
   }
   h3 { font-size: 30px; font-weight: 800; }
   strong { color: #0033cc; }
@@ -126,10 +140,11 @@ style: |
     background-image:
       radial-gradient(circle at 88% 18%, rgba(242,194,48,0.55) 0 54px, rgba(242,194,48,0) 56px),
       linear-gradient(125deg, #0e2841 0%, #123f6e 34%, #156082 58%, #0f9ed5 82%, #7cc4e8 100%);
-    color: #ffffff; text-align: center; padding-top: 155px;
+    color: #ffffff; text-align: center; padding: 0 48px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
   section.title h1 { color: #ffffff; font-size: 54px; text-align: center; }
-  section.title h2 { color: #eaf6ff; font-size: 31px; text-align: center; }
+  section.title h2 { color: #eaf6ff; font-size: 31px; text-align: center; flex: 0 0 auto; height: auto; display: block; margin: 10px 0 18px 0; }
   section.title h2::after { display: none; }
   section.title strong { color: #ffd166; }
   section.title header, section.title footer { display: none; }
@@ -139,7 +154,8 @@ style: |
     background-image:
       radial-gradient(circle at 90% 82%, rgba(242,194,48,0.5) 0 44px, rgba(242,194,48,0) 46px),
       linear-gradient(125deg, #0e2841 0%, #156082 60%, #0f9ed5 100%);
-    color: #ffffff; padding-top: 250px;
+    color: #ffffff; padding: 0 48px;
+    display: flex; flex-direction: column; justify-content: center;
   }
   section.divider h1 { color: #ffffff; font-size: 48px; text-align: left; }
   section.divider header, section.divider footer { display: none; }
@@ -163,6 +179,8 @@ style: |
 
 ## 読めることが、すべての土台
 
+<div class="body">
+
 - 白背景に、本文28px・見出し40pxの大きな文字
 - フォントは **Noto Sans JP** でそろえる
 - 青基調に、ゆず色は面と線で少しだけ足す
@@ -170,12 +188,16 @@ style: |
 
 <div class="point">迷ったら「スマホで読めるか」で判断する。読めなければ、文字を減らして図解に変える。</div>
 
+</div>
+
 ---
 
 <!-- _header: "流れ" -->
 <!-- _footer: "流れは文章ではなく、図に語らせる" -->
 
 ## 考えを形にする流れ
+
+<div class="body">
 
 <div class="flow">
 <div class="box">話す<small>意見を出し合う</small></div>
@@ -192,12 +214,16 @@ style: |
 - 自分で考えたことが影響を与えるから、考える理由になる
 - 良くなっても悪くなっても、次を考える材料になる
 
+</div>
+
 ---
 
 <!-- _header: "構造" -->
 <!-- _footer: "層で分けると、置き場と役割が迷わない" -->
 
 ## ナレッジは3層に分ける
+
+<div class="body">
 
 <div class="layers">
 <div class="layer"><span class="tag">手順 How</span>読めば再現できる形で残す（README・入口ページ）</div>
@@ -207,12 +233,16 @@ style: |
 
 - 3層がそろうと、後から来た人が循環に入れる
 
+</div>
+
 ---
 
 <!-- _header: "比較" -->
 <!-- _footer: "比較はカードで並べ、違いを一目で見せる" -->
 
 ## 2つの進め方を比べる
+
+<div class="body">
 
 <div class="cards">
 <div class="card">
@@ -227,12 +257,16 @@ style: |
 
 - どちらが正しいかではなく、目的に合う方を選ぶ
 
+</div>
+
 ---
 
 <!-- _header: "表" -->
 <!-- _footer: "表の見出し行は薄青、数字はそろえて読む" -->
 
 ## 6か月メソッドの進み方
+
+<div class="body">
 
 | 時期 | やること | 残るもの |
 |---|---|---|
@@ -242,6 +276,8 @@ style: |
 
 <div class="src">環境構築 → 理解 → 実践 → まとめ、という流れです。</div>
 
+</div>
+
 ---
 
 <!-- _header: "画像" -->
@@ -249,9 +285,13 @@ style: |
 
 ## 全体像は画像で見せる
 
+<div class="body">
+
 <div class="imgframe">ここに説明画像を置く<br>（画面の半分以上を占める大きさで）</div>
 
 <div class="caption">図：全体の流れ。文字は大きく短く、誤字がないか目で確認する。</div>
+
+</div>
 
 ---
 
@@ -259,6 +299,8 @@ style: |
 <!-- _footer: "担当で分ける図はスイムレーンで見せる" -->
 
 ## 誰が何をするか
+
+<div class="body">
 
 <div class="lane">
 <div class="tag">人</div>
@@ -275,6 +317,8 @@ style: |
 
 <div class="loop">話す → 考える → 実施 → 結果 → 発表、の循環を回す</div>
 
+</div>
+
 ---
 
 <!-- _class: divider -->
@@ -288,8 +332,12 @@ style: |
 
 ## まとめ
 
+<div class="body">
+
 <div class="big">大きな文字と図解で、<span class="red">楽しい</span>と思える資料に</div>
 
 - 読めることが最優先、白背景と大きな文字
 - 青基調にゆず色を少し、図解は大きくふんだんに
 - 1画面1メッセージ、下部に1行結論
+
+</div>

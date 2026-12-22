@@ -19,8 +19,17 @@ style: |
     font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
     font-size: 28px;
     line-height: 1.65;
-    padding: 104px 48px 80px 48px;
+    padding: 100px 48px 76px 48px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    height: 720px; box-sizing: border-box;
   }
+  /* タイトル領域は固定高さ。1行でも2行でも本文の開始位置は変わらない */
+  .body {
+    flex: 1 1 auto; min-height: 0; width: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .body > :first-child { margin-top: 0; }
+  .body > :last-child { margin-bottom: 0; }
   li { margin-bottom: 10px; }
   header {
     position: absolute; top: 20px; left: 44px;
@@ -36,11 +45,16 @@ style: |
   footer::before { content: "■ "; color: #0f9ed5; font-size: 16px; vertical-align: 3px; }
   section::after { color: #333333; font-size: 16px; font-weight: 700; }
   h1 { color: #156082; font-size: 30px; font-weight: 800; text-align: left; letter-spacing: 1px; margin: 0 0 2px 0; }
-  h2 { color: #14202e; font-size: 40px; font-weight: 800; text-align: left; margin: 2px 0 22px 0; border: none; }
+  h2 {
+    color: #14202e; font-size: 40px; font-weight: 800; text-align: left;
+    line-height: 1.3; margin: 0; border: none;
+    flex: 0 0 128px; height: 128px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
   h2::after {
     content: ""; display: block; width: 88px; height: 5px; border-radius: 3px;
     background: linear-gradient(90deg, #156082, #0f9ed5 65%, #f2c230);
-    margin: 13px 0 0 0;
+    margin: 12px 0 0 0; flex: 0 0 auto;
   }
   h3 { font-size: 30px; font-weight: 800; }
   strong { color: #0033cc; }
@@ -126,10 +140,11 @@ style: |
     background-image:
       radial-gradient(circle at 88% 18%, rgba(242,194,48,0.55) 0 54px, rgba(242,194,48,0) 56px),
       linear-gradient(125deg, #0e2841 0%, #123f6e 34%, #156082 58%, #0f9ed5 82%, #7cc4e8 100%);
-    color: #ffffff; text-align: center; padding-top: 155px;
+    color: #ffffff; text-align: center; padding: 0 48px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
   section.title h1 { color: #ffffff; font-size: 54px; text-align: center; }
-  section.title h2 { color: #eaf6ff; font-size: 31px; text-align: center; }
+  section.title h2 { color: #eaf6ff; font-size: 31px; text-align: center; flex: 0 0 auto; height: auto; display: block; margin: 10px 0 18px 0; }
   section.title h2::after { display: none; }
   section.title strong { color: #ffd166; }
   section.title header, section.title footer { display: none; }
@@ -139,7 +154,8 @@ style: |
     background-image:
       radial-gradient(circle at 90% 82%, rgba(242,194,48,0.5) 0 44px, rgba(242,194,48,0) 46px),
       linear-gradient(125deg, #0e2841 0%, #156082 60%, #0f9ed5 100%);
-    color: #ffffff; padding-top: 250px;
+    color: #ffffff; padding: 0 48px;
+    display: flex; flex-direction: column; justify-content: center;
   }
   section.divider h1 { color: #ffffff; font-size: 48px; text-align: left; }
   section.divider header, section.divider footer { display: none; }
@@ -163,6 +179,8 @@ style: |
 
 ## 見出しは「結論の形」で書く
 
+<div class="body">
+
 本文は28px、見出しは40px。文字は大きめが基本です。
 
 - 重要な語は **青字** で拾えるようにする
@@ -173,12 +191,16 @@ style: |
 
 <div class="src">根拠・参考：資料名やリンクをここに置く</div>
 
+</div>
+
 ---
 
 <!-- _header: "手順" -->
 <!-- _footer: "図は大きく置き、画面全体を使う" -->
 
 ## 流れは図で見せる
+
+<div class="body">
 
 <div class="flow">
 <div class="box">入力<small>何を受け取るか</small></div>
@@ -193,6 +215,8 @@ style: |
 - 箱は薄青＋青枠、核の箱だけ濃紺＋白字
 - 矢印は文章で説明し直さない（図が説明を担う）
 
+</div>
+
 ---
 
 <!-- _class: divider -->
@@ -206,7 +230,11 @@ style: |
 
 ## まとめ
 
+<div class="body">
+
 <div class="big">最後に残す1文を、大きく中央に置く</div>
 
 - 持ち帰りは3点まで
 - 次に議論したい問いを置いて終える
+
+</div>
