@@ -1,0 +1,212 @@
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+header: "セクション名"
+footer: "このスライドの結論を1行で（青字）"
+style: |
+  section {
+    background-color: #fdfdfe;
+    background-image:
+      linear-gradient(90deg, #f2c230, #f2c230),
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, rgba(255,255,255,0) 2px 14px),
+      linear-gradient(115deg, rgba(14,40,65,0.97) 0%, rgba(21,96,130,0.93) 38%, rgba(15,158,213,0.8) 62%, rgba(21,96,130,0.5) 80%, rgba(255,255,255,0) 97%);
+    background-size: 100% 5px, 100% 84px, 100% 84px;
+    background-position: 0 84px, 0 0, 0 0;
+    background-repeat: no-repeat;
+    color: #14202e;
+    font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    font-size: 28px;
+    line-height: 1.65;
+    padding: 104px 48px 80px 48px;
+  }
+  li { margin-bottom: 10px; }
+  header {
+    position: absolute; top: 20px; left: 44px;
+    color: #ffffff; font-size: 29px; font-weight: 800; letter-spacing: 2px;
+  }
+  footer {
+    position: absolute; left: 48px; right: 48px; bottom: 20px;
+    border-top: 2px solid transparent;
+    border-image: linear-gradient(90deg, #156082, rgba(185,198,214,0.4)) 1;
+    padding-top: 9px;
+    color: #0033cc; font-size: 23px; font-weight: 700;
+  }
+  footer::before { content: "■ "; color: #0f9ed5; font-size: 16px; vertical-align: 3px; }
+  section::after { color: #333333; font-size: 16px; font-weight: 700; }
+  h1 { color: #156082; font-size: 30px; font-weight: 800; text-align: left; letter-spacing: 1px; margin: 0 0 2px 0; }
+  h2 { color: #14202e; font-size: 40px; font-weight: 800; text-align: left; margin: 2px 0 22px 0; border: none; }
+  h2::after {
+    content: ""; display: block; width: 88px; height: 5px; border-radius: 3px;
+    background: linear-gradient(90deg, #156082, #0f9ed5 65%, #f2c230);
+    margin: 13px 0 0 0;
+  }
+  h3 { font-size: 30px; font-weight: 800; }
+  strong { color: #0033cc; }
+  .red { color: #c81e3a; font-weight: 800; }
+  table { font-size: 23px; line-height: 1.45; margin: 0 auto; border-collapse: separate; border-spacing: 0; width: 1184px; display: table; }
+  th { background: #d9e4f2; color: #14202e; font-weight: 800; border-bottom: 2.5px solid #0e2841; }
+  td, th { border: 1px solid #b9c6d6; padding: 13px 16px; }
+  tr:nth-child(even) td { background: #f4f8fc; }
+  code { background: #eef3fa; color: #0e2841; }
+  pre { background: #eef3fa; font-size: 21px; line-height: 1.5; border: 1.5px solid #156082; border-radius: 10px; }
+  .src {
+    font-size: 20px; color: #555f6b; margin-top: 18px;
+    border-left: 4px solid #156082; padding-left: 10px; line-height: 1.5;
+  }
+  .big { font-size: 36px; font-weight: 800; text-align: center; line-height: 1.55; }
+  .point {
+    background: #f7f0dc; color: #6e5f1e; font-weight: 700; font-size: 26px;
+    padding: 15px 22px 15px 18px; margin-top: 20px;
+    border-left: 7px solid #c9a227; border-radius: 0 12px 12px 0;
+  }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin: 20px 0; }
+  .box {
+    flex: 1; border: 2px solid #156082; background: #eaf2fa; color: #0e2841;
+    font-weight: 700; text-align: center; padding: 28px 10px; font-size: 27px;
+    border-radius: 12px; box-shadow: 0 1.5px 4px rgba(14,40,65,0.13);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .box.dark { background: linear-gradient(135deg, #0e2841, #156082); border-color: #0e2841; color: #ffffff; }
+  .box.yuzu { background: #fff3d6; border-color: #d9a91f; }
+  .box small { font-size: 20px; font-weight: 500; margin-top: 6px; }
+  .arrow { align-self: center; color: #156082; font-size: 30px; font-weight: 800; }
+  .cols { display: flex; gap: 24px; }
+  .col { flex: 1; }
+  .col h3 { text-align: center; margin: 4px 0 12px 0; }
+  .cards { display: flex; gap: 22px; margin: 20px 0; }
+  .card {
+    flex: 1; background: #ffffff; border: 2px solid #b9c6d6; border-top: 10px solid #156082;
+    border-radius: 16px; padding: 28px 26px; font-size: 26px; min-height: 200px;
+    box-shadow: 0 2px 6px rgba(14,40,65,0.10);
+  }
+  .card.yuzu { border-top-color: #f2c230; }
+  .card h3 { margin: 0 0 10px 0; font-size: 28px; }
+  .lane { display: flex; align-items: stretch; gap: 10px; margin: 18px 0; }
+  .tag {
+    flex: 0 0 110px; display: flex; align-items: center; justify-content: center;
+    background: #0e2841; color: #ffffff; font-size: 21px; font-weight: 800;
+    border-radius: 10px; letter-spacing: 1px; text-align: center;
+  }
+  .tag.llm { background: #156082; }
+  .tag.env { background: #5b7a8c; }
+  .lane .box { font-size: 25px; padding: 24px 8px; }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #0f9ed5; color: #ffffff; font-size: 19px; font-weight: 800;
+    margin-right: 7px; vertical-align: 2px;
+  }
+  .box.dark .num { background: #f2c230; color: #0e2841; }
+  .discard {
+    flex: 1; border: 2px dashed #9aa7b4; background: #f4f6f8; color: #5c6672;
+    font-weight: 700; text-align: center; padding: 16px 8px; font-size: 24px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .loop {
+    margin-top: 22px; background: #eef6fb; border: 1.5px solid #b9d6ea; border-radius: 12px;
+    color: #0e4da4; font-weight: 800; font-size: 24px; text-align: center; padding: 12px;
+  }
+  .layers { display: flex; flex-direction: column; gap: 14px; margin: 20px 0; }
+  .layer {
+    display: flex; align-items: center; gap: 18px;
+    border: 2px solid #156082; background: #eaf2fa; border-radius: 12px;
+    padding: 24px 22px; font-size: 26px; font-weight: 700; color: #0e2841;
+  }
+  .layer .tag { flex: 0 0 150px; padding: 8px 0; }
+  .imgframe {
+    border: 2px dashed #9aa7b4; background: #f7fafc; border-radius: 16px;
+    min-height: 340px; display: flex; align-items: center; justify-content: center;
+    color: #5c6672; font-size: 26px; font-weight: 700; text-align: center; padding: 24px;
+  }
+  .caption { font-size: 20px; color: #555f6b; text-align: center; margin-top: 12px; }
+  section.title {
+    background-size: cover;
+    background-image:
+      radial-gradient(circle at 88% 18%, rgba(242,194,48,0.55) 0 54px, rgba(242,194,48,0) 56px),
+      linear-gradient(125deg, #0e2841 0%, #123f6e 34%, #156082 58%, #0f9ed5 82%, #7cc4e8 100%);
+    color: #ffffff; text-align: center; padding-top: 155px;
+  }
+  section.title h1 { color: #ffffff; font-size: 54px; text-align: center; }
+  section.title h2 { color: #eaf6ff; font-size: 31px; text-align: center; }
+  section.title h2::after { display: none; }
+  section.title strong { color: #ffd166; }
+  section.title header, section.title footer { display: none; }
+  section.title ul { list-style: none; padding: 0; text-align: center; font-size: 26px; }
+  section.divider {
+    background-size: cover;
+    background-image:
+      radial-gradient(circle at 90% 82%, rgba(242,194,48,0.5) 0 44px, rgba(242,194,48,0) 46px),
+      linear-gradient(125deg, #0e2841 0%, #156082 60%, #0f9ed5 100%);
+    color: #ffffff; padding-top: 250px;
+  }
+  section.divider h1 { color: #ffffff; font-size: 48px; text-align: left; }
+  section.divider header, section.divider footer { display: none; }
+---
+
+<!-- _class: title -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+# タイトルをここに
+
+## サブタイトル（1行で何の資料か）
+
+- 発表者（役割名でも大丈夫です）
+- 日付
+
+---
+
+<!-- _header: "目的" -->
+<!-- _footer: "1スライド1メッセージ、下部に結論を1行" -->
+
+## 見出しは「結論の形」で書く
+
+本文は28px、見出しは40px。文字は大きめが基本です。
+
+- 重要な語は **青字** で拾えるようにする
+- 本当に強調したい1語だけ <span class="red">赤字</span> にする
+- ゆず色は面と線の差し色だけに使う
+
+<div class="point">補足・注意・前提はクリーム色ボックスに入れる。本文と混ぜない。</div>
+
+<div class="src">根拠・参考：資料名やリンクをここに置く</div>
+
+---
+
+<!-- _header: "手順" -->
+<!-- _footer: "図は大きく置き、画面全体を使う" -->
+
+## 流れは図で見せる
+
+<div class="flow">
+<div class="box">入力<small>何を受け取るか</small></div>
+<div class="arrow">→</div>
+<div class="box">処理<small>何をするか</small></div>
+<div class="arrow">→</div>
+<div class="box dark"><span><span class="num">核</span>核となる処理</span><small>一番伝えたい所</small></div>
+<div class="arrow">→</div>
+<div class="box yuzu">出力<small>何が残るか</small></div>
+</div>
+
+- 箱は薄青＋青枠、核の箱だけ濃紺＋白字
+- 矢印は文章で説明し直さない（図が説明を担う）
+
+---
+
+<!-- _class: divider -->
+
+# 第X部：セクションの区切り
+
+---
+
+<!-- _header: "まとめ" -->
+<!-- _footer: "" -->
+
+## まとめ
+
+<div class="big">最後に残す1文を、大きく中央に置く</div>
+
+- 持ち帰りは3点まで
+- 次に議論したい問いを置いて終える
