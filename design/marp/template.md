@@ -26,7 +26,9 @@ style: |
   /* タイトル領域は固定高さ。1行でも2行でも本文の開始位置は変わらない */
   .body {
     flex: 1 1 auto; min-height: 0; width: 100%;
-    display: flex; flex-direction: column; justify-content: center;
+    display: flex; flex-direction: column; justify-content: space-evenly;
+    /* タイトル下端と結論行の間で見た目の真ん中に置くための光学補正 */
+    transform: translateY(-18px);
   }
   .body > :first-child { margin-top: 0; }
   .body > :last-child { margin-bottom: 0; }
@@ -78,16 +80,16 @@ style: |
   code { background: #eef3fa; color: #0e2841; }
   pre { background: #eef3fa; font-size: 21px; line-height: 1.5; border: 1.5px solid #156082; border-radius: 10px; }
   .src {
-    font-size: 20px; color: #555f6b; margin-top: 18px;
+    font-size: 20px; color: #555f6b; margin-top: 12px;
     border-left: 4px solid #156082; padding-left: 10px; line-height: 1.5;
   }
   .big { font-size: 36px; font-weight: 800; text-align: center; line-height: 1.55; }
   .point {
     background: #f7f0dc; color: #6e5f1e; font-weight: 700; font-size: 26px;
-    padding: 15px 22px 15px 18px; margin-top: 20px;
+    padding: 15px 22px 15px 18px; margin-top: 0;
     border-left: 7px solid #c9a227; border-radius: 0 12px 12px 0;
   }
-  .flow { display: flex; align-items: stretch; gap: 10px; margin: 20px 0; }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .box {
     flex: 1; border: 2px solid #156082; background: #eaf2fa; color: #0e2841;
     font-weight: 700; text-align: center; padding: 28px 10px; font-size: 27px;
@@ -101,7 +103,7 @@ style: |
   .cols { display: flex; gap: 24px; }
   .col { flex: 1; }
   .col h3 { text-align: center; margin: 4px 0 12px 0; }
-  .cards { display: flex; gap: 22px; margin: 20px 0; }
+  .cards { display: flex; gap: 22px; margin: 0; }
   .card {
     flex: 1; background: #ffffff; border: 2px solid #b9c6d6; border-top: 10px solid #156082;
     border-radius: 16px; padding: 28px 26px; font-size: 26px; min-height: 200px;
@@ -109,7 +111,7 @@ style: |
   }
   .card.yuzu { border-top-color: #f2c230; }
   .card h3 { margin: 0 0 10px 0; font-size: 28px; }
-  .lane { display: flex; align-items: stretch; gap: 10px; margin: 18px 0; }
+  .lane { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .tag {
     flex: 0 0 110px; display: flex; align-items: center; justify-content: center;
     background: #0e2841; color: #ffffff; font-size: 21px; font-weight: 800;
@@ -131,10 +133,10 @@ style: |
     display: flex; align-items: center; justify-content: center;
   }
   .loop {
-    margin-top: 22px; background: #eef6fb; border: 1.5px solid #b9d6ea; border-radius: 12px;
+    margin-top: 0; background: #eef6fb; border: 1.5px solid #b9d6ea; border-radius: 12px;
     color: #0e4da4; font-weight: 800; font-size: 24px; text-align: center; padding: 12px;
   }
-  .layers { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+  .layers { display: flex; flex-direction: column; gap: 12px; margin: 0; }
   .layer {
     display: flex; align-items: center; gap: 18px;
     border: 2px solid #156082; background: #eaf2fa; border-radius: 12px;
@@ -146,7 +148,7 @@ style: |
     min-height: 280px; display: flex; align-items: center; justify-content: center;
     color: #5c6672; font-size: 26px; font-weight: 700; text-align: center; padding: 24px;
   }
-  .caption { font-size: 20px; color: #555f6b; text-align: center; margin-top: 12px; }
+  .caption { font-size: 20px; color: #555f6b; text-align: center; margin-top: 10px; }
   section.title {
     background-size: cover;
     background-image:
