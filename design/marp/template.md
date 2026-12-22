@@ -48,13 +48,13 @@ style: |
   h2 {
     color: #14202e; font-size: 40px; font-weight: 800; text-align: left;
     line-height: 1.3; margin: 0; border: none;
-    flex: 0 0 136px; height: 136px; box-sizing: border-box; padding-top: 8px;
+    flex: 0 0 184px; height: 184px; box-sizing: border-box; padding-top: 56px;
     display: flex; flex-direction: column; justify-content: flex-start;
   }
   /* タイトル＋リード文の領域。右側の隙間に1〜2行の補足を置ける。
      リード文があってもなくても本文の開始位置は変わらない */
   .title-area {
-    flex: 0 0 136px; height: 136px; box-sizing: border-box; padding-top: 8px;
+    flex: 0 0 184px; height: 184px; box-sizing: border-box; padding-top: 56px;
     display: flex; align-items: flex-start; gap: 36px; width: 100%;
   }
   .title-area h2 { flex: 0 1 auto; height: auto; padding-top: 0; max-width: 54%; }
@@ -134,16 +134,16 @@ style: |
     margin-top: 22px; background: #eef6fb; border: 1.5px solid #b9d6ea; border-radius: 12px;
     color: #0e4da4; font-weight: 800; font-size: 24px; text-align: center; padding: 12px;
   }
-  .layers { display: flex; flex-direction: column; gap: 14px; margin: 20px 0; }
+  .layers { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
   .layer {
     display: flex; align-items: center; gap: 18px;
     border: 2px solid #156082; background: #eaf2fa; border-radius: 12px;
-    padding: 24px 22px; font-size: 26px; font-weight: 700; color: #0e2841;
+    padding: 18px 22px; font-size: 26px; font-weight: 700; color: #0e2841;
   }
   .layer .tag { flex: 0 0 150px; padding: 8px 0; }
   .imgframe {
     border: 2px dashed #9aa7b4; background: #f7fafc; border-radius: 16px;
-    min-height: 340px; display: flex; align-items: center; justify-content: center;
+    min-height: 280px; display: flex; align-items: center; justify-content: center;
     color: #5c6672; font-size: 26px; font-weight: 700; text-align: center; padding: 24px;
   }
   .caption { font-size: 20px; color: #555f6b; text-align: center; margin-top: 12px; }
