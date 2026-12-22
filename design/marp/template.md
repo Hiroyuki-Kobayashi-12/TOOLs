@@ -22,14 +22,19 @@ style: |
     padding: 100px 48px 76px 48px;
     display: flex; flex-direction: column; justify-content: flex-start;
     height: 720px; box-sizing: border-box;
+    /* 日本語の折り返し：文節を意識し、助詞や1文字だけが次行に残る形を避ける */
+    line-break: strict; overflow-wrap: break-word; text-wrap: pretty;
   }
   /* タイトル領域は固定高さ。1行でも2行でも本文の開始位置は変わらない */
+  /* 作業領域は最大高さ360px。結論行の上端より手前で必ず終わる安全領域。
+     内容が多い画面では部品側が縮み、結論行・ページ番号に重ねない */
   .body {
-    flex: 1 1 auto; min-height: 0; width: 100%;
-    display: flex; flex-direction: column; justify-content: space-evenly;
+    flex: 1 1 auto; min-height: 0; max-height: 360px; width: 100%;
+    display: flex; flex-direction: column; justify-content: space-evenly; gap: 16px;
     /* タイトル下端と結論行の間で見た目の真ん中に置くための光学補正 */
     transform: translateY(-18px);
   }
+  .body > * { min-height: 0; flex-shrink: 1; }
   .body > :first-child { margin-top: 0; }
   .body > :last-child { margin-bottom: 0; }
   li { margin-bottom: 10px; }
@@ -64,6 +69,7 @@ style: |
     flex: 1 1 0; min-width: 0;
     font-size: 22px; line-height: 1.5; font-weight: 500; color: #445364;
     border-left: 4px solid #f2c230; padding: 12px 0 0 16px;
+    text-wrap: balance;
   }
   h2::after {
     content: ""; display: block; width: 88px; height: 5px; border-radius: 3px;
@@ -86,13 +92,13 @@ style: |
   .big { font-size: 36px; font-weight: 800; text-align: center; line-height: 1.55; }
   .point {
     background: #f7f0dc; color: #6e5f1e; font-weight: 700; font-size: 26px;
-    padding: 15px 22px 15px 18px; margin-top: 0;
+    padding: 14px 22px 14px 18px; margin-top: 0; line-height: 1.5; text-wrap: balance;
     border-left: 7px solid #c9a227; border-radius: 0 12px 12px 0;
   }
   .flow { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .box {
     flex: 1; border: 2px solid #156082; background: #eaf2fa; color: #0e2841;
-    font-weight: 700; text-align: center; padding: 28px 10px; font-size: 27px;
+    font-weight: 700; text-align: center; padding: 22px 10px; font-size: 27px; line-height: 1.45;
     border-radius: 12px; box-shadow: 0 1.5px 4px rgba(14,40,65,0.13);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
@@ -106,11 +112,14 @@ style: |
   .cards { display: flex; gap: 22px; margin: 0; }
   .card {
     flex: 1; background: #ffffff; border: 2px solid #b9c6d6; border-top: 10px solid #156082;
-    border-radius: 16px; padding: 28px 26px; font-size: 26px; min-height: 200px;
+    border-radius: 16px; padding: 24px 26px; font-size: 26px; line-height: 1.5;
+    /* 最小高さは作業領域360pxに流れ図と並んでも収まる168pxまで。
+       これ以上大きくしたい画面では、カード単独で置く */
+    min-height: 168px; text-wrap: balance;
     box-shadow: 0 2px 6px rgba(14,40,65,0.10);
   }
   .card.yuzu { border-top-color: #f2c230; }
-  .card h3 { margin: 0 0 10px 0; font-size: 28px; }
+  .card h3 { margin: 0 0 8px 0; font-size: 28px; line-height: 1.35; }
   .lane { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .tag {
     flex: 0 0 110px; display: flex; align-items: center; justify-content: center;
@@ -140,12 +149,12 @@ style: |
   .layer {
     display: flex; align-items: center; gap: 18px;
     border: 2px solid #156082; background: #eaf2fa; border-radius: 12px;
-    padding: 18px 22px; font-size: 26px; font-weight: 700; color: #0e2841;
+    padding: 16px 22px; font-size: 26px; line-height: 1.5; font-weight: 700; color: #0e2841;
   }
   .layer .tag { flex: 0 0 150px; padding: 8px 0; }
   .imgframe {
     border: 2px dashed #9aa7b4; background: #f7fafc; border-radius: 16px;
-    min-height: 280px; display: flex; align-items: center; justify-content: center;
+    min-height: 240px; display: flex; align-items: center; justify-content: center;
     color: #5c6672; font-size: 26px; font-weight: 700; text-align: center; padding: 24px;
   }
   .caption { font-size: 20px; color: #555f6b; text-align: center; margin-top: 10px; }
@@ -193,7 +202,7 @@ style: |
 
 <div class="title-area">
 <h2>見出しは「結論の形」で書く</h2>
-<div class="lead">右側の隙間にはリード文（問い・前提・一言説明）を1〜2行置けます。</div>
+<div class="lead">右側の隙間にはリード文を1〜2行置けます。<br>問い・前提・一言説明用です。</div>
 </div>
 
 <div class="body">

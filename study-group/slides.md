@@ -22,14 +22,19 @@ style: |
     padding: 100px 48px 76px 48px;
     display: flex; flex-direction: column; justify-content: flex-start;
     height: 720px; box-sizing: border-box;
+    /* 日本語の折り返し：文節を意識し、助詞や1文字だけが次行に残る形を避ける */
+    line-break: strict; overflow-wrap: break-word; text-wrap: pretty;
   }
   /* タイトル領域は固定高さ。1行でも2行でも本文の開始位置は変わらない */
+  /* 作業領域は最大高さ360px。結論行の上端より手前で必ず終わる安全領域。
+     内容が多い画面では部品側が縮み、結論行・ページ番号に重ねない */
   .body {
-    flex: 1 1 auto; min-height: 0; width: 100%;
-    display: flex; flex-direction: column; justify-content: space-evenly; gap: 20px;
+    flex: 1 1 auto; min-height: 0; max-height: 360px; width: 100%;
+    display: flex; flex-direction: column; justify-content: space-evenly; gap: 16px;
     /* タイトル下端と結論行の間で見た目の真ん中に置くための光学補正 */
     transform: translateY(-18px);
   }
+  .body > * { min-height: 0; flex-shrink: 1; }
   .body > :first-child { margin-top: 0; }
   .body > :last-child { margin-bottom: 0; }
   li { margin-bottom: 10px; }
@@ -64,6 +69,7 @@ style: |
     flex: 1 1 0; min-width: 0;
     font-size: 22px; line-height: 1.5; font-weight: 500; color: #445364;
     border-left: 4px solid #f2c230; padding: 12px 0 0 16px;
+    text-wrap: balance;
   }
   h2::after {
     content: ""; display: block; width: 88px; height: 5px; border-radius: 3px;
@@ -86,13 +92,13 @@ style: |
   .big { font-size: 36px; font-weight: 800; text-align: center; line-height: 1.55; }
   .point {
     background: #f7f0dc; color: #6e5f1e; font-weight: 700; font-size: 26px;
-    padding: 15px 22px 15px 18px; margin-top: 0;
+    padding: 14px 22px 14px 18px; margin-top: 0; line-height: 1.5; text-wrap: balance;
     border-left: 7px solid #c9a227; border-radius: 0 12px 12px 0;
   }
   .flow { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .box {
     flex: 1; border: 2px solid #156082; background: #eaf2fa; color: #0e2841;
-    font-weight: 700; text-align: center; padding: 28px 10px; font-size: 27px;
+    font-weight: 700; text-align: center; padding: 22px 10px; font-size: 27px; line-height: 1.45;
     border-radius: 12px; box-shadow: 0 1.5px 4px rgba(14,40,65,0.13);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
@@ -106,11 +112,14 @@ style: |
   .cards { display: flex; gap: 22px; margin: 0; }
   .card {
     flex: 1; background: #ffffff; border: 2px solid #b9c6d6; border-top: 10px solid #156082;
-    border-radius: 16px; padding: 28px 26px; font-size: 26px; min-height: 200px;
+    border-radius: 16px; padding: 24px 26px; font-size: 26px; line-height: 1.5;
+    /* 最小高さは作業領域360pxに流れ図と並んでも収まる168pxまで。
+       これ以上大きくしたい画面では、カード単独で置く */
+    min-height: 168px; text-wrap: balance;
     box-shadow: 0 2px 6px rgba(14,40,65,0.10);
   }
   .card.yuzu { border-top-color: #f2c230; }
-  .card h3 { margin: 0 0 10px 0; font-size: 28px; }
+  .card h3 { margin: 0 0 8px 0; font-size: 28px; line-height: 1.35; }
   .lane { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .tag {
     flex: 0 0 110px; display: flex; align-items: center; justify-content: center;
@@ -140,12 +149,12 @@ style: |
   .layer {
     display: flex; align-items: center; gap: 18px;
     border: 2px solid #156082; background: #eaf2fa; border-radius: 12px;
-    padding: 18px 22px; font-size: 26px; font-weight: 700; color: #0e2841;
+    padding: 16px 22px; font-size: 26px; line-height: 1.5; font-weight: 700; color: #0e2841;
   }
   .layer .tag { flex: 0 0 150px; padding: 8px 0; }
   .imgframe {
     border: 2px dashed #9aa7b4; background: #f7fafc; border-radius: 16px;
-    min-height: 280px; display: flex; align-items: center; justify-content: center;
+    min-height: 240px; display: flex; align-items: center; justify-content: center;
     color: #5c6672; font-size: 26px; font-weight: 700; text-align: center; padding: 24px;
   }
   .caption { font-size: 20px; color: #555f6b; text-align: center; margin-top: 10px; }
@@ -211,15 +220,15 @@ style: |
 <div class="cards">
 <div class="card">
 <h3>コミュニケーション</h3>
-話して、聞いて、違いを比べる力
+話して、聞いて、<br>違いを比べる力
 </div>
 <div class="card yuzu">
 <h3>分析</h3>
-結果を見て、理由を考え、次を決める力
+結果を見て理由を考え、<br>次を決める力
 </div>
 <div class="card">
 <h3>深層学習への興味</h3>
-自分でもっと色々なことをやりたい気持ち
+自分でもっと色々なことを<br>やりたい気持ち
 </div>
 </div>
 
@@ -352,7 +361,7 @@ style: |
 <div class="cards">
 <div class="card">
 <h3>考える力</h3>
-AI時代に重要になるのは、考えること
+AI時代に重要になるのは、<br>考えること
 </div>
 <div class="card yuzu">
 <h3>その人の知</h3>
@@ -360,7 +369,7 @@ AI時代に重要になるのは、考えること
 </div>
 <div class="card">
 <h3>実現する力</h3>
-答えのない取り組みで、手を動かして形にする
+答えのない取り組みで、<br>手を動かして形にする
 </div>
 </div>
 
@@ -410,7 +419,7 @@ AI時代に重要になるのは、考えること
 
 <div class="title-area">
 <h2>1年のプランとして、優しく広げる</h2>
-<div class="lead">6か月メソッドを土台に、1年を通して無理なく続けられる形にできます。</div>
+<div class="lead">6か月メソッドを土台に、<br>1年を通して無理なく続けられます。</div>
 </div>
 
 <div class="body">
@@ -428,7 +437,7 @@ TP／FP／FN、Precision／Recallの意味から
 </div>
 <div class="card">
 <h3>ハイパーパラメータを示す</h3>
-「これをいじったら変わる」が分かれば実験できる
+「これをいじったら変わる」が<br>分かれば実験できる
 </div>
 <div class="card yuzu">
 <h3>挑戦課題も選べる</h3>
@@ -458,7 +467,7 @@ TP／FP／FN、Precision／Recallの意味から
 </div>
 <div class="card yuzu">
 <h3>最初にディスカッションを実施する</h3>
-コミュニケーションの活性化として、話す時間を入れる
+コミュニケーションの活性化として、<br>話す時間を入れる
 </div>
 <div class="card">
 <h3>リポジトリをしっかり作る</h3>
@@ -466,7 +475,7 @@ TP／FP／FN、Precision／Recallの意味から
 </div>
 <div class="card yuzu">
 <h3>会社としてのGitHubを持つ</h3>
-権限と公開範囲を、会社として管理できる形にする
+権限と公開範囲を、<br>会社として管理できる形に
 </div>
 </div>
 
@@ -495,11 +504,11 @@ TP／FP／FN、Precision／Recallの意味から
 <div class="cards">
 <div class="card">
 <h3>テーマの選び方</h3>
-勉強会側で出したり、前回盛り上がった話題を選んだりできます
+勉強会側で出したり、<br>前回盛り上がった話題も選べます
 </div>
 <div class="card yuzu">
 <h3>進め方</h3>
-グループ分けは人数次第。全員で話す形も選べます
+グループ分けは人数次第。<br>全員で話す形も選べます
 </div>
 </div>
 
@@ -512,7 +521,7 @@ TP／FP／FN、Precision／Recallの意味から
 
 <div class="title-area">
 <h2>リポジトリをしっかり作る</h2>
-<div class="lead">勉強会の質は、置き場と導線の作り込みでも決まります。入口から辿れる形にします。</div>
+<div class="lead">勉強会の質は、置き場と導線でも決まります。<br>入口から辿れる形にします。</div>
 </div>
 
 <div class="body">
@@ -534,7 +543,7 @@ TP／FP／FN、Precision／Recallの意味から
 
 <div class="title-area">
 <h2>GitHub運用の提案</h2>
-<div class="lead">現状は個人のGitHubでオープンに実施しています。勉強会として続けるなら、持ち方も相談したいところです。</div>
+<div class="lead">現状は個人のGitHubで公開中です。<br>続けるなら、持ち方も相談したいところです。</div>
 </div>
 
 <div class="body">
@@ -542,15 +551,15 @@ TP／FP／FN、Precision／Recallの意味から
 <div class="cards">
 <div class="card">
 <h3>現状</h3>
-個人アカウントで公開実施。管理は個人に寄ります
+個人アカウントで公開中。<br>管理は個人に寄ります
 </div>
 <div class="card yuzu">
 <h3>提案</h3>
-会社としてのGitHub（Organization）を持つと、権限と公開範囲を管理しやすくなります
+会社としてのGitHubを持つと、<br>権限と公開範囲の<br>管理がしやすくなります
 </div>
 <div class="card">
 <h3>費用</h3>
-無料版で問題ないと考えています。privateも含め必要な範囲はまかなえます
+無料版で問題ないと<br>考えています。privateも<br>必要な範囲はまかなえます
 </div>
 </div>
 
@@ -573,15 +582,15 @@ TP／FP／FN、Precision／Recallの意味から
 <div class="cards">
 <div class="card">
 <h3>時期・人数</h3>
-開始時期と間隔、グループ分けを相談できます
+開始時期と間隔、<br>グループ分けも相談可
 </div>
 <div class="card yuzu">
 <h3>進め方</h3>
-1年のプランと、最初のディスカッションの入れ方を相談できます
+1年のプランと、<br>最初のディスカッションの<br>入れ方を相談できます
 </div>
 <div class="card">
 <h3>GitHubの持ち方</h3>
-会社としてのGitHubと、公開範囲の決め方を相談できます
+会社としてのGitHubと、<br>公開範囲の決め方も相談可
 </div>
 </div>
 
