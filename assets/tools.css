@@ -1,0 +1,114 @@
+
+  :root{
+    --ink:#14202E; --navy:#0E2841; --blue:#156082; --cyan:#0F9ED5;
+    --accent:#0033CC; --yuzu:#F2C230; --yuzu-soft:#FFF3D6;
+    --paper:#FDFDFE; --surface:#FFFFFF; --line:#B9C6D6; --box-bg:#EAF2FA;
+    --muted:#4A5B6C; --cream:#F7F0DC; --cream-ink:#6E5F1E;
+    --shadow:0 2px 8px rgba(14,40,65,.10);
+  }
+  html[data-theme="dark"]{
+    --ink:#EDF3F9; --paper:#0D1622; --surface:#16222F; --line:#33506B;
+    --box-bg:#1B2E40; --muted:#A9BCCB; --accent:#8FB4FF;
+    --yuzu-soft:#3A331B; --cream:#332D1B; --cream-ink:#E8D9A8;
+    --shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    font-size:18px; line-height:1.65; line-break:strict;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.band{
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, rgba(255,255,255,0) 2px 14px),
+      linear-gradient(115deg,#0E2841 0%,#156082 55%,#0F9ED5 100%);
+    color:#fff; padding:34px 24px 26px; border-bottom:5px solid var(--yuzu);
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  header.band h1{margin:0; font-size:40px; letter-spacing:1px}
+  header.band p{margin:8px 0 0; font-size:19px; color:#EAF6FF; max-width:820px}
+  .toolbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:22px 0 6px}
+  .search{flex:1 1 280px; display:flex; align-items:center; gap:8px;
+    background:var(--surface); border:2px solid var(--line); border-radius:999px; padding:8px 18px}
+  .search input{flex:1; border:none; outline:none; background:transparent; color:var(--ink);
+    font:inherit; font-size:18px}
+  .theme-btn{border:2px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:8px 18px; font:inherit; font-size:16px; font-weight:700; cursor:pointer}
+  nav.tabs{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 24px}
+  nav.tabs button{
+    border:2px solid var(--blue); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:7px 20px; font:inherit; font-size:17px; font-weight:700; cursor:pointer;
+  }
+  nav.tabs button[aria-selected="true"]{background:var(--navy); color:#fff; border-color:var(--navy);
+    box-shadow:inset 0 -4px 0 var(--yuzu)}
+  section.panel{display:none; padding-bottom:48px}
+  section.panel.active{display:block}
+  h2{font-size:30px; margin:10px 0 6px}
+  h2::after{content:""; display:block; width:72px; height:5px; border-radius:3px; margin-top:8px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan),var(--yuzu))}
+  .lead{color:var(--muted); margin:10px 0 20px; max-width:860px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px}
+  .card{background:var(--surface); border:1.5px solid var(--line); border-top:6px solid var(--blue);
+    border-radius:16px; padding:20px 22px; box-shadow:var(--shadow)}
+  .card.yuzu{border-top-color:var(--yuzu)}
+  .card h3{margin:0 0 6px; font-size:22px}
+  .card p{margin:0 0 12px; color:var(--muted); font-size:17px}
+  .card ul{margin:0; padding-left:1.2em; font-size:17px}
+  .card li{margin:4px 0}
+  .tag{display:inline-block; background:var(--box-bg); color:var(--ink); border-radius:999px;
+    padding:1px 12px; font-size:15px; font-weight:700; margin-bottom:10px}
+  .tag.yuzu{background:var(--yuzu-soft)}
+  .bars{background:var(--surface); border:1.5px solid var(--line); border-radius:16px;
+    padding:20px 22px; box-shadow:var(--shadow); margin-bottom:22px}
+  .bars h3{margin:0 0 14px; font-size:21px}
+  .bar-row{display:grid; grid-template-columns:190px 1fr 76px; gap:12px; align-items:center; margin:8px 0; font-size:17px}
+  .bar-track{background:var(--box-bg); border-radius:999px; height:20px; overflow:hidden}
+  .bar-fill{height:100%; border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan))}
+  .bar-fill.yuzu{background:linear-gradient(90deg,#D9A91F,var(--yuzu))}
+  .bar-num{text-align:right; font-weight:700}
+  .point{background:var(--cream); color:var(--cream-ink); font-weight:700;
+    border-left:6px solid #C9A227; border-radius:0 12px 12px 0; padding:14px 20px; margin:20px 0}
+  .empty{border:2.5px dashed var(--line); border-radius:16px; padding:28px 22px;
+    color:var(--muted); background:var(--surface); text-align:center}
+  .empty strong{color:var(--ink); font-size:20px}
+  footer{border-top:2px solid var(--line); padding:20px 0 34px; color:var(--muted); font-size:16px}
+  .hidden-by-search{display:none !important}
+  @media (max-width:640px){
+    header.band h1{font-size:27px; text-wrap:balance}
+    body{font-size:17px}
+    .bar-row{grid-template-columns:118px 1fr 62px; font-size:15px}
+    .grid{grid-template-columns:1fr}
+  }
+
+  /* ゆずのもふもふ感：仕事じゃないページなので、少しだけ遊ぶ */
+  header.band{position:relative; overflow:hidden; border-bottom:6px solid var(--yuzu);
+    border-radius:0 0 28px 28px}
+  .yuzu-dots{position:absolute; inset:0; pointer-events:none}
+  .yuzu-dots span{position:absolute; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #FFE9A8, var(--yuzu));
+    opacity:.55; animation:floaty 7s ease-in-out infinite}
+  .yuzu-dots span:nth-child(1){width:54px;height:54px;right:6%;top:18%}
+  .yuzu-dots span:nth-child(2){width:30px;height:30px;right:14%;top:58%;animation-delay:1.2s}
+  .yuzu-dots span:nth-child(3){width:20px;height:20px;right:22%;top:26%;animation-delay:2.1s}
+  .yuzu-dots span:nth-child(4){width:38px;height:38px;right:3%;top:62%;animation-delay:.6s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @media (prefers-reduced-motion: reduce){.yuzu-dots span{animation:none}
+    .card{transition:none}}
+  .mascot{display:inline-block; vertical-align:-10px; margin-right:10px;
+    animation:floaty 5s ease-in-out infinite}
+  .card{transition:transform .18s ease, box-shadow .18s ease; border-radius:20px}
+  .card:hover{transform:translateY(-4px) rotate(-.3deg);
+    box-shadow:0 10px 22px rgba(14,40,65,.16)}
+  nav.tabs button{transition:transform .15s ease, background .15s ease}
+  nav.tabs button:hover{transform:translateY(-2px)}
+  section.panel.active{animation:fadein .25s ease}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .bar-fill{transition:width .8s ease}
+  .back{display:inline-block; margin:18px 0 4px; font-weight:700}
+  .file-list{list-style:none; padding:0; margin:0}
+  .file-list li{background:var(--surface); border:1.5px solid var(--line);
+    border-radius:14px; padding:12px 18px; margin:10px 0; box-shadow:var(--shadow)}
+  .file-list .desc{display:block; color:var(--muted); font-size:16px}
