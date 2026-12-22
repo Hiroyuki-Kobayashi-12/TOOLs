@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>components — 図解部品集 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design / marp</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>components — 図解部品集</h1>
+    <p>components.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#components">components — 図解部品集</a><ul>
+<li><a href="#_1">配置の約束（タイトル固定位置）</a><ul>
+<li><a href="#_2">結論行の安全領域</a></li>
+<li><a href="#_3">改行の約束</a></li>
+</ul>
+</li>
+<li><a href="#lead">リード文（lead）</a></li>
+<li><a href="#flow">流れ図（flow）</a></li>
+<li><a href="#lane">スイムレーン＋番号チップ（lane）</a></li>
+<li><a href="#2cards">比較2列（cards）</a></li>
+<li><a href="#3layers">3層図（layers）</a></li>
+<li><a href="#table">表（table）</a></li>
+<li><a href="#2cols">2列テキスト（cols）</a></li>
+<li><a href="#footer">結論行（footer）</a></li>
+<li><a href="#point">補足ボックス（point）</a></li>
+<li><a href="#src">根拠・参考（src）</a></li>
+<li><a href="#imgframe">画像の配置枠（imgframe）とキャプション</a></li>
+<li><a href="#1big">大きな1文（big）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="components">components — 図解部品集</h1>
+<p>Marpスライドで使う図解部品です。
+<a href="template.html">template.md</a> のCSSが入っている前提で、
+HTMLをコピーして貼るだけで使えます。
+図解は大きく置き、画面全体を使うのが基本です。</p>
+<h2 id="_1">配置の約束（タイトル固定位置）</h2>
+<p>通常スライドは、見出し（<code>##</code>）の後に本文全体を
+<code>&lt;div class="body"&gt;</code> で囲みます。タイトル＋リード文は上部の真ん中あたりに固定し、
+タイトル領域は固定高さなので、
+タイトルが1行でも2行でも本文の開始位置はそろいます。</p>
+<p>メイン（本文・図解）は固定の作業領域の真ん中に置きます。
+判断するときは作業領域だけではなく、タイトル下端と結論行の間という
+全体の位置と相対的に見てください。内容が少ない画面でメインが下がって
+見えないよう、<code>.body</code> は上下の余白を均等に配り、見た目の真ん中へ
+少し上へ補正します。部品側に上下marginを足して位置を調整せず、
+中央配置に任せてください。</p>
+<h3 id="_2">結論行の安全領域</h3>
+<p>作業領域（<code>.body</code>）は最大高さ360pxで、結論行の上端より手前で
+必ず終わります。内容が多い画面では部品側の余白と最小高さが
+縮む形になっているので、結論行・ページ番号に重ねないでください。
+少しでも重なる・近すぎる場合は、文字を小さくするのではなく、
+文を短くするか部品を減らします。</p>
+<p>タイトルが2行の画面では、タイトル領域は固定高さのままで
+本文の開始位置は変わりませんが、流れ図＋カードのような2段構成では
+合計の高さが作業領域を超えやすいので、部品の最小高さで見積もってください。</p>
+<h3 id="_3">改行の約束</h3>
+<p>日本語の折り返しは文節単位を意識します。助詞だけ、1文字だけが
+次行に残る形は避け、不自然なら文を短くするか、文節の切れ目で
+明示改行（<code>&lt;br&gt;</code>）します。CSSでは <code>line-break: strict</code> と
+<code>text-wrap: pretty</code> を基本とし、リード文・カード・補足ボックスには
+<code>text-wrap: balance</code> で行の長さをそろえています。
+リード文は2行目に数文字だけ残る形にせず、文を分けて書いてください。</p>
+<pre><code class="language-markdown">## 見出しは結論の形で書く
+
+&lt;div class=&quot;body&quot;&gt;
+
+本文や図解をここに置く
+
+&lt;/div&gt;
+</code></pre>
+<h2 id="lead">リード文（lead）</h2>
+<p>タイトル右側〜図解の上の隙間に置く、1〜2行の補足文です。
+このページの問い・前提・一言説明を置くときに使います。
+タイトル領域の高さは固定なので、リード文があってもなくても
+本文・図解の開始位置は変わりません。
+文字は22px・やや薄い色で、タイトルより目立たせません。
+結論や本文の繰り返しには使わず、読み手の入口になる一言に留めます。</p>
+<pre><code class="language-html">&lt;div class=&quot;title-area&quot;&gt;
+&lt;h2&gt;誰が何をするか&lt;/h2&gt;
+&lt;div class=&quot;lead&quot;&gt;人は問いと判断、AIは候補と記録。分担を決めると、AIを使っても自分の考えが残ります。&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;body&quot;&gt;
+
+本文や図解をここに置く
+
+&lt;/div&gt;
+</code></pre>
+<h2 id="flow">流れ図（flow）</h2>
+<p>手順や循環を見せるとき。核の箱だけ濃紺、最後の箱はゆず色地も選べます。
+箱のpaddingは22px 10px、行間1.45が基準です。箱の中の文は短くし、
+折り返しが2行を超える場合は文を見直してください。</p>
+<pre><code class="language-html">&lt;div class=&quot;flow&quot;&gt;
+&lt;div class=&quot;box&quot;&gt;入力&lt;small&gt;何を受け取るか&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&quot;arrow&quot;&gt;→&lt;/div&gt;
+&lt;div class=&quot;box dark&quot;&gt;&lt;span&gt;&lt;span class=&quot;num&quot;&gt;核&lt;/span&gt;核となる処理&lt;/span&gt;&lt;small&gt;一番伝えたい所&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&quot;arrow&quot;&gt;→&lt;/div&gt;
+&lt;div class=&quot;box yuzu&quot;&gt;出力&lt;small&gt;何が残るか&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h2 id="lane">スイムレーン＋番号チップ（lane）</h2>
+<p>担当や工程で分けて見せるとき。残らないものは破線グレーの箱（discard）。</p>
+<pre><code class="language-html">&lt;div class=&quot;lane&quot;&gt;
+&lt;div class=&quot;tag&quot;&gt;人&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;span class=&quot;num&quot;&gt;1&lt;/span&gt;問いを決める&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;span class=&quot;num&quot;&gt;3&lt;/span&gt;結果を読み解く&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lane&quot;&gt;
+&lt;div class=&quot;tag llm&quot;&gt;AI&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;span class=&quot;num&quot;&gt;2&lt;/span&gt;候補を出す&lt;/div&gt;
+&lt;div class=&quot;discard&quot;&gt;判断は任せない&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;loop&quot;&gt;話す → 考える → 実施 → 結果 → 発表、の循環を回す&lt;/div&gt;
+</code></pre>
+<h2 id="2cards">比較2列（cards）</h2>
+<p>2つの方式や考え方を並べて比べるとき。上帯の色で区別します。
+カードの最小高さは168px、paddingは24px 26px、行間1.5が基準です。
+流れ図と並べる2段構成でも作業領域（最大高さ360px）に収まる大きさに留め、
+大きく見せたい画面ではカード単独で置いてください。</p>
+<pre><code class="language-html">&lt;div class=&quot;cards&quot;&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;h3&gt;方式A&lt;/h3&gt;
+特徴を短く。対応する項目は同じ高さにそろえる。
+&lt;/div&gt;
+&lt;div class=&quot;card yuzu&quot;&gt;
+&lt;h3&gt;方式B&lt;/h3&gt;
+特徴を短く。違いが一目で分かるようにする。
+&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h2 id="3layers">3層図（layers）</h2>
+<p>層や段階の構造を見せるとき。ラベルの色で層を区別します。</p>
+<pre><code class="language-html">&lt;div class=&quot;layers&quot;&gt;
+&lt;div class=&quot;layer&quot;&gt;&lt;span class=&quot;tag&quot;&gt;手順 How&lt;/span&gt;読めば再現できる形で残す&lt;/div&gt;
+&lt;div class=&quot;layer&quot;&gt;&lt;span class=&quot;tag llm&quot;&gt;判断 Why&lt;/span&gt;なぜそう決めたかを残す&lt;/div&gt;
+&lt;div class=&quot;layer&quot;&gt;&lt;span class=&quot;tag env&quot;&gt;結果 What&lt;/span&gt;数値と図で残す&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h2 id="table">表（table）</h2>
+<p>数値や項目の比較。見出し行は薄青、偶数行はゼブラ。
+表は横幅いっぱいに広がります。</p>
+<pre><code class="language-markdown">| 項目 | 方式A | 方式B |
+|---|---|---|
+| 特徴 | ここに短く | ここに短く |
+| 数値 | 0.00 | **0.00** |
+</code></pre>
+<h2 id="2cols">2列テキスト（cols）</h2>
+<p>表の読み方や、左右で対になる説明を置くとき。</p>
+<pre><code class="language-html">&lt;div class=&quot;cols&quot;&gt;
+&lt;div class=&quot;col&quot;&gt;&lt;h3&gt;左の読み&lt;/h3&gt;
+
+- 解釈をここに
+&lt;/div&gt;
+&lt;div class=&quot;col&quot;&gt;&lt;h3&gt;右の読み&lt;/h3&gt;
+
+- 解釈をここに
+&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h2 id="footer">結論行（footer）</h2>
+<p>各スライドの下部に置く青字1行。スライド冒頭のコメントで差し替えます。</p>
+<pre><code class="language-markdown">&lt;!-- _footer: &quot;このスライドの結論を1行で&quot; --&gt;
+</code></pre>
+<h2 id="point">補足ボックス（point）</h2>
+<p>前提・注意・補足を本文と分けて置くとき。クリーム地＋金の左帯。</p>
+<pre><code class="language-html">&lt;div class=&quot;point&quot;&gt;補足・注意・前提はここに入れる。本文と混ぜない。&lt;/div&gt;
+</code></pre>
+<h2 id="src">根拠・参考（src）</h2>
+<p>根拠やリンクを小さく明示するとき。</p>
+<pre><code class="language-html">&lt;div class=&quot;src&quot;&gt;根拠・参考：資料名やリンクをここに置く&lt;/div&gt;
+</code></pre>
+<h2 id="imgframe">画像の配置枠（imgframe）とキャプション</h2>
+<p>説明画像を置く場所。実際は画像ファイルに差し替え、
+キャプションで読み方を示します。</p>
+<pre><code class="language-html">&lt;div class=&quot;imgframe&quot;&gt;ここに説明画像を置く&lt;/div&gt;
+&lt;div class=&quot;caption&quot;&gt;図：何の図か、どう読むかを1行で。&lt;/div&gt;
+</code></pre>
+<h2 id="1big">大きな1文（big）</h2>
+<p>まとめや見せ場で、最後に残す1文を大きく中央に置くとき。</p>
+<pre><code class="language-html">&lt;div class=&quot;big&quot;&gt;最後に残す1文を、大きく中央に置く&lt;/div&gt;
+</code></pre>
+    <div class="point">このページは生成物です。直すときは <a href="components.md">components.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11-agent-workflow — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>11-agent-workflow</h1>
+    <p>11-agent-workflow.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#1-copilot-agent-mode-coding-agent-copilot-cli">1. Copilot agent mode / coding agent / Copilot CLI の実践ワークフロー</a><ul>
+<li><a href="#11-todo">1.1 まず計画を立てさせる（仕様書→TODO→人間修正→実装）【実務者報告】</a></li>
+<li><a href="#12-issueprcoding-agent-issue">1.2 Issue→PR委任（coding agent）: Issue本文が仕様書でなければ失敗する【実務者報告】</a></li>
+<li><a href="#13">1.3 サブエージェント/オーケストレーター: レビューだけでも分離せよ【実務者報告・本文確認】</a></li>
+<li><a href="#14-copilot-cli-3">1.4 Copilot CLI: 3モードと拡張の使い分け【実務者報告】</a></li>
+<li><a href="#15">1.5 カスタマイズ機能の全体像（どれをいつ使うか）【実務者報告】</a></li>
+<li><a href="#16-mlagent-mode">1.6 小さいMLプロジェクトをAgent Modeで立ち上げる型【実務者報告】</a></li>
+<li><a href="#17-ralph">1.7 Ralphループ（外側ループ）: セッションを捨てる設計【実務者報告】</a></li>
+<li><a href="#18">1.8 注意: 「完全実践ガイド」系記事の信頼度</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める実践知識メモです（Qiita・Zenn等の実務者ソース中心、2026-12-17調査）。逸話・未検証の主張は本文中で区別しています。</p>
+</blockquote>
+<h3 id="1-copilot-agent-mode-coding-agent-copilot-cli">1. Copilot agent mode / coding agent / Copilot CLI の実践ワークフロー</h3>
+<h4 id="11-todo">1.1 まず計画を立てさせる（仕様書→TODO→人間修正→実装）【実務者報告】</h4>
+<p>半年間実務で使ったQiita報告（2026-03-06公開）では、最も効果があったのはいきなり実装させず計画を作らせる流れだった。</p>
+<ul>
+<li>Step1 仕様書・設計書を渡す → Step2 TODOリスト・実装計画を生成させる → Step3 経験・PJ方針・既存コードと照らして人間が修正 → Step4 修正済み計画を元に実装・テスト生成</li>
+<li>効果: 出力の方向性を人間がコントロールでき、実装フェーズの手戻りが激減</li>
+<li>注意: 仕様書の丸投げは期待外れになりやすい。1ファイルが肥大化すると精度が低下する</li>
+<li>チーム底上げ: <code>.github/copilot-instructions.md</code> にJava/Spring Boot規約を置く。PDCA（Plan=instructions+入力作り込み、Do=投げる、Check=人間が精査、Act=指示改善・良いプロンプト共有）で育てる</li>
+</ul>
+<p>出典: https://qiita.com/n-nagashima/items/5f4a4d29958516c7535f （index、2026-03-06公開）</p>
+<p>英語圏でも同型が定番である。Harper Reed方式をSimon Willisonが広めた3段階は、(1)Brainstorm: 対話LLMに「ask me one question at a time」で掘り下げ <code>spec.md</code> を作る、(2)Plan: 推論モデルで小ステップに割り <code>prompt_plan.md</code>/<code>todo.md</code> を作る、(3)Execute: 生成プロンプトを順にコーディングエージェントへ渡す。グリーンフィールド個人開発向きで、チーム開発にはそのまま向かないと本人も認めている、という整理がある。</p>
+<p>出典: https://nyosegawa.com/en/posts/coding-agent-workflow-2026/ （index、2026-03時点の整理）</p>
+<p>Willisonの実践原則として繰り返し引用されるのは、Red/Green TDD、First Run the Tests（まずテストを走らせる）、「自分の仕様から始めたコードはレビューが楽」、検証は交渉不可（「Your job is to deliver code you have proven to work」）である。並列エージェントは調査・PoC・ドキュメント化・非推奨警告修正など、競合しにくいタスク向きとされる。</p>
+<p>出典: https://github.com/ctoth/claude.md.d/blob/HEAD/reports/real-practitioner-workflows.md （index、実務者ワークフロー集約。二次集約なので原典確認推奨）</p>
+<h4 id="12-issueprcoding-agent-issue">1.2 Issue→PR委任（coding agent）: Issue本文が仕様書でなければ失敗する【実務者報告】</h4>
+<p>Zennの「Work IQ × Copilot CLI × SkillsでMTGからPRを作る」事例は、会議→課題抽出→人間と対話して実装詳細を詰める→仕様書レベルのIssue作成→Copilotにアサイン、という設計で、要所3か所（課題選択・実装方針決定・Issue下書き承認）は人間が判断する。</p>
+<p>重要な運用知見:</p>
+<ul>
+<li><strong>Copilotはアサイン時点のIssue内容のみを参照する（後からコメントを追加しても反映されない）</strong>。だからIssue本文に「概要・背景・現状・期待する挙動・実装方針・受入条件」を全部詰め込む</li>
+<li>Coding Agentは1 Issueに1 PRを作る。大きい課題はサブIssueに分割してPR肥大化を制御する</li>
+<li>アサイン後はクローン→コードベース分析→実装→テスト→ドラフトPRまで自律実行</li>
+</ul>
+<p>出典: https://zenn.dev/takehan_kosuke/articles/c18b91b378b48d （index）</p>
+<p>Microsoft .NET MAUIチームの実践（公式ブログ）も同型で、(1)<code>.github/copilot-instructions.md</code> にプロジェクト文脈・リポジトリ構成・コーディング標準を置く（生成自体をIssueでCopilotにやらせる例も提示）、(2)ファイアウォール許可ドメインを <code>COPILOT_AGENT_FIREWALL_ALLOW_LIST</code> で明示（例: learn.microsoft.com, nuget.org）、(3)<code>.github/workflows/copilot-setup-steps.yml</code> でエージェント実行環境を事前構成する、という3点セットである。</p>
+<p>出典: https://devblogs.microsoft.com/dotnet/maui-team-copilot-tips/ （index、2025年Build頃）</p>
+<p>Issueの書き方の実務チェック（英語圏ガイド）: 変更ファイルを特定する、受入条件をチェックリスト化する、既存パターンを参照させる、スコープは1〜3ファイル、エラーメッセージ/スタックトレースを貼る、テスト方法を指定する。「直して」だけのIssueは失敗する。</p>
+<p>出典: https://lillytechsystems.com/ai-school/coding-agent/best-practices.html （index。教育サイトのため公式裏付けと併用）</p>
+<h4 id="13">1.3 サブエージェント/オーケストレーター: レビューだけでも分離せよ【実務者報告・本文確認】</h4>
+<p>VS Code 1.107以降、<code>agent/runSubagent</code> でカスタムエージェント（<code>.agent.md</code>）を直接呼べることを使ったオーケストレーター実践（Zenn、openjny）が具体的である。</p>
+<p>構成:</p>
+<pre><code>.github/agents/
+  orchestrator.agent.md  # 進行管理のみ。実装・技術判断はしない
+  issue.agent.md         # 要望解釈・Issue作成/管理
+  plan.agent.md          # リポジトリ分析・実装計画（コード生成しない）
+  impl.agent.md          # TDD実装（計画策定・レビューしない）
+  review.agent.md        # レビュー・品質判定（実装・修正しない）
+  pr.agent.md            # PR作成（マージ判定しない）
+</code></pre>
+<p>設計のコツ（本文から）:</p>
+<ul>
+<li>各エージェントに「責任」と「対象外」を明記する。オーケストレーターには <code>edit</code> どころか <code>read</code> 権限も与えず指揮に専念させる</li>
+<li>「あなたがユーザー意図を理解する必要はありません」と責任境界を明記しないと、オーケストレーターが曖昧な要望を勝手に補完する</li>
+<li>ツールはフロントマターで最小限に列挙する。不要なツールはコンテキストを消費し判断を曇らせる（tool overload / Context Rot）</li>
+<li>GitHub操作はGitHub MCPより <code>gh</code> コマンド派。理由: MCPはツール説明文が毎回コンテキストを圧迫し、パイプライン処理（grep/jqで絞る）ができない。<code>gh</code> ならhelpから自力で使える</li>
+<li>コーディング規約やディレクトリ構成はエージェント定義に書かず <code>docs/</code>・<code>CONTRIBUTING.md</code> に外部化し、AGENTS.md/copilot-instructionsから参照を強制する（lazy loadでコンテキスト節約＋保守性）</li>
+<li>普段ここまで分割する必要はないが、<strong>少なくともレビューだけはサブエージェント化</strong>を強く推奨。まっさらなコンテキストで中立に見ることが効く</li>
+<li>限界: ハッピーパス前提。Implがビルドエラーを解消できない、Reviewが承認しない場合の「人間に判断を仰ぐエスケープハッチ」をプロンプトに組み込む必要がある</li>
+</ul>
+<p>出典: https://zenn.dev/openjny/articles/e11450f61d067f （本文確認、2026-12-17閲覧。記事内日付は2025-12-15時点の実験的機能に言及）</p>
+<h4 id="14-copilot-cli-3">1.4 Copilot CLI: 3モードと拡張の使い分け【実務者報告】</h4>
+<p>Copilot CLI（2026-02-25 GAと報告）の入門・実践記事2本から共通する型:</p>
+<ul>
+<li>モード: Interactive（探索・デバッグ）、Plan（<code>/plan</code> または Shift+Tab。要件確認と段取り整理→承認後に実行）、Programmatic（<code>copilot -p "..."</code> 単発実行、CI/CD組込み向け）</li>
+<li>文脈の渡し方: <code>@file</code>、<code>@file1 @file2</code>、<code>@src/</code>（ディレクトリ）、画像も可</li>
+<li>拡張: サブエージェント（Explore=検索特化、Task=実行特化へ委譲）、カスタムエージェント（<code>.agent.md</code>、<code>/agent</code> や <code>copilot --agent &lt;name&gt;</code>）、Custom Instructions（<code>.github/copilot-instructions.md</code>）、Skills（手順パッケージ、合致時に自動検出・ロード）、MCP（外部データ接続）</li>
+<li>整理: 「Agentsは専門性を変える、Skillsは作業手順を定義する、MCPは参照できるデータを拡張する」</li>
+<li>導入3ステップ: まず起動とファイル参照 → 次に計画とレビュー（<code>/plan</code>, <code>/review</code>, <code>/diff</code>）→ 慣れたら自律実行と拡張（<code>--autopilot</code>, <code>/agent</code>, <code>/skills</code>, <code>/mcp</code>）</li>
+<li>権限: ツール許可は <code>--allow-tool</code> / <code>--deny-tool</code> で細かく制御でき、denyが優先。非対話モードは後から許可を出せないため事前指定が必要。ホームディレクトリ等、機密ファイルを含む場所での起動は非推奨という公式注意も引用されている</li>
+<li>CLIが参照する指示ファイル: <code>.github/instructions/**/*.instructions.md</code>、<code>.github/copilot-instructions.md</code>、<code>**/AGENTS.md</code>、<code>CLAUDE.md</code>、<code>GEMINI.md</code>、<code>$HOME/.copilot/copilot-instructions.md</code></li>
+</ul>
+<p>出典: https://zenn.dev/poipoionigiri/articles/a1c5bd10206c93 （index）／ https://zenn.dev/10q89s/articles/4a42fb779fde89 （index、2025-09-25 preview時点）</p>
+<h4 id="15">1.5 カスタマイズ機能の全体像（どれをいつ使うか）【実務者報告】</h4>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>設定ファイル</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Custom Instructions</td>
+<td><code>.github/copilot-instructions.md</code></td>
+<td>全体共通の指示</td>
+</tr>
+<tr>
+<td>Instructions</td>
+<td><code>.github/instructions/*.instructions.md</code></td>
+<td>言語・用途別（path指定）</td>
+</tr>
+<tr>
+<td>Prompt Files</td>
+<td><code>.github/prompts/*.prompt.md</code></td>
+<td>再利用プロンプト。<code>/コマンド名</code> で呼ぶ</td>
+</tr>
+<tr>
+<td>Custom Agent</td>
+<td><code>.github/agents/*.agent.md</code></td>
+<td>専門ロール（セキュリティレビュー専門等）</td>
+</tr>
+<tr>
+<td>Skills</td>
+<td><code>.github/skills/*/SKILL.md</code></td>
+<td>専門知識・手順書パッケージ</td>
+</tr>
+<tr>
+<td>MCP Servers</td>
+<td><code>.vscode/mcp.json</code>（CLIは <code>~/.copilot/mcp-config.json</code>）</td>
+<td>外部ツール・API連携</td>
+</tr>
+<tr>
+<td>Hooks</td>
+<td><code>.github/hooks/*.json</code></td>
+<td>ライフサイクルへの介入（強制）</td>
+</tr>
+</tbody>
+</table>
+<p>導入順序の推奨は Custom Instructions から始め、Prompt Files → Skills → Custom Agent の順に足すこと。一度に全部入れるとコンテキストと保守が破綻する。</p>
+<p>出典: https://zenn.dev/iwatos/articles/55aed4f8c6d39d （index）</p>
+<h4 id="16-mlagent-mode">1.6 小さいMLプロジェクトをAgent Modeで立ち上げる型【実務者報告】</h4>
+<p>QiitaのMLプロジェクト試行（2025-04-30）では、空リポジトリから一括指示でPR #1まで作る型が示されている。要点は「テストの生成と実行を必ず含める」こと。</p>
+<p>一括指示の骨子: README/.gitignore/pyproject.toml生成、前処理・学習・推論を <code>src/</code>、pytestを <code>tests/</code> に生成してパスさせる、<code>docs/architecture.md</code> を書く、devブランチにコミットしてmainへPR。反復改善でも「ブランチ→実装+テスト→テスト実行→docs反映→コミット→PR」を1セットにする。GitHub MCPサーバー追加時はスコープ最小限（public_repo、必要ならworkflow）という注意もある。</p>
+<p>出典: https://qiita.com/nokoxxx1212/items/ab52f7b9d4f03a637e1a （index、2025-04-30）</p>
+<h4 id="17-ralph">1.7 Ralphループ（外側ループ）: セッションを捨てる設計【実務者報告】</h4>
+<p>Geoffrey Huntley（2025-07-14公開）のRalphは、同じプロンプトファイルをエージェントに繰り返し食わせるシェルループである。每回フレッシュなコンテキストで開始し、状態はディスク（コード、git履歴、<code>specs/</code>、<code>fix_plan.md</code>、<code>AGENT.md</code>）だけに残る。</p>
+<ul>
+<li>鉄則は「one item per loop」。コンテキストを使うほど結果が悪くなるという観察が根拠</li>
+<li>主コンテキストはスケジューラーに徹し、広い検索やファイル書きはサブエージェントへ。ビルド/テストを走らせるサブエージェントは1つだけ</li>
+<li>backpressure（背圧）: コンパイラ・型チェック・テスト・静的解析など、悪い出力を次工程へ進ませない仕組み。速度が必須</li>
+<li>実運用では上限（回数・時間・トークン・支出）、停滞検知、同一失敗の繰り返し停止、stopファイル等のガバナーを付ける。無制限ループはコスト暴走と同義</li>
+</ul>
+<p>Copilotにそのまま移植するなら、Copilot CLIのProgrammaticモード（<code>copilot -p</code>）+回数上限+予算上限+テストゲート、という形になる。ただしクレジット制では毎回spec再読込がそのまま課金になるため、specは短く保つことが前提になる。</p>
+<p>出典: https://wiki.bitsy.services/wiki/ai/loop-engineering/ralph-loop/ （index）／ https://stevekinney.com/courses/agentic-engineering-playbook/the-ralph-loop （index）</p>
+<h4 id="18">1.8 注意: 「完全実践ガイド」系記事の信頼度</h4>
+<p>検索で当たるQiitaのAgent Mode完全ガイド（2026年、Nested Subagents / Agent Skills / Agent Plugins / Configurable Thinking Effort等を断定的に解説）は、機能名・設定ファイル形式（例: <code>.vscode/agent-skills/*.json</code>）の公式裏付けを確認できなかった。実践の雰囲気把握には使えても、設定をそのままコピーする前にVS Code/GitHub公式ドキュメントで実在を確認すべきである【逸話・未検証】。</p>
+<p>出典: https://qiita.com/relu_whale/items/56080ee9f1feed583466 （index）</p>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="11-agent-workflow.md">11-agent-workflow.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

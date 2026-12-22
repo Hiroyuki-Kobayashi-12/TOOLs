@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗黙知の集約 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / slides</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>暗黙知の集約</h1>
+    <p>00-overview.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">暗黙知の集約</a><ul>
+<li><a href="#ai">AIと喋って、自分の知恵をためて、みんなで育つ</a></li>
+<li><a href="#_2">このデッキで分かること</a></li>
+<li><a href="#_3">まず、暗黙知って何？</a></li>
+<li><a href="#_4">やりたいことは、シンプルです</a></li>
+<li><a href="#ai_1">人とAIの、役割分担</a></li>
+<li><a href="#5">目指す姿は、5つの段階</a></li>
+<li><a href="#_5">大事なのは「循環」です</a></li>
+<li><a href="#ai_2">AIには、こんな相棒でいてほしい</a></li>
+<li><a href="#_6">きっかけは、自分の原体験</a></li>
+<li><a href="#_7">大事な約束：願いと根拠を分ける</a></li>
+<li><a href="#_8">資料全体の地図</a></li>
+<li><a href="#1">調査レポート① 理論編と実践編</a></li>
+<li><a href="#2">調査レポート② 解説編と構造化編</a></li>
+<li><a href="#3">調査レポート③ 理想像の根拠調査</a></li>
+<li><a href="#1-ai">正直な注意① 答え型AIの害</a></li>
+<li><a href="#2_1">正直な注意② 迎合と均質化</a></li>
+<li><a href="#0106">この先のデッキ01〜06</a></li>
+<li><a href="#_9">まとめ</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><!-- _class: title -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+<h1 id="_1">暗黙知の集約</h1>
+<h2 id="ai">AIと喋って、自分の知恵をためて、みんなで育つ</h2>
+<p>全体紹介デッキ（00-overview）
+元資料：VISION.md と調査レポート5本</p>
+<hr />
+<!-- _header: "はじめに" -->
+<!-- _footer: "このデッキは、全体の地図です" -->
+
+<h2 id="_2">このデッキで分かること</h2>
+<ul>
+<li><strong>何をしたいのか</strong>（考えと理想像）</li>
+<li><strong>なぜそう思うのか</strong>（きっかけと根拠の置き方）</li>
+<li><strong>資料がどこにあるのか</strong>（全体の地図）</li>
+<li><strong>気をつけること</strong>（正直な注意点）</li>
+<li>次に読むデッキ01〜06の案内</li>
+</ul>
+<div class="point">細かい話は後のデッキで。ここでは「全体像」だけつかめば十分です。</div>
+
+<hr />
+<!-- _header: "考え" -->
+<!-- _footer: "暗黙知は、頭の中にある「コツ」のことです" -->
+
+<h2 id="_3">まず、暗黙知って何？</h2>
+<ul>
+<li><strong>暗黙知</strong>＝言葉にしにくい、経験から身についたコツや判断</li>
+<li>例：「この結果、なんか変だな」と感じる勘</li>
+<li>例：どこを見れば原因が分かるか、という目利き</li>
+<li>頭の中だけにあると、<strong>その人がいないと仕事が止まる</strong></li>
+</ul>
+<div class="point">これを「属人化（ぞくじんか）」と言います。知恵が1人に偏っている状態です。</div>
+
+<hr />
+<!-- _header: "考え" -->
+<!-- _footer: "喋って、ためて、取り出せる形にする" -->
+
+<h2 id="_4">やりたいことは、シンプルです</h2>
+<div class="flow">
+<div class="box">AIとたくさん喋る</div>
+<div class="arrow">→</div>
+<div class="box">感じたこと・思ったことを書く</div>
+<div class="arrow">→</div>
+<div class="box dark">知恵の置き場（リポジトリ）</div>
+</div>
+
+<ul>
+<li>評価の中で感じたこと・思ったことを、全部ナレッジ化する</li>
+<li><strong>ナレッジ</strong>＝あとで使える形に残した知識のこと</li>
+<li>まずは自分の業務の暗黙知集約から始める</li>
+</ul>
+<div class="src">根拠：VISION.md「やりたいこと」</div>
+
+<hr />
+<!-- _header: "考え" -->
+<!-- _footer: "集めるのは人、組み合わせるのはAI" -->
+
+<h2 id="ai_1">人とAIの、役割分担</h2>
+<ul>
+<li>いろいろな角度から考える処理は、<strong>AIが得意</strong></li>
+<li>でも、その元になる知恵を集めるのは、<strong>人にしかできない</strong></li>
+<li>だから、考えを分けて・並べて、AIが<strong>取り出しやすく、しまいやすい形</strong>にする</li>
+<li>分け方そのもの（フォルダ分けなど）も、テーマの1つ</li>
+</ul>
+<div class="point">「知の構造化」＝知恵に住所をつけて、迷わず見つけられるようにすることです。</div>
+
+<hr />
+<!-- _header: "理想像" -->
+<!-- _footer: "小さな一歩が、みんなの加速につながる" -->
+
+<h2 id="5">目指す姿は、5つの段階</h2>
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>どうなるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>まず、ナレッジを作る</td>
+</tr>
+<tr>
+<td>2</td>
+<td>企業の価値になる暗黙知集約の第一歩になる</td>
+</tr>
+<tr>
+<td>3</td>
+<td>業務が効率化し、属人化がほぐれる</td>
+</tr>
+<tr>
+<td>4</td>
+<td>それを使った学習環境ができる</td>
+</tr>
+<tr>
+<td>5</td>
+<td>業務に携わる人が、学びながら加速できる</td>
+</tr>
+</tbody>
+</table>
+<div class="src">根拠：VISION.md「理想像」</div>
+
+<hr />
+<!-- _header: "理想像" -->
+<!-- _footer: "ためて終わりではなく、話して増えていく" -->
+
+<h2 id="_5">大事なのは「循環」です</h2>
+<div class="flow">
+<div class="box">知恵が集まる</div>
+<div class="arrow">→</div>
+<div class="box">みんなで話す</div>
+<div class="arrow">→</div>
+<div class="box">アイデアが溢れる</div>
+<div class="arrow">→</div>
+<div class="box dark">新しい知恵が増える</div>
+</div>
+
+<ul>
+<li>集めた知恵で、<strong>人も勉強できる</strong></li>
+<li>新しく入った人も、AIと喋ってスキルアップできる</li>
+<li>そして、その人だけのアイデアが出てくる</li>
+</ul>
+<hr />
+<!-- _header: "理想像" -->
+<!-- _footer: "AIは、率直に言ってくれる相棒" -->
+
+<h2 id="ai_2">AIには、こんな相棒でいてほしい</h2>
+<ul>
+<li>上司や業務のパートナーのように、<strong>率直に指摘できる</strong></li>
+<li>自分に都合のいい返事だけをしない</li>
+<li>たまった知恵を、<strong>事実に基づいて</strong>取り出してくる</li>
+<li>温かみはあってよい。量は人それぞれ調整できればよい</li>
+<li>振る舞いは、AGENTS.mdなどの<strong>動作設計</strong>で決められるはず</li>
+</ul>
+<div class="point">AGENTS.md＝AIへの「お仕事の約束ごと」を書くファイルです。</div>
+
+<hr />
+<!-- _header: "きっかけ" -->
+<!-- _footer: "原体験はVISION.mdに、そのまま残してある" -->
+
+<h2 id="_6">きっかけは、自分の原体験</h2>
+<ul>
+<li>2024年から、AIと喋り続けてスキルアップしてきた</li>
+<li>難しい課題もAIに渡し、<strong>理解できるまで話し続けた</strong></li>
+<li>一緒に喋る並走感があって、諦めずにできた</li>
+<li>「AIに頼る」のではなく、<strong>実現させて自分の知識にする</strong>のが軸</li>
+<li>この体験を、みんなにも味わってほしい</li>
+</ul>
+<div class="point">これは1人の体験談（逸話）です。証明ではなく、出発点としてVISION.mdに入っています。</div>
+
+<hr />
+<!-- _header: "根拠の置き方" -->
+<!-- _footer: "願いと根拠は、混ぜない" -->
+
+<h2 id="_7">大事な約束：願いと根拠を分ける</h2>
+<ul>
+<li><strong>理想像</strong>は、要望・方向性として置く</li>
+<li><strong>根拠</strong>は、論文や実践知の調査で集める</li>
+<li>調査で集めた根拠の方を、重視する</li>
+<li>だから資料は「気持ちの正本」と「根拠データ」に分かれている</li>
+</ul>
+<div class="point">VISION.md＝考えと気持ちの正本。根拠は別ファイルに集め、要点だけリンクします。</div>
+
+<hr />
+<!-- _header: "資料の地図" -->
+<!-- _footer: "迷ったら、まずこの地図に戻る" -->
+
+<h2 id="_8">資料全体の地図</h2>
+<table>
+<thead>
+<tr>
+<th>置き場所</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VISION.md</td>
+<td>考え・理想像・原体験の正本</td>
+</tr>
+<tr>
+<td>research-*.md（5本）</td>
+<td>調査レポート全文</td>
+</tr>
+<tr>
+<td>knowledge/（00〜44）</td>
+<td>1テーマ1ファイルの知識メモ</td>
+</tr>
+<tr>
+<td>knowledge/INDEX.md</td>
+<td>知識メモの目次と読む順番</td>
+</tr>
+<tr>
+<td>template.md など</td>
+<td>すり合わせて埋める空の土台</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<!-- _header: "調査レポート" -->
+<!-- _footer: "理論と実践、両方から調べた" -->
+
+<h2 id="1">調査レポート① 理論編と実践編</h2>
+<ul>
+<li><strong>research-2026-12-17.md（理論編）</strong></li>
+<li>公式情報と論文が中心。クレジットの仕組み、生産性の研究、モデル評価の基本</li>
+<li><strong>research-practical-2026-12-17.md（実践編）</strong></li>
+<li>Qiita・Zennなど、実務者のやり方と失敗談が中心</li>
+<li>理論だけでも、体験談だけでも決めないための2本立て</li>
+</ul>
+<div class="point">実践編の話は「誰かの体験」が混ざります。実証とは区別して読みます。</div>
+
+<hr />
+<!-- _header: "調査レポート" -->
+<!-- _footer: "言葉の意味と、知恵の並べ方を調べた" -->
+
+<h2 id="2">調査レポート② 解説編と構造化編</h2>
+<ul>
+<li><strong>research-hooks-glossary-2026-12-17.md（解説編）</strong></li>
+<li>hook・denyなどの知らない言葉を、用語集つきで解説</li>
+<li><strong>research-knowledge-structure-2026-12-17.md（知の構造化）</strong></li>
+<li>知恵をどう分けて、どう取り出すかの設計</li>
+<li>結論は「新しい発明は要らず、既存部品の組み合わせでよい」</li>
+</ul>
+<div class="point">hook＝決まったタイミングで必ず走る小さなプログラム。deny＝「これは禁止」という設定です。</div>
+
+<hr />
+<!-- _header: "調査レポート" -->
+<!-- _footer: "理想像は、条件付きで強く支持された" -->
+
+<h2 id="3">調査レポート③ 理想像の根拠調査</h2>
+<ul>
+<li><strong>research-vision-evidence-2026-12-17.md</strong></li>
+<li>結論は「<strong>条件付きで強く支持</strong>」</li>
+<li>問い方・置き場・ヒント型の対話などを<strong>セットにしたとき</strong>に、属人化がほぐれ、学習が進むと期待できる</li>
+<li>無条件に「AIと話せば育つ」とは、証拠は言っていない</li>
+<li>詳しい深掘りは knowledge/37〜44 に続く</li>
+</ul>
+<hr />
+<!-- _header: "気をつけること" -->
+<!-- _footer: "答えをくれるAIは、学びを弱くすることがある" -->
+
+<h2 id="1-ai">正直な注意① 答え型AIの害</h2>
+<ul>
+<li>答えをすぐくれるAIは、その場の成績は上がっても、<strong>AIなしの力は下がる</strong>ことが研究で示された</li>
+<li>本人はその低下に、気づきにくい</li>
+<li>逆に、<strong>ヒント型</strong>（答えを言わず手がかりを出す）なら害は消えた</li>
+<li>だから「自分の初案を先に出す」順序が大事</li>
+</ul>
+<div class="point">「頼るのではなく実現させる」は、どこまで任せるかの線引きの話です。</div>
+
+<hr />
+<!-- _header: "気をつけること" -->
+<!-- _footer: "優しい返事と、似たアイデアに注意" -->
+
+<h2 id="2_1">正直な注意② 迎合と均質化</h2>
+<ul>
+<li><strong>迎合</strong>＝AIが相手に合わせて、同意ばかりしてしまうこと</li>
+<li>温かくするほど、誤りや迎合が増えるという研究もある</li>
+<li><strong>アイデアの均質化</strong>＝みんなの案が似てきてしまうこと</li>
+<li>AIは個人の質を上げるが、集団の案は似てくる</li>
+<li>対策は、人が先に案を出し、AIは選ぶ・批判する・広げる役に回すこと</li>
+</ul>
+<hr />
+<!-- _header: "デッキ案内" -->
+<!-- _footer: "01から順に読めば、全体がつながる" -->
+
+<h2 id="0106">この先のデッキ01〜06</h2>
+<table>
+<thead>
+<tr>
+<th>デッキ</th>
+<th>テーマ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>クレジット節約とROI（お金と効果の話）</td>
+</tr>
+<tr>
+<td>02</td>
+<td>エージェントの使い方（hook・deny・失敗パターン）</td>
+</tr>
+<tr>
+<td>03</td>
+<td>モデル評価とアノテーション</td>
+</tr>
+<tr>
+<td>04</td>
+<td>MS365 Copilot・用語集・月末報告の型</td>
+</tr>
+<tr>
+<td>05</td>
+<td>暗黙知の集約と構造化（並べ方と取り出し方）</td>
+</tr>
+<tr>
+<td>06</td>
+<td>理想像の根拠と、気をつけること</td>
+</tr>
+</tbody>
+</table>
+<div class="point">01〜06は全部用意できています。気になる所から読んでも大丈夫です。</div>
+
+<hr />
+<!-- _header: "まとめ" -->
+<!-- _footer: "" -->
+
+<h2 id="_9">まとめ</h2>
+<div class="big">喋ってためた知恵が、みんなの加速になる</div>
+
+<ul>
+<li>集めるのは人、組み合わせるのはAI</li>
+<li>理想像と根拠は分けて置き、根拠を重視する</li>
+<li>次はデッキ01「クレジット節約とROI」へ</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="00-overview.md">00-overview.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

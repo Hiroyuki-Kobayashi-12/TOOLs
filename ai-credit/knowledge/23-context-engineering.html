@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23-context-engineering — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>23-context-engineering</h1>
+    <p>23-context-engineering.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#4">4. コンテキストエンジニアリング — 「何を見せるか」の設計</a><ul>
+<li><a href="#41">4.1 基本用語をゼロから</a></li>
+<li><a href="#42">4.2 なぜ長いセッションは高く・悪くなるのか</a></li>
+<li><a href="#43-harness">4.3 対処法（harnessが提供する仕組みと、人間の運用）</a></li>
+<li><a href="#44">4.4 セッション衛生（実践チェックリスト）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める解説メモです（2026-12-17調査、公式ドキュメント中心）。知らない用語は24-glossary.mdを参照してください。</p>
+</blockquote>
+<h3 id="4">4. コンテキストエンジニアリング — 「何を見せるか」の設計</h3>
+<h4 id="41">4.1 基本用語をゼロから</h4>
+<ul>
+<li><strong>トークン（token）</strong>: モデルがテキストを処理する単位。日本語ではおおむね1文字≒1〜2トークン、英語では1単語≒1〜1.5トークン程度（モデル依存の目安）。課金も上限もトークンで数える。</li>
+<li><strong>コンテキストウィンドウ（context window）</strong>: 1回の推論でモデルが見られるトークンの総枠。システムプロンプト、instructions、ツール定義、会話履歴、読んだファイル、ツール結果、あなたの最新プロンプト、全部がこの枠に入る。枠の大きさ（例: 200k、1M）は「入る量」であって「うまく使える量」ではない。</li>
+<li><strong>モデルは記憶しない</strong>: 毎ターンの推論は独立で、harnessが「履歴全体」を毎回送り直すことで会話が続いているように見える。つまり<strong>コンテキストに入っているものは、毎ターン再送され、再課金される</strong>。</li>
+<li><strong>プロンプトキャッシュ（prompt cache）</strong>: 送信内容の先頭部分（プレフィックス）が前回と完全一致すれば、プロバイダ側に保存された計算を再利用でき、読み取り単価が通常inputの約1/10程度になる（モデル依存）。書き込みには割増がかかる場合がある（Anthropic系）。キャッシュには寿命（TTL、数分〜1時間程度とされる）があり、期限切れ後の再開は全量が通常単価になる。CopilotのAI Creditsでも input / cached input / cache write / output で単価が分かれている（公式pricing、§Summary）。</li>
+<li><strong>コンテキストエンジニアリング</strong>: Anthropicの定義では「LLM推論時に最適なトークン集合をキュレーションし維持する戦略の総体」（2025-09、https://www.anthropic.com/research/effective-context-engineering-for-ai-agents ）。プロンプトの文言工夫（prompt engineering）の次段階で、「そもそも何を・いつ・どれだけ見せるか」を設計すること。目標は「望む結果の確率を最大化する、可能な限り小さい高信号トークン集合」。</li>
+</ul>
+<h4 id="42">4.2 なぜ長いセッションは高く・悪くなるのか</h4>
+<p><strong>高くなる理由（コスト）</strong>: ターンが進むほど履歴が積み上がり、毎ターンの再送量が増える。キャッシュが効けば割引されるが、無料にはならない。ツール結果（長いログ、ファイル全文、検索結果）は特に嵩む。10ターン目に1行直すだけでも、それまでの全履歴分のcached inputを払う。新しいセッションは固定費（システムプロンプト＋ツール定義＋instructions）の再支払いから始まるので、「短すぎるセッションの乱発」も「長すぎるセッションの継続」も損をする。最適は中間にある。</p>
+<p><strong>悪くなる理由（context rot）</strong>: 入力トークンが増えるほど、モデルの想起・正確さが下がる現象。Chromaの研究（2025-07-14、18モデル）では、タスク難易度を固定して入力長だけを変えても全モデルで性能が低下し、無関係な「攪乱文書」が1つ入るだけで悪化し、LongMemEvalでは約300トークンの焦点化プロンプトが約113,000トークンの全文脈に全モデルで勝った（二次要約経由、原典: https://research.trychroma.com/context-rot ）。Anthropicも「attention budget（注意の予算）は有限で、トークンが増えるほど関係性の捕捉が薄まる」と説明する。実務的には「序盤の指示を忘れる」「古い失敗パターンを引きずる」「関係ないファイルの内容に引っ張られる」として現れる。</p>
+<h4 id="43-harness">4.3 対処法（harnessが提供する仕組みと、人間の運用）</h4>
+<table>
+<thead>
+<tr>
+<th>手法</th>
+<th>何をするか</th>
+<th>向く場面</th>
+<th>代償</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compaction（圧縮）</td>
+<td>古い履歴を要約に置き換えて新ウィンドウで継続</td>
+<td>長い往復作業</td>
+<td>細部が落ちる。重要な決定は要約前にファイルへ書く</td>
+</tr>
+<tr>
+<td>Context editing</td>
+<td>古いツール結果を消す</td>
+<td>ログ・検索結果が多い作業</td>
+<td>消えた結果は再取得が必要</td>
+</tr>
+<tr>
+<td>サブエージェント分離</td>
+<td>探索を別コンテキストでやり、結論だけ親に返す</td>
+<td>広いコード調査、並行作業</td>
+<td>サブ側のトークンも課金される。総量は増えうる</td>
+</tr>
+<tr>
+<td>Just-in-time取得</td>
+<td>最初から全部読ませず、必要時に検索/読み込み</td>
+<td>大きなリポジトリ</td>
+<td>検索自体のターンが増える</td>
+</tr>
+<tr>
+<td>構造化メモ</td>
+<td>決定・進捗を <code>NOTES.md</code> 等に書き、セッションを跨ぐ</td>
+<td>複数日に渡る作業</td>
+<td>書く/読むコスト、陳腐化</td>
+</tr>
+<tr>
+<td>セッションを切る</td>
+<td>タスク境界で新規セッション（<code>/clear</code>等）</td>
+<td>タスクが切り替わるとき</td>
+<td>固定費の再支払い、文脈の引き継ぎ漏れ</td>
+</tr>
+</tbody>
+</table>
+<p>サブエージェントの分離は特に誤解されやすい。「親のコンテキストが汚れない」のは事実だが、「無料」ではない。Anthropicのマルチエージェント研究では、エージェントはチャットの約4倍、マルチエージェントは約15倍のトークンを使ったとされる（二次要約⚠️）。探索の質と親の明晰さにお金を払う取引だと理解すること。</p>
+<h4 id="44">4.4 セッション衛生（実践チェックリスト）</h4>
+<ol>
+<li><strong>1セッション=1タスク</strong>を基本にし、終わったら切る。無関係な話題を同じセッションで続けない。</li>
+<li><strong>最初に範囲を絞る</strong>: 関係ファイルを指定する、読むべきでない巨大ログ・データは除外する。「リポジトリ全体を見て」は高くて悪い。</li>
+<li><strong>長い出力はファイルへ</strong>: テストログ全文をコンテキストに流さず、要約（失敗件数と先頭のエラー）だけ返させる。スクリプトの出力を絞る設計がそのまま節約になる。</li>
+<li><strong>instructionsとツール定義の固定費を棚卸しする</strong>: 使わないMCPサーバー、長すぎるAGENTS.mdは毎ターン課金される。</li>
+<li><strong>キャッシュの寿命を意識する</strong>: 少し離席して戻るのはよいが、翌日に同じセッションを再開すると全量再送になりがち。区切りでは要約をファイルに残して新規セッションにする。</li>
+<li><strong>モデル選択もコスト設計</strong>: 軽いタスクに最上位モデルを使うのは、単価の高いinput/outputを全ターンに払うこと。タスク難易度で使い分ける。</li>
+<li><strong>plan modeで先に合意する</strong>（§5）: 手戻りのターンは最も高い支出である。</li>
+</ol>
+    <div class="point">このページは生成物です。直すときは <a href="23-context-engineering.md">23-context-engineering.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

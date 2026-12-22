@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16-roi-measurement — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>16-roi-measurement</h1>
+    <p>16-roi-measurement.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#6-ai-roi">6. AI ROI の測定・報告実践（日本企業事例含む）</a><ul>
+<li><a href="#61">6.1 公式メトリクスで測れること・測れないこと【検証済み実践】</a></li>
+<li><a href="#62-git">6.2 Git履歴で「マージされた仕事」を測る【実務者報告】</a></li>
+<li><a href="#63-roi">6.3 ROI計算の落とし穴</a></li>
+<li><a href="#64">6.4 日本企業の公表事例（定義がバラバラであることを含めて読む）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める実践知識メモです（Qiita・Zenn等の実務者ソース中心、2026-12-17調査）。逸話・未検証の主張は本文中で区別しています。</p>
+</blockquote>
+<h3 id="6-ai-roi">6. AI ROI の測定・報告実践（日本企業事例含む）</h3>
+<h4 id="61">6.1 公式メトリクスで測れること・測れないこと【検証済み実践】</h4>
+<p>GitHub Copilot usage metrics（2026-02-27 GA）は、usageダッシュボード（採用・エンゲージメント）、code generationダッシュボード（ユーザー/エージェント別生成コード）、impactダッシュボード（採用深度とPRスループット/マージ時間の関連）、repository insights（PR活動とコードレビュー結果）を提供する。カスタム報告にはusage metrics APIとNDJSONエクスポートがあり、enterprise/orgスコープ、リポジトリ・ユーザーレベル詳細が取れる。データは当日分が2営業日（UTC）以内に利用可能になる。</p>
+<p>限界も公式に明記されている: usage metricsはIDE/CLI等のテレメトリを組み合わせたもので、全Copilot活動の完全な記録ではない。活動量であってライセンス割当ではない（シート情報は別API）。</p>
+<p>出典: https://docs.github.com/en/copilot/concepts/billing-and-usage/copilot-usage-metrics/copilot-metrics?utm_source=openai （index、公式）／ https://blog.github.com/changelog/2026-02-27-copilot-metrics-is-now-generally-available/ （index、公式、2026-02-27）</p>
+<p>API運用の実務注意: 旧Copilot metrics APIは2026-04-02に終了し、新APIはデータそのものではなく一時ダウンロードリンク（NDJSON）を返す。利用にはCopilot usage metricsポリシーの有効化とorg owner権限のトークンが必要。レポートはorg/enterprise×1日/28日×ユーザー/合計/チーム/リポジトリの12種。古いガイドをそのまま使うと壊れる。</p>
+<p>出典: https://www.worklytics.co/blog/export-analyze-github-copilot-usage-data （index、2026-10-10確認。ベンダー記事）</p>
+<p>測るべきフィールドの例: <code>user_initiated_interaction_count</code>（明示的プロンプト数）、<code>code_generation_activity_count</code>、<code>loc_added_sum</code>、<code>ai_credits_used</code>（ユーザー別ドル換算の元）、PRの <code>total_merged</code> と <code>median_minutes_to_merge</code>。ただし包含クレジット枠内では「消費クレジット」と「請求ドル」は別物である点に注意。</p>
+<p>出典: https://www.minware.com/blog/github-copilot-usage-tracking-metrics-guide （index、ベンダー記事）</p>
+<h4 id="62-git">6.2 Git履歴で「マージされた仕事」を測る【実務者報告】</h4>
+<p>ベンダー横断の成果測定はGit履歴でしかできない、という実務ガイドの主張は説得力がある。要点:</p>
+<ul>
+<li>AIコード検出器（完成コードから推測）は精度不足。書いた時点で記録するのが確実</li>
+<li>信号: Co-authored-byトレーラー、bot author、ブランチプレフィックス、PRのAI開示、CIでの自動ラベル付け</li>
+<li>Copilot coding agentのコミットは常にCopilot author（割当者がco-author）+ <code>Agent-Logs-Url</code> トレーラー。VS Code内Copilotは <code>git.addAICoAuthor</code> 設定でトレーラーを付けられる（デフォルトは2026年に2回変わったため明示設定推奨）</li>
+<li>数え方は下限（floor）になる。信号は消せるため正確な総量ではない</li>
+<li>追う指標: AI比率（マージされた仕事に占める割合）、マージ率、マージまでの時間、レビュー負荷。チームレベルで見て、個人ランキングにしない</li>
+<li>ベンダーダッシュボードは利用量を測り、成果を測らない。ROIの分母はドル、分子は完了した仕事（ストーリーポイント等）であるべき</li>
+</ul>
+<p>出典: https://gitmore.io/blog/track-ai-generated-code （index、2026-12時点）／ https://gitmore.io/blog/how-to-measure-ai-coding-agents （index）</p>
+<p>コミットトレーラーの拡張形として、<code>AI-Agent:</code> / <code>AI-Model-Version:</code> / <code>AI-Inference-Date:</code> 等の構造化トレーラーをcopilot-instructionsで要求する案もあるが、モデルが自己申告する値の信頼性は別問題であり、bot authorのような機械的信号を主、自己申告を従とすべきである。</p>
+<p>出典: https://crashoverride.com/resources/knowledge-base/ai-code-governance/tag-track-agent-code-in-git （index、ベンダー記事）</p>
+<h4 id="63-roi">6.3 ROI計算の落とし穴</h4>
+<p>サードパーティダッシュボードのROI計算例では、「1人1日0.5時間節約」「開発者時給$40」というデフォルト仮定でROIを出している。仮定を変えれば結論が変わる典型であり、報告時は仮定（節約時間/人日、時給、シート価格）を必ず併記し、自組織の実測（完了課題数、マージ時間、レビュー時間）で置き換える必要がある【マーケティング注意】。</p>
+<p>出典: https://docs.heygarth.ai/g360/copilot-metrics （index、ベンダードキュメント）</p>
+<h4 id="64">6.4 日本企業の公表事例（定義がバラバラであることを含めて読む）</h4>
+<p>Ninth Codeのまとめ（2026-09-02）経由で、各社公式発表ベース:</p>
+<ul>
+<li><strong>日立製作所</strong>: 2023-10から約200名で3〜4か月評価、SPACEフレームワーク調査で6指標中5項目が70%以上高評価、「タスクを迅速に完了できる」83%。コーディングと単体テストで平均10〜20%、ケースにより30%の生産性向上。利用者は約2,000名、今後5,000名へ拡大計画。自社フレームワークJustwareとの併用で、検証用アプリのコード生成率がルールベースのみ78%→Copilot併用99%。モデレーター配置のコミュニティで1,000件超ユースケースを約200ナレッジへ体系化</li>
+<li><strong>東芝テック</strong>: 2023-11導入、約300名で半年PoC。SPACEのwell-beingとコード採用率を継続計測。採用率は2024-02の26.5%→2024-07の35.8%に上昇し、利用期間が長いほどwell-beingと採用率がともに上がる相関が見えた。選定理由にCopilot Copyright Commitment（知財侵害リスクをMicrosoftが負う）を含む</li>
+<li><strong>楽天グループ</strong>（Claude Code）: 新機能リリース期間を24営業日→5営業日、79%短縮と公式発表。「AIがどれだけ速くコードを書けるかではなく、顧客にどれだけ早く価値を届けられるかで測る」という指標観は§6.2と一致する</li>
+<li><strong>マネーフォワード</strong>（Cursor）: エンジニアだけでなくPdM/デザイナー/QA含む全職種に開放し開発プロセス全体を効率化</li>
+</ul>
+<p>読み方: 日立の「10〜20%」は自己申告+特定工程、東芝テックの採用率は利用習熟の指標、楽天の79%はリードタイムであり、横比較はできない。共通して言えるのは、(1)PoCで測ってから拡大する、(2)採用率/well-beingは時間とともに上がるため短期評価で切らない、(3)ナレッジ共有の仕組み（モデレーター、ユースケース体系化）が定着を左右する、という運用知である【マーケティング含むが運用知は有用】。</p>
+<p>出典: https://ninthcode.net/260902-code-generation-ai-case-studies/ （index、2026-09-02）</p>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="16-roi-measurement.md">16-roi-measurement.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>design — ゆずの基本土台デザイン — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>design — ゆずの基本土台デザイン</h1>
+    <p>README.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#design">design — ゆずの基本土台デザイン</a><ul>
+<li><a href="#_1">ファイル一覧</a></li>
+<li><a href="#_2">使い方</a></li>
+<li><a href="#marpvs-code">Marpプレビュー方法（VS Code）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="design">design — ゆずの基本土台デザイン</h1>
+<p>ゆずが作るスライド・文書・ページの共通デザインの置き場です。
+文字は大きめ、フォントはNoto Sans JP、青基調にゆず色を少し。
+読めることを最優先に、図解を大きくふんだんに使います。</p>
+<h2 id="_1">ファイル一覧</h2>
+<ul>
+<li><a href="DESIGN.html">DESIGN.md</a> — 正本。色・文字・レイアウト・部品・画像・
+  やってよいこと／避けること、AIへの指示文</li>
+<li><a href="marp/template.html">marp/template.md</a> — Marpテンプレート。
+  コピーしてそのまま使えます</li>
+<li><a href="marp/components.html">marp/components.md</a> — 図解部品集。
+  流れ図、スイムレーン、比較、3層図、表、カードなど</li>
+<li><a href="marp/example-slides.html">marp/example-slides.md</a> — 見本スライド（全10枚）</li>
+<li><a href="images/README.html">images/README.md</a> — 説明画像の使い方</li>
+<li><a href="images/prompts.html">images/prompts.md</a> — 説明画像のプロンプト雛形</li>
+<li><a href="references.html">references.md</a> — 企業のDESIGN.mdへのリンクと参考にした点</li>
+</ul>
+<h2 id="_2">使い方</h2>
+<ol>
+<li>新しいスライドは <code>marp/template.md</code> をコピーして作ります</li>
+<li>図解は <code>marp/components.md</code> から部品を選んで貼ります</li>
+<li>迷ったら <code>DESIGN.md</code> のDo's and Don'tsを見ます</li>
+<li>Copilotなどに頼むときは、DESIGN.mdのAgent Prompt Guideの文を添えます</li>
+</ol>
+<h2 id="marpvs-code">Marpプレビュー方法（VS Code）</h2>
+<ol>
+<li>拡張機能「Marp for VS Code」（marp-team）を入れます</li>
+<li>スライドのMarkdownファイルを開き、プレビューアイコン、
+   または <code>Ctrl + Shift + V</code> でプレビューします</li>
+<li>HTMLの有効化を求められたら許可します
+   （設定「Markdown &gt; Marp: Enable HTML」）</li>
+<li>書き出しはMarpアイコンから「Export slide deck」を選びます</li>
+</ol>
+<p>フォントはNoto Sans JPを第一候補にしています。
+入っていない環境では、Noto Sans CJK JP、Hiragino Kaku Gothic ProN、
+Yu Gothic、Meiryoの順にフォールバックします。</p>
+    <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

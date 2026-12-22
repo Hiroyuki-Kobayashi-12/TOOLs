@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>references — 参考にしたDESIGN.md — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>references — 参考にしたDESIGN.md</h1>
+    <p>references.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#references-designmd">references — 参考にしたDESIGN.md</a><ul>
+<li><a href="#_1">リンク</a></li>
+<li><a href="#_2">参考にした点</a></li>
+<li><a href="#_3">参考にしなかった点</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="references-designmd">references — 参考にしたDESIGN.md</h1>
+<p>企業のDESIGN.mdから、<strong>仕組みだけ</strong>を参考にしています。
+ロゴ・名前・製品画像・文章を真似ることはしません。
+ゆずのデザインは、洗練版v3と可読性ルールを核に、
+自分たちのルールとして明文化したものです。</p>
+<h2 id="_1">リンク</h2>
+<ul>
+<li>公式DESIGN.mdの索引（企業・プロジェクト自身が公開したものの一覧）：
+  https://github.com/VoltAgent/official-design-md</li>
+<li>DESIGN.mdの形式について（Google Stitch発の規格）：
+  上記索引から辿れる各社のDESIGN.mdと、規格の説明を参照</li>
+</ul>
+<h2 id="_2">参考にした点</h2>
+<ul>
+<li><strong>二層構造</strong>：YAMLフロントマターのデザイントークン（色・文字・余白など）と、
+  Markdownの解説（なぜそうするか）を1ファイルに置く形</li>
+<li><strong>セクションの並び</strong>：Overview、Colors、Typography、Layout、Components、
+  Do's and Don'ts、Agent Prompt Guide、という順序</li>
+<li><strong>色に役割を持たせる</strong>：色そのものではなく、
+  「強調」「差し色」「境界」のような用途で定義する考え方</li>
+<li><strong>AIへの指示文を同梱する</strong>：Copilotなどに渡せる短い文を置く形</li>
+<li><strong>やってよいこと／避けることを明記する</strong>：判断に迷う場面の拠り所にする</li>
+</ul>
+<h2 id="_3">参考にしなかった点</h2>
+<ul>
+<li>各社のブランドカラーやロゴ、製品の見た目そのもの</li>
+<li>ダーク基調の画面設計（ゆずは白背景・可読性最優先を貫きます）</li>
+<li>小さい文字を前提にした密度の高いレイアウト
+  （ゆずは本文28px・最小18pxを下限にします）</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="references.md">references.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

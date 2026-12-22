@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知識ベース INDEX — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>知識ベース INDEX</h1>
+    <p>INDEX.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#index">知識ベース INDEX</a><ul>
+<li><a href="#_1">推奨の読み順</a><ul>
+<li><a href="#qiitazenn2026-12-17">実践編（Qiita・Zenn等の実務者ソース、2026-12-17追加）</a></li>
+<li><a href="#hookdeny2026-12-17">解説編（hook・deny・用語、2026-12-17追加）</a></li>
+<li><a href="#2026-12-17">深掘り編（評価統計・アノテーション品質・月末報告、2026-12-17追加）</a></li>
+<li><a href="#30442026-12-1718">暗黙知集約編（30〜44、2026-12-17〜18追加）</a></li>
+</ul>
+</li>
+<li><a href="#_2">ファイル一覧</a></li>
+<li><a href="#_3">注意</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="index">知識ベース INDEX</h1>
+<p>GitHub Copilot のクレジットを節約しながら、深層学習モデルの評価・精度向上に活用するための汎用知識ベース。</p>
+<blockquote>
+<p>業務の具体情報は含めていない。実務の文脈でのすり合わせは、Microsoft 365 Copilot 側で行う。向こうにも蓄積された知識があるため、この知識ベースと突き合わせ、食い違いがあれば指摘して確認すること。</p>
+</blockquote>
+<h2 id="_1">推奨の読み順</h2>
+<ol>
+<li><code>00-summary.md</code> — 全体の要約。まずここだけ読めば方向性が分かる</li>
+<li><code>01-credits-and-saving.md</code> — クレジットの仕組みと節約方法</li>
+<li><code>05-playbook.md</code> — 実践手順・AGENTS.md・記録方法</li>
+<li><code>04-model-evaluation.md</code> — モデル評価の進め方</li>
+<li><code>03-ml-agent-workflow.md</code> — ML作業へのエージェント活用と役割分担</li>
+<li><code>02-evidence-roi.md</code> — 生産性・費用対効果のエビデンス</li>
+<li><code>06-action-recognition-papers.md</code> — 関連論文の補足</li>
+<li><code>07-uncertainty-and-sources.md</code> — 不確実な点と出典の確認</li>
+</ol>
+<p>時間がない場合は 1 → 2 → 3 の順で読む。</p>
+<h3 id="qiitazenn2026-12-17">実践編（Qiita・Zenn等の実務者ソース、2026-12-17追加）</h3>
+<ol start="9">
+<li><code>10-practical-summary.md</code> — 実践編の結論</li>
+<li><code>11-agent-workflow.md</code> — agent mode／coding agentの実践ワークフロー</li>
+<li><code>12-credit-saving-practice.md</code> — 節約ハックと実コスト報告</li>
+<li><code>13-agents-md-examples.md</code> — AGENTS.md実例の良し悪し</li>
+<li><code>14-ml-agent-practice.md</code> — MLでの活用実践（Kaggle含む）</li>
+<li><code>15-ms365-copilot-practice.md</code> — M365 Copilotを計画役に使う実践</li>
+<li><code>16-roi-measurement.md</code> — ROI測定・日本企業事例</li>
+<li><code>17-failure-patterns.md</code> — 失敗事例とガード策</li>
+<li><code>18-templates.md</code> — 再利用テンプレート8点</li>
+<li><code>19-unverified-and-sources.md</code> — 未検証主張のフラグと出典</li>
+</ol>
+<h3 id="hookdeny2026-12-17">解説編（hook・deny・用語、2026-12-17追加）</h3>
+<ol start="19">
+<li><code>20-hooks.md</code> — hookとは何か、Copilotでの使い方</li>
+<li><code>21-deny-permissions.md</code> — deny・権限システム、真の遮断の仕方</li>
+<li><code>22-skills-mcp-etc.md</code> — Skills／MCP／prompt files／custom agents／instructionsの違い</li>
+<li><code>23-context-engineering.md</code> — コンテキストの設計とセッション衛生</li>
+<li><code>24-glossary.md</code> — 用語集22語（MLの具体例つき）</li>
+<li><code>25-enforcement-example.md</code> — ML評価リポジトリの強制設計ワークドエグザンプル（コードつき）</li>
+<li><code>26-hooks-unverified-sources.md</code> — 未確認事項と出典</li>
+</ol>
+<h3 id="2026-12-17">深掘り編（評価統計・アノテーション品質・月末報告、2026-12-17追加）</h3>
+<ol start="26">
+<li><code>27-evaluation-statistics.md</code> — 精度差が誤差かの判定、McNemar・対応ブートストラップ・Wilson区間、必要サンプル数、採用/棄却ルール（検算済み数値例・Pythonスニペットつき）</li>
+<li><code>28-annotation-quality.md</code> — 一致度κ/αの使い分けと限界、gold set、ラベルノイズ検出、裁定フロー、品質とコストの配分</li>
+<li><code>29-month-end-report.md</code> — クレジット台帳から無制限化判断材料を作る報告書テンプレート（1枚サマリ＋詳細版）、反論想定Q&amp;A、1月以降の運用分岐</li>
+</ol>
+<h3 id="30442026-12-1718">暗黙知集約編（30〜44、2026-12-17〜18追加）</h3>
+<ol start="29">
+<li><code>30-tacit-knowledge-repo.md</code> — 暗黙知集約リポジトリのテーマ設計</li>
+<li><code>31-knowledge-structure-foundation.md</code> — 知の構造化の土台</li>
+<li><code>32-structure-methods.md</code> — 構造化の方法</li>
+<li><code>33-knowledge-elicitation.md</code> — 知識の引き出し方</li>
+<li><code>34-retrieval-design.md</code> — 取り出しの設計</li>
+<li><code>35-knowledge-value-measurement.md</code> — 知識の価値の測定</li>
+<li><code>36-vision-and-evidence.md</code> — 目的と根拠の置き方（ディスカッション記録）</li>
+<li><code>37-sycophancy-measurement-and-warmth.md</code> — 迎合の測定と対策、温かみと真理性のトレードオフ（Nature/Science 2026、OpenAI巻き戻し事例）</li>
+<li><code>38-cognitive-apprenticeship-and-fading.md</code> — 認知徒弟制の6方法、思考過程の可視化、専門性逆転効果と支援のフェーディング（Collins et al. 1989、Belland et al. 2017、Tetzlaff et al. 2025、Matsuo 2024）</li>
+<li><code>39-idea-homogenization-and-diversity.md</code> — アイデアの均質化：個人の質は上がり集団は似てくる、生成と選定の順序設計、多様性を指標に置く（Doshi &amp; Hauser 2024、de Rooij &amp; Biskjaer 2026、Ashkinaze et al. 2025）</li>
+<li><code>40-cognitive-offloading-and-deskilling.md</code> — 認知オフロードとスキル低下：答え型AIは無支援性能を下げヒント型は害を消す、外注してよい認知／いけない認知の境界（Risko &amp; Gilbert 2016、Bastani et al. 2025 PNAS、Budzyń et al. 2025、Lee et al. 2025 CHI、Kestin et al. 2025）</li>
+<li><code>41-seci-critique-and-what-can-be-captured.md</code> — SECIモデル批判：暗黙知→形式知の変換は未実証で係争中、Collinsの3分類で集められる知を切り分け、LLMは行動・会話の痕跡から専門家の自己言語化より多くを抽出（Tsoukas 2003、Gourlay 2006、Nonaka &amp; von Krogh 2009、Collins 2010、Hadjimichael &amp; Tsoukas 2019、Cho et al. 2026）</li>
+<li><code>42-key-person-risk-and-redundancy.md</code> — 属人化・キーパーソンリスク：知の集中は通常状態、所有の集中は品質に寄与するため判断の再現可能性に冗長性を作る、不在訓練で測る（Avelino et al. 2016/2019、Bird et al. 2011、Park &amp; Shaw 2013、Massingham 2018）</li>
+<li><code>43-communities-of-practice-and-newcomers.md</code> — 実践共同体と新人育成：正統的周辺参加、リポジトリが担えるのは3要素中1つ、新人適応の3状態、個人の強みを出す社会化（Lave &amp; Wenger 1991、Wenger et al. 2002、Roberts 2006、Bauer et al. 2007、Cable et al. 2013）</li>
+<li><code>44-japanese-enterprise-cases.md</code> — 日本企業の暗黙知×AI事例：国内16社実証の結論はContextが精度を決める・抽出はAI承認は人、評価セット先行、痕跡の掘り起こし（GENIAC 16社実証2026、日立大みか2025、チャットログ抽出事例。数字は自己申告）</li>
+</ol>
+<h2 id="_2">ファイル一覧</h2>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00-summary.md</code></td>
+<td>調査結果の要約と重要な結論</td>
+</tr>
+<tr>
+<td><code>01-credits-and-saving.md</code></td>
+<td>クレジット課金、モデル単価、消費要因、節約方法</td>
+</tr>
+<tr>
+<td><code>02-evidence-roi.md</code></td>
+<td>Copilot／AIエージェントの生産性と費用対効果の研究</td>
+</tr>
+<tr>
+<td><code>03-ml-agent-workflow.md</code></td>
+<td>ML・深層学習ワークフローへのエージェント適用と限界</td>
+</tr>
+<tr>
+<td><code>04-model-evaluation.md</code></td>
+<td>固定評価セット、スライス評価、誤差分析、統計的な見方</td>
+</tr>
+<tr>
+<td><code>05-playbook.md</code></td>
+<td>タスク選定、指示テンプレート、AGENTS.md、台帳、報告の型</td>
+</tr>
+<tr>
+<td><code>06-action-recognition-papers.md</code></td>
+<td>行動認識・効率的CNNに関する補足論文</td>
+</tr>
+<tr>
+<td><code>07-uncertainty-and-sources.md</code></td>
+<td>未確認事項、変動しやすい数値、出典一覧</td>
+</tr>
+<tr>
+<td><code>10-practical-summary.md</code></td>
+<td>実践編の結論</td>
+</tr>
+<tr>
+<td><code>11-agent-workflow.md</code></td>
+<td>agent mode／coding agentの実践ワークフロー</td>
+</tr>
+<tr>
+<td><code>12-credit-saving-practice.md</code></td>
+<td>節約ハックと実コスト報告</td>
+</tr>
+<tr>
+<td><code>13-agents-md-examples.md</code></td>
+<td>AGENTS.md実例の良し悪し</td>
+</tr>
+<tr>
+<td><code>14-ml-agent-practice.md</code></td>
+<td>MLでの活用実践（Kaggle含む）</td>
+</tr>
+<tr>
+<td><code>15-ms365-copilot-practice.md</code></td>
+<td>M365 Copilotを計画役に使う実践</td>
+</tr>
+<tr>
+<td><code>16-roi-measurement.md</code></td>
+<td>ROI測定・日本企業事例</td>
+</tr>
+<tr>
+<td><code>17-failure-patterns.md</code></td>
+<td>失敗事例とガード策</td>
+</tr>
+<tr>
+<td><code>18-templates.md</code></td>
+<td>再利用テンプレート8点</td>
+</tr>
+<tr>
+<td><code>19-unverified-and-sources.md</code></td>
+<td>未検証主張のフラグと出典</td>
+</tr>
+<tr>
+<td><code>20-hooks.md</code></td>
+<td>hookとは何か、Copilotでの使い方</td>
+</tr>
+<tr>
+<td><code>21-deny-permissions.md</code></td>
+<td>deny・権限システム、真の遮断の仕方</td>
+</tr>
+<tr>
+<td><code>22-skills-mcp-etc.md</code></td>
+<td>Skills／MCP／prompt files／custom agents／instructionsの違い</td>
+</tr>
+<tr>
+<td><code>23-context-engineering.md</code></td>
+<td>コンテキストの設計とセッション衛生</td>
+</tr>
+<tr>
+<td><code>24-glossary.md</code></td>
+<td>用語集（MLの具体例つき）</td>
+</tr>
+<tr>
+<td><code>25-enforcement-example.md</code></td>
+<td>ML評価リポジトリの強制設計ワークドエグザンプル（コードつき）</td>
+</tr>
+<tr>
+<td><code>26-hooks-unverified-sources.md</code></td>
+<td>解説編の未確認事項と出典</td>
+</tr>
+<tr>
+<td><code>27-evaluation-statistics.md</code></td>
+<td>モデル評価の統計（実務編）：検定・区間・必要n・判定ルール</td>
+</tr>
+<tr>
+<td><code>28-annotation-quality.md</code></td>
+<td>アノテーション品質の測り方：κ/α・gold set・裁定・能動学習</td>
+</tr>
+<tr>
+<td><code>29-month-end-report.md</code></td>
+<td>12月末報告の型：台帳から判断材料を作るテンプレート</td>
+</tr>
+<tr>
+<td><code>30-tacit-knowledge-repo.md</code></td>
+<td>暗黙知集約リポジトリのテーマ設計</td>
+</tr>
+<tr>
+<td><code>31-knowledge-structure-foundation.md</code></td>
+<td>知の構造化の土台</td>
+</tr>
+<tr>
+<td><code>32-structure-methods.md</code></td>
+<td>構造化の方法</td>
+</tr>
+<tr>
+<td><code>33-knowledge-elicitation.md</code></td>
+<td>知識の引き出し方</td>
+</tr>
+<tr>
+<td><code>34-retrieval-design.md</code></td>
+<td>取り出しの設計</td>
+</tr>
+<tr>
+<td><code>35-knowledge-value-measurement.md</code></td>
+<td>知識の価値の測定</td>
+</tr>
+<tr>
+<td><code>36-vision-and-evidence.md</code></td>
+<td>目的と根拠の置き方</td>
+</tr>
+<tr>
+<td><code>37-sycophancy-measurement-and-warmth.md</code></td>
+<td>迎合の測定と対策、温かみと真理性のトレードオフ</td>
+</tr>
+<tr>
+<td><code>38-cognitive-apprenticeship-and-fading.md</code></td>
+<td>認知徒弟制と支援の外し方：思考の可視化・専門性逆転効果・フェーディング</td>
+</tr>
+<tr>
+<td><code>39-idea-homogenization-and-diversity.md</code></td>
+<td>アイデアの均質化と多様性の守り方：順序設計・多様性指標</td>
+</tr>
+<tr>
+<td><code>40-cognitive-offloading-and-deskilling.md</code></td>
+<td>認知オフロードとスキル低下：支援あり成果と無支援学習の乖離、外注の境界設計</td>
+</tr>
+<tr>
+<td><code>41-seci-critique-and-what-can-be-captured.md</code></td>
+<td>SECIモデル批判と集められる知の切り分け：変換前提の点検、痕跡からの抽出</td>
+</tr>
+<tr>
+<td><code>42-key-person-risk-and-redundancy.md</code></td>
+<td>属人化・キーパーソンリスク：トラックファクター、判断の冗長性、不在訓練</td>
+</tr>
+<tr>
+<td><code>43-communities-of-practice-and-newcomers.md</code></td>
+<td>実践共同体と新人育成：参加による学習、適応の3状態、AI対話と人の場の接続</td>
+</tr>
+<tr>
+<td><code>44-japanese-enterprise-cases.md</code></td>
+<td>日本企業の暗黙知×AI事例：16社実証のContext結論、自己申告数字の割り引き方</td>
+</tr>
+<tr>
+<td><code>../template.md</code></td>
+<td>業務情報を含まない空の土台。すり合わせで埋める用</td>
+</tr>
+<tr>
+<td><code>../research-2026-12-17.md</code></td>
+<td>理論編（公式・論文）の調査レポート全文</td>
+</tr>
+<tr>
+<td><code>../research-practical-2026-12-17.md</code></td>
+<td>実践編（Qiita・Zenn等）の調査レポート全文</td>
+</tr>
+<tr>
+<td><code>../research-hooks-glossary-2026-12-17.md</code></td>
+<td>解説編（hook・deny・用語集）の調査レポート全文</td>
+</tr>
+<tr>
+<td><code>../ms365-handoff.md</code></td>
+<td>Microsoft 365 Copilot へ渡すためのすり合わせ用パッケージ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">注意</h2>
+<ul>
+<li>価格・含みクレジット・割引などの数値は変動が速い。使う直前に公式情報で再確認する。</li>
+<li>論文・調査の数値は条件付きの結果であり、そのまま実務へ当てはめない。</li>
+<li>この知識ベースにない業務事情を推測で補わない。不明点は質問として出す。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="INDEX.md">INDEX.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>実験台帳の型 — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">study-group</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>実験台帳の型</h1>
+    <p>experiment-ledger.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">実験台帳の型</a><ul>
+<li><a href="#_2">役割分担</a></li>
+<li><a href="#_3">構成</a></li>
+<li><a href="#_4">カテゴリ別評価</a></li>
+<li><a href="#_5">ビューア</a></li>
+<li><a href="#_6">型の育て方</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="_1">実験台帳の型</h1>
+<p>今後の勉強会プランにも関わる型です。
+顔検出で作り、BERTや来年以降の勉強会にも転用します。
+変わるのは指標の列だけです。</p>
+<p>評価は採点ではなく、<strong>自分の考えの影響を見ること</strong>です。
+実験台帳とビューアは、その影響を見える形にする道具です。
+自分で考えた結果がモデルにどう影響したかが見えるから、
+次を考える理由になります。</p>
+<h2 id="_2">役割分担</h2>
+<p>resultsをコミットごとに一新してGitHubで比較する方式は、
+容量などの問題で難しい。そこで役割を分けます。</p>
+<ul>
+<li><strong>GitHub＝共有・記録</strong>：軽量記録だけを置く
+  （experiment.json、summary.csv、category_summary.csv、metrics_all.json、固定プロット）</li>
+<li><strong>ローカル＝実体・詳細分析</strong>：重いものを置く
+  （画像単位の詳細CSV、苦手画像、ONNXモデル）</li>
+</ul>
+<p>各自の実験Branch（sandbox/&lt;名前&gt;）が各自の台帳で、
+実験1回＝1コミット（メッセージに実験番号と主要指標）。</p>
+<h2 id="_3">構成</h2>
+<ul>
+<li>実験は EXP001、EXP002 と自動採番する</li>
+<li><code>results/EXPxxx/</code> へ全記録する。
+  results配下はREADME以外をgitignoreで隠す</li>
+<li>軽量記録は共有フォルダ <code>shared_results/EXPxxx/</code> へ自動コピーしてコミットする</li>
+<li>ビューアはリポジトリ直下 <code>viewer/</code> に置き、<code>open_viewer.bat</code> で起動する</li>
+<li>全フォルダにREADMEを置く</li>
+<li>toolsには固定テストを置く</li>
+<li>画像の保存はカテゴリごとに True/False で切り替えられる
+  （見たい場面だけ残して、容量を抑える）</li>
+</ul>
+<h2 id="_4">カテゴリ別評価</h2>
+<p>全体の数値だけでは、「どこで影響が出たか」が分かりません。
+そこで、場面カテゴリごとに評価を分けます。</p>
+<ul>
+<li>場面カテゴリは61種</li>
+<li>カテゴリ × 難易度ごとに、AP／Precision／Recall／F1／TP／FP／FN を出す</li>
+<li>結果は <code>category_summary.csv</code> に残す</li>
+<li>IGNORE（評価から除く対象）は前面に出さず、
+  難易度ごとに単純に比較できる形にする</li>
+</ul>
+<p>例えば「全体のAPは少し下がったが、小さい顔のカテゴリではRecallが上がった」
+という読み方ができます。誤検出（FP）が増えたのか、
+見逃し（FN）が減ったのかも、カテゴリごとに分かります。</p>
+<h2 id="_5">ビューア</h2>
+<p>HTML/CSS/JSの実験比較ビューアで、サーバーなしで開けます。</p>
+<ul>
+<li>実験一覧表</li>
+<li><strong>行列ビュー</strong>：行＝実験。全体・難易度別／カテゴリ別を切り替えて比べる</li>
+<li>指標の推移グラフ</li>
+<li><strong>PR曲線の難易度3本同時表示</strong>（Easy/Medium/Hardを重ねて見る）</li>
+<li>画像単位の差分（良くなった／悪くなった画像）</li>
+<li>苦手画像ギャラリー</li>
+</ul>
+<p>data.js生成方式で、台帳の記録を束ねて表示します。
+最高品質の実験分析環境を作ること自体も、練習の目的です。
+評価スクリプトやビューアの改善は、挑戦課題としても扱えます。</p>
+<h2 id="_6">型の育て方</h2>
+<ul>
+<li>ビューアやテンプレートなどの「型」は、まず1人のBranchで作る</li>
+<li>使える形になったらmainへ置いて、全員で使う</li>
+<li>テーマが変わったら、指標の列だけを差し替える
+  （顔検出ならAPや難易度別・カテゴリ別、BERTならMacro F1やカテゴリ別など）</li>
+<li>自分で必要だと思った見方や技術は、挑戦課題として実践してよい。
+  実施して結果を出し、発表するところまでが1セット</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="experiment-ledger.md">experiment-ledger.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

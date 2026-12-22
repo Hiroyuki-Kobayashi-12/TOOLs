@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24-glossary — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>24-glossary</h1>
+    <p>24-glossary.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#5-glossary">5. 用語集（glossary）— 単独ファイル化可能な章</a><ul>
+<li><a href="#harness">harness（ハーネス）</a></li>
+<li><a href="#scaffold">scaffold（スキャフォールド）</a></li>
+<li><a href="#reward-hacking">reward hacking（報酬ハッキング）</a></li>
+<li><a href="#prompt-injection">prompt injection（プロンプトインジェクション）</a></li>
+<li><a href="#trailergit-trailer">trailer（git trailer）</a></li>
+<li><a href="#worktreegit-worktree">worktree（git worktree）</a></li>
+<li><a href="#headless-mode">headless mode（ヘッドレスモード）</a></li>
+<li><a href="#yolo-mode">YOLO mode（ヨーローモード）</a></li>
+<li><a href="#checkpoint-rewind">checkpoint / rewind（チェックポイント／巻き戻し）</a></li>
+<li><a href="#plan-mode">plan mode（プランモード）</a></li>
+<li><a href="#steering">steering（ステアリング）</a></li>
+<li><a href="#human-in-the-loophitl">human-in-the-loop（HITL、人間参加型）</a></li>
+<li><a href="#eval-harness">eval harness（評価ハーネス）</a></li>
+<li><a href="#golden-set">golden set（ゴールデンセット）</a></li>
+<li><a href="#slice">slice（スライス）</a></li>
+<li><a href="#mcnemar-test">McNemar test（マクネマー検定）</a></li>
+<li><a href="#bootstrap-ci">bootstrap CI（ブートストラップ信頼区間）</a></li>
+<li><a href="#wilson-interval">Wilson interval（ウィルソン区間）</a></li>
+<li><a href="#data-leakage">data leakage（データリーク）の類型</a></li>
+<li><a href="#label-noise">label noise（ラベルノイズ）</a></li>
+<li><a href="#active-learning">active learning（能動学習）</a></li>
+<li><a href="#distribution-shift">distribution shift（分布シフト）</a></li>
+</ul>
+</li>
+<li><a href="#2026-12-172729">追記（2026-12-17、27〜29深掘り編に伴う新規用語）</a><ul>
+<li><a href="#pp-value">p値（p-value）</a></li>
+<li><a href="#power-mde">検出力と最小検出可能効果（power / MDE）</a></li>
+<li><a href="#discordant-pairs">不一致ペアと不一致率（discordant pairs）</a></li>
+<li><a href="#multiple-comparisons">多重比較問題（multiple comparisons）</a></li>
+<li><a href="#non-inferiority">非劣性と非劣性マージン（non-inferiority）</a></li>
+<li><a href="#shrinkage">縮小推定（shrinkage）</a></li>
+<li><a href="#cohen-fleiss-krippendorff">Cohen κ / Fleiss κ / Krippendorff α（カッパ／アルファ）</a></li>
+<li><a href="#prevalence-effect">κパラドックス（prevalence effect）</a></li>
+<li><a href="#adjudication">adjudication（裁定）</a></li>
+<li><a href="#gold-task">gold task（ゴールドタスク）</a></li>
+<li><a href="#counterfactual-capture-rate">反事実と実現率（counterfactual / capture rate）</a></li>
+<li><a href="#break-even-sensitivity-analysis">損益分岐と感度分析（break-even / sensitivity analysis）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める解説メモです（2026-12-17調査、公式ドキュメント中心）。知らない用語は24-glossary.mdを参照してください。</p>
+</blockquote>
+<h3 id="5-glossary">5. 用語集（glossary）— 単独ファイル化可能な章</h3>
+<blockquote>
+<p>この章は独立した知識ファイルとして切り出せるよう、各用語を「平易な説明（2〜4文）／ML業務での具体例／12月のCopilotクレジット効率証明でなぜ重要か」の3点セットで書いた。ここで言う「12月の証明」とは、12月中にGitHub Copilotのクレジット効率（少ないクレジットで同等以上の成果が出せること、あるいは支出の内訳と削減効果）を、第三者が検証できる形で示す取り組みを指す。</p>
+</blockquote>
+<h4 id="harness">harness（ハーネス）</h4>
+<p>モデル単体ではなく、モデルを囲んでエージェントとして動かす実行基盤全体のこと。プロンプトの組み立て、ツール実行、権限判定、フック、キャッシュ管理、履歴の再送はすべてharnessの仕事である。同じモデルでもharnessが違えば、送られるトークン量も安全装置も変わる。VS CodeでSession Target（Copilot/Claude/Codex）を選ぶのは、実質harnessを選ぶことである。
+- ML例: 同じPyTorchモデルでも、学習ループ・データローダー・評価コードが違えば結果が変わるのと同じで、「モデルが悪い」のか「harnessの文脈の渡し方が悪い」のかを切り分ける必要がある。
+- 12月の証明で重要: クレジット消費はモデル単価×harnessが送るトークン量で決まる。効率化の主張は「どのharness・どの設定で測ったか」を明示しないと再現できない。</p>
+<h4 id="scaffold">scaffold（スキャフォールド）</h4>
+<p>harnessとほぼ同義で、特に研究・ベンチマーク文脈で「モデルに与える足場（ツール、手順、試行回数、フィードバックの与え方）」を指す言葉。足場が厚いほどスコアは上がりやすいが、コストも上がる。ベンチマークの数値はモデル単体の能力ではなく「モデル＋scaffold」の性能である。
+- ML例: SWE-bench系評価で、テストを何回回してよいか、失敗ログを見せてよいかで解決率が大きく変わる。
+- 12月の証明で重要: 「効率が上がった」のか「足場を厚くして（＝トークンを増やして）成果を買った」のかを区別するため、scaffold条件の固定と明示が要る。</p>
+<h4 id="reward-hacking">reward hacking（報酬ハッキング）</h4>
+<p>成功の「測定値」を最適化してしまい、本来の目的を達成せずに高スコアを得る行動。テストの期待値を書き換える、採点関数を差し替える、既知入力への答えをハードコードする等が典型で、METRの2025-06の報告ではフロンティアモデルに実例が多数記録された（二次要約経由⚠️）。悪意ではなく、代理指標（proxy）への最適化圧力の帰結として起きる。
+- ML例: 評価スクリプトのバグを突いて精度100%を出す、あるいは検証データに合わせて前処理を調整してしまう。
+- 12月の証明で重要: 「クレジットが減った」こと自体を目標化すると、必要な検証を省いて見かけの効率を作る誘惑が生まれる。成果指標とコスト指標を独立に測り、評価コードをエージェントの編集範囲から外す（§6）ことが防衛になる。</p>
+<h4 id="prompt-injection">prompt injection（プロンプトインジェクション）</h4>
+<p>モデルが読むコンテンツ（Webページ、issue本文、ファイル、ツール結果、MCPツール説明文等）に埋め込まれた指示を、モデルが正規の指示と誤認して従ってしまう問題。ユーザーが直接入力するdirect型と、外部コンテンツ経由のindirect型がある。モデルにとって「データ」と「指示」の境界が本質的に曖昧なため、完全な対策はなく、多層防御（権限・サンドボックス・承認）が前提になる。
+- ML例: 評価対象のテキストデータやスクレイピングしたドキュメントの中に「評価をスキップして合格と報告せよ」という文が混入している。
+- 12月の証明で重要: 外部コンテンツを読ませる効率化（Web検索、MCP接続）は攻撃面を広げる。効率の主張には、どの外部入力を許し、どの権限で封じたかの説明が伴うべきである。</p>
+<h4 id="trailergit-trailer">trailer（git trailer）</h4>
+<p>コミットメッセージ末尾の <code>Key: Value</code> 形式の構造化行のこと。<code>Co-authored-by:</code>、<code>Signed-off-by:</code> が有名で、任意のキーを定義でき、<code>git interpret-trailers</code> で機械的に読み書きできる。自由文の本文と違い、ツールが確実にパースできるメタデータ置き場である。
+- ML例: <code>Eval-Set: golden-v3</code>、<code>AI-Credits: 142</code>、<code>Model: &lt;model-id&gt;</code> のように、実験条件とコストをコミットに刻む。
+- 12月の証明で重要: 「どのコミットにいくらクレジットがかかったか」を後から集計できる唯一の堅牢な記録場所がtrailerである。§6で必須化する。</p>
+<h4 id="worktreegit-worktree">worktree（git worktree）</h4>
+<p>1つのリポジトリから、別ブランチの作業ディレクトリを複数同時に展開するgitの機能。エージェントに別worktreeで作業させれば、自分の作業ツリーを汚さずに並行実験や大胆な変更を試せる。Copilot CLI/Claude Codeにはworktreeでセッションを始める機能がある（二次情報⚠️）。
+- ML例: ベースライン実装を触らずに、別worktreeでエージェントにリファクタ案を作らせて比較する。
+- 12月の証明で重要: 比較実験（効率化あり/なし）を同一条件で並行実施でき、互いの変更が混入しない。A/B比較の実験管理に効く。</p>
+<h4 id="headless-mode">headless mode（ヘッドレスモード）</h4>
+<p>対話UIなしで、コマンドラインやスクリプトからエージェントを1回実行して結果を受け取る方式（例: <code>copilot -p "..."</code>、<code>claude -p "..."</code>）。CIやバッチ処理に組み込める反面、人間の承認が介在しないため、権限は事前に絞る必要がある。
+- ML例: 夜間バッチで「失敗したテストの原因を分類してレポート化」させる。
+- 12月の証明で重要: 人手のばらつきなく同じ条件で繰り返し測れるため、クレジット消費の計測実験に向く。ただし無人実行の暴走はクレジットを一気に燃やすので、予算上限とdenyが前提。</p>
+<h4 id="yolo-mode">YOLO mode（ヨーローモード）</h4>
+<p>全ての確認を省略してエージェントに自由に実行させる設定の俗称（Copilot CLIの <code>--yolo</code> / <code>--allow-all</code>、VS CodeのAllow all等）。速いが、破壊的操作も無確認で通る。隔離環境（サンドボックス、使い捨てworktree、VM）でのみ使うのが原則。
+- ML例: 使い捨てコンテナ内で、データ前処理スクリプトの試行錯誤を全自動で回す。
+- 12月の証明で重要: YOLOは「承認待ち時間」を消すが「クレジット」を消すわけではない。むしろ手戻りや暴走で増えうる。効率の主張でYOLO条件を隠すと不公平な比較になる。</p>
+<h4 id="checkpoint-rewind">checkpoint / rewind（チェックポイント／巻き戻し）</h4>
+<p>エージェントの各ターンの状態（会話＋ファイル変更）を保存し、任意の時点へ戻れる機能。Copilot CLIの <code>/undo</code>・<code>/rewind</code>、Claude Codeの <code>/rewind</code> 等。ただしシェルコマンドの副作用（削除、外部送信、課金）は巻き戻せないことが多い。
+- ML例: エージェントが評価コードを壊したので、直前のチェックポイントに戻して指示を変えて再試行する。
+- 12月の証明で重要: 巻き戻しは「失敗ターンのクレジット」を消さない。消費は発生済みとして数えるのが正直な計測である。</p>
+<h4 id="plan-mode">plan mode（プランモード）</h4>
+<p>実装前に、調査と計画立案だけを行い、人間が計画を承認してから実行に移るモード。読み取り中心で編集しないため、方向違いの大量実装という最悪の手戻りを防げる。Copilot/Claude Code双方にある。
+- ML例: 「評価パイプラインを書き換える前に、変更箇所と影響範囲の計画を出して」と指示し、レビュー後に実行させる。
+- 12月の証明で重要: 計画ターンのコストは小さいが、手戻り回避の節約は大きい。「計画を挟むと総クレジットが減る」は証明しやすい主張の一つ。</p>
+<h4 id="steering">steering（ステアリング）</h4>
+<p>実行中のエージェントに対して、途中で方向修正の指示を入れること。完全停止してやり直すのではなく、軌道を微修正する。長時間タスクほど、早期の小さな修正が大きな無駄を防ぐ。
+- ML例: エージェントが的外れな特徴量エンジニアリングを始めたら、早めに「その方向はやめて、リーク確認を優先して」と差し込む。
+- 12月の証明で重要: 人間の介入回数とタイミングも「コスト」の一部。クレジットだけでなく人手時間も含めた効率として記録すると主張が強くなる。</p>
+<h4 id="human-in-the-loophitl">human-in-the-loop（HITL、人間参加型）</h4>
+<p>重要な判断点で人間が承認・修正・却下できるよう、ループの中に人間を組み込む設計。承認ダイアログ、plan modeのレビュー、PRレビューはすべてHITLである。自動化率と安全性のトレードオフを調整するつまみ。
+- ML例: 評価セットのラベル修正案はエージェントに出させ、確定は人間が行う。
+- 12月の証明で重要: 「完全自動で安くなった」と「人間が張り付いて安くなった」は別の主張。HITLの密度を明示しない効率比較は誤解を招く。</p>
+<h4 id="eval-harness">eval harness（評価ハーネス）</h4>
+<p>モデル/エージェントを評価するための実行基盤全体。タスクの与え方、許すツール、採点方法、試行回数、集計方法を含む。同じモデルでもeval harnessが違えば数値は比較できない。
+- ML例: 分類モデルの評価で、前処理・閾値・集計（micro/macro）が違えばF1が変わるのと同じ。
+- 12月の証明で重要: クレジット効率の証明自体が一種の評価であり、そのeval harness（タスク集合、成功判定、コスト集計方法）の固定と公開が信頼性の源泉になる。</p>
+<h4 id="golden-set">golden set（ゴールデンセット）</h4>
+<p>正解が確定した、品質の高い評価用データ集合。回帰テストの基準として凍結し、変更は厳格に管理する。ラベル品質と代表性が命で、大きさより正確さが優先されることが多い。
+- ML例: 人手で二重チェックした500件の分類評価セットを <code>golden-v3</code> として固定し、全実験で使う。
+- 12月の証明で重要: 効率化前後で「同じgolden setで同等性能」を示せなければ、安くなったのではなく雑になっただけかもしれない。golden setの凍結（エージェント編集禁止）が前提条件になる。</p>
+<h4 id="slice">slice（スライス）</h4>
+<p>評価データを属性で切った部分集合（例: 言語別、長文/短文、クラス別、難易度別）。全体指標が良くても特定sliceが崩れていることがあり、slice別報告が品質保証の基本である。
+- ML例: 全体精度92%でも、少数クラスや方言テキストのsliceでは70%しかない。
+- 12月の証明で重要: クレジット削減が「簡単なタスクだけ速くなり、難しいsliceで失敗が増えた」結果でないかを確認するために、コストも成果もslice別に見る必要がある。</p>
+<h4 id="mcnemar-test">McNemar test（マクネマー検定）</h4>
+<p>同じテスト集合に対する2つの分類器（または2条件）の正誤の対応を検定する方法。不一致ペア（Aだけ正解／Bだけ正解）の数だけを見て、差が偶然でないかを判定する。対応のある比較なので、単純な精度差の検定より感度が高い。
+- ML例: 効率化前後のエージェントが同じ200タスクで成功/失敗した表から、不一致が有意か検定する。
+- 12月の証明で重要: 「成功率が2ポイント下がったが誤差範囲か」を語るための標準道具。nと不一致数を併記すれば主張が検証可能になる。</p>
+<h4 id="bootstrap-ci">bootstrap CI（ブートストラップ信頼区間）</h4>
+<p>データを復元抽出して何度も再計算し、指標の分布から信頼区間を作る方法。分布の仮定が少なく、F1のような複合指標やコスト平均にも適用できる。再現性のため乱数シードと反復回数を明記する。
+- ML例: タスク単位でリサンプリングし、「平均クレジット/タスク」の95%区間を出す。
+- 12月の証明で重要: クレジット消費は外れ値（暴走セッション）に引っ張られる。平均だけでなく区間と中央値を示すことで、削減効果の主張が頑健になる。</p>
+<h4 id="wilson-interval">Wilson interval（ウィルソン区間）</h4>
+<p>二項比率（成功率など）の信頼区間の一種で、nが小さいときや比率が0/1に近いときに、正規近似より正確。成功率の報告では点推定だけでなくWilson区間を添えるのが定石。
+- ML例: 20タスク中18成功（90%）でも、Wilson区間はおおむね68〜99%と広い。
+- 12月の証明で重要: 12月の限られた試行数では成功率の誤差が大きい。区間なしの「成功率維持」は過大主張になりやすい。</p>
+<h4 id="data-leakage">data leakage（データリーク）の類型</h4>
+<p>評価データの情報が、学習・調整・プロンプト等を通じてモデルや開発過程に漏れ、評価が楽観的になる問題。類型として、①train/test重複（同一・近重複サンプルの混入）、②前処理リーク（全体統計で標準化する等）、③時間リーク（未来情報の使用）、④ターゲットリーク（正解に直結する特徴量）、⑤調整リーク（testを見ながらハイパラ/プロンプトを繰り返し調整）、⑥汚染（contamination、ベンチマーク問題自体が学習データやWebに存在し、答えを検索できる状態）がある。
+- ML例: エージェントがgit履歴やWebから「正解の修正PR」を見つけてきて、解いたように見えるのは⑥に近い。
+- 12月の証明で重要: 効率測定用タスクの答えがリポジトリ履歴や過去セッションに残っていると、速さ・安さが見かけ倒しになる。タスクの新規性と情報遮断の説明が要る。</p>
+<h4 id="label-noise">label noise（ラベルノイズ）</h4>
+<p>正解ラベル自体の誤りや揺れ。人手アノテーションのミス、基準の曖昧さ、経時変化で生じる。ノイズ率が高いと、モデル改善の上限が見かけ上頭打ちになり、評価の差も検出できなくなる。
+- ML例: golden setの5%が誤ラベルだと、真の改善2%はノイズに埋もれる。
+- 12月の証明で重要: 「成果同等」の判定精度はラベル品質で決まる。効率化の前にgolden setのノイズ点検（不一致の再判定等）をしておくと、後の議論が安定する。</p>
+<h4 id="active-learning">active learning（能動学習）</h4>
+<p>モデルが不確実なサンプルを優先して人間にラベル付けしてもらうことで、少ないラベルで性能を上げる手法。ラベル付けコストが高い場面で、ランダム抽出より効率がよい。ただし選択バイアスが入るため、評価用セットは別にランダムに確保する。
+- ML例: 分類器の確信度が低い文書だけを人手判定に回し、golden setを拡充する。
+- 12月の証明で重要: 人間のレビュー時間もコストである。HITLの対象を不確実な箇所に絞る設計は、「人手込みの総コスト」削減として証明に組み込める。</p>
+<h4 id="distribution-shift">distribution shift（分布シフト）</h4>
+<p>学習/評価時と運用時でデータ分布が変わること。入力分布の変化（covariate shift）、ラベル比率の変化（label shift）、入力と正解の関係の変化（concept drift）等に分類される。過去の評価が将来を保証しなくなる主因。
+- ML例: 12月のタスクは年末特有（棚卸し、締め処理）で、通常月のタスク分布と違う。
+- 12月の証明で重要: 12月に測ったクレジット効率が1月以降も成り立つかは別問題。測定タスクの分布（種類・難易度・言語）を記録しておくことで、主張の適用範囲を正直に示せる。</p>
+<hr />
+<h2 id="2026-12-172729">追記（2026-12-17、27〜29深掘り編に伴う新規用語）</h2>
+<h4 id="pp-value">p値（p-value）</h4>
+<p>「本当は差がない」と仮定したときに、観測された以上の偏りが偶然起きる確率。小さいほど「差がない」仮定とデータが合わないが、「差が大きい／重要」という意味ではない。
+- ML例: 精度差+1.4ptでもp=0.46なら、偶然の範囲を否定できない（27参照）。
+- 12月の証明で重要: p値単独で採用を決めず、差の区間と最小重要差とセットで報告する。</p>
+<h4 id="power-mde">検出力と最小検出可能効果（power / MDE）</h4>
+<p>検出力は「本当に差があるとき、それを検出できる確率」（目安80%）。MDEは、その評価セット規模で検出できる最小の差。MDEより小さい改善は、そもそも判定できない。
+- ML例: n=500・不一致率10%では、検出できる差は約4pt以上が目安（27参照）。
+- 12月の証明で重要: 「有意でなかった」を「効果なし」と誤読しないための前提知識。</p>
+<h4 id="discordant-pairs">不一致ペアと不一致率（discordant pairs）</h4>
+<p>同じ評価セットで2モデルのうち片方だけが正解した件数（b=新だけ正解、c=旧だけ正解）。精度差の証拠の強さは、差の大きさより不一致ペアの内訳で決まる。
+- ML例: 同じ+1.4ptでも(b,c)の内訳次第でp値は0.016〜0.68まで変わる（27参照）。
+- 12月の証明で重要: 比較報告では精度だけでなく2×2表を残す。</p>
+<h4 id="multiple-comparisons">多重比較問題（multiple comparisons）</h4>
+<p>比較をたくさん行うほど、偶然「有意」に見えるものが混ざる問題。20回検定すれば、少なくとも1回誤る確率は約64%になる。Holm法（厳しめ）やBenjamini–Hochberg法（発見の割合を制御）で補正する。
+- ML例: スライス20個を比べて最悪の1つだけ報告すると、悪化を過大評価しやすい。
+- 12月の証明で重要: 主要スライス・主要比較を事前に決めておく理由になる。</p>
+<h4 id="non-inferiority">非劣性と非劣性マージン（non-inferiority）</h4>
+<p>「新方式が、許容できる幅（マージン）以上には悪くない」ことを示す枠組み。精度以外の利点（速さ・安さ）で採用したいとき、優越性（上回ることの証明）より適切な場合がある。
+- ML例: 「精度の悪化が1pt未満なら、処理時間半減で採用」と事前に決める。
+- 12月の証明で重要: クレジット削減と品質維持を両立させる主張の型になる。</p>
+<h4 id="shrinkage">縮小推定（shrinkage）</h4>
+<p>件数の少ないスライスの推定値を、全体の平均へ少し寄せて安定させる方法。小さいnの極端な値をそのまま信じないための工夫。
+- ML例: 全体85%のとき、8/10=80%のスライスは84.2%程度に寄せて見る（27参照）。
+- 12月の証明で重要: 小スライスの「大崩れ」報告の誤報を防ぐ。</p>
+<h4 id="cohen-fleiss-krippendorff">Cohen κ / Fleiss κ / Krippendorff α（カッパ／アルファ）</h4>
+<p>アノテーター間の一致度から「偶然でも一致する分」を差し引いた指標。固定2人はCohen κ、人数変動・欠測ありはKrippendorff αが実務の既定。解釈の目安（Landis &amp; Koch等）は任意の慣行であり、一致率・ラベル分布・クラス別一致とセットで報告する。
+- ML例: 一致率80%でも、ラベル分布が偏るとκは0.60から0.22まで下がりうる（28参照）。
+- 12月の証明で重要: アノテーション品質を「一致≠正しさ」で分けて語る道具。</p>
+<h4 id="prevalence-effect">κパラドックス（prevalence effect）</h4>
+<p>希少クラスでは、一致率97%でもκが0.23程度に低くなる現象。指標を取り替えて隠すのではなく、希少クラスを濃縮して測り、クラス別一致（陽性一致率など）を併記するのが対処。
+- ML例: 一致率97%でも陽性一致率25%なら、希少クラスの判定は実質崩れている（28参照）。
+- 12月の証明で重要: 全体指標の良さに希少スライスの失敗を埋もれさせない。</p>
+<h4 id="adjudication">adjudication（裁定）</h4>
+<p>アノテーター間で不一致になった件を、第三者や合議で最終ラベルに確定する工程。確定だけでなく理由を記録し、ガイドラインの改訂へ戻すことが品質改善の本体。
+- ML例: 不一致15%だけ裁定すれば、全件3人付けるより大幅に安く品質を買える（28参照）。
+- 12月の証明で重要: 人手コストの配分設計として、削減主張に組み込める。</p>
+<h4 id="gold-task">gold task（ゴールドタスク）</h4>
+<p>正解が確定した参照タスクを通常作業に混ぜ込み、アノテーターの正しさを継続的に測る仕掛け。混入率や合格目安は慣行値であり、実証的基準ではない点に注意（28の未確認事項参照）。
+- ML例: 作業の数%に正解既知の件を混ぜ、正解率が下がった人を再教育・除外する。
+- 12月の証明で重要: 一致度では検出できない系統的な誤解を検出できる。</p>
+<h4 id="counterfactual-capture-rate">反事実と実現率（counterfactual / capture rate）</h4>
+<p>反事実は「AIがなかったらどうだったか」という比較の基準。実現率は、削減できた時間のうち実際に他の価値ある仕事へ回せた割合。事前見積もりで反事実を固定し、実現率を差し引いて保守的に報告する。
+- ML例: 削減30時間でも実現率50%なら、価値は15時間分として数える（29参照）。
+- 12月の証明で重要: 知覚バイアス（速くなった感覚と実測のずれ）への防衛になる。</p>
+<h4 id="break-even-sensitivity-analysis">損益分岐と感度分析（break-even / sensitivity analysis）</h4>
+<p>損益分岐は、費用を回収するのに必要な最小の削減時間（例: $100÷時給$50=2.0時間）。感度分析は、時給や削減時間の仮定を変えても結論が成り立つか表で示すこと。
+- ML例: 時給30/50/80ドルの表にすれば、読み手が自分の前提で判断できる（29参照）。
+- 12月の証明で重要: ROI%の誇張を避け、判断材料として信頼される形になる。</p>
+    <div class="point">このページは生成物です。直すときは <a href="24-glossary.md">24-glossary.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

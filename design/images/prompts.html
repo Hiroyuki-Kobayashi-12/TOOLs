@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>prompts — 説明画像プロンプト雛形 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design / images</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>prompts — 説明画像プロンプト雛形</h1>
+    <p>prompts.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#prompts">prompts — 説明画像プロンプト雛形</a><ul>
+<li><a href="#_1">全体図</a></li>
+<li><a href="#_2">流れ図</a></li>
+<li><a href="#_3">比較図</a></li>
+<li><a href="#_4">生成後の確認</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="prompts">prompts — 説明画像プロンプト雛形</h1>
+<p>説明画像を生成するときの雛形です。<code>{ }</code> の中を差し替えて使います。
+共通の指定（白背景、青基調、ゆず色は少し、文字は大きく短く、
+誤字のない正確な日本語、人物・ロゴなし）は、どの雛形にも含めています。</p>
+<h2 id="_1">全体図</h2>
+<pre><code class="language-text">日本語の説明用インフォグラフィック画像を1枚作ってください。
+16:9横長、白背景、青い幾何学模様の帯が上部にある、
+洗練されたプレゼン資料風のデザイン。
+文字は大きく読みやすく、誤字のない正確な日本語で、短い言葉だけを使うこと。
+
+タイトル：「{タイトル}」
+サブタイトル：「{1行の説明}」
+
+中央に{要素の数}つの要素を左から右へ矢印でつないだボックス：
+{要素1}／{要素2}／{要素3}／{要素4}
+
+下部に3つの小さなポイント：
+「{ポイント1}」「{ポイント2}」「{ポイント3}」
+
+青を基調に、ゆずイエロー（#F2C230）を差し色として少しだけ使う。
+余白を広く取る。人物や写真、ロゴや会社名は入れない。
+</code></pre>
+<h2 id="_2">流れ図</h2>
+<pre><code class="language-text">日本語の流れ図の説明画像を1枚作ってください。
+16:9横長、白背景、青基調でゆずイエローを差し色に少し。
+文字は大きく短く、誤字のない正確な日本語で。
+
+タイトル：「{タイトル}」
+流れ（左から右へ矢印でつなぐ）：
+「{手順1}」→「{手順2}」→「{手順3}」→「{手順4}」
+核となる手順「{核}」だけ濃い青のボックスに白字で目立たせる。
+各ボックスの下に、短い補足を1行ずつ。
+人物や写真、ロゴや会社名は入れない。
+</code></pre>
+<h2 id="_3">比較図</h2>
+<pre><code class="language-text">日本語の比較図の説明画像を1枚作ってください。
+16:9横長、白背景、青基調でゆずイエローを差し色に少し。
+文字は大きく短く、誤字のない正確な日本語で。
+
+タイトル：「{タイトル}」
+左に「{方式A}」、右に「{方式B}」のカードを並べる。
+各カードに特徴を3点ずつ、短い言葉で。
+違いが一目で分かるように、対応する項目を同じ高さにそろえる。
+人物や写真、ロゴや会社名は入れない。
+</code></pre>
+<h2 id="_4">生成後の確認</h2>
+<ul>
+<li>誤字・文字化けがないか目で確認する</li>
+<li>文字が背景に隠れていないか、スマホサイズで読めるか見る</li>
+<li>数値・固有名詞が元の資料と合っているか照らす</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="prompts.md">prompts.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

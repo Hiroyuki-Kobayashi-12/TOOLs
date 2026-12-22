@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12-credit-saving-practice — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>12-credit-saving-practice</h1>
+    <p>12-credit-saving-practice.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#2">2. クレジット/トークン節約の実践ハックと実コスト報告</a><ul>
+<li><a href="#21">2.1 前提（最小限）: 何が課金され、何が無料か</a></li>
+<li><a href="#22-2">2.2 節約ハック集（日本の実務記事2本で一致するもの）【検証済み実践】</a></li>
+<li><a href="#23">2.3 実コストの目安（試算中心、実測は薄い）</a></li>
+<li><a href="#24">2.4 ループ暴走を止める実践</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める実践知識メモです（Qiita・Zenn等の実務者ソース中心、2026-12-17調査）。逸話・未検証の主張は本文中で区別しています。</p>
+</blockquote>
+<h3 id="2">2. クレジット/トークン節約の実践ハックと実コスト報告</h3>
+<h4 id="21">2.1 前提（最小限）: 何が課金され、何が無料か</h4>
+<ul>
+<li>2026-06-01にpremium requests制からGitHub AI Credits制へ移行。1クレジット=$0.01、コスト=モデル単価×トークン数（入力/出力/キャッシュ）</li>
+<li>包含量: Pro 1,500（base 1,000+flex 500）、Pro+ 7,000、Max 20,000クレジット/月。毎月1日00:00 UTCリセット、繰越なし</li>
+<li><strong>コード補完とnext edit suggestionsはクレジット無消費</strong>。Chat/agent/CLI/cloud agent等が消費する</li>
+<li>Autoモデル選択で10%割引、Copilot Fusionで30%割引（2026-12-31まで）という報告がある。割引条件は変わりやすいので公式確認必須</li>
+</ul>
+<p>出典: https://www.clearly.sh/blog/github-copilot-premium-requests-ai-credits-explained-2026 （index、2026-12確認と記載）／ https://kipt.me/guides/copilot-ai-credits （index、2026-12-11確認と記載）</p>
+<h4 id="22-2">2.2 節約ハック集（日本の実務記事2本で一致するもの）【検証済み実践】</h4>
+<p>Qiitaの節約術まとめ2本（2026年6月移行前後）で共通する実践:</p>
+<ol>
+<li><strong>1タスク1セッション</strong>。30ターン続いた会話の31ターン目は前30ターン全部が入力として送られる。一段落したら新規チャット。VS CodeはCtrl+L等でリセット</li>
+<li><strong><code>/compact</code> で履歴要約、<code>/fork</code> で分岐、<code>/clear</code> でリセット</strong>（使える環境のみ）。文脈を引き継ぎたい場合は早めにcompactする</li>
+<li><strong>PlanモードとAgentモードでセッションを分ける</strong>。計画だけを新セッションのAgentに渡し、試行錯誤ログを持ち込まない</li>
+<li><strong>モデルルーティング</strong>: 計画・設計は高性能モデル、実装・定型・テスト・リファクタは軽量モデル。迷ったらAuto</li>
+<li><strong>インライン補完を積極活用</strong>（無料）。Chatに送る前に補完で済まないか考える</li>
+<li><strong>参照ファイルを明示する</strong>（<code>#ファイル名</code>）。サブフォルダだけをエディタで開く。ファイル一覧・要約表を用意する。1ファイルのサイズを小さくする</li>
+<li><strong>instructions/Skillsを整備して往復回数を減らす</strong>。毎回「このプロジェクトはTypeScriptで〜」と説明しない。SKILL.mdには <code>## When to Use</code> を書き、不要なスキルを読みに行かせない</li>
+<li><strong>MCPよりSkillsを優先</strong>。MCPは設定済み全ツールの説明が毎リクエスト送信される。Skillsは必要なときに必要なファイルだけ読む</li>
+<li><strong>サブエージェントでメインのコンテキストをスリムに</strong>。調査・解析はサブに任せ、要約だけメインへ（精度とのトレードオフ注意）</li>
+<li><strong>一質問一目的</strong>で出力を短くする</li>
+<li><strong>使用量ダッシュボードで現状把握</strong>（GitHub SettingsのAI usage等でモデル別に確認）</li>
+</ol>
+<p>出典: https://qiita.com/shahin0809/items/9c7ec8c7661272c63001 （index）／ https://qiita.com/dachshund129/items/8d02580a4488f38e5553 （index）</p>
+<p>補足: instructionファイル自体も毎回読まれるため、スキル一覧の形式をcompact化して半分にする、といった「常駐コンテキストの軽量化」も節約になる。AGENTS.mdが長いほど毎セッション課金される点は、§3の「短く書く」と直結する。</p>
+<h4 id="23">2.3 実コストの目安（試算中心、実測は薄い）</h4>
+<p>公式単価からの試算（日本語ブログ、2026-10-11確認）:</p>
+<table>
+<thead>
+<tr>
+<th>場面</th>
+<th>軽量（Haiku 5.5/Luna級）</th>
+<th>中位（Sonnet 5.5級）</th>
+<th>最上位（Astra/Fable級）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>短い質問（入力2千/出力500）</td>
+<td>約0.05</td>
+<td>約0.9</td>
+<td>約4.5 クレジット</td>
+</tr>
+<tr>
+<td>ファイル添付質問（入力2万/出力2千）</td>
+<td>約0.3</td>
+<td>約6</td>
+<td>約30 クレジット</td>
+</tr>
+<tr>
+<td>Pro 1,500クレジットでの添付質問回数</td>
+<td>約5,000回</td>
+<td>約250回</td>
+<td>（Proでは選択不可と報告）</td>
+</tr>
+</tbody>
+</table>
+<p>出典: https://masablog.net/github-copilot-ai-credits/ （index）</p>
+<p>エージェント1ステップ試算（入力6万・出力3千、キャッシュなし）: 最上位約30、中位約15、軽量約0.75クレジット。Proの1,500クレジットは最上位で約50ステップ、中位で約100ステップ、軽量で約2,000ステップ相当になる。</p>
+<p>出典: https://www.clearly.sh/blog/github-copilot-premium-requests-ai-credits-explained-2026 （index）</p>
+<p>1タスク=モデル呼び出し8回という仮定の試算（2026-12-01実行）では、Haiku級1.5、Sonnet級28.8、Opus級57.6、Fable級113.6〜142クレジット/タスク。仮定次第で大きく振れるため、自分のチームの実績（呼び出し回数・トークン量）に差し替えて使う前提のスクリプトとして公開されている。</p>
+<p>出典: https://www.issoh.co.jp/tech/details/17837/ （index）</p>
+<p><strong>重要な留保</strong>: 上記はいずれも単価表からの試算であり、「実タスクで何クレジット減ったか」の実測報告は、今回の調査範囲ではGitHub Copilotについては乏しかった。実際の入力には会話履歴・開いているファイル・内部指示が加わるため試算より多く減ることがある。自分の消費はAI usage画面でモデル別に実測するのが唯一の確実な方法である【未検証領域】。</p>
+<p>参考として、Microsoft 365側のCopilot Coworkでは実測報告があり、営業PowerPoint 9枚作成が380クレジット（約6分）、単一HTMLランディングページが33クレジットと、同じ「1タスク」でも10倍以上差が出た。GitHub Copilotのクレジットとは別体系だが、「成果物の重さで消費が桁違いに変わる」感覚の参考になる。</p>
+<p>出典: https://aiandwill.com/microsoft-365-copilot-cowork-guide/ （index、2026-11-16〜19実機検証と記載）</p>
+<h4 id="24">2.4 ループ暴走を止める実践</h4>
+<ul>
+<li>セッションが長くなったらタスク分割か <code>/clear</code>。Agent Modeが <code>rm -rf</code> や <code>git reset --hard</code> 等の破壊的コマンドを実行する前は確認ダイアログを必ず見る。git commitまで自動実行できても <code>git diff</code>/<code>git log</code> 確認前にpushしない（Qiitaガイドの注意点、一般論として妥当）</li>
+<li>Ralph型ループでは回数上限と支出上限を別々に付ける（片方では他方を止められない）</li>
+<li>実験系では「止める基準」を先に決める（§4参照）。高速に回せるほど過適合とトークン浪費が進む</li>
+</ul>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="12-credit-saving-practice.md">12-credit-saving-practice.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTS.md — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>AGENTS.md</h1>
+    <p>05-playbook.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#5-c">5. 実践プレイブック (c)</a><ul>
+<li><a href="#51">5.1 タスク案ランキング（インパクト × クレジット効率）</a></li>
+<li><a href="#52-agentsmd-ml">5.2 プロンプト／指示テンプレート、AGENTS.md 構成（ML評価用）</a></li>
+<li><a href="#53">5.3 コミット時クレジット記録スキーム、台帳・報告書フォーマット</a></li>
+<li><a href="#54">5.4 クレジットを浪費するアンチパターン</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める知識メモです。出典と日付は本文中にあります。価格など変動する数値は使う直前に公式で再確認してください。</p>
+</blockquote>
+<h2 id="5-c">5. 実践プレイブック (c)</h2>
+<h3 id="51">5.1 タスク案ランキング（インパクト × クレジット効率）</h3>
+<p>クレジット目安は安〜中位モデル中心、文脈を絞った場合の概算（実測で置き換えること）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">順位</th>
+<th>タスク</th>
+<th>期待効果</th>
+<th style="text-align: right;">目安クレジット/回</th>
+<th>モデル推奨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>評価ハーネス構築（固定セット読込→スライス集計→CI→レポート表）＋テスト</td>
+<td>以後の全実験が安く速くなる。最大の複利</td>
+<td style="text-align: right;">100–400（初回のみ）</td>
+<td>中位〜強（設計）→中位（実装）</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>誤差分析レポート自動生成（誤分類抽出、スライス別表、代表例リスト）</td>
+<td>次実験の仮説が毎回同じ品質で出る</td>
+<td style="text-align: right;">20–80</td>
+<td>軽量〜中位</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>実験台帳・結果比較表の自動化（設定差分、指標差、McNemar/ブートストラップ）</td>
+<td>「効いたか」の判定ミス防止</td>
+<td style="text-align: right;">50–150（初回）</td>
+<td>中位</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>データ品質チェック群（重複、リーク検査、分布比較、ラベルノイズ候補）</td>
+<td>見えない天井の除去</td>
+<td style="text-align: right;">50–200</td>
+<td>中位</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>アブレーション／HPO実行スクリプト生成（Optuna等）＋結果収集</td>
+<td>試行回数の増加</td>
+<td style="text-align: right;">50–150</td>
+<td>中位</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>既存評価コードのリファクタ・テスト追加</td>
+<td>churn抑制、再利用性</td>
+<td style="text-align: right;">30–100</td>
+<td>軽量〜中位</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>論文・ドキュメント要約、手法候補リスト作成</td>
+<td>探索の幅</td>
+<td style="text-align: right;">10–50</td>
+<td>軽量</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>モデル実装の新規試作（小規模）</td>
+<td>仮説検証の速度</td>
+<td style="text-align: right;">100–300</td>
+<td>中位〜強</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>長い自律エージェント実行（広範囲の自律探索）</td>
+<td>当たれば大きいが分散大</td>
+<td style="text-align: right;">300–1,000+</td>
+<td>強（上限設定必須）</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>曖昧な「精度を上げて」型の丸投げ</td>
+<td>手戻り・過適合リスク大</td>
+<td style="text-align: right;">不定（浪費）</td>
+<td>—（やらない）</td>
+</tr>
+</tbody>
+</table>
+<p>配分の目安 (c): 10,000クレジットなら、基盤整備（1,3,4,6）に約30%、日常の誤差分析・実験支援（2,5,7,8）に約50%、挑戦的自律実行（9）に約20%を上限として確保し、残りは予備。<strong>使い切ることより、単価の高いタスク比率を下げること</strong>が費用対効果の証明になる。</p>
+<h3 id="52-agentsmd-ml">5.2 プロンプト／指示テンプレート、AGENTS.md 構成（ML評価用）</h3>
+<p><strong>プロンプト型（公式の3条件＋ML固有）</strong>:</p>
+<pre><code class="language-text">目的: &lt;1文。例: 評価結果CSVからスライス別精度表を生成するスクリプトを書く&gt;
+入力: &lt;ファイルパス、列定義、件数。生データは貼らない&gt;
+制約: &lt;変更してよいファイル／禁止事項。例: 評価セット定義は変更禁止、閾値は検証セットでのみ決定&gt;
+受け入れ基準: &lt;実行コマンド、期待出力形式、テスト&gt;
+終了条件: &lt;上記が満たされたら止まる。追加リファクタをしない&gt;
+出力形式: &lt;差分のみ／要約表のみ。長文説明は不要&gt;
+</code></pre>
+<p><strong>AGENTS.md 骨格（人間が短く書く。目安100行以内）</strong>:</p>
+<pre><code class="language-markdown"># AGENTS.md
+## 役割
+深層学習モデルの評価・誤差分析を支援する。次実験の決定は人間が行う。
+## コマンド（フラグ付きで正確に）
+- 評価: python eval.py --config configs/eval.yaml --out results/&lt;run_id&gt;/
+- テスト: pytest tests/ -q
+- 集計: python report.py --runs results/ --slices configs/slices.yaml
+## 構造
+- data/ 評価セット（読み取り専用、版は data/VERSION 参照）
+- configs/ 実験・スライス定義 / results/ 実行結果（台帳 ledger.csv）
+## 境界
+- ✅ Always: 指標には n と95%CIを併記。seed・データ版・設定ハッシュを台帳に記録
+- ⚠️ Ask first: 評価セット／スライス定義の変更、新規依存の追加
+- 🚫 Never: テストセットで閾値・ハイパラを決める。評価データを学習に混ぜる。
+  生ログ・生データを長文で出力する。台帳なしに実験結果を上書きする
+## 落とし穴
+- &lt;実測で繰り返した誤りを1行ずつ追記&gt;
+</code></pre>
+<p>プロンプトファイル化すると再利用効率が上がる定型作業: <code>/slice-report</code>（スライス表生成）、<code>/error-digest</code>（誤差要約）、<code>/compare-runs</code>（2実験の対応検定付き比較）、<code>/leak-check</code>（リーク検査リスト実行）。</p>
+<h3 id="53">5.3 コミット時クレジット記録スキーム、台帳・報告書フォーマット</h3>
+<p>公式にプロンプト単位の追跡がない（1.1節）ため、<strong>セッション単位の差分記録</strong>を標準とする。</p>
+<ul>
+<li><strong>記録タイミング</strong>: セッション開始前に残量（Copilot settings / AI usage / CLI <code>/usage</code>）をメモし、終了時・コミット時に差分を記録。複数タスクを1セッションでやった場合はタスク別に概算配分し「概算」と明記。</li>
+<li><strong>コミットメッセージ trailer 例</strong>:</li>
+</ul>
+<pre><code class="language-text">feat(eval): スライス別精度レポート生成を追加
+
+Copilot-Credits: 64
+Copilot-Model: claude-sonnet-5.5
+Copilot-Task: eval-harness
+Human-Minutes: 25
+Baseline-Minutes-Est: 90
+</code></pre>
+<ul>
+<li><strong>台帳 CSV 列</strong>: <code>date, task_id, category, model, credits, human_minutes, baseline_minutes_est, outcome（merged/discarded/rework）, artifact（PR/実験ID）, notes</code></li>
+<li><strong>月次報告書の構成</strong>: ①総クレジットと$換算、②カテゴリ別内訳（基盤/誤差分析/実験/調査/手戻り）、③実測時短合計と時間単価換算、④成果物リスト（マージされたPR、回した実験数、発見スライス数、採用された改善）、⑤失敗・手戻りの内訳と対策、⑥来月の配分案。</li>
+<li><strong>費用対効果の示し方</strong>: 「10,000クレジット（$100）で、実測○時間短縮（人件費換算$○）、実験サイクル○回、うち採用改善○件、手戻り率○%」。消費量の多さではなく、<strong>$1あたりの成果</strong>で語る。事前見積もり（Baseline-Minutes-Est）は作業前に記録し、知覚バイアスを避ける。</li>
+</ul>
+<h3 id="54">5.4 クレジットを浪費するアンチパターン</h3>
+<ol>
+<li>最上位モデルを全タスクの既定にする（価格差最大200倍）。</li>
+<li>1セッションで無関係なタスクを続け、文脈を肥大させる／問題が変わっても新セッションにしない。</li>
+<li>生ログ・予測CSV・画像群を文脈に貼る（要約表に変換しない）。</li>
+<li>セッション途中でモデル・推論レベル・ツールを切り替え、キャッシュを壊す。</li>
+<li>終了条件なしの自律実行（範囲漂流、不要なリファクタ、追加コミット）。</li>
+<li>検証手段（テスト・集計スクリプト）なしに生成物を積み上げ、手戻りを量産する。</li>
+<li>LLM生成の長大な AGENTS.md／指示ファイル（毎回読むコスト増＋成功率低下の実証あり）。</li>
+<li>数値計算・集計をLLMの暗算に任せる（誤り＋トークン浪費）。スクリプトに計算させる。</li>
+<li>同じ質問を文脈リセットなしに繰り返し、履歴再送コストを払い続ける。</li>
+<li>クレジットを使い切ること自体を目標化する（限界効用が負のタスクに流れる）。</li>
+</ol>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="05-playbook.md">05-playbook.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

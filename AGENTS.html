@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTS.md — TOOLsで作業するAIへの案内 — TOOLs</title>
+<link rel="stylesheet" href="assets/tools.css">
+<link rel="stylesheet" href="assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">TOOLs</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>AGENTS.md — TOOLsで作業するAIへの案内</h1>
+    <p>AGENTS.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#agentsmd-toolsai">AGENTS.md — TOOLsで作業するAIへの案内</a><ul>
+<li><a href="#_1">最初に読む順番</a></li>
+<li><a href="#_2">置き場の約束</a></li>
+<li><a href="#_3">公開ルール（最重要）</a></li>
+<li><a href="#_4">デザイン</a></li>
+<li><a href="#_5">作業の約束</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="agentsmd-toolsai">AGENTS.md — TOOLsで作業するAIへの案内</h1>
+<p>TOOLsは、知識・考え・日記・趣味・ツール・勉強会を
+公開できる形で構造化して残す場所です。
+MD自体はざっくりでよいが、構造と導線はしっかりさせる。
+見返す仕組みを大事にする。</p>
+<h2 id="_1">最初に読む順番</h2>
+<ol>
+<li><a href="README.html">README.md</a> — 全体の地図</li>
+<li>このファイル（AGENTS.md）— 公開ルールと置き場の約束</li>
+<li><a href="design/DESIGN.html">design/DESIGN.md</a> — デザインの正本
+   （Webページを作るときは <a href="design/web-design.html">design/web-design.md</a> も）</li>
+<li>作業対象フォルダの README</li>
+</ol>
+<p>入口ページは <a href="index.html">index.html</a>（タブで全体を見渡せる）。
+新しいカテゴリや大きな資料を足したら、index.html のカードと
+ルートREADMEの地図も合わせて更新する。</p>
+<h2 id="_2">置き場の約束</h2>
+<table>
+<thead>
+<tr>
+<th>フォルダ</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>knowledge/</code></td>
+<td>テーマ横断の知識・考え</td>
+</tr>
+<tr>
+<td><code>diary/</code></td>
+<td>日々の記録</td>
+</tr>
+<tr>
+<td><code>hobbies/</code></td>
+<td>趣味（旅行・グルメ・ゲームなど）</td>
+</tr>
+<tr>
+<td><code>family/</code></td>
+<td>公開して楽しいものだけ（下記ルール厳守）</td>
+</tr>
+<tr>
+<td><code>quiz-builder/</code> <code>intro-quiz-builder/</code></td>
+<td>自作ツール</td>
+</tr>
+<tr>
+<td><code>study-group/</code></td>
+<td>勉強会DLC26の土台とナレッジ</td>
+</tr>
+<tr>
+<td><code>ai-credit/</code></td>
+<td>AI活用・暗黙知集約の資料</td>
+</tr>
+<tr>
+<td><code>training/</code></td>
+<td>研修の学び</td>
+</tr>
+<tr>
+<td><code>design/</code></td>
+<td>デザインの正本（DESIGN.md、Marp、Web）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>MDを足したり直したりしたら <code>python scripts/build_pages.py</code> で
+  見返し用HTMLを再生成する（HTMLは生成物なので手で編集しない）</li>
+<li>新しいフォルダを作るときは README.md を置いて、目的と置き方を書く
+  （空フォルダはGitHubに残らない）</li>
+<li>ファイル名は内容が分かる名前にする。日付が大事なものは <code>YYYY-MM-DD</code> を付ける</li>
+<li>決まったことと未決定・たたき台は分けて書く</li>
+</ul>
+<h2 id="_3">公開ルール（最重要）</h2>
+<p>このリポジトリは<strong>公開</strong>です。次は入れない。</p>
+<ul>
+<li>個人情報（住所・電話・メール・具体的な日程や生活の細部）</li>
+<li>勤務先・所属・配属先・顧客を特定できる情報</li>
+<li>他人の名前（本人の名前は使ってよい）</li>
+<li>業務の具体的な内容・数値</li>
+</ul>
+<p><code>family/</code> は特に注意する。公開して楽しいものだけを置き、
+迷ったら入れない。判断に迷うものは本人に確認する。</p>
+<h2 id="_4">デザイン</h2>
+<ul>
+<li>正本は <a href="design/DESIGN.html">design/DESIGN.md</a>。
+  白背景・十分なコントラスト・大きめ文字・余白が基本</li>
+<li>青基調＋ゆずイエロー（#F2C230）は面と線の差し色のみ。文字色に使わない</li>
+<li>装飾が文字を隠さないこと。スマホ／デスクトップ、ライト／ダークで
+  読めるか確認し、確認できない環境は正直に報告する</li>
+<li>Webページは <a href="design/web-design.html">design/web-design.md</a> の
+  タブ・カード・可視化部品を使う</li>
+</ul>
+<h2 id="_5">作業の約束</h2>
+<ul>
+<li>EXEビルドは勝手に作らない。ビルドは本人の指示／手動実行のときだけ</li>
+<li><code>.github/workflows/</code> 配下は触らない</li>
+<li>大きな成果物は目的・範囲・構成をすり合わせてから作る</li>
+<li>日本語の誤字・文字化け・不自然な表現を入念にチェックする</li>
+<li>未確認のことを事実として断定しない</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="AGENTS.md">AGENTS.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="assets/tools.js"></script>
+<script src="assets/article.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>来年の顔検出に向けた導線とナレッジの残し方 — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">study-group</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>来年の顔検出に向けた導線とナレッジの残し方</h1>
+    <p>face-detection-2027.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">来年の顔検出に向けた導線とナレッジの残し方</a><ul>
+<li><a href="#_2">考え方</a></li>
+<li><a href="#6">6か月メソッド</a></li>
+<li><a href="#_3">初学者用に優しく広げる</a><ul>
+<li><a href="#_4">評価手法を具体的にそろえる</a></li>
+<li><a href="#_5">ハイパーパラメータを具体的に示す</a></li>
+<li><a href="#_6">挑戦課題で広げる</a></li>
+</ul>
+</li>
+<li><a href="#_7">入口ページ（導線の中心）</a></li>
+<li><a href="#_8">最初の数回の割り振り（案）</a></li>
+<li><a href="#_9">残しておくと効くもの（今年のうちに）</a></li>
+<li><a href="#_10">決まったこと・未決定</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="_1">来年の顔検出に向けた導線とナレッジの残し方</h1>
+<p>勉強会の軸（1年で深める3つ、体験の核、評価・分析に重きを置く理由）は
+<a href="README.html">README.md</a> にまとめています。ここでは顔検出の進め方と導線を書きます。</p>
+<h2 id="_2">考え方</h2>
+<p>来年、顔検出をもう一度やるなら、今年の前期との一番の違いは
+「土台が先にできていること」です。</p>
+<ul>
+<li>実験台帳（EXP自動採番、shared_results、ビューア、カテゴリ別評価）ができている</li>
+<li>GitHub／Kaggle／評価・分析の回し方の型が見えている</li>
+<li>ディスカッションの型（知のカード）を試せる</li>
+</ul>
+<p>だから来年は、テーマの中身よりも先に
+「新しく来た人が、迷わず1周回せる導線」を残すことが大事になります。
+ナレッジの3層（手順・判断・結果）とTeamsとの役割分担は
+<a href="README.html">README.md</a> のとおりです。</p>
+<h2 id="6">6か月メソッド</h2>
+<p>今年の前期で実際にやった流れです。
+<strong>環境構築 → 理解 → 実践 → まとめ</strong>、という順番で進めました。</p>
+<table>
+<thead>
+<tr>
+<th>時期</th>
+<th>実施内容</th>
+<th>提出物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1か月目</td>
+<td>環境構築、Kaggle起動、Dataset理解</td>
+<td>環境構築、調査資料</td>
+</tr>
+<tr>
+<td>2か月目</td>
+<td>YOLO理解、小規模学習</td>
+<td>調査資料、学習結果</td>
+</tr>
+<tr>
+<td>3か月目</td>
+<td>評価環境構築、モデル分析</td>
+<td>評価まとめ、学習・評価</td>
+</tr>
+<tr>
+<td>4か月目</td>
+<td>施策実施、モデル分析</td>
+<td>学習・評価、アプリ検討</td>
+</tr>
+<tr>
+<td>5か月目</td>
+<td>ONNX化、実装、モデル分析</td>
+<td>学習結果、ONNXモデル</td>
+</tr>
+<tr>
+<td>6か月目</td>
+<td>最終まとめ、実装</td>
+<td>最終まとめ、実装環境</td>
+</tr>
+</tbody>
+</table>
+<p>各月で「実施内容」と「提出物」が対になっています。
+やるだけでなく、形にして残すところまでが1セットです。</p>
+<p>来年はこのメソッドを土台に、初学者用に優しく広げることで対応できると考えています。
+ゴールを下げるのではなく、入口を広げる形です。</p>
+<h2 id="_3">初学者用に優しく広げる</h2>
+<ul>
+<li><strong>用語は最初に図と直感でそろえる</strong>。
+  AP、IoU、難易度（Easy/Medium/Hard）の意味を、数式より先に絵でつかむ</li>
+<li><strong>最初の実験は小さく、1つだけ変える</strong>。
+  いきなり自由実験にせず、「これを変えたらどうなるか」を1つ確かめる</li>
+<li><strong>テンプレートとビューアで、記録と見方をそろえる</strong>。
+  書き方と比べ方が決まっていると、迷わず実験に集中できる</li>
+<li><strong>詰まったら聞ける場所と、後から追いつける記録を残す</strong>。
+  来られなかった日があっても、カードとビューアで追いつける</li>
+</ul>
+<h3 id="_4">評価手法を具体的にそろえる</h3>
+<p>評価は採点ではなく、自分の考えの影響を見ることです。
+そのために、混同行列の考え方を最初にそろえます。</p>
+<ul>
+<li><strong>TP</strong>：顔がある場所を、顔だと正しく見つけた</li>
+<li><strong>FP</strong>：顔ではない場所を、顔だと言ってしまった（誤検出）</li>
+<li><strong>FN</strong>：顔があるのに、見つけられなかった（見逃し）</li>
+<li><strong>Precision</strong>：顔だと言ったうち、正しかった割合（FPが増えると下がる）</li>
+<li><strong>Recall</strong>：本当の顔のうち、見つけられた割合（FNが増えると下がる）</li>
+<li><strong>AP</strong>：PrecisionとRecallのバランスを、しきい値を変えながらまとめた値</li>
+<li><strong>IoU</strong>：予測した枠と正解の枠が、どれくらい重なっているか</li>
+<li><strong>難易度別（Easy/Medium/Hard）</strong>：小さい顔、隠れた顔など、難しい条件ほど数値は下がる。
+  全体だけでなく難易度別に見ると、どこで影響が出たか分かる</li>
+</ul>
+<p>TP/FP/FNの意味が分かると、「精度が下がった」が
+「誤検出が増えたのか、見逃しが増えたのか」に言い換えられます。
+そこから次に試すことが考えられます。</p>
+<h3 id="_5">ハイパーパラメータを具体的に示す</h3>
+<p>「これをいじったら変わる」という具体的なものを、先に示します。</p>
+<ul>
+<li>学習率：大きいと速く進むが不安定になりやすく、小さいと安定するが遅い</li>
+<li>エポック数：増やすと学習は進むが、覚えすぎる（過学習）こともある</li>
+<li>バッチサイズ：学習の安定さと速さに影響する</li>
+<li>データ拡張の強さ：左右反転、ランダムクロップ、色の変化など。
+  強くしすぎると、現実とかけ離れた画像で学習することになる</li>
+<li>信頼度のしきい値：下げると見つけやすくなる代わりに誤検出が増え、
+  上げると逆になる。PrecisionとRecallの綱引き</li>
+</ul>
+<p>大体この辺が分かっていれば、数値を変えて実験できるようになります。
+最初は1つだけ変えて、影響を見るのがおすすめです。</p>
+<h3 id="_6">挑戦課題で広げる</h3>
+<p>土台の型に慣れたら、自分で必要だと思った技術を実践してもよい形にします。</p>
+<ul>
+<li>評価スクリプトを自分で書いてみる、直してみる</li>
+<li>ビューアに新しい見方を足してみる</li>
+<li>カテゴリ別評価のように、見たい切り口を自分で作る</li>
+<li>ONNX化やアプリ実装など、モデルを使う側の技術を試す</li>
+</ul>
+<p>その人ならではのアイデアを、実施して結果を出し、発表するところまでが挑戦課題です。
+AIを使って考えてもかまいません。一緒に話して出た結果だからです。</p>
+<h2 id="_7">入口ページ（導線の中心）</h2>
+<p>リポジトリのREADME、または docs/ の入口に、1枚だけ置きます。</p>
+<ul>
+<li>全体の流れ図（VS Code → GitHub → Kaggle学習 → ローカル評価 → ビューアで比較 → ディスカッション）</li>
+<li>最初に読む順番（この順で読めば1周できる、という番号付きリンク）</li>
+<li>困ったときの行き先（エラー別・場面別のリンク集）</li>
+<li>今年の前期で分かったことの要約（効いた施策、効かなかった施策、苦手な画像の傾向）</li>
+</ul>
+<p>入口は「全部書く場所」ではなく「迷ったら戻る場所」にします。</p>
+<h2 id="_8">最初の数回の割り振り（案）</h2>
+<p>説明を一気にやらず、実際に1周回しながら共有します。</p>
+<ol>
+<li><strong>第1回：全体像とGitHub</strong>。流れ図を見て、各自の実験Branchを作り、小さな変更を1コミットする</li>
+<li><strong>第2回：Kaggleの回し方</strong>。冒頭セルで確認してからSave Versionで本学習、という分け方を一緒にやる。
+   テスト確認と本学習を分ける理由もここで共有する</li>
+<li><strong>第3回：評価・分析</strong>。ビューアで実験を比べ、数値だけでなく苦手画像と差分を見る。
+   TP/FP/FN、AP、難易度別の読み方をここでそろえる</li>
+<li><strong>第4回：ディスカッション</strong>。テーマを決めてグループで話し、知のカードを1枚書く。
+   ここから通常のワークショップ型に入る</li>
+</ol>
+<p>各回の終わりに「今日分かったこと・詰まったこと」をカードに残すと、
+次に来る人のための導線が自動で育ちます。</p>
+<h2 id="_9">残しておくと効くもの（今年のうちに）</h2>
+<ul>
+<li>Baselineの記録（EXPとして残し、比較基準の数値を明記する）</li>
+<li>効いた施策・効かなかった施策の一覧と、その条件（左右反転、ランダムクロップ、ASPP、色系Augなど）</li>
+<li>苦手画像の傾向（横顔、隠れた顔、小さい顔など）と、代表例の見方</li>
+<li>カテゴリ別評価で見えた場面ごとの強み・弱み</li>
+<li>Kaggleで詰まったことと対処（GPU選択、Dataset、Save Versionの使い分けなど）</li>
+<li>評価指標の読み方（TP/FP/FN、Precision、Recall、AP、IoU、難易度別の意味）</li>
+<li>ハイパーパラメータを変えたときの影響の記録</li>
+<li>ディスカッションで割れた意見（決まったことだけでなく、なぜ割れたか）</li>
+</ul>
+<h2 id="_10">決まったこと・未決定</h2>
+<p>決まったこと：</p>
+<ul>
+<li>6か月メソッド（環境構築 → 理解 → 実践 → まとめ）を土台にする</li>
+<li>初学者用に優しく広げる。評価手法とハイパーパラメータは具体的にそろえる</li>
+<li>挑戦課題として、自分で必要だと思った技術の実践を認める</li>
+<li>精度が出なかったときの考察も成果として扱う</li>
+</ul>
+<p>未決定：</p>
+<ul>
+<li>入口ページをREADMEに置くか、docs/ に分けるか</li>
+<li>知のカードの置き場（workshops/ のようなフォルダを切るか）</li>
+<li>公開でよい議論と、社内に閉じる議論の線引き</li>
+<li>来年の開始時期と、最初の数回をこの割り振りでよいか</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="face-detection-2027.md">face-detection-2027.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

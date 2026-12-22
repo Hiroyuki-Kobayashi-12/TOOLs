@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>28. アノテーション品質の測り方 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>28. アノテーション品質の測り方</h1>
+    <p>28-annotation-quality.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#28">28. アノテーション品質の測り方</a><ul>
+<li><a href="#0-agreementaccuracy">0. まず分ける：一致（agreement）と正しさ（accuracy）は別物</a></li>
+<li><a href="#1">1. 一致度指標の使い分け</a><ul>
+<li><a href="#11">1.1 共通の考え方：偶然の一致を差し引く</a></li>
+<li><a href="#12">1.2 使い分け表</a></li>
+<li><a href="#13">1.3 解釈の目安と、その限界</a></li>
+</ul>
+</li>
+<li><a href="#2-python3">2. 数値例（python3 検算済み）</a><ul>
+<li><a href="#21-80-060">2.1 基本例：一致率80%で κ≈0.60</a></li>
+<li><a href="#22-80-022">2.2 同じ一致率80%でも、分布が偏ると κ≈0.22</a></li>
+<li><a href="#23-97-023">2.3 κパラドックス：一致率97%で κ≈0.23</a></li>
+<li><a href="#24-fleiss-krippendorff">2.4 Fleiss κ・Krippendorff α・重み付き κ の小例</a></li>
+<li><a href="#25">2.5 件数が少ないと κ は大きく振れる</a></li>
+</ul>
+</li>
+<li><a href="#3-gold-set">3. gold set／正解固定セットの作り方と使い方</a><ul>
+<li><a href="#31-gold-set">3.1 評価用 gold set（正解固定セット）</a></li>
+<li><a href="#32-gold-taskhoneypot">3.2 混入用 gold task（honeypot、キャッチトライアル）</a></li>
+</ul>
+</li>
+<li><a href="#4-confident-learningcleanlab">4. ラベルノイズ検出：confident learning／cleanlab</a><ul>
+<li><a href="#41">4.1 考え方</a></li>
+<li><a href="#42">4.2 限界と併用策</a></li>
+</ul>
+</li>
+<li><a href="#5-adjudication">5. 裁定（adjudication）フローと集約の選び方</a></li>
+<li><a href="#6">6. アノテーションガイドラインの作り方</a></li>
+<li><a href="#7">7. アノテーター別・属性別スライス評価</a></li>
+<li><a href="#8">8. 品質とコストのトレードオフ</a><ul>
+<li><a href="#81">8.1 冗長化（同じ対象に複数ラベル）の数学</a></li>
+<li><a href="#82">8.2 予算配分の設計例</a></li>
+</ul>
+</li>
+<li><a href="#9">9. 能動学習で再アノテーション対象を絞る</a><ul>
+<li><a href="#91">9.1 不確実性スコアの使い分け</a></li>
+<li><a href="#92">9.2 再アノテーション優先順位の組み立て</a></li>
+</ul>
+</li>
+<li><a href="#10">10. 報告テンプレートとチェックリスト</a></li>
+<li><a href="#11-python">11. コピペ用 Python スニペット</a></li>
+<li><a href="#_1">出典</a></li>
+<li><a href="#_2">未確認事項</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="28">28. アノテーション品質の測り方</h1>
+<blockquote>
+<p>要約1：アノテーション（人がデータに正解ラベルを付ける作業）の品質は「一致度」だけでは測れず、一致度・gold set（正解が確定した参照セット）との正しさ・不一致の裁定記録の3点を分けて見る。
+要約2：Cohen κ（カッパ）・Fleiss κ・Krippendorff α（アルファ）は「偶然でも一致する分」を差し引いた一致度で、人数・欠測・ラベルの種類で使い分け、必ず一致率・ラベル分布・クラス別一致とセットで報告する。
+要約3：品質を上げる最安の手は全件を何重にも付けることではなく、不一致・モデルが強く反対する件・不確実な件・希少スライスに再アノテーションと裁定を集中させ、理由をガイドラインへ戻すことである。</p>
+<p>このファイルは単体で読める汎用知識メモである（2026-12-17調査）。固定評価セット・スライス評価・信頼区間・能動学習の基礎は <code>04-model-evaluation.md</code>、golden set／label noise／active learning の用語定義は <code>24-glossary.md</code> に既にあるため、本ファイルでは繰り返さず「アノテーション側の測り方・運用」に絞る。数値例はすべて python3 で検算済み（検算方法は各節に明記）。出典と未確認事項は末尾に分離した。</p>
+</blockquote>
+<h2 id="0-agreementaccuracy">0. まず分ける：一致（agreement）と正しさ（accuracy）は別物</h2>
+<ul>
+<li><strong>アノテーター間一致度（inter-annotator agreement, IAA）</strong>：独立に作業した複数人が、同じ対象に同じラベルを付けた度合い。測っているのは「課題とガイドラインが、誰がやっても同じ答えになる形に定義できているか」である。</li>
+<li><strong>正しさ</strong>：そのラベルが本当に正しいか。全員が同じ誤解をしていれば、一致度は高くても全員間違っている（例：ガイドライン自体に誤りがある場合）。</li>
+<li>したがって品質管理は最低でも次の3系統を分けて持つ。1つを直しても他は直らない、という整理が実践記事でも強調されている。
+  1. <strong>ガイドライン</strong>：曖昧な境界ケースで「どう付けるか」が決まっているか。
+  2. <strong>一致度測定</strong>：そもそも人間が安定して付けられる課題か。
+  3. <strong>gold set と裁定</strong>：正解が確定した参照で各人を測り、不一致をどう確定し、理由をどう記録するか。</li>
+</ul>
+<p>ML具体例：画像分類で2人が「クラスA／クラスB」を付けて一致率95%でも、ガイドラインの境界定義が実運用の定義とずれていれば、学習データ全体が系統的にずれる。一致度はそのずれを検出できない。gold set（専門家が確定した参照ラベル）との照合で初めて検出できる。</p>
+<h2 id="1">1. 一致度指標の使い分け</h2>
+<h3 id="11">1.1 共通の考え方：偶然の一致を差し引く</h3>
+<p>単純一致率（percent agreement）は「同じラベルだった割合」だが、ラベル分布が偏ると、内容を見ずに多数派ラベルを付けるだけでも高くなる。そこで κ 系・α 系は次形を取る。</p>
+<pre><code class="language-text">κ = (Po − Pe) / (1 − Pe)
+Po = 実際に一致した割合（観測一致率）
+Pe = 各アノテーターのラベル使用頻度のまま、無関係に付けた場合に偶然一致する割合
+</code></pre>
+<p>読み方：κ=1 は完全一致、κ=0 は偶然と同程度、κ&lt;0 は偶然より一致していない（定義を逆に読んでいる等を疑う）。「偶然を超えて一致できる余地（1−Pe）のうち、実際にどれだけ使えたか」の割合と読むと分かりやすい。</p>
+<h3 id="12">1.2 使い分け表</h3>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>対象</th>
+<th>使う場面</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>単純一致率</td>
+<td>任意</td>
+<td>読みやすい補助指標として常時併記</td>
+<td>単独で報告しない。クラス不均衡で簡単に水増しされる</td>
+</tr>
+<tr>
+<td>Cohen κ</td>
+<td>ちょうど2人、名義ラベル（順序なしカテゴリ）</td>
+<td>固定の2人が同じ全件を付けた場合</td>
+<td>3人以上に直接は使えない。順序ラベルでは重み付き版へ</td>
+</tr>
+<tr>
+<td>重み付き κ（weighted kappa）</td>
+<td>2人、順序ラベル（例：1〜5段階）</td>
+<td>「4と5の不一致」より「1と5の不一致」を重く罰したい場合</td>
+<td>linear／quadratic のどちらか明記する。同じデータでも値が変わる</td>
+</tr>
+<tr>
+<td>Fleiss κ</td>
+<td>3人以上、名義ラベル</td>
+<td>各対象に同じ人数分のラベルがある場合（同じ人でなくてよい）</td>
+<td>人数が対象ごとに違うと前提が崩れる。全体の要約には向くが、個人の不調は埋もれる</td>
+</tr>
+<tr>
+<td>Krippendorff α</td>
+<td>任意人数、欠測可、名義／順序／間隔／比尺度</td>
+<td>人の出入りがある、対象ごとに担当が違う、欠測がある、スコア型ラベル</td>
+<td>距離の定義（level of measurement）を明記する。実運用では最も汎用</td>
+</tr>
+<tr>
+<td>Gwet AC1／PABAK</td>
+<td>主に2値・希少クラス</td>
+<td>一致率が高いのに κ が低い「κパラドックス」の補助診断</td>
+<td>κ の代わりに単独で出すと、希少クラスでの不一致を隠しうる（§2.3）</td>
+</tr>
+</tbody>
+</table>
+<p>実務の既定値として、担当が固定の2人なら Cohen κ、人数や欠測が変動する実パイプラインなら Krippendorff α、という整理が複数の実践記事で共通している。Fleiss κ は「各対象に同数のラベル」という設計が保てる場合の全体要約に使う。</p>
+<h3 id="13">1.3 解釈の目安と、その限界</h3>
+<ul>
+<li><strong>Landis &amp; Koch (1977) の目安</strong>（κ 用）：0.00–0.20 slight（わずか）、0.21–0.40 fair（まあまあ）、0.41–0.60 moderate（中程度）、0.61–0.80 substantial（かなりの一致）、0.81–1.00 almost perfect（ほぼ完全）。ただし著者自身がこの区切りを任意（arbitrary）と述べており、普遍的な合格ラインではない。</li>
+<li><strong>Krippendorff の目安</strong>（α 用）：α ≥ 0.800 なら信頼して使える、0.667–0.800 は暫定的な結論まで、という基準が広く引用されている。κ の目安より厳しめである。</li>
+<li>目安の限界は3つある。
+  1. <strong>課題の主観性で到達水準が違う</strong>：言語判定や「コンパイルが通るか」のような客観課題と、好み・重症度のような主観課題を同じ閾値で切れない。
+  2. <strong>ラベル分布で値が動く</strong>：同じ腕前でも、希少クラスが多い／少ないで κ は大きく変わる（§2.2・§2.3）。
+  3. <strong>件数が少ないと値自体が不安定</strong>：§2.5 のとおり、20件程度では κ が大きく振れる。</li>
+<li>したがって閾値は「誤ラベルが下流でいくら損するか」から事前に決めて書き残し、過去の自プロジェクトの測定値と比較するのが正しい使い方である。文献の目安は参考点にすぎない。</li>
+</ul>
+<h2 id="2-python3">2. 数値例（python3 検算済み）</h2>
+<p>以下はすべて、混同行列（2人のラベルの組み合わせを数えた表）から公式どおりに計算し、python3 で検算した値である。</p>
+<h3 id="21-80-060">2.1 基本例：一致率80%で κ≈0.60</h3>
+<p>100件を2人が「可／不可」で付けたとする。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">B：可</th>
+<th style="text-align: right;">B：不可</th>
+<th style="text-align: right;">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A：可</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>A：不可</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Po = (45+35)/100 = 0.80</li>
+<li>Pe = 0.55×0.55 + 0.45×0.45 = 0.505</li>
+<li>κ = (0.80−0.505)/(1−0.505) = <strong>0.596</strong></li>
+</ul>
+<p>一致率80%でも、偶然分を引くと「余地の約6割を使えた」程度、という読みになる。</p>
+<h3 id="22-80-022">2.2 同じ一致率80%でも、分布が偏ると κ≈0.22</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">B：可</th>
+<th style="text-align: right;">B：不可</th>
+<th style="text-align: right;">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A：可</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">85</td>
+</tr>
+<tr>
+<td>A：不可</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Po = 0.80（§2.1 と同じ）</li>
+<li>Pe = 0.85×0.85 + 0.15×0.15 = 0.745</li>
+<li>κ = (0.80−0.745)/(1−0.745) = <strong>0.216</strong></li>
+</ul>
+<p>「不可」と誰かが付けた25件のうち、両者一致は5件だけである。データセットが本来捕まえたいのはこの少数派のはずで、κ の低下はその弱さを正しく警告している。<strong>κ が低いこと自体を「指標の欠陥」として片付けず、クラス別一致を併記して読む</strong>のが要点である。</p>
+<h3 id="23-97-023">2.3 κパラドックス：一致率97%で κ≈0.23</h3>
+<p>希少な陽性クラス（出現率2%）を1,000件で付けたとする。陽性を先に書く。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">B：陽性</th>
+<th style="text-align: right;">B：陰性</th>
+<th style="text-align: right;">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A：陽性</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>A：陰性</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">965</td>
+<td style="text-align: right;">980</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">980</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+</tbody>
+</table>
+<p>検算結果：</p>
+<ul>
+<li>Po = 970/1,000 = <strong>0.97</strong>（一致率97%）</li>
+<li>Pe = 0.02×0.02 + 0.98×0.98 = 0.9608</li>
+<li>κ = (0.97−0.9608)/(1−0.9608) = <strong>0.235</strong></li>
+<li>陽性一致率（positive agreement）= 2×5/(2×5+15+15) = <strong>0.25</strong>。陰性一致率 = 2×965/(2×965+15+15) ≈ <strong>0.985</strong></li>
+<li>PABAK（prevalence-and-bias-adjusted kappa、2値では 2×Po−1）= <strong>0.94</strong></li>
+<li>Gwet AC1（偶然項を平均陽性率 q=0.02 から 2q(1−q)=0.0392 と置く版）= (0.97−0.0392)/(1−0.0392) ≈ <strong>0.969</strong></li>
+</ul>
+<p>解釈：PABAK や AC1 は「ほぼ完全一致」に見えるが、肝心の陽性では4件中1件しか一致していない。<strong>補助指標で κ を置き換えると、この失敗が見えなくなる</strong>。正しい報告は「一致率97%、κ=0.23、陽性一致率25%、陽性は各人20件」というセットであり、対処は指標の取り替えではなく、陽性候補を濃縮して一致度を測り直すこと（層化サンプリング）と、陽性の定義・ガイドラインの見直しである。</p>
+<h3 id="24-fleiss-krippendorff">2.4 Fleiss κ・Krippendorff α・重み付き κ の小例</h3>
+<ul>
+<li><strong>Fleiss κ</strong>：10件×3人、2カテゴリ。各件の（陽性数, 陰性数）が (3,0),(3,0),(2,1),(2,1),(1,2),(0,3),(0,3),(3,0),(1,2),(2,1) の場合、件ごとの一致度の平均 P̄=0.667、全体のカテゴリ比率から Pe=0.509、Fleiss κ = <strong>0.321</strong>（検算済み）。全員一致は5/10件しかないので、見た目の「だいたい一致」とは裏腹に低めに出る。</li>
+<li><strong>Krippendorff α（欠測あり）</strong>：3人×8件で欠測を含む名義ラベルの小例（一致行列から α=1−Do/De、Do=観測不一致、De=偶然の不一致、で自前実装し検算）では α = <strong>0.273</strong>。同じ計算で完全一致データは α=1.0、§2.1 の2人データは α=0.598（κ=0.596 とほぼ一致）になることを確認済みである。欠測があっても、2人以上が付けた対象はそのまま使えるのが α の強みである。</li>
+<li><strong>重み付き κ</strong>：順序3段階の混同行列 [[40,10,0],[5,30,5],[0,5,5]]（100件、一致率75%）では、無重み κ=<strong>0.573</strong>、linear 重み κ=<strong>0.632</strong>、quadratic 重み κ=<strong>0.713</strong>（検算済み）。不一致が隣接段階に集中しているため、重みを付けるほど高くなる。どの重みか書かない κ は再現できない。</li>
+</ul>
+<h3 id="25">2.5 件数が少ないと κ は大きく振れる</h3>
+<ul>
+<li>§2.1 の分布（κ=0.596、n=100）をブートストラップ（対象を復元抽出して再計算する手法。詳細は <code>04-model-evaluation.md</code>）で2,000回再計算すると、κ の95%区間はおよそ <strong>0.43〜0.74</strong> だった（seed固定で検算）。n=100 でも「0.6前後」としか言えない。</li>
+<li>実践記事の検証例（Qiita、合成データ200件、全件 κ=0.39）では、無作為に20件抜くと κ は0.04〜0.70まで動き、15%の確率で「目安0.6以上」に見えた。判定しやすいケースだけで20件を組むと中央値0.79、合格9割の偏った20件では中央値0.17になったという。合成データでの一例であり普遍的な閾値ではないが、「件数より先に、何を入れるかを決める」「κ はクラス件数・種類別一致率と並べて書く」という教訓は一般的である。</li>
+</ul>
+<h2 id="3-gold-set">3. gold set／正解固定セットの作り方と使い方</h2>
+<p>gold set には役割の違う2種類があり、混同すると運用が壊れる。</p>
+<h3 id="31-gold-set">3.1 評価用 gold set（正解固定セット）</h3>
+<p>モデルやガイドラインの良し悪しを測る物差し。作り方は次が基本である。</p>
+<ol>
+<li><strong>代表性と難所の両方を入れる</strong>：実分布からの無作為抽出だけでは希少クラス・境界ケースがほぼ入らない。クラス・属性で層化し、希少側を意図的に厚くする。ただし「物差しとしての分布」と「実運用の分布」は別に記録する。</li>
+<li><strong>独立に複数人が付け、不一致は裁定して確定する</strong>（裁定は §5）。確定理由を1文残す。</li>
+<li><strong>凍結してバージョン管理する</strong>：ガイドライン版・作成日・包含基準を付け、変更したら新バージョンとして並行評価する（詳細は <code>04-model-evaluation.md</code> §4.1）。</li>
+<li><strong>学習・調整に使わない</strong>：gold set を見ながら直し続けると、物差し自体に過適合する。</li>
+</ol>
+<p>大きさの目安は「正解率をどれだけ細かく読みたいか」で決まる。gold 上の正解率90%でも、Wilson区間（比率の信頼区間）で見ると n=100 では約83〜94%、n=400 では約87〜93%（検算済み）。<strong>100件の gold で「90%対92%」の差は論じられない</strong>。大きさより、ラベルの正確さと代表性の方が先に効く。</p>
+<p>ラベルノイズ（正解ラベル自体の誤り）が評価をどう潰すかも数値で押さえる。二値でラベルが5%反転している場合、真の正解率90%のモデルは見かけ86%、92%のモデルは見かけ87.8%、完全なモデルでも見かけ95%が上限になる（検算済み）。改善幅2ptが1.8ptに圧縮され、天井も下がる。評価セットのラベル品質点検は、モデル改善より先にやる価値がある。</p>
+<h3 id="32-gold-taskhoneypot">3.2 混入用 gold task（honeypot、キャッチトライアル）</h3>
+<p>正解が既知の対象を通常作業の列に密かに混ぜ、各アノテーターを継続的に測る仕組み。怠慢・ドリフト（時間とともに基準がずれること）・ガイドライン変更後の未追随を検出する。</p>
+<ul>
+<li>ある実践記事の目安では、混入率は3〜10%、gold 正解率90%前後を継続可否の目安とし、直近の窓で評価する。ただしこれは一実践記事の慣行値であり、課題の難しさと誤りのコストで調整すべきもので、普遍的な基準として確認できていない（未確認事項参照）。</li>
+<li><strong>弱点</strong>：gold task は「正解を確定できた対象」から作るため、境界ケースより易しい側に寄る。gold 正解率が高くても、曖昧な対象での品質は保証されない。対策として、不一致が起きた対象からの層化監査（disagreement audit）を併用する。</li>
+<li><strong>漏洩対策</strong>：同じ gold を繰り返し出すと覚えられる。ローテーションし、見た目で判別できない形で混ぜる。</li>
+</ul>
+<h2 id="4-confident-learningcleanlab">4. ラベルノイズ検出：confident learning／cleanlab</h2>
+<h3 id="41">4.1 考え方</h3>
+<p><strong>confident learning</strong> は、モデルの予測確率を使って「付いているラベルが誤りらしい対象」を洗い出す、モデル非依存の手法である（Northcutt, Jiang &amp; Chuang 2021。概要は <code>04-model-evaluation.md</code> §4.3 に既出のため、ここでは運用手順に絞る）。実装ライブラリが <strong>cleanlab</strong> である。</p>
+<p>手順の核心は次である。</p>
+<ol>
+<li><strong>アウトオブサンプル予測確率を用意する</strong>：対象自身を学習に使っていないモデルで予測した確率。交差検証（データを分割し、学習に使っていない分割で予測する）で全件分を作るのが標準である。学習済みモデルの学習データへの予測は過適合して誤ラベルまで覚えているため、検出に使えない。これは cleanlab 公式ドキュメントでも明示されている前提である。</li>
+<li><strong>ラベル品質スコアで順位付けする</strong>：代表例は self-confidence（付いているラベルの予測確率）と normalized margin（付いているラベルの確率 − 他ラベルの最大確率）。スコアが低い順に目視・再アノテーションへ回す。</li>
+<li><strong>人間が確認してから直す</strong>：自動削除・自動置換はしない。モデルが自信を持って反対する対象には、誤ラベルだけでなく「難しい正例」「希少スライスの正例」が混ざる。</li>
+</ol>
+<p>小例（検算済み）：</p>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>付いているラベル</th>
+<th>予測確率（A, B）</th>
+<th style="text-align: right;">self-confidence</th>
+<th style="text-align: right;">normalized margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+<td>(0.92, 0.08)</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">+0.84</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>(0.08, 0.92)</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">−0.84</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>(0.55, 0.45)</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">−0.10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>(0.97, 0.03)</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">−0.94</td>
+</tr>
+</tbody>
+</table>
+<p>確認の優先順位は 4 → 2 → 3 → 1 になる。対象3のような「モデルも迷っている」件は、誤ラベルというより境界ケース・ガイドライン不足の候補として扱うとよい。</p>
+<h3 id="42">4.2 限界と併用策</h3>
+<ul>
+<li>モデル自体が系統的に間違えるスライスでは、正しいラベルが「誤り候補」として大量に挙がる。候補のクラス別・属性別内訳を必ず見る（§7）。</li>
+<li>ラベルが全件同じ方向にずれている場合（ガイドライン誤り）、モデルもそのずれを学習するため検出できない。gold set との照合（§3）が別途必要である。</li>
+<li>併用できる素朴な検出：複数人の不一致対象、重複・近重複対象でラベルが食い違うもの、同一アノテーターの短時間での大量処理や gold 正解率の急落。高度な手法の前に、まずこれらを集計する。</li>
+</ul>
+<h2 id="5-adjudication">5. 裁定（adjudication）フローと集約の選び方</h2>
+<p><strong>裁定</strong>とは、不一致対象について上位判定者（senior reviewer、専門家）が最終ラベルを決める手続きである。多数決で機械的に潰すのと違い、理由が残る点が本質である。</p>
+<p>推奨フロー：</p>
+<ol>
+<li><strong>振り分ける</strong>：不一致の程度・対象の重要度で、裁定へ回すか多数決で確定するかを決める。全件裁定は高コストなので、境界・希少・高コスト誤りの対象を優先する。</li>
+<li><strong>理由を1文記録する</strong>：「なぜそのラベルか」を書き、ガイドラインの変更履歴（changelog）へ番号付きで蓄積する。裁定結果だけ残して理由を残さないと、同じ境界で何度も裁定が発生する。</li>
+<li><strong>パターンを昇格させる</strong>：同じ境界の不一致が繰り返されたら、個別裁定ではなくガイドライン改訂＋影響スライスの再アノテーションに切り替える。</li>
+<li><strong>主観課題では分布を残す</strong>：合理的な意見の相違がありうる課題（好み、重症度の感じ方等）では、6対4の分裂と10対0の全員一致を同じ1ラベルに潰さない。ラベル分布を保持し、評価でも使う。不一致そのものが「対象の曖昧さ」の情報である、という立場（CrowdTruth 等）も実践記事で紹介されている。</li>
+</ol>
+<p>集約手法の選び方：</p>
+<table>
+<thead>
+<tr>
+<th>手法</th>
+<th>向く場面</th>
+<th>前提・失敗モード</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多数決</td>
+<td>誤りが独立で偏りが小さい、カテゴリ型</td>
+<td>全員同等の腕前と仮定。同点、系統的に偏った多数派、少数派の専門家が正しい場合に失敗</td>
+</tr>
+<tr>
+<td>重み付き投票</td>
+<td>アノテーターごとの信頼度が既知（gold 正解率等）</td>
+<td>重みの推定誤差を引き継ぐ</td>
+</tr>
+<tr>
+<td>Dawid–Skene 型の確率モデル</td>
+<td>対象あたり複数ラベルが大量にある。各人の混同行列（真のラベルごとに何と答えやすいか）と真のラベルを同時推定する</td>
+<td>誤りが真のラベル条件で独立という仮定。共通の誤解（相関した誤り）には弱い</td>
+</tr>
+<tr>
+<td>裁定（人間）</td>
+<td>境界ケース、希少クラス、誤りコストが高い対象</td>
+<td>高コスト。裁定者自身の基準ずれを gold で監視する必要がある</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. アノテーションガイドラインの作り方</h2>
+<p>ガイドラインは「ラベルの辞書」ではなく「境界ケースで迷ったときに答えが決まる手順書」として書く。実践記事で共通する構成要素は次である。</p>
+<ol>
+<li><strong>課題の目的を1段落</strong>：何を判定し、そのラベルが何の意思決定に使われるか。</li>
+<li><strong>判定手順（decision procedure）</strong>：確認の順序を固定する。「まずXがあるか見る。あれば§3へ、なければラベルNで終了」のように順序を決めると、同じ規則を違う順で適用することによるばらつきが消える。</li>
+<li><strong>ラベルごとの定義＋典型例＋反例</strong>：各ラベルに、該当例2〜3件と「該当しそうで該当しない例」2〜3件を、理由付きで置く。転移するのは理由の方である。</li>
+<li><strong>同点解消ルール（tie-break rule）</strong>：2ラベルどちらにも当てはまりうる場合の優先順位を名前付きで決める（例：「影響の大きい方を優先」）。決めないと各自が自作し、全員違うルールになる。</li>
+<li><strong>尺度は全段階を定義する</strong>：1〜5段階なら両端だけでなく各段階に anchor（目安となる記述・例）を置く。1次元ずつ判定させる。</li>
+<li><strong>版番号と変更履歴</strong>：各ラベルにガイドライン版を記録する。版が変われば、旧版ラベルとの一致度は直接比較できない。裁定で決まった境界は日付付きで追記する。</li>
+<li><strong>パイロットで検証する</strong>：本番前に、代表例＋難例を50〜100件程度（実践記事の目安。件数の普遍的根拠は未確認）、2〜3人が独立に付け、一致度と不一致理由を見てガイドラインを直す。直した後は、調整に使っていない新しい対象で測り直す。</li>
+<li><strong>実地テスト</strong>：課題を初めて見る人にガイドラインと過去の難例10件を渡し、上位判定者と同じ結論に着くか試す。着かなければ、欠陥は人ではなく文書にある。</li>
+</ol>
+<p>運用面では、判定画面で「1対象・1基準・1決定」に絞り、ガイドラインを常時参照できること、モデル名等の余計な情報を伏せること（盲検）も一致度を安定させる。</p>
+<h2 id="7">7. アノテーター別・属性別スライス評価</h2>
+<p>全体の一致度1個では、どこが壊れているか分からない。最低限、次の切り口で集計する。スライス報告の一般原則（件数n・指標・信頼区間・全体との差を併記、小さいスライスで結論を引かない）は <code>04-model-evaluation.md</code> §4.1 のとおりである。</p>
+<ul>
+<li><strong>クラス別</strong>：クラスごとの一致率・陽性一致率（§2.3）、どのラベル同士が取り違えられているか（混同ペア）。全体 α=0.82 でも特定ラベルだけ0.31、という隠れ方が実践記事でも警告されている。</li>
+<li><strong>アノテーター別</strong>：各人の gold 正解率、他者全体との一致度、ラベル使用頻度の偏り（多数派に寄せていないか）。全体の Fleiss κ が高くても、1人の不調は埋もれる。</li>
+<li><strong>属性別</strong>：対象の属性（難易度、取得条件、時期、入力品質等）ごとの一致度。特定条件でのみ崩れるなら、ガイドライン不足か入力品質の問題を疑う。</li>
+<li><strong>時間別</strong>：週次などで一致度・gold 正解率を時系列にし、ガイドライン改訂・人員交代の時点を注記する。ドリフトと交代の影響が見える。</li>
+</ul>
+<p>数値例（検算済み）：アノテーターXは gold 200件で190件正解（95.0%）だが、希少クラス10件では4件しか当てていない（再現率40%）。Yは全体185/200（92.5%）で希少クラスは9/10（90%）。全体順位ではXが上だが、希少クラスが重要な課題ではYの方が信頼できる。<strong>全体指標で人を評価・選抜すると、希少クラスを捨てる行動が最適化されてしまう</strong>。</p>
+<h2 id="8">8. 品質とコストのトレードオフ</h2>
+<h3 id="81">8.1 冗長化（同じ対象に複数ラベル）の数学</h3>
+<p>各アノテーターの正解率が p で、誤りが独立なら、多数決の正解率は二項分布で計算できる（検算済み）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">1人の正解率 p</th>
+<th style="text-align: right;">1人</th>
+<th style="text-align: right;">3人多数決</th>
+<th style="text-align: right;">5人多数決</th>
+<th style="text-align: right;">7人多数決</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">0.700</td>
+<td style="text-align: right;">0.784</td>
+<td style="text-align: right;">0.837</td>
+<td style="text-align: right;">0.874</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.896</td>
+<td style="text-align: right;">0.942</td>
+<td style="text-align: right;">0.967</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">0.900</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">0.991</td>
+<td style="text-align: right;">0.997</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">0.950</td>
+<td style="text-align: right;">0.993</td>
+<td style="text-align: right;">0.999</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p>読み方：</p>
+<ul>
+<li>1人→3人の改善が最大で、以降は逓減する。p=0.90 なら誤りは10%→2.8%→0.9%と減るが、ラベル数は3倍・5倍になる。</li>
+<li>p が低い（0.70）ほど冗長化の効きは悪く、5人でも約16%が誤る。この場合は人数を増やす前にガイドラインと訓練を直す方が安い。</li>
+<li><strong>独立性の仮定が弱点</strong>：全員が同じ境界で同じ誤解をするなら、人数を増やしても同じ誤りが多数決で確定するだけである。</li>
+</ul>
+<p>古典的な実証として、Snow et al. (2008) は自然言語処理の5課題で、非専門家ラベル平均約4件で専門家1人の一致水準に届いたと報告している（二次要約経由で確認。課題依存性が大きく、感情課題では2人で届くラベルもあれば10人でも届かないラベルもあったとされる）。Sheng, Provost &amp; Ipeirotis (2008) は、繰り返しラベル付けが品質を上げる場合と上げない場合があり、不確実な対象を選んで付け直す方が一律に回数を増やすより効率的だと報告している（こちらも二次要約経由）。</p>
+<h3 id="82">8.2 予算配分の設計例</h3>
+<p>1,000件の対象に対するラベル総数の比較（検算済み）：</p>
+<table>
+<thead>
+<tr>
+<th>設計</th>
+<th style="text-align: right;">ラベル総数</th>
+<th>特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全件1人</td>
+<td style="text-align: right;">1,000</td>
+<td>最安。誤りを検出する手段がない</td>
+</tr>
+<tr>
+<td>全件2人＋不一致15%を裁定</td>
+<td style="text-align: right;">2,150</td>
+<td>不一致が見える。裁定者が通常の3倍コストなら換算2,450</td>
+</tr>
+<tr>
+<td>全件3人多数決</td>
+<td style="text-align: right;">3,000</td>
+<td>単純だが、易しい対象にも3倍払う</td>
+</tr>
+<tr>
+<td>易しい800件は1人、難しい200件は3人</td>
+<td style="text-align: right;">1,400</td>
+<td>難しい所にだけ冗長化する混合設計</td>
+</tr>
+</tbody>
+</table>
+<p>要点は「誤りのコストと難しさで冗長度を配分する」ことである。評価用 gold set のように誤りコストが高い集合には厚く、学習用の易しい大量データには薄く、という配分が合理的である。逆に、冗長化に予算を使うほど新規対象のカバー範囲（多様性）が減る、という競合も忘れない。</p>
+<h2 id="9">9. 能動学習で再アノテーション対象を絞る</h2>
+<p><strong>能動学習（active learning）</strong> は、モデルが不確実な対象を優先して人に付けてもらうことで、少ないラベルで性能を上げる手法である（用語は <code>24-glossary.md</code>、BADGE 等の手法は <code>04-model-evaluation.md</code> §4.3 に既出）。ここでは「既存ラベルの再アノテーション・裁定先を絞る」用途に限定する。</p>
+<h3 id="91">9.1 不確実性スコアの使い分け</h3>
+<p>3クラス分類の予測確率に対する小例（検算済み。エントロピーは分布の散らばり具合で、単位は nats）：</p>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>予測確率</th>
+<th style="text-align: right;">least-confidence（1−最大確率）</th>
+<th style="text-align: right;">margin（1位−2位）</th>
+<th style="text-align: right;">entropy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>(0.90, 0.05, 0.05)</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">0.394</td>
+</tr>
+<tr>
+<td>B</td>
+<td>(0.45, 0.40, 0.15)</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">1.010</td>
+</tr>
+<tr>
+<td>C</td>
+<td>(0.34, 0.33, 0.33)</td>
+<td style="text-align: right;">0.66</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">1.099</td>
+</tr>
+<tr>
+<td>D</td>
+<td>(0.60, 0.39, 0.01)</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">0.720</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>least-confidence／entropy</strong> は対象C（全体に散らばる）を最優先にする。ただし「どのクラスか全く分からない」対象は、入力品質不良や分布外の外れ値であることも多く、付け直しても学習に効かない場合がある。</li>
+<li><strong>margin</strong> は「特定の2クラスの境界で迷っている」対象B・Dを拾う。再アノテーションでは、境界の定義確認（ガイドライン改善）に直結しやすい。</li>
+<li>バッチで選ぶ場合は、似た対象ばかり選ばないよう多様性（クラスタごとに上限を設ける等）を組み合わせる。実画像データでの小規模比較研究でも、margin＋多様化が安定し、entropy 単独は曖昧な対象に集中してランダム選択より悪化する場合があったと報告されている（対象は小規模データ＋ロジスティック回帰に限られ、一般化には注意）。</li>
+</ul>
+<h3 id="92">9.2 再アノテーション優先順位の組み立て</h3>
+<p>単一スコアで決めず、次の信号を重ねて優先順位を作るのが実務的である。</p>
+<ol>
+<li><strong>モデルが強く反対</strong>（cleanlab の低 self-confidence、§4）：誤ラベル候補。</li>
+<li><strong>人同士の不一致</strong>（§5）：境界・ガイドライン不足候補。</li>
+<li><strong>モデルの不確実性</strong>（margin 小）：境界ケース候補。</li>
+<li><strong>希少クラス・重要スライス</strong>（§7）：1件の誤りの影響が大きい。</li>
+<li><strong>無作為監査枠を必ず残す</strong>：上記だけで選ぶと、選ばれなかった領域の品質が分からなくなる。予算の一定割合は無作為抽出の再確認に充て、全体の誤り率を推定できるようにする。</li>
+<li><strong>評価用 gold set は対象から外す</strong>：能動学習で選んだ対象を評価に混ぜると、評価の独立性が壊れる（<code>04-model-evaluation.md</code> の原則）。</li>
+</ol>
+<p>選んだ対象の内訳（クラス別・属性別）を毎回確認することも重要である。特定クラスに集中していたら、それはラベル誤りではなくモデルの弱点やガイドラインの偏りを映している可能性がある。</p>
+<h2 id="10">10. 報告テンプレートとチェックリスト</h2>
+<p>一致度を報告するときは、数値1個ではなく次をセットで書く。</p>
+<ul>
+<li>指標名（α なら距離の定義、重み付き κ なら重み）</li>
+<li>対象件数、抽出方法（無作為／層化／難例濃縮）、アノテーター人数と設計（全員が全件か、担当が分かれるか）</li>
+<li>単純一致率、ラベル分布、クラス別一致（特に希少クラス）</li>
+<li>ガイドラインの版</li>
+<li>可能ならブートストラップ等による信頼区間</li>
+<li>gold set に対する正解率（一致とは別に）</li>
+</ul>
+<p>運用チェックリスト：</p>
+<ul>
+<li>[ ] パイロットで一致度を測り、不一致理由を「ガイドライン不足／個人のミス／本質的曖昧さ」に分類したか</li>
+<li>[ ] ガイドラインに判定手順・反例・同点解消ルール・版番号があるか</li>
+<li>[ ] gold set（評価用）と gold task（混入用）を分け、後者はローテーションしているか</li>
+<li>[ ] 不一致の裁定理由がガイドライン変更履歴に戻っているか</li>
+<li>[ ] クラス別・アノテーター別・時間別のスライス集計を定期的に見ているか</li>
+<li>[ ] cleanlab 等の候補はアウトオブサンプル予測で作り、人間確認を挟んでいるか</li>
+<li>[ ] 再アノテーション予算に無作為監査枠が含まれているか</li>
+</ul>
+<h2 id="11-python">11. コピペ用 Python スニペット</h2>
+<p>前提：スニペットAは標準ライブラリのみで動作し、本ファイルの数値例で検算済みである。スニペットB〜Dは各ライブラリ（scikit-learn、statsmodels、krippendorff、cleanlab）の公式・実践記事のAPI表記に基づくが、本調査環境には未導入のため実行確認はしていない（未確認事項参照）。データの向き（行が対象かアノテーターか）と欠測の符号化は、ライブラリごとに必ず公式ドキュメントで確認すること。転置した行列はエラーなく誤った値を返す。</p>
+<pre><code class="language-python"># スニペットA: 依存なし。Cohen kappa + 陽性/陰性一致率 + PABAK（2値）
+def agreement_2x2(a, b, c, d):
+    &quot;&quot;&quot;a=両者陽性, b=A陽性B陰性, c=A陰性B陽性, d=両者陰性&quot;&quot;&quot;
+    n = a + b + c + d
+    po = (a + d) / n
+    pe = ((a + b) / n) * ((a + c) / n) + ((c + d) / n) * ((b + d) / n)
+    kappa = (po - pe) / (1 - pe) if pe &lt; 1 else float(&quot;nan&quot;)
+    pos = 2 * a / (2 * a + b + c) if (2 * a + b + c) else float(&quot;nan&quot;)
+    neg = 2 * d / (2 * d + b + c) if (2 * d + b + c) else float(&quot;nan&quot;)
+    return {&quot;po&quot;: po, &quot;pe&quot;: pe, &quot;kappa&quot;: kappa,
+            &quot;positive_agreement&quot;: pos, &quot;negative_agreement&quot;: neg,
+            &quot;pabak&quot;: 2 * po - 1}
+
+print(agreement_2x2(5, 15, 15, 965))   # 一致率0.97, kappa約0.235, 陽性一致0.25
+print(agreement_2x2(45, 10, 10, 35))   # 一致率0.80, kappa約0.596
+</code></pre>
+<pre><code class="language-python"># スニペットB: ライブラリ版（要 pip install scikit-learn statsmodels krippendorff）
+from sklearn.metrics import cohen_kappa_score
+kappa = cohen_kappa_score(labels_a, labels_b)                        # 名義・2人
+weighted = cohen_kappa_score(labels_a, labels_b, weights=&quot;quadratic&quot;)  # 順序・2人
+
+from statsmodels.stats.inter_rater import aggregate_raters, fleiss_kappa
+table, _ = aggregate_raters(item_by_annotator)  # 行=対象, 列=アノテーター
+fk = fleiss_kappa(table)                        # 3人以上・各対象同人数
+
+import krippendorff
+alpha = krippendorff.alpha(
+    reliability_data=annotator_by_item,  # 行=アノテーター, 列=対象, 欠測=NaN
+    level_of_measurement=&quot;nominal&quot;,      # ordinal / interval / ratio も可
+)
+</code></pre>
+<pre><code class="language-python"># スニペットC: cleanlab でラベル誤り候補を順位付け（要 pip install cleanlab）
+# pred_probs は必ずアウトオブサンプル（交差検証等）の予測確率。形状 (N, K)
+from cleanlab.filter import find_label_issues
+ranked_idx = find_label_issues(
+    labels, pred_probs,
+    return_indices_ranked_by=&quot;self_confidence&quot;,  # 低い順＝誤りらしい順
+)
+candidates = ranked_idx[:200]  # 上位だけ人間が確認する。自動削除しない
+</code></pre>
+<pre><code class="language-python"># スニペットD: 再アノテーション候補の不確実性スコア（numpy前提）
+import numpy as np
+probs = np.asarray(pred_probs)              # 形状 (N, K)
+sorted_p = np.sort(probs, axis=1)[:, ::-1]  # 降順
+margin = sorted_p[:, 0] - sorted_p[:, 1]    # 小さいほど境界で迷っている
+entropy = -(probs * np.log(np.clip(probs, 1e-12, 1))).sum(axis=1)
+order = np.argsort(margin)                  # margin小さい順に確認する
+</code></pre>
+<h2 id="_1">出典</h2>
+<ul>
+<li>Frontier Data Review, "Inter-Annotator Agreement: Kappa, Alpha and How to Read Them"（指標の使い分け、Landis &amp; Koch の目安が任意であること、α≥0.800／0.667–0.800 の目安、報告項目、Python実装の対応表）: https://frontierdatareview.com/guides/inter-annotator-agreement</li>
+<li>Koji, "Data Annotation Quality: Guidelines, Agreement and Gold Tasks (2026)"（品質の4系統、ガイドラインの形、gold task の混入率3〜10%等の慣行値、不一致監査、裁定方針）: https://www.koji.so/docs/data-annotation-quality-guide</li>
+<li>cleanlab 公式ドキュメント <code>cleanlab.filter</code>（<code>find_label_issues</code> の仕様、アウトオブサンプル予測確率の前提、self-confidence／normalized margin による順位付け）: https://docs.cleanlab.ai/master/cleanlab/filter.html</li>
+<li>Qiita, 「LLM ジャッジを確かめる人のラベルは、20件で足りるのか」（件数と選び方による κ の変動の実測、合成データ）: https://qiita.com/taka_yayoi/items/6b1a31347b2ae7fb6906</li>
+<li>Zenn, 『Evals for AI Engineers』読書メモ 第3〜4章（協調アノテーションの手順、κ の目安の使い分けの紹介。二次要約）: https://zenn.dev/zhaojiayi/articles/36bb9ca7dd6778</li>
+<li>DatasetFinder, "How many annotators per item? Redundancy and aggregation"（Snow et al. 2008、Sheng et al. 2008 の二次要約、冗長化とカバー範囲の競合）: https://www.datasetfinder.co/blog/how-many-annotators-per-item</li>
+<li>Tagaroo, "Annotation Consensus Methods: Majority Vote to Dawid-Skene"（多数決と Dawid–Skene の前提・失敗モードの整理）: https://tagaroo.ai/blog/adjudication-and-consensus-methods/</li>
+<li>"When uncertainty sampling backfires"（能動学習のクエリ戦略比較。margin＋多様化の安定性、entropy 単独の失敗。小規模データでの結果）: https://journal.hmjournals.com/index.php/JAIMLNN/article/view/6665</li>
+<li>本ファイル内の数値例（§2、§3.1、§4.1、§7、§8.1、§8.2、§9.1）は、上記出典の数値ではなく、公式に基づく自前の計算を python3 で検算したものである。</li>
+</ul>
+<h2 id="_2">未確認事項</h2>
+<ul>
+<li>スニペットB〜D（scikit-learn／statsmodels／krippendorff／cleanlab）は本調査環境に未導入のため実行確認をしていない。API表記は公式・実践記事に基づくが、使用前に各公式ドキュメントで引数とデータの向きを確認すること。</li>
+<li>gold task の混入率3〜10%、継続可否の目安90%は一実践記事の慣行値であり、課題横断の実証的基準としては未確認である。</li>
+<li>パイロット件数50〜100件、難例10件テスト等の件数は実践記事の目安であり、統計的根拠までは確認していない。必要な件数は §2.5 のとおり、求める区間の幅から逆算するのが確実である。</li>
+<li>Snow et al. (2008) と Sheng, Provost &amp; Ipeirotis (2008) の内容は二次要約経由の確認であり、原論文の精読はしていない。</li>
+<li>能動学習の戦略比較は小規模データ・単純モデルでの結果であり、大規模データや深層学習モデルへの一般化は未確認である。</li>
+<li>Krippendorff α の自前実装は、完全一致で1.0、2人データで κ と近接することを確認済みだが、順序・間隔尺度の距離定義までは検算していない。実務では既存ライブラリの使用を推奨する。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="28-annotation-quality.md">28-annotation-quality.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

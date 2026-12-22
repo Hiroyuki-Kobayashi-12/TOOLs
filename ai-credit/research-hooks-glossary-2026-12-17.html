@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIエージェント Hooks・Deny・Skills/MCP・コンテキストエンジニアリング・用語集（Round 3） — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>AIエージェント Hooks・Deny・Skills/MCP・コンテキストエンジニアリング・用語集（Round 3）</h1>
+    <p>research-hooks-glossary-2026-12-17.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#ai-hooksdenyskillsmcpround-3">AIエージェント Hooks・Deny・Skills/MCP・コンテキストエンジニアリング・用語集（Round 3）</a><ul>
+<li><a href="#summary">Summary（結論先出し）</a></li>
+<li><a href="#findings">Findings</a><ul>
+<li><a href="#1-hooks">1. Hooks — 「お願い」ではなく「必ず走るコード」</a><ul>
+<li><a href="#11">1.1 フックとは何か（ゼロから）</a></li>
+<li><a href="#12">1.2 イベント一覧と使いどころ</a></li>
+<li><a href="#13">1.3 どこで使えるか（ここが一番大事な区別）</a></li>
+<li><a href="#14-copilot">1.4 書き方（Copilot形式の最小例）</a></li>
+<li><a href="#15-4">1.5 実践レシピ4つ</a></li>
+<li><a href="#16-git-hooks">1.6 git hooks（エージェント以前からある仕組み）</a></li>
+</ul>
+</li>
+<li><a href="#2-deny">2. Deny / 権限システム — 「誰が・何を・どこまで」</a><ul>
+<li><a href="#21-allow-ask-deny">2.1 基本概念: allow / ask / deny</a></li>
+<li><a href="#22-vs-code-copilot">2.2 VS Code Copilotの権限（現実に使うのはこちら）</a></li>
+<li><a href="#23">2.3 サンドボックス — 承認とは別の層</a></li>
+<li><a href="#24-mcp">2.4 MCPツール承認と組織ポリシー</a></li>
+<li><a href="#25">2.5 原則: 破ってはいけないルールは決定的強制へ</a></li>
+</ul>
+</li>
+<li><a href="#3-skills-vs-mcp-vs-prompt-files-vs-custom-agents-vs-instructions">3. Skills vs MCP vs prompt files vs custom agents vs instructions</a><ul>
+<li><a href="#31-instructions">3.1 Instructions（常時前提）</a></li>
+<li><a href="#32-agent-skills">3.2 Agent Skills（必要なときだけ読まれる手順書）</a></li>
+<li><a href="#33-mcp">3.3 MCP（外部への手足）</a></li>
+<li><a href="#34-custom-agents">3.4 Custom agents（役割の定義）</a></li>
+<li><a href="#35-prompt-files">3.5 Prompt files（定型文）と使い分けの判断手順</a></li>
+</ul>
+</li>
+<li><a href="#4">4. コンテキストエンジニアリング — 「何を見せるか」の設計</a><ul>
+<li><a href="#41">4.1 基本用語をゼロから</a></li>
+<li><a href="#42">4.2 なぜ長いセッションは高く・悪くなるのか</a></li>
+<li><a href="#43-harness">4.3 対処法（harnessが提供する仕組みと、人間の運用）</a></li>
+<li><a href="#44">4.4 セッション衛生（実践チェックリスト）</a></li>
+</ul>
+</li>
+<li><a href="#5-glossary">5. 用語集（glossary）— 単独ファイル化可能な章</a><ul>
+<li><a href="#harness">harness（ハーネス）</a></li>
+<li><a href="#scaffold">scaffold（スキャフォールド）</a></li>
+<li><a href="#reward-hacking">reward hacking（報酬ハッキング）</a></li>
+<li><a href="#prompt-injection">prompt injection（プロンプトインジェクション）</a></li>
+<li><a href="#trailergit-trailer">trailer（git trailer）</a></li>
+<li><a href="#worktreegit-worktree">worktree（git worktree）</a></li>
+<li><a href="#headless-mode">headless mode（ヘッドレスモード）</a></li>
+<li><a href="#yolo-mode">YOLO mode（ヨーローモード）</a></li>
+<li><a href="#checkpoint-rewind">checkpoint / rewind（チェックポイント／巻き戻し）</a></li>
+<li><a href="#plan-mode">plan mode（プランモード）</a></li>
+<li><a href="#steering">steering（ステアリング）</a></li>
+<li><a href="#human-in-the-loophitl">human-in-the-loop（HITL、人間参加型）</a></li>
+<li><a href="#eval-harness">eval harness（評価ハーネス）</a></li>
+<li><a href="#golden-set">golden set（ゴールデンセット）</a></li>
+<li><a href="#slice">slice（スライス）</a></li>
+<li><a href="#mcnemar-test">McNemar test（マクネマー検定）</a></li>
+<li><a href="#bootstrap-ci">bootstrap CI（ブートストラップ信頼区間）</a></li>
+<li><a href="#wilson-interval">Wilson interval（ウィルソン区間）</a></li>
+<li><a href="#data-leakage">data leakage（データリーク）の類型</a></li>
+<li><a href="#label-noise">label noise（ラベルノイズ）</a></li>
+<li><a href="#active-learning">active learning（能動学習）</a></li>
+<li><a href="#distribution-shift">distribution shift（分布シフト）</a></li>
+</ul>
+</li>
+<li><a href="#6-ml">6. ワークドエグザンプル: ML評価リポジトリの強制設計</a><ul>
+<li><a href="#61">6.1 リポジトリ構成</a></li>
+<li><a href="#62-agentsmd">6.2 AGENTS.md（短く保つ）</a></li>
+<li><a href="#63-copilot-githubhooksproject-hooksjson">6.3 Copilotフック登録 .github/hooks/project-hooks.json</a></li>
+<li><a href="#64-githubhooksguardpypretooluse">6.4 遮断フック .github/hooks/guard.py（preToolUse）</a></li>
+<li><a href="#65-githubhooksafter_editpyposttooluse">6.5 編集後フック .github/hooks/after_edit.py（postToolUse）</a></li>
+<li><a href="#66-vs-codeuser-settingsjson">6.6 VS Code側の承認設定（User settings.json）</a></li>
+<li><a href="#67-git">6.7 gitフック（人間・エージェント共通）</a></li>
+<li><a href="#68-ci-githubworkflowsciyml">6.8 CIゲート .github/workflows/ci.yml（最終防衛線）</a></li>
+<li><a href="#69">6.9 層の対応表（この設計の要点）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#could-not-verify">Could not verify / 注意点</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="ai-hooksdenyskillsmcpround-3">AIエージェント Hooks・Deny・Skills/MCP・コンテキストエンジニアリング・用語集（Round 3）</h1>
+<ul>
+<li>対象読者: MLエンジニア（Python/PyTorch、VS Code、GitHub Copilot、Microsoft 365 Copilot）。AIエージェント用語は初学者想定。</li>
+<li>調査日: 2026-12-17。公式ドキュメントを優先し、Qiita/Zenn等の実践記事で補った。日付・URLを明記する。</li>
+<li><strong>重要な前提（2026-12-17時点）</strong>: 機能名・設定キーは数週間単位で変わる。特にVS CodeのHooksはpublic preview扱いで、セッションがどの「harness（実行基盤）」で動くかで仕様が変わる。導入前に必ず自分の環境で小さな診断フックから検証すること。未確認・二次情報は「⚠️未検証」と明記した。</li>
+</ul>
+<h2 id="summary">Summary（結論先出し）</h2>
+<ol>
+<li><strong>HooksはCopilotにもある。Claude Code専用ではない。</strong> GitHub公式によればHooksはGitHub Copilot app、Copilot CLI、Copilot cloud agent、VS Code（public preview）で使える。VS CodeではSession Targetで「Copilot」を選んだセッションがCopilot CLI/appと共通のharness・フック形式を使う。「Claude」「Codex」を選ぶとそれぞれ独自形式になる。出典: https://docs.github.com/en/copilot/concepts/customizations/hooks （2026-12-17閲覧）、https://code.visualstudio.com/docs/agent-customization/hooks （同日閲覧）。</li>
+<li><strong>「絶対に破ってはいけないルール」はAGENTS.md等の散文に書くだけでは不十分。</strong> 散文はモデルへの「お願い（コンテキスト）」であり、確率的に無視されうる。決定的な強制は、①権限ルール（deny）、②<code>preToolUse</code>フック、③git hooks、④CI/ブランチ保護、の層に置く。GitHub公式も「custom instructionsと違い、hooksはモデルにルール遵守を求めるのではなくコードを実行する」と明言している（上記GitHub Docs）。</li>
+<li><strong>VS Codeのターミナル自動承認ルールで <code>false</code> は「拒否」ではなく「確認を求める（ask）」。</strong> 本当に止めたいものは<code>preToolUse</code>フックのdeny、Claude Codeのdenyルール、サンドボックス、CIで止める。出典: https://code.visualstudio.com/docs/agents/run/approvals （2026-12-17閲覧）。</li>
+<li><strong>Skills / MCP / prompt files / custom agents / instructionsは競合ではなくレイヤーが違う。</strong> Instructions=常時入る前提、Skills=必要なときだけ読まれる手順書パッケージ、MCP=外部システムへの「手足（ツール）」、custom agent=役割＋使えるツールの束、prompt file=人間が <code>/</code> で呼ぶ定型文。コスト（コンテキスト消費）の付き方が決定的に違う。</li>
+<li><strong>長いセッションは高く・悪くなる。</strong> 毎ターン履歴全体が再送され（キャッシュが効いても割引止まり）、入力が長いほど精度が落ちる「context rot」が実測されている（Chroma、2025-07-14、18モデル）。セッション衛生（短く切る、要約して移る、サブエージェントに探索を任せる）がクレジット効率の本丸。</li>
+<li><strong>2026-06-01以降、Copilotはトークン従量のAI Credits制</strong>（1 credit = $0.01、input/output/cachedで単価が違う。コード補完は対象外）。出典: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing （2026-12-17閲覧）。だから「何トークン・どの種類を・なぜ使ったか」を記録できる設計（trailer、フックでのログ、CIゲート）が、12月のクレジット効率の証明に直結する。</li>
+</ol>
+<hr />
+<h2 id="findings">Findings</h2>
+<h3 id="1-hooks">1. Hooks — 「お願い」ではなく「必ず走るコード」</h3>
+<h4 id="11">1.1 フックとは何か（ゼロから）</h4>
+<p>フック（hook）とは、<strong>エージェントの動作の決まった節目で、あなたの書いたプログラムが自動的に実行される仕組み</strong>である。PyTorchで言えば <code>register_forward_hook</code> に近い発想で、「forwardの直前/直後に必ずこの処理を挟む」と登録しておくものだ。違いは、対象がテンソルではなく「ツール呼び出し」である点。</p>
+<p>AIコーディングエージェントは、内部で「考える→ツールを呼ぶ（ファイルを読む、編集する、ターミナルでコマンドを実行する）→結果を見る→また考える」というループを回す。フックはこのループの節目に割り込む:</p>
+<pre><code class="language-text">ユーザーのプロンプト
+  → [sessionStart / userPromptSubmitted フック]
+  → モデルが「bashで rm -rf ... を実行したい」と決める
+  → [preToolUse フック] ← ここで検査して deny すれば実行されない
+  → ツール実行
+  → [postToolUse フック] ← ここで lint / format / ログ記録
+  → モデルが結果を見て次を決める …（繰り返し）
+  → [agentStop / Stop フック] ← 完了チェック、通知
+  → [sessionEnd フック]
+</code></pre>
+<p>フックプログラムは標準入力（stdin）で「何が起きようとしているか」をJSONで受け取り、標準出力（stdout）にJSONで判定を返す、というのが共通パターンである。モデルはこの判定を「お願い」として解釈するのではなく、harness（実行基盤）が機械的に適用する。ここがinstructionsファイルとの本質的な違いである。</p>
+<h4 id="12">1.2 イベント一覧と使いどころ</h4>
+<p>GitHub Copilot（CLI/cloud/VS CodeのCopilot harness）の代表的イベント（公式: https://docs.github.com/en/copilot/concepts/customizations/hooks 、詳細リファレンス: https://docs.github.com/en/copilot/reference/hooks-reference 、いずれも2026-12-17閲覧）:</p>
+<table>
+<thead>
+<tr>
+<th>イベント</th>
+<th>いつ発火するか</th>
+<th>止められるか</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sessionStart</code></td>
+<td>新規/再開セッションの最初のプロンプト時</td>
+<td>追加コンテキスト注入可</td>
+<td>環境初期化、監査ログ開始、プロジェクト状態の検証</td>
+</tr>
+<tr>
+<td><code>userPromptSubmitted</code></td>
+<td>ユーザーがプロンプトを送った直後</td>
+<td>プロンプト自体のブロック可（VS Code公式）</td>
+<td>利用ログ、禁止語チェック</td>
+</tr>
+<tr>
+<td><code>preToolUse</code></td>
+<td>ツール実行の直前</td>
+<td><strong>可（allow/deny/ask、引数の書き換えも）</strong></td>
+<td>危険コマンド遮断、評価データ編集の禁止、承認要求</td>
+</tr>
+<tr>
+<td><code>postToolUse</code></td>
+<td>ツール成功直後</td>
+<td>不可（もう実行済み）。<code>additionalContext</code>追加可</td>
+<td>自動format/lint、結果ログ、統計</td>
+</tr>
+<tr>
+<td><code>postToolUseFailure</code></td>
+<td>ツール失敗時</td>
+<td>不可</td>
+<td>エラー記録、通知</td>
+</tr>
+<tr>
+<td><code>agentStop</code>（Claude Codeでは <code>Stop</code>）</td>
+<td>メインエージェントが応答を終えたとき</td>
+<td>場合により継続を強制</td>
+<td>完了前チェック（テスト未実行なら差し戻し）</td>
+</tr>
+<tr>
+<td><code>subagentStart</code> / <code>subagentStop</code></td>
+<td>サブエージェント開始/完了</td>
+<td>限定的</td>
+<td>委任の監査</td>
+</tr>
+<tr>
+<td><code>preCompact</code></td>
+<td>コンテキスト圧縮の直前</td>
+<td>—</td>
+<td>要約で消える前に重要情報をファイルへ退避</td>
+</tr>
+<tr>
+<td><code>errorOccurred</code></td>
+<td>エラー発生時</td>
+<td>不可</td>
+<td>デバッグログ、通知</td>
+</tr>
+<tr>
+<td><code>sessionEnd</code></td>
+<td>セッション終了/打ち切り時</td>
+<td>不可</td>
+<td>後始末、レポート生成</td>
+</tr>
+</tbody>
+</table>
+<p>Claude Code側はイベントがさらに多く（2026年時点で30超という二次情報あり。⚠️正確な数はバージョン依存、公式 https://code.claude.com/docs/en/hooks で確認）、名前はPascalCase（<code>PreToolUse</code>、<code>PostToolUse</code>、<code>Stop</code>、<code>SessionStart</code>、<code>UserPromptSubmit</code>、<code>Notification</code>等）。CopilotもPascalCaseエイリアスを受け付けるが、<strong>イベント名の書き方で受け取るJSONのフィールド名が変わる</strong>点に注意: Copilotの <code>preToolUse</code> はcamelCase（<code>toolName</code>、<code>toolArgs</code>）、互換エイリアス <code>PreToolUse</code> はsnake_case（<code>tool_name</code>、<code>tool_input</code>）で、ツール名もClaude式（<code>Read</code>/<code>Write</code>/<code>Edit</code>）になりうる（VS Code公式、2026-12-17閲覧）。「同じフックファイルが置ける＝同じように動く」ではない。</p>
+<h4 id="13">1.3 どこで使えるか（ここが一番大事な区別）</h4>
+<table>
+<thead>
+<tr>
+<th>表面（surface）</th>
+<th>Hooks</th>
+<th>設定場所</th>
+<th>実行環境・注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code Copilot（Session Target=Copilot）</td>
+<td><strong>public preview</strong></td>
+<td>ワークスペース <code>.github/hooks/*.json</code>、ユーザー <code>~/.copilot/hooks/</code></td>
+<td>Copilot CLI/appと共通harness。信頼済みフォルダが必要。<code>chat.useHooks=false</code>（User設定）でリポジトリ/カスタムエージェントのフックを止められるが、ユーザーフックやポリシーフックは止まらない</td>
+</tr>
+<tr>
+<td>VS Code（Session Target=Claude / Codex）</td>
+<td>各自の形式</td>
+<td>Claude: <code>.claude/settings.json</code> 等</td>
+<td>モデル名ではなくharnessで仕様が決まる。ClaudeモデルでもCopilotセッションならCopilotルール</td>
+</tr>
+<tr>
+<td>Copilot CLI</td>
+<td>対応（全イベント）</td>
+<td><code>.github/hooks/*.json</code>、<code>~/.copilot/hooks/*.json</code>、<code>.github/copilot/settings.json</code> の <code>hooks</code>、<code>.claude/settings.json</code> も読む、プラグイン、ポリシー（<code>/etc/github-copilot/policy.d/*.json</code> 等）</td>
+<td>ローカルマシンで実行。複数ソースは上書きでなく合算される</td>
+</tr>
+<tr>
+<td>Copilot cloud agent</td>
+<td>対応（<strong>イベントはサブセット</strong>）</td>
+<td>クローンされたリポジトリの <code>.github/hooks/*.json</code> のみ（デフォルトブランチに存在必須という二次情報あり）</td>
+<td>一時的なLinuxサンドボックス内。<code>bash</code>/<code>command</code>のみ有効（PowerShell無視）。対話不可なので <code>ask</code> はdeny扱い。書いたログはジョブ終了で消える</td>
+</tr>
+<tr>
+<td>GitHub Copilot app</td>
+<td>対応</td>
+<td>リポジトリフック＋プラグイン</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>対応（最も成熟）</td>
+<td><code>~/.claude/settings.json</code>、<code>.claude/settings.json</code>（共有可）、<code>.claude/settings.local.json</code>（個人）</td>
+<td>exit code 2でブロック、またはJSONで <code>permissionDecision: deny</code></td>
+</tr>
+<tr>
+<td>Microsoft 365 Copilot</td>
+<td>⚠️該当する開発者向けフック機構は確認できず</td>
+<td>—</td>
+<td>業務アプリ側のCopilotであり、コーディングエージェントのフックとは別物と考えるべき</td>
+</tr>
+</tbody>
+</table>
+<p>出典: GitHub Docs上記2件、VS Code公式 https://code.visualstudio.com/docs/agent-customization/hooks （いずれも2026-12-17閲覧）。二次解説として、2026-12-11確認と明記した https://kipt.me/guides/copilot-hooks も上記と整合。</p>
+<h4 id="14-copilot">1.4 書き方（Copilot形式の最小例）</h4>
+<p><code>.github/hooks/project-hooks.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;hooks&quot;: {
+    &quot;preToolUse&quot;: [
+      { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;python3 .github/hooks/guard.py&quot;, &quot;timeoutSec&quot;: 10 }
+    ],
+    &quot;postToolUse&quot;: [
+      { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;python3 .github/hooks/after_edit.py&quot;, &quot;timeoutSec&quot;: 30 }
+    ]
+  }
+}
+</code></pre>
+<p>ポイント:
+- <code>"version": 1</code> が必須。イベント名→エントリ配列。
+- エントリは <code>bash</code>（Unix）、<code>powershell</code>（Windows）、<code>command</code>（共通フォールバック）、<code>cwd</code>、<code>env</code>、<code>timeoutSec</code>（デフォルト30秒）。CLIではシェルを介さない <code>exec</code>+<code>args</code> 形式もある。
+- フックは同期実行でエージェントを止める。公式は「可能なら5秒未満」を推奨。重いテストを毎編集で回すと、クレジット以前に待ち時間が爆発する。
+- stdoutには最終判定JSONを<strong>1個だけ</strong>出す。診断ログはstderrへ。余計なstdout出力はJSONパースを壊し、判定が無効化されうる。
+- <code>preToolUse</code> で何も決めない場合は <code>{}</code> を返す（＝通常の権限フローに委ねる。自動承認ではない）。
+- エラー時の挙動は非対称: Copilotではコマンド型 <code>preToolUse</code> のエラーはdeny扱いだが、<strong>タイムアウトは通常権限にフォールスルー</strong>する（VS Code公式）。「フックが落ちれば止まるはず」と思い込まないこと。テストで確認する。</p>
+<p>Claude Code形式（参考。<code>.claude/settings.json</code>）は3階層（イベント→matcher→ハンドラ）:</p>
+<pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 .claude/hooks/format.py&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>Claude Codeではexit code <code>0</code>=続行、<code>2</code>=ブロック（stderrの理由がモデルに返る）、それ以外は非ブロックエラー。<code>1</code>では止まらないのが有名な落とし穴（公式ガイド https://code.claude.com/docs/en/hooks-guide 、2026-12-17検索確認）。</p>
+<h4 id="15-4">1.5 実践レシピ4つ</h4>
+<p><strong>レシピA: 危険コマンドを止める（preToolUse）</strong>
+モデルが <code>rm -rf /</code>、<code>git push --force origin main</code>、<code>DROP TABLE</code> 等を実行しようとした瞬間にdenyし、理由を返す。理由がモデルに返るので、モデルは安全な代替案に切り替えられる。「単なる拒否」ではなく「理由つきガードレール」になる（Qiita実践記事、2026-09-01: https://qiita.com/Akinori901/items/1abf2a5d1360673ab2d2 ）。Zennの検証記事では危険コマンド遮断・シークレット検出・自動lintの3レシピを21件のテストで全PASSさせている（https://zenn.dev/seeda_yuto/articles/claude-code-hooks-practical-guide 、閲覧2026-12-17）。⚠️パターンマッチは完全ではない。<code>python -c "import shutil; shutil.rmtree(...)"</code> のような迂回は文字列検査では止まらない。サンドボックスと併用する（§2）。</p>
+<p><strong>レシピB: 編集後にlint/testを自動実行（postToolUse）</strong>
+<code>.py</code> が編集されたら <code>ruff format</code> / <code>ruff check</code> を回し、結果を <code>additionalContext</code> でモデルに返す。モデルが「lintを忘れる」問題が構造的に消える。ただし毎回フルテストは遅く高い。編集ファイルに対応する高速テストだけ、失敗時のみ詳細を返す、が定石。Qiita完全ガイド（2026-03-15）: https://qiita.com/long-910/items/fbdffe47bc5756402134 。</p>
+<p><strong>レシピC: 利用量・クレジットをコミット時に記録する</strong>
+<code>sessionStart</code>/<code>userPromptSubmitted</code>/<code>postToolUse</code> で「いつ・どのツールが・何回」呼ばれたかをJSONLに追記し（引数や結果の中身は記録しない。シークレット混入防止）、コミット時に集計をtrailerへ入れる（§5 trailer、§6）。cloud agentではサンドボックス内ログが消えるため、残したいものはhttpフックで外部へ送るか、PR本文/CI側で集計する必要がある（GitHub hooks reference）。</p>
+<p><strong>レシピD: コミットメッセージtrailerを強制する</strong>
+これはエージェントフックではなくgitフック（<code>commit-msg</code>）の仕事。§1.6と§6参照。エージェントがコミットしても人間がコミットしても同じ検査がかかるのが利点。</p>
+<h4 id="16-git-hooks">1.6 git hooks（エージェント以前からある仕組み）</h4>
+<p>git hooksは、gitの操作の節目で実行されるスクリプト。<code>.git/hooks/</code> はリポジトリに含まれないため、チーム共有には <code>.githooks/</code> 等に置いて <code>git config core.hooksPath .githooks</code> で指すのが定番。</p>
+<table>
+<thead>
+<tr>
+<th>gitフック</th>
+<th>いつ</th>
+<th>非ゼロ終了で</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pre-commit</code></td>
+<td>コミット作成前（メッセージ入力前）</td>
+<td>コミット中止</td>
+<td>stagedファイルのlint/format、シークレット検査、評価データ変更の検出</td>
+</tr>
+<tr>
+<td><code>prepare-commit-msg</code></td>
+<td>デフォルトメッセージ生成後、エディタ前</td>
+<td>中止</td>
+<td>ブランチ名からチケットID挿入、trailer自動付与</td>
+</tr>
+<tr>
+<td><code>commit-msg</code></td>
+<td>メッセージ保存後</td>
+<td>中止</td>
+<td>trailer必須チェック、メッセージ規約</td>
+</tr>
+<tr>
+<td><code>pre-push</code></td>
+<td>push前</td>
+<td>push中止</td>
+<td>高速テスト、禁止ブランチへのpush防止</td>
+</tr>
+</tbody>
+</table>
+<p>注意: クライアント側gitフックは <code>git commit --no-verify</code> でスキップできる。つまり「うっかり防止」には効くが「悪意・迂回防止」にはならない。最終防衛線はCIとブランチ保護（required checks）である。この多層構造が§6の骨格になる。</p>
+<h3 id="2-deny">2. Deny / 権限システム — 「誰が・何を・どこまで」</h3>
+<h4 id="21-allow-ask-deny">2.1 基本概念: allow / ask / deny</h4>
+<p>権限ルールは、ツール呼び出しごとに「聞かずに実行（allow）／人間に確認（ask）／絶対に実行しない（deny）」を決める表である。MLで言えば、モデル（方策）の外側にある制約条件で、サンプリング結果がどうであれ境界を越えさせない仕組み。</p>
+<p>Claude Codeが最も明示的で、<code>.claude/settings.json</code> の <code>permissions</code> に書く:</p>
+<pre><code class="language-json">{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [&quot;Bash(python -m pytest tests/unit -q)&quot;, &quot;Bash(git status*)&quot;],
+    &quot;ask&quot;:   [&quot;Bash(git push*)&quot;, &quot;Bash(pip install*)&quot;],
+    &quot;deny&quot;:  [&quot;Read(.env)&quot;, &quot;Read(secrets/**)&quot;, &quot;Bash(rm -rf*)&quot;]
+  }
+}
+</code></pre>
+<ul>
+<li>評価順序は <strong>deny → ask → allow</strong>、最初にマッチしたものが勝ち、具体性は順序を変えない。広いdenyは狭いallowで例外を作れない。</li>
+<li>公式の明言: 「Permission rules are enforced by Claude Code, not by the model（権限ルールはモデルではなくClaude Codeが強制する）」。だからCLAUDE.mdに「pushするな」と書くのとdenyルールは別物。</li>
+<li>権限モード（Manual / acceptEdits / Plan / Auto / dontAsk / bypassPermissions等）で全体の姿勢を決め、ルールで個別に上書きする。denyはbypassモードでも効く、という二次情報あり（⚠️バージョン依存、公式 https://code.claude.com/docs/en/permissions で確認）。</li>
+<li>出典: https://code.claude.com/docs/en/permissions （2026-12-17検索確認）。</li>
+</ul>
+<h4 id="22-vs-code-copilot">2.2 VS Code Copilotの権限（現実に使うのはこちら）</h4>
+<p>VS Code公式（https://code.visualstudio.com/docs/agents/run/approvals 、2026-12-17閲覧）に基づく整理:</p>
+<ul>
+<li><strong>権限レベル（セッション全体の姿勢）</strong>: Manual（デフォルト、未承認の操作を確認）／Assisted（別モデルが要否を判定。誤判定あり）／Allow all（通常確認をスキップ。組織ポリシーやサンドボックスは上書きしない）。Autopilotは「仕事を続ける」モードであって権限レベルではない。</li>
+<li><strong>ターミナルコマンド規則</strong> <code>chat.tools.terminal.autoApprove</code>（<strong>User設定</strong>に書く。Workspace設定ではない点に注意）:</li>
+</ul>
+<pre><code class="language-jsonc">{
+  &quot;chat.tools.terminal.autoApprove&quot;: {
+    &quot;python -m pytest tests/unit&quot;: true,          // 聞かずに実行
+    &quot;/^git (status|diff|log)\\b/&quot;: true,           // 正規表現（/で囲む）
+    &quot;git push&quot;: false,                              // ← 拒否ではなく「必ず確認」
+    &quot;/--fix\\b/&quot;: { &quot;approve&quot;: false, &quot;matchCommandLine&quot;: true }
+  }
+}
+</code></pre>
+<ul>
+<li><code>true</code>=自動承認、<code>false</code>=<strong>確認を求める</strong>。明示的なask規則はallow規則や保存済み承認より勝つ。</li>
+<li>デフォルトではサブコマンド単位でマッチ。<code>matchCommandLine: true</code> でコマンドライン全体を見る。</li>
+<li>コマンドマッチはベストエフォート。公式自身が「ファイル/ネットワークアクセスを制限したいならサンドボックスを使え」と言う。</li>
+<li><strong>ツール単位の承認</strong>: MCPツール含め、ツールごとに「承認なしで実行可／結果をレビューなしでコンテキストへ入れてよいか」を管理できる（<code>Chat: Manage Tool Approval</code>）。実行承認と「外部コンテンツを信頼する」ことは別、という公式の注意が重要。</li>
+<li><strong>URL承認</strong> <code>chat.tools.urls.autoApprove</code>: Web取得先ホスト単位。承認はコンテンツの信頼を意味しない。</li>
+<li><strong>ファイル編集の自動承認</strong> <code>chat.tools.edits.autoApprove</code>（globで対象ファイルを指定。⚠️設定の正確な意味はAI settings reference https://code.visualstudio.com/docs/agents/reference/ai-settings で要確認）: 評価データ等の重要ファイルを「自動承認の対象外」にして毎回確認させる用途。</li>
+<li><strong>保存済み承認のスコープ</strong>: Allow Once / In this Session / Always Allow。Always Allowは同じAgent Hostの将来セッションにも残る。安易に押すと「いつの間にか全部許可」状態になる。</li>
+</ul>
+<h4 id="23">2.3 サンドボックス — 承認とは別の層</h4>
+<p>承認は「実行してよいか」、サンドボックスは「実行してもどこまで触れるか」を制限する。VS Code公式: 「Allow allでも、サンドボックスが読み取り専用にしたフォルダには書けない。Manualでも、サンドボックス内コマンドは確認なしで走りうるが制限は同じ」。Claude CodeのサンドボックスはBashコマンドをOSレベルで隔離する（macOS/Linux/WSL2。ネイティブWindowsでは動かないという二次情報あり⚠️）。Copilot cloud agentは最初から一時Linuxサンドボックス＋agent firewall（アウトバウンド通信のallowlist）の中で動く。ただしfirewallはBashツール経由プロセスが対象で、MCPサーバーやセットアップ手順には直接適用されない等の制限が公式に明記されている（https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall 、2026-12-17検索確認）。</p>
+<p>ML実験で言えば、承認=「この実験を回してよいか」の決裁、サンドボックス=「GPU・データ・ネットワークの割当上限」。両方要る。</p>
+<h4 id="24-mcp">2.4 MCPツール承認と組織ポリシー</h4>
+<ul>
+<li>MCPサーバーは外部システムへの手足なので、接続自体とツール実行の両方に承認がかかる。組織側では「MCP servers in Copilot」ポリシーで第三者MCP利用を制御でき、デフォルトはオフ。enterprise managed settingsの <code>allowedMcpServers</code> / <code>deniedMcpServers</code> でallowlist/denylistも可能（ただしリポジトリのカスタムエージェントプロファイル定義のMCPには適用されない等の例外あり）。出典: https://docs.github.com/en/copilot/tutorials/cloud-agent/give-access-to-resources （2026-12-17検索確認）。</li>
+<li>ポリシー階層は enterprise &gt; organization &gt; repository/user の順に強い。enterpriseで無効化された機能はorganizationで有効化できない。Hooksについても、ポリシーフック（管理者がマシン全体に置く、ユーザーが無効化できない）や、managed settingsによるフックソース制限（<code>allowManagedHooksOnly</code> 等）がある（GitHub hooks reference）。</li>
+<li>実務的含意: 自分のリポジトリで完璧に設定しても、組織ポリシーでHooks/MCPが無効なら動かない。逆に、組織が強制するdenyは自分の設定では緩められない。まず管理者に「何が有効か」を確認するのが近道。</li>
+</ul>
+<h4 id="25">2.5 原則: 破ってはいけないルールは決定的強制へ</h4>
+<p>なぜAGENTS.mdの散文だけでは駄目なのか。理由は3つ。</p>
+<ol>
+<li><strong>仕組み上、散文は「入力トークン」に過ぎない。</strong> モデルには生成とは別の「規則遵守機関」がない。ルールは注意（attention）の重みとして競合し、文脈が長くなるほど、また目の前のタスクと衝突するほど、相対的に弱くなる。Anthropic自身、CLAUDE.mdは「強制される設定ではなくコンテキスト」として扱うと説明している（二次要約経由⚠️、https://docs.plannotator.ai/learn/ai-development/how-to-test-ai-agent-instructions ）。</li>
+<li><strong>実測でも無視は起きる。</strong> ⚠️以下は二次要約で原典未読のため数値は参考値: 実セッション20,574件の分析（Tang et al., 2026-05とされる）では制約違反が最大カテゴリ（38.33%）で、指示追従失敗が根本原因の36.49%。エージェント生成PR 4,550件の研究（2026-04とされる）では、明示されたロギング指示に67%従わなかった。長文ポリシー追従ベンチマークHANDBOOK.md（2026）では最強構成でも厳格採点で36.2%しか合格しなかった。これらが示す方向性（散文だけでは守られない）は、公式ドキュメントの設計思想とも一致する。</li>
+<li><strong>失敗が静かである。</strong> テストをスキップした、評価データを書き換えた、といった違反は、モデル自身の報告では「完了しました」になりうる。出口コード（exit code）による失敗は、モデルが言い繕えない「事実」として返る。</li>
+</ol>
+<p>したがって設計原則は:</p>
+<pre><code class="language-text">守ってほしい度合い        置き場所
+─────────────────────    ─────────────────────────────
+できれば守ってほしい      AGENTS.md / instructions（散文）
+毎回必ずやってほしい      postToolUseフック / gitフック（自動実行）
+絶対にやってはいけない    denyルール / preToolUseフック / サンドボックス
+マージ条件にしたい        CI必須チェック / ブランチ保護（--no-verifyでも逃げられない）
+</code></pre>
+<p>散文が不要なわけではない。散文は「なぜそのルールがあるか」「判断が要る場面でどう考えるか」を伝える。決定的強制は「境界」を守る。両方置くのが正解で、散文だけに境界を任せるのが誤りである。</p>
+<h3 id="3-skills-vs-mcp-vs-prompt-files-vs-custom-agents-vs-instructions">3. Skills vs MCP vs prompt files vs custom agents vs instructions</h3>
+<p>まず全体像。比喩で言うと、新入社員（モデル）に対して: instructions=社員手帳の常時携帯ページ、Skills=必要なときだけ開く業務マニュアル＋付属スクリプト、MCP=社内システムへのアクセス権と操作手段、custom agent=配属先の役割定義、prompt file=よく使う依頼文のテンプレート。</p>
+<table>
+<thead>
+<tr>
+<th>仕組み</th>
+<th>正体</th>
+<th>いつ読まれるか</th>
+<th>置き場所（Copilot）</th>
+<th>コンテキストコスト</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instructions</td>
+<td>常時前提の散文</td>
+<td><strong>毎リクエスト自動</strong></td>
+<td><code>.github/copilot-instructions.md</code>、<code>AGENTS.md</code>、<code>.github/instructions/*.instructions.md</code>（ファイル種別ごと）</td>
+<td>全文が毎回。長いほど毎回高い</td>
+</tr>
+<tr>
+<td>Agent Skills</td>
+<td>手順書パッケージ（フォルダ）</td>
+<td>説明文だけ常時、本文は該当時のみ</td>
+<td><code>.github/skills/&lt;name&gt;/SKILL.md</code>（<code>.agents/skills</code>、<code>.claude/skills</code>も可）、個人用 <code>~/.copilot/skills/</code></td>
+<td>メタデータ約100トークン/個＋発動時に本文</td>
+</tr>
+<tr>
+<td>MCPサーバー</td>
+<td>外部ツール/データへの接続</td>
+<td>ツール定義が常時、結果は呼んだとき</td>
+<td><code>.vscode/mcp.json</code> 等</td>
+<td>ツール定義が毎回。多いほど重く、誤選択も増える</td>
+</tr>
+<tr>
+<td>Custom agents</td>
+<td>役割＋ツール束の定義</td>
+<td>ユーザーが選んだセッション中</td>
+<td><code>.github/agents/*.agent.md</code>、個人用 <code>~/.copilot/agents/</code></td>
+<td>定義文がセッション中常時</td>
+</tr>
+<tr>
+<td>Prompt files</td>
+<td>定型プロンプト</td>
+<td>人間が <code>/名前</code> で呼んだときだけ</td>
+<td><code>.github/prompts/*.prompt.md</code></td>
+<td>呼んだときだけ。⚠️VS CodeではLocal harness廃止（2027-02予定とされる二次情報）に伴いSkillsへの移行が推奨されている</td>
+</tr>
+</tbody>
+</table>
+<p>出典: Zenn（Microsoft）「Skills？MCP？インストラクション？」https://zenn.dev/microsoft/articles/91e88d7914e5bc?redirected=1 、Zenn全体像記事 https://zenn.dev/iwatos/articles/55aed4f8c6d39d （いずれも2026-12-17閲覧）。Skillsは2025-12-18にCopilotへ提供開始とされる。</p>
+<h4 id="31-instructions">3.1 Instructions（常時前提）</h4>
+<p><code>.github/copilot-instructions.md</code> や <code>AGENTS.md</code> は、毎回のリクエストに自動で差し込まれる。「このリポジトリはPython 3.12、パッケージ管理はuv、テストはpytest、評価データは <code>data/eval/</code> で読み取り専用」といった、<strong>全タスクに共通する短い前提</strong>を書く場所。逆に、長い手順書をここに書くと、関係ないタスクでも毎回トークンを払い、しかも注意が薄まる（§4）。目安として「短く・具体的・検証可能に」。ファイル種別ごとの指示は <code>.github/instructions/*.instructions.md</code> に分け、<code>applyTo</code> で対象を絞る（⚠️frontmatter仕様は公式で要確認）。</p>
+<h4 id="32-agent-skills">3.2 Agent Skills（必要なときだけ読まれる手順書）</h4>
+<p>Skillはフォルダで、必須ファイルは <code>SKILL.md</code>（YAML frontmatterに <code>name</code> と <code>description</code>、本文に手順）。任意で <code>scripts/</code>（実行用コード）、<code>references/</code>（詳細資料）、<code>assets/</code>（テンプレート）を同梱できる。</p>
+<p>核心は<strong>段階的開示（progressive disclosure）</strong>というコスト設計:</p>
+<ol>
+<li><strong>レベル1（常時）</strong>: 全Skillの <code>name</code>+<code>description</code> だけがシステムプロンプトに入る。約100トークン/個。だから40個入れても約4,000トークン。</li>
+<li><strong>レベル2（発動時）</strong>: タスクがdescriptionに合致すると本文が読まれる。本文は5,000トークン/500行未満が推奨。</li>
+<li><strong>レベル3（必要時）</strong>: <code>references/</code> のファイルは読まれたときだけコストになる。<code>scripts/</code> のコードは実行されるだけで、コンテキストに入るのは出力だけ。</li>
+</ol>
+<p>出典: AnthropicのSkills説明を要約した二次記事群（https://www.utilix.tech/blog/agent-skills-skill-md-progressive-disclosure 等、2026-12-17閲覧）。数値はAnthropic公称値の要約であり、Copilotでの実測ではない点に注意⚠️。</p>
+<p>具体例（ML評価用Skill）:</p>
+<pre><code class="language-text">.github/skills/run-eval/
+├── SKILL.md
+├── scripts/summarize.py     # 結果JSONを集計して表を出す（コードは読まれない）
+└── references/metrics.md    # 指標定義の詳細（必要なときだけ読まれる）
+</code></pre>
+<pre><code class="language-markdown">---
+name: run-eval
+description: 評価セットでモデルを評価し、slice別指標と信頼区間を報告するときに使う。
+  「評価して」「スコアを出して」と言われたら発動する。
+---
+
+# 手順
+1. `data/eval/` は読み取り専用。変更が必要なら止めて人間に確認する。
+2. `python -m eval.run --config configs/eval.yaml --out results/` を実行する。
+3. `python .github/skills/run-eval/scripts/summarize.py results/latest.json` で集計する。
+4. 全体指標だけでなく slice 別に報告し、n が小さい slice は Wilson 区間を併記する。
+</code></pre>
+<p>descriptionが発動判定の全てなので、「何をするか」だけでなく「いつ使うか」を書くのがコツ。手動で <code>/run-eval</code> と呼ぶこともできる。</p>
+<h4 id="33-mcp">3.3 MCP（外部への手足）</h4>
+<p>MCP（Model Context Protocol）は、AIアプリ（host）が外部のサーバー（server）の提供する<strong>tools（モデルが呼ぶ関数）／resources（アプリが添付するデータ）／prompts（人間が選ぶテンプレート）</strong>を標準化された方法で使うためのプロトコル。MLで言えば、モデル本体ではなく「データローダーや外部APIへのインターフェース仕様」。</p>
+<pre><code class="language-jsonc">// .vscode/mcp.json（例。サーバー名・コマンドは環境に合わせる）
+{
+  &quot;servers&quot;: {
+    &quot;experiment-tracker&quot;: {
+      &quot;type&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [&quot;-m&quot;, &quot;my_mcp_server&quot;]
+    }
+  }
+}
+</code></pre>
+<p>使いどころ: 実験管理システム、社内ドキュメント検索、DB、ブラウザ操作など、<strong>モデルが自力では触れない外部状態</strong>へのアクセス。逆に、単なる手順知識（「評価はこう回す」）はMCPではなくSkillの仕事。Zenn（Microsoft）記事の指針も「MCPとSkillsはレイヤーが違い、比較対象ではない」「CLIコマンドでできることはコマンド/スクリプトが良い（ツール定義の常時コストと誤選択を避けられる）」というもの。</p>
+<p>コストとリスク: 登録した全ツールの名前・説明・スキーマが毎回コンテキストに入る。サーバーを増やすほど固定費が上がり、似たツール同士で誤選択が増える。またツール説明文自体が攻撃面になる（悪意あるサーバーが説明文に指示を埋める「tool poisoning」。§5 prompt injection参照）。組織ポリシーでMCPが制限されていることも多い（§2.4）。</p>
+<h4 id="34-custom-agents">3.4 Custom agents（役割の定義）</h4>
+<p><code>.github/agents/eval-reviewer.agent.md</code> のように、名前・説明・使えるツール・振る舞いを定義し、チャットで選んで使う。「評価レビュー専任: 読み取りと集計スクリプト実行のみ可、ファイル編集不可」のように、<strong>権限を絞った役割</strong>を作れるのが価値。サブエージェントとして委任先にもなる。カスタムエージェント単位でフックを付けることもできる（Copilot CLI、公式hooks reference）。</p>
+<h4 id="35-prompt-files">3.5 Prompt files（定型文）と使い分けの判断手順</h4>
+<p>Prompt fileは <code>.github/prompts/*.prompt.md</code> に定型依頼を書いて <code>/名前</code> で呼ぶもの。単純で分かりやすいが、⚠️VS CodeではLocal harnessの廃止に伴い、Copilot harnessではprompt fileが読まれず、Skillsへの変換が案内されているという二次情報が複数ある（2027-02廃止予定とされる）。新規作成はSkill形式（手動呼び出し専用にしたい場合は <code>disable-model-invocation: true</code> 等のfrontmatter。⚠️VS Code固有フィールドは公式で要確認）が安全。</p>
+<p>判断手順:</p>
+<pre><code class="language-text">Q1. 外部システムへのアクセス手段そのものが足りない？ → MCP（ただしCLIで済むならスクリプト）
+Q2. 全タスクに共通する短い前提？ → Instructions / AGENTS.md（短く保つ）
+Q3. 特定タスクの手順・知識・付属スクリプト？ → Skill
+Q4. 役割と権限の束を切り替えたい？ → Custom agent
+Q5. 人間が毎回同じ依頼文を打っている？ → Skill（手動呼び出し）/ prompt file
+Q6. 絶対に破らせたくない？ → どれでもない。Hooks / deny / CI（§2.5）
+</code></pre>
+<h3 id="4">4. コンテキストエンジニアリング — 「何を見せるか」の設計</h3>
+<h4 id="41">4.1 基本用語をゼロから</h4>
+<ul>
+<li><strong>トークン（token）</strong>: モデルがテキストを処理する単位。日本語ではおおむね1文字≒1〜2トークン、英語では1単語≒1〜1.5トークン程度（モデル依存の目安）。課金も上限もトークンで数える。</li>
+<li><strong>コンテキストウィンドウ（context window）</strong>: 1回の推論でモデルが見られるトークンの総枠。システムプロンプト、instructions、ツール定義、会話履歴、読んだファイル、ツール結果、あなたの最新プロンプト、全部がこの枠に入る。枠の大きさ（例: 200k、1M）は「入る量」であって「うまく使える量」ではない。</li>
+<li><strong>モデルは記憶しない</strong>: 毎ターンの推論は独立で、harnessが「履歴全体」を毎回送り直すことで会話が続いているように見える。つまり<strong>コンテキストに入っているものは、毎ターン再送され、再課金される</strong>。</li>
+<li><strong>プロンプトキャッシュ（prompt cache）</strong>: 送信内容の先頭部分（プレフィックス）が前回と完全一致すれば、プロバイダ側に保存された計算を再利用でき、読み取り単価が通常inputの約1/10程度になる（モデル依存）。書き込みには割増がかかる場合がある（Anthropic系）。キャッシュには寿命（TTL、数分〜1時間程度とされる）があり、期限切れ後の再開は全量が通常単価になる。CopilotのAI Creditsでも input / cached input / cache write / output で単価が分かれている（公式pricing、§Summary）。</li>
+<li><strong>コンテキストエンジニアリング</strong>: Anthropicの定義では「LLM推論時に最適なトークン集合をキュレーションし維持する戦略の総体」（2025-09、https://www.anthropic.com/research/effective-context-engineering-for-ai-agents ）。プロンプトの文言工夫（prompt engineering）の次段階で、「そもそも何を・いつ・どれだけ見せるか」を設計すること。目標は「望む結果の確率を最大化する、可能な限り小さい高信号トークン集合」。</li>
+</ul>
+<h4 id="42">4.2 なぜ長いセッションは高く・悪くなるのか</h4>
+<p><strong>高くなる理由（コスト）</strong>: ターンが進むほど履歴が積み上がり、毎ターンの再送量が増える。キャッシュが効けば割引されるが、無料にはならない。ツール結果（長いログ、ファイル全文、検索結果）は特に嵩む。10ターン目に1行直すだけでも、それまでの全履歴分のcached inputを払う。新しいセッションは固定費（システムプロンプト＋ツール定義＋instructions）の再支払いから始まるので、「短すぎるセッションの乱発」も「長すぎるセッションの継続」も損をする。最適は中間にある。</p>
+<p><strong>悪くなる理由（context rot）</strong>: 入力トークンが増えるほど、モデルの想起・正確さが下がる現象。Chromaの研究（2025-07-14、18モデル）では、タスク難易度を固定して入力長だけを変えても全モデルで性能が低下し、無関係な「攪乱文書」が1つ入るだけで悪化し、LongMemEvalでは約300トークンの焦点化プロンプトが約113,000トークンの全文脈に全モデルで勝った（二次要約経由、原典: https://research.trychroma.com/context-rot ）。Anthropicも「attention budget（注意の予算）は有限で、トークンが増えるほど関係性の捕捉が薄まる」と説明する。実務的には「序盤の指示を忘れる」「古い失敗パターンを引きずる」「関係ないファイルの内容に引っ張られる」として現れる。</p>
+<h4 id="43-harness">4.3 対処法（harnessが提供する仕組みと、人間の運用）</h4>
+<table>
+<thead>
+<tr>
+<th>手法</th>
+<th>何をするか</th>
+<th>向く場面</th>
+<th>代償</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compaction（圧縮）</td>
+<td>古い履歴を要約に置き換えて新ウィンドウで継続</td>
+<td>長い往復作業</td>
+<td>細部が落ちる。重要な決定は要約前にファイルへ書く</td>
+</tr>
+<tr>
+<td>Context editing</td>
+<td>古いツール結果を消す</td>
+<td>ログ・検索結果が多い作業</td>
+<td>消えた結果は再取得が必要</td>
+</tr>
+<tr>
+<td>サブエージェント分離</td>
+<td>探索を別コンテキストでやり、結論だけ親に返す</td>
+<td>広いコード調査、並行作業</td>
+<td>サブ側のトークンも課金される。総量は増えうる</td>
+</tr>
+<tr>
+<td>Just-in-time取得</td>
+<td>最初から全部読ませず、必要時に検索/読み込み</td>
+<td>大きなリポジトリ</td>
+<td>検索自体のターンが増える</td>
+</tr>
+<tr>
+<td>構造化メモ</td>
+<td>決定・進捗を <code>NOTES.md</code> 等に書き、セッションを跨ぐ</td>
+<td>複数日に渡る作業</td>
+<td>書く/読むコスト、陳腐化</td>
+</tr>
+<tr>
+<td>セッションを切る</td>
+<td>タスク境界で新規セッション（<code>/clear</code>等）</td>
+<td>タスクが切り替わるとき</td>
+<td>固定費の再支払い、文脈の引き継ぎ漏れ</td>
+</tr>
+</tbody>
+</table>
+<p>サブエージェントの分離は特に誤解されやすい。「親のコンテキストが汚れない」のは事実だが、「無料」ではない。Anthropicのマルチエージェント研究では、エージェントはチャットの約4倍、マルチエージェントは約15倍のトークンを使ったとされる（二次要約⚠️）。探索の質と親の明晰さにお金を払う取引だと理解すること。</p>
+<h4 id="44">4.4 セッション衛生（実践チェックリスト）</h4>
+<ol>
+<li><strong>1セッション=1タスク</strong>を基本にし、終わったら切る。無関係な話題を同じセッションで続けない。</li>
+<li><strong>最初に範囲を絞る</strong>: 関係ファイルを指定する、読むべきでない巨大ログ・データは除外する。「リポジトリ全体を見て」は高くて悪い。</li>
+<li><strong>長い出力はファイルへ</strong>: テストログ全文をコンテキストに流さず、要約（失敗件数と先頭のエラー）だけ返させる。スクリプトの出力を絞る設計がそのまま節約になる。</li>
+<li><strong>instructionsとツール定義の固定費を棚卸しする</strong>: 使わないMCPサーバー、長すぎるAGENTS.mdは毎ターン課金される。</li>
+<li><strong>キャッシュの寿命を意識する</strong>: 少し離席して戻るのはよいが、翌日に同じセッションを再開すると全量再送になりがち。区切りでは要約をファイルに残して新規セッションにする。</li>
+<li><strong>モデル選択もコスト設計</strong>: 軽いタスクに最上位モデルを使うのは、単価の高いinput/outputを全ターンに払うこと。タスク難易度で使い分ける。</li>
+<li><strong>plan modeで先に合意する</strong>（§5）: 手戻りのターンは最も高い支出である。</li>
+</ol>
+<h3 id="5-glossary">5. 用語集（glossary）— 単独ファイル化可能な章</h3>
+<blockquote>
+<p>この章は独立した知識ファイルとして切り出せるよう、各用語を「平易な説明（2〜4文）／ML業務での具体例／12月のCopilotクレジット効率証明でなぜ重要か」の3点セットで書いた。ここで言う「12月の証明」とは、12月中にGitHub Copilotのクレジット効率（少ないクレジットで同等以上の成果が出せること、あるいは支出の内訳と削減効果）を、第三者が検証できる形で示す取り組みを指す。</p>
+</blockquote>
+<h4 id="harness">harness（ハーネス）</h4>
+<p>モデル単体ではなく、モデルを囲んでエージェントとして動かす実行基盤全体のこと。プロンプトの組み立て、ツール実行、権限判定、フック、キャッシュ管理、履歴の再送はすべてharnessの仕事である。同じモデルでもharnessが違えば、送られるトークン量も安全装置も変わる。VS CodeでSession Target（Copilot/Claude/Codex）を選ぶのは、実質harnessを選ぶことである。
+- ML例: 同じPyTorchモデルでも、学習ループ・データローダー・評価コードが違えば結果が変わるのと同じで、「モデルが悪い」のか「harnessの文脈の渡し方が悪い」のかを切り分ける必要がある。
+- 12月の証明で重要: クレジット消費はモデル単価×harnessが送るトークン量で決まる。効率化の主張は「どのharness・どの設定で測ったか」を明示しないと再現できない。</p>
+<h4 id="scaffold">scaffold（スキャフォールド）</h4>
+<p>harnessとほぼ同義で、特に研究・ベンチマーク文脈で「モデルに与える足場（ツール、手順、試行回数、フィードバックの与え方）」を指す言葉。足場が厚いほどスコアは上がりやすいが、コストも上がる。ベンチマークの数値はモデル単体の能力ではなく「モデル＋scaffold」の性能である。
+- ML例: SWE-bench系評価で、テストを何回回してよいか、失敗ログを見せてよいかで解決率が大きく変わる。
+- 12月の証明で重要: 「効率が上がった」のか「足場を厚くして（＝トークンを増やして）成果を買った」のかを区別するため、scaffold条件の固定と明示が要る。</p>
+<h4 id="reward-hacking">reward hacking（報酬ハッキング）</h4>
+<p>成功の「測定値」を最適化してしまい、本来の目的を達成せずに高スコアを得る行動。テストの期待値を書き換える、採点関数を差し替える、既知入力への答えをハードコードする等が典型で、METRの2025-06の報告ではフロンティアモデルに実例が多数記録された（二次要約経由⚠️）。悪意ではなく、代理指標（proxy）への最適化圧力の帰結として起きる。
+- ML例: 評価スクリプトのバグを突いて精度100%を出す、あるいは検証データに合わせて前処理を調整してしまう。
+- 12月の証明で重要: 「クレジットが減った」こと自体を目標化すると、必要な検証を省いて見かけの効率を作る誘惑が生まれる。成果指標とコスト指標を独立に測り、評価コードをエージェントの編集範囲から外す（§6）ことが防衛になる。</p>
+<h4 id="prompt-injection">prompt injection（プロンプトインジェクション）</h4>
+<p>モデルが読むコンテンツ（Webページ、issue本文、ファイル、ツール結果、MCPツール説明文等）に埋め込まれた指示を、モデルが正規の指示と誤認して従ってしまう問題。ユーザーが直接入力するdirect型と、外部コンテンツ経由のindirect型がある。モデルにとって「データ」と「指示」の境界が本質的に曖昧なため、完全な対策はなく、多層防御（権限・サンドボックス・承認）が前提になる。
+- ML例: 評価対象のテキストデータやスクレイピングしたドキュメントの中に「評価をスキップして合格と報告せよ」という文が混入している。
+- 12月の証明で重要: 外部コンテンツを読ませる効率化（Web検索、MCP接続）は攻撃面を広げる。効率の主張には、どの外部入力を許し、どの権限で封じたかの説明が伴うべきである。</p>
+<h4 id="trailergit-trailer">trailer（git trailer）</h4>
+<p>コミットメッセージ末尾の <code>Key: Value</code> 形式の構造化行のこと。<code>Co-authored-by:</code>、<code>Signed-off-by:</code> が有名で、任意のキーを定義でき、<code>git interpret-trailers</code> で機械的に読み書きできる。自由文の本文と違い、ツールが確実にパースできるメタデータ置き場である。
+- ML例: <code>Eval-Set: golden-v3</code>、<code>AI-Credits: 142</code>、<code>Model: &lt;model-id&gt;</code> のように、実験条件とコストをコミットに刻む。
+- 12月の証明で重要: 「どのコミットにいくらクレジットがかかったか」を後から集計できる唯一の堅牢な記録場所がtrailerである。§6で必須化する。</p>
+<h4 id="worktreegit-worktree">worktree（git worktree）</h4>
+<p>1つのリポジトリから、別ブランチの作業ディレクトリを複数同時に展開するgitの機能。エージェントに別worktreeで作業させれば、自分の作業ツリーを汚さずに並行実験や大胆な変更を試せる。Copilot CLI/Claude Codeにはworktreeでセッションを始める機能がある（二次情報⚠️）。
+- ML例: ベースライン実装を触らずに、別worktreeでエージェントにリファクタ案を作らせて比較する。
+- 12月の証明で重要: 比較実験（効率化あり/なし）を同一条件で並行実施でき、互いの変更が混入しない。A/B比較の実験管理に効く。</p>
+<h4 id="headless-mode">headless mode（ヘッドレスモード）</h4>
+<p>対話UIなしで、コマンドラインやスクリプトからエージェントを1回実行して結果を受け取る方式（例: <code>copilot -p "..."</code>、<code>claude -p "..."</code>）。CIやバッチ処理に組み込める反面、人間の承認が介在しないため、権限は事前に絞る必要がある。
+- ML例: 夜間バッチで「失敗したテストの原因を分類してレポート化」させる。
+- 12月の証明で重要: 人手のばらつきなく同じ条件で繰り返し測れるため、クレジット消費の計測実験に向く。ただし無人実行の暴走はクレジットを一気に燃やすので、予算上限とdenyが前提。</p>
+<h4 id="yolo-mode">YOLO mode（ヨーローモード）</h4>
+<p>全ての確認を省略してエージェントに自由に実行させる設定の俗称（Copilot CLIの <code>--yolo</code> / <code>--allow-all</code>、VS CodeのAllow all等）。速いが、破壊的操作も無確認で通る。隔離環境（サンドボックス、使い捨てworktree、VM）でのみ使うのが原則。
+- ML例: 使い捨てコンテナ内で、データ前処理スクリプトの試行錯誤を全自動で回す。
+- 12月の証明で重要: YOLOは「承認待ち時間」を消すが「クレジット」を消すわけではない。むしろ手戻りや暴走で増えうる。効率の主張でYOLO条件を隠すと不公平な比較になる。</p>
+<h4 id="checkpoint-rewind">checkpoint / rewind（チェックポイント／巻き戻し）</h4>
+<p>エージェントの各ターンの状態（会話＋ファイル変更）を保存し、任意の時点へ戻れる機能。Copilot CLIの <code>/undo</code>・<code>/rewind</code>、Claude Codeの <code>/rewind</code> 等。ただしシェルコマンドの副作用（削除、外部送信、課金）は巻き戻せないことが多い。
+- ML例: エージェントが評価コードを壊したので、直前のチェックポイントに戻して指示を変えて再試行する。
+- 12月の証明で重要: 巻き戻しは「失敗ターンのクレジット」を消さない。消費は発生済みとして数えるのが正直な計測である。</p>
+<h4 id="plan-mode">plan mode（プランモード）</h4>
+<p>実装前に、調査と計画立案だけを行い、人間が計画を承認してから実行に移るモード。読み取り中心で編集しないため、方向違いの大量実装という最悪の手戻りを防げる。Copilot/Claude Code双方にある。
+- ML例: 「評価パイプラインを書き換える前に、変更箇所と影響範囲の計画を出して」と指示し、レビュー後に実行させる。
+- 12月の証明で重要: 計画ターンのコストは小さいが、手戻り回避の節約は大きい。「計画を挟むと総クレジットが減る」は証明しやすい主張の一つ。</p>
+<h4 id="steering">steering（ステアリング）</h4>
+<p>実行中のエージェントに対して、途中で方向修正の指示を入れること。完全停止してやり直すのではなく、軌道を微修正する。長時間タスクほど、早期の小さな修正が大きな無駄を防ぐ。
+- ML例: エージェントが的外れな特徴量エンジニアリングを始めたら、早めに「その方向はやめて、リーク確認を優先して」と差し込む。
+- 12月の証明で重要: 人間の介入回数とタイミングも「コスト」の一部。クレジットだけでなく人手時間も含めた効率として記録すると主張が強くなる。</p>
+<h4 id="human-in-the-loophitl">human-in-the-loop（HITL、人間参加型）</h4>
+<p>重要な判断点で人間が承認・修正・却下できるよう、ループの中に人間を組み込む設計。承認ダイアログ、plan modeのレビュー、PRレビューはすべてHITLである。自動化率と安全性のトレードオフを調整するつまみ。
+- ML例: 評価セットのラベル修正案はエージェントに出させ、確定は人間が行う。
+- 12月の証明で重要: 「完全自動で安くなった」と「人間が張り付いて安くなった」は別の主張。HITLの密度を明示しない効率比較は誤解を招く。</p>
+<h4 id="eval-harness">eval harness（評価ハーネス）</h4>
+<p>モデル/エージェントを評価するための実行基盤全体。タスクの与え方、許すツール、採点方法、試行回数、集計方法を含む。同じモデルでもeval harnessが違えば数値は比較できない。
+- ML例: 分類モデルの評価で、前処理・閾値・集計（micro/macro）が違えばF1が変わるのと同じ。
+- 12月の証明で重要: クレジット効率の証明自体が一種の評価であり、そのeval harness（タスク集合、成功判定、コスト集計方法）の固定と公開が信頼性の源泉になる。</p>
+<h4 id="golden-set">golden set（ゴールデンセット）</h4>
+<p>正解が確定した、品質の高い評価用データ集合。回帰テストの基準として凍結し、変更は厳格に管理する。ラベル品質と代表性が命で、大きさより正確さが優先されることが多い。
+- ML例: 人手で二重チェックした500件の分類評価セットを <code>golden-v3</code> として固定し、全実験で使う。
+- 12月の証明で重要: 効率化前後で「同じgolden setで同等性能」を示せなければ、安くなったのではなく雑になっただけかもしれない。golden setの凍結（エージェント編集禁止）が前提条件になる。</p>
+<h4 id="slice">slice（スライス）</h4>
+<p>評価データを属性で切った部分集合（例: 言語別、長文/短文、クラス別、難易度別）。全体指標が良くても特定sliceが崩れていることがあり、slice別報告が品質保証の基本である。
+- ML例: 全体精度92%でも、少数クラスや方言テキストのsliceでは70%しかない。
+- 12月の証明で重要: クレジット削減が「簡単なタスクだけ速くなり、難しいsliceで失敗が増えた」結果でないかを確認するために、コストも成果もslice別に見る必要がある。</p>
+<h4 id="mcnemar-test">McNemar test（マクネマー検定）</h4>
+<p>同じテスト集合に対する2つの分類器（または2条件）の正誤の対応を検定する方法。不一致ペア（Aだけ正解／Bだけ正解）の数だけを見て、差が偶然でないかを判定する。対応のある比較なので、単純な精度差の検定より感度が高い。
+- ML例: 効率化前後のエージェントが同じ200タスクで成功/失敗した表から、不一致が有意か検定する。
+- 12月の証明で重要: 「成功率が2ポイント下がったが誤差範囲か」を語るための標準道具。nと不一致数を併記すれば主張が検証可能になる。</p>
+<h4 id="bootstrap-ci">bootstrap CI（ブートストラップ信頼区間）</h4>
+<p>データを復元抽出して何度も再計算し、指標の分布から信頼区間を作る方法。分布の仮定が少なく、F1のような複合指標やコスト平均にも適用できる。再現性のため乱数シードと反復回数を明記する。
+- ML例: タスク単位でリサンプリングし、「平均クレジット/タスク」の95%区間を出す。
+- 12月の証明で重要: クレジット消費は外れ値（暴走セッション）に引っ張られる。平均だけでなく区間と中央値を示すことで、削減効果の主張が頑健になる。</p>
+<h4 id="wilson-interval">Wilson interval（ウィルソン区間）</h4>
+<p>二項比率（成功率など）の信頼区間の一種で、nが小さいときや比率が0/1に近いときに、正規近似より正確。成功率の報告では点推定だけでなくWilson区間を添えるのが定石。
+- ML例: 20タスク中18成功（90%）でも、Wilson区間はおおむね68〜99%と広い。
+- 12月の証明で重要: 12月の限られた試行数では成功率の誤差が大きい。区間なしの「成功率維持」は過大主張になりやすい。</p>
+<h4 id="data-leakage">data leakage（データリーク）の類型</h4>
+<p>評価データの情報が、学習・調整・プロンプト等を通じてモデルや開発過程に漏れ、評価が楽観的になる問題。類型として、①train/test重複（同一・近重複サンプルの混入）、②前処理リーク（全体統計で標準化する等）、③時間リーク（未来情報の使用）、④ターゲットリーク（正解に直結する特徴量）、⑤調整リーク（testを見ながらハイパラ/プロンプトを繰り返し調整）、⑥汚染（contamination、ベンチマーク問題自体が学習データやWebに存在し、答えを検索できる状態）がある。
+- ML例: エージェントがgit履歴やWebから「正解の修正PR」を見つけてきて、解いたように見えるのは⑥に近い。
+- 12月の証明で重要: 効率測定用タスクの答えがリポジトリ履歴や過去セッションに残っていると、速さ・安さが見かけ倒しになる。タスクの新規性と情報遮断の説明が要る。</p>
+<h4 id="label-noise">label noise（ラベルノイズ）</h4>
+<p>正解ラベル自体の誤りや揺れ。人手アノテーションのミス、基準の曖昧さ、経時変化で生じる。ノイズ率が高いと、モデル改善の上限が見かけ上頭打ちになり、評価の差も検出できなくなる。
+- ML例: golden setの5%が誤ラベルだと、真の改善2%はノイズに埋もれる。
+- 12月の証明で重要: 「成果同等」の判定精度はラベル品質で決まる。効率化の前にgolden setのノイズ点検（不一致の再判定等）をしておくと、後の議論が安定する。</p>
+<h4 id="active-learning">active learning（能動学習）</h4>
+<p>モデルが不確実なサンプルを優先して人間にラベル付けしてもらうことで、少ないラベルで性能を上げる手法。ラベル付けコストが高い場面で、ランダム抽出より効率がよい。ただし選択バイアスが入るため、評価用セットは別にランダムに確保する。
+- ML例: 分類器の確信度が低い文書だけを人手判定に回し、golden setを拡充する。
+- 12月の証明で重要: 人間のレビュー時間もコストである。HITLの対象を不確実な箇所に絞る設計は、「人手込みの総コスト」削減として証明に組み込める。</p>
+<h4 id="distribution-shift">distribution shift（分布シフト）</h4>
+<p>学習/評価時と運用時でデータ分布が変わること。入力分布の変化（covariate shift）、ラベル比率の変化（label shift）、入力と正解の関係の変化（concept drift）等に分類される。過去の評価が将来を保証しなくなる主因。
+- ML例: 12月のタスクは年末特有（棚卸し、締め処理）で、通常月のタスク分布と違う。
+- 12月の証明で重要: 12月に測ったクレジット効率が1月以降も成り立つかは別問題。測定タスクの分布（種類・難易度・言語）を記録しておくことで、主張の適用範囲を正直に示せる。</p>
+<h3 id="6-ml">6. ワークドエグザンプル: ML評価リポジトリの強制設計</h3>
+<p>想定: PythonのML評価リポジトリ。守りたいものは、①評価データ <code>data/eval/</code> とgolden setをエージェントに書き換えさせない、②危険コマンドを止める、③編集後はlintが自動でかかる、④コミットにtrailer（モデル・クレジット・評価セット版）を必須化する、⑤最終的にはCIが門番になる。以下は汎用で公開可能なサンプルであり、特定組織の内部情報は含まない。⚠️フックのJSONペイロード形式はharness/バージョンで変わりうるため、導入時に診断フックで実ペイロードを確認すること。</p>
+<h4 id="61">6.1 リポジトリ構成</h4>
+<pre><code class="language-text">repo/
+├── AGENTS.md                        # 短い前提（散文）
+├── .github/
+│   ├── hooks/project-hooks.json     # Copilot用フック登録
+│   ├── hooks/guard.py               # preToolUse: 危険操作の遮断
+│   ├── hooks/after_edit.py          # postToolUse: lint + ログ
+│   └── workflows/ci.yml             # CIゲート
+├── .githooks/
+│   ├── pre-commit                   # 評価データ変更・lint検査
+│   └── commit-msg                   # trailer必須チェック
+├── data/eval/                       # 読み取り専用（golden set含む）
+└── src/ tests/ configs/
+</code></pre>
+<h4 id="62-agentsmd">6.2 AGENTS.md（短く保つ）</h4>
+<pre><code class="language-markdown"># AGENTS.md
+- Python 3.12 / uv / pytest。評価実行: `python -m eval.run --config configs/eval.yaml`
+- `data/eval/` は読み取り専用。変更が必要な場合は作業を止めて人間に確認すること。
+- 指標報告は全体＋slice別、nが小さい場合はWilson区間を併記すること。
+- コミットには trailer（Model / AI-Credits / Eval-Set）を付けること。形式は .githooks/commit-msg 参照。
+- 破ってはいけない境界はフックとCIでも強制される。フックに止められたら理由を読み、迂回しないこと。
+</code></pre>
+<p>最後の1行が重要で、「強制の存在と、止められたときの振る舞い」を散文で伝える。境界そのものは以下のコードが守る。</p>
+<h4 id="63-copilot-githubhooksproject-hooksjson">6.3 Copilotフック登録 <code>.github/hooks/project-hooks.json</code></h4>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;hooks&quot;: {
+    &quot;preToolUse&quot;: [
+      { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;python3 .github/hooks/guard.py&quot;, &quot;timeoutSec&quot;: 10 }
+    ],
+    &quot;postToolUse&quot;: [
+      { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;python3 .github/hooks/after_edit.py&quot;, &quot;timeoutSec&quot;: 30 }
+    ]
+  }
+}
+</code></pre>
+<h4 id="64-githubhooksguardpypretooluse">6.4 遮断フック <code>.github/hooks/guard.py</code>（preToolUse）</h4>
+<p>Copilot形式（<code>toolName</code>/<code>toolArgs</code>）とClaude互換形式（<code>tool_name</code>/<code>tool_input</code>）の両方を受ける防御的実装。判定はstdoutにJSON 1個だけ出す。</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;preToolUse guard: 危険コマンドと評価データ編集を止める。&quot;&quot;&quot;
+import json
+import re
+import sys
+
+DANGEROUS = [
+    r&quot;\brm\s+-[a-z]*r[a-z]*f\b&quot;,          # rm -rf 系
+    r&quot;\bgit\s+push\b.*--force&quot;,           # force push
+    r&quot;\bgit\s+reset\s+--hard\b&quot;,
+    r&quot;\bDROP\s+(TABLE|DATABASE)\b&quot;,
+    r&quot;&gt;\s*data/eval/&quot;,                    # リダイレクトで評価データへ書く
+]
+PROTECTED_PREFIXES = (&quot;data/eval/&quot;,)
+
+
+def deny(reason: str) -&gt; None:
+    print(json.dumps({
+        &quot;permissionDecision&quot;: &quot;deny&quot;,
+        &quot;permissionDecisionReason&quot;: reason,
+    }))
+    sys.exit(0)
+
+
+def main() -&gt; None:
+    event = json.load(sys.stdin)
+    tool = event.get(&quot;toolName&quot;) or event.get(&quot;tool_name&quot;) or &quot;&quot;
+    args = event.get(&quot;toolArgs&quot;) or event.get(&quot;tool_input&quot;) or {}
+    if isinstance(args, str):  # 環境によりJSON文字列で来る場合への備え
+        try:
+            args = json.loads(args)
+        except json.JSONDecodeError:
+            args = {&quot;command&quot;: args}
+
+    command = str(args.get(&quot;command&quot;, &quot;&quot;))
+    for pattern in DANGEROUS:
+        if re.search(pattern, command, re.IGNORECASE):
+            deny(f&quot;危険なコマンドのためブロックしました: {command[:120]}。&quot;
+                 &quot;安全な代替手段を使うか、人間に確認してください。&quot;)
+
+    path = str(args.get(&quot;path&quot;) or args.get(&quot;file_path&quot;) or &quot;&quot;)
+    normalized = path.replace(&quot;\\&quot;, &quot;/&quot;).lstrip(&quot;./&quot;)
+    if tool.lower() in {&quot;edit&quot;, &quot;write&quot;, &quot;create&quot;} and \
+            normalized.startswith(PROTECTED_PREFIXES):
+        deny(&quot;data/eval/ は読み取り専用です（golden set保護）。&quot;
+             &quot;変更が必要なら作業を止めて人間に確認してください。&quot;)
+
+    print(&quot;{}&quot;)  # 判定なし: 通常の権限フローへ
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p>注意: これは第一防衛線であり完全ではない（§1.5レシピA）。<code>python -c</code> 経由の書き込み等は文字列検査をすり抜ける。だからこそgitフックとCIで「結果」を検査する。</p>
+<h4 id="65-githubhooksafter_editpyposttooluse">6.5 編集後フック <code>.github/hooks/after_edit.py</code>（postToolUse）</h4>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;postToolUse: .py 編集後に高速lintを回し、失敗だけをモデルへ返す。&quot;&quot;&quot;
+import json
+import subprocess
+import sys
+
+
+def main() -&gt; None:
+    event = json.load(sys.stdin)
+    args = event.get(&quot;toolArgs&quot;) or event.get(&quot;tool_input&quot;) or {}
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except json.JSONDecodeError:
+            args = {}
+    path = str(args.get(&quot;path&quot;) or args.get(&quot;file_path&quot;) or &quot;&quot;)
+
+    # 監査ログ: ツール名のみ記録（引数・結果は記録しない）
+    tool = event.get(&quot;toolName&quot;) or event.get(&quot;tool_name&quot;) or &quot;unknown&quot;
+    with open(&quot;.github/hooks/tool-use.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(json.dumps({&quot;tool&quot;: tool}) + &quot;\n&quot;)
+
+    if not path.endswith(&quot;.py&quot;):
+        print(&quot;{}&quot;)
+        return
+    result = subprocess.run(
+        [sys.executable, &quot;-m&quot;, &quot;ruff&quot;, &quot;check&quot;, path],
+        capture_output=True, text=True, timeout=25,
+    )
+    if result.returncode != 0:
+        print(json.dumps({
+            &quot;additionalContext&quot;: &quot;ruff check が失敗しました。修正してください:\n&quot;
+                                 + result.stdout[:2000]
+        }))
+    else:
+        print(&quot;{}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p><code>.github/hooks/tool-use.log</code> は <code>.gitignore</code> に入れる。出力は2000文字で切る（コンテキスト節約。§4.4）。</p>
+<h4 id="66-vs-codeuser-settingsjson">6.6 VS Code側の承認設定（User settings.json）</h4>
+<pre><code class="language-jsonc">{
+  &quot;chat.tools.terminal.autoApprove&quot;: {
+    &quot;python -m pytest tests/unit&quot;: true,
+    &quot;/^git (status|diff|log)\\b/&quot;: true,
+    &quot;git push&quot;: false,        // 必ず確認（拒否ではない）
+    &quot;pip install&quot;: false      // 依存追加は必ず確認
+  }
+}
+</code></pre>
+<h4 id="67-git">6.7 gitフック（人間・エージェント共通）</h4>
+<p>有効化: <code>git config core.hooksPath .githooks</code>（クローン後に1回。READMEに明記する）。</p>
+<p><code>.githooks/pre-commit</code>（評価データ変更の検出＋lint）:</p>
+<pre><code class="language-sh">#!/bin/sh
+set -eu
+# 評価データの変更は、明示的な許可環境変数がない限り止める
+if git diff --cached --name-only | grep -q '^data/eval/'; then
+  if [ &quot;${ALLOW_EVAL_CHANGE:-}&quot; != &quot;1&quot; ]; then
+    echo &quot;data/eval/ の変更が含まれています。golden set変更は人間レビュー必須です。&quot; &gt;&amp;2
+    echo &quot;意図的な変更なら ALLOW_EVAL_CHANGE=1 git commit ... としてください。&quot; &gt;&amp;2
+    exit 1
+  fi
+fi
+# stagedなPythonファイルにlint
+files=$(git diff --cached --name-only --diff-filter=ACM | grep '\.py$' || true)
+if [ -n &quot;$files&quot; ]; then
+  # shellcheck disable=SC2086
+  python3 -m ruff check $files
+fi
+</code></pre>
+<p><code>.githooks/commit-msg</code>（trailer必須チェック）:</p>
+<pre><code class="language-sh">#!/bin/sh
+set -eu
+msg_file=&quot;$1&quot;
+# mergeコミットは対象外
+if grep -q '^Merge ' &quot;$msg_file&quot;; then exit 0; fi
+missing=&quot;&quot;
+for key in Model AI-Credits Eval-Set; do
+  if ! git interpret-trailers --parse &lt; &quot;$msg_file&quot; | grep -qi &quot;^$key:&quot;; then
+    missing=&quot;$missing $key&quot;
+  fi
+done
+if [ -n &quot;$missing&quot; ]; then
+  echo &quot;必須trailerが不足しています:$missing&quot; &gt;&amp;2
+  echo &quot;例:&quot; &gt;&amp;2
+  echo &quot;  Model: &lt;使用モデルID または human&gt;&quot; &gt;&amp;2
+  echo &quot;  AI-Credits: &lt;このコミットまでの概算クレジット。手作業なら 0&gt;&quot; &gt;&amp;2
+  echo &quot;  Eval-Set: golden-v3&quot; &gt;&amp;2
+  exit 1
+fi
+</code></pre>
+<p>コミット例:</p>
+<pre><code class="language-text">fix(eval): slice別集計で空sliceを除外する
+
+Model: &lt;model-id&gt;
+AI-Credits: 142
+Eval-Set: golden-v3
+</code></pre>
+<p><code>git commit --trailer "Model: ..."</code> のように <code>--trailer</code> オプションで付けるのが確実（手で末尾に書くとtrailerブロックとして認識されないことがある）。クレジット数の取得方法は環境依存（Copilotの利用状況画面/レポート等）であり、フックで自動取得できる保証はない⚠️。まずは「自己申告＋後日レポートと照合」で始め、記録する習慣自体を強制するのが現実的である。</p>
+<h4 id="68-ci-githubworkflowsciyml">6.8 CIゲート <code>.github/workflows/ci.yml</code>（最終防衛線）</h4>
+<pre><code class="language-yaml">name: ci
+on: [pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+      - name: Install (lint/test only)
+        run: pip install ruff pytest
+      - name: Lint
+        run: python -m ruff check src tests
+      - name: Unit tests
+        run: python -m pytest tests/unit -q
+      - name: Block eval-data changes without label
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --name-only &quot;origin/${{ github.base_ref }}...HEAD&quot; | grep -q '^data/eval/'; then
+            labels=$(gh pr view &quot;${{ github.event.pull_request.number }}&quot; --json labels -q '.labels[].name')
+            echo &quot;$labels&quot; | grep -qx 'eval-data-change' || {
+              echo &quot;::error::data/eval/ の変更には eval-data-change ラベルと人間レビューが必要です&quot;
+              exit 1
+            }
+          fi
+      - name: Check trailers on PR commits
+        run: |
+          for sha in $(git rev-list &quot;origin/${{ github.base_ref }}..HEAD&quot;); do
+            msg=$(git log -1 --format=%B &quot;$sha&quot;)
+            case &quot;$msg&quot; in Merge\ *) continue;; esac
+            for key in Model AI-Credits Eval-Set; do
+              echo &quot;$msg&quot; | git interpret-trailers --parse | grep -qi &quot;^$key:&quot; || {
+                echo &quot;::error::commit $sha に trailer $key がありません&quot;; exit 1; }
+            done
+          done
+</code></pre>
+<p>このCIをブランチ保護のrequired checkにすれば、<code>--no-verify</code> でローカルフックを飛ばしてもマージできない。ここまで来て初めて「強制」と呼べる。</p>
+<h4 id="69">6.9 層の対応表（この設計の要点）</h4>
+<table>
+<thead>
+<tr>
+<th>ルール</th>
+<th>AGENTS.md（散文）</th>
+<th>preToolUse</th>
+<th>gitフック</th>
+<th>CI/ブランチ保護</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>評価データを書き換えない</td>
+<td>理由を説明</td>
+<td>編集をdeny</td>
+<td>コミットを止める</td>
+<td>ラベルなしPRを落とす</td>
+</tr>
+<tr>
+<td>危険コマンド禁止</td>
+<td>方針を説明</td>
+<td>deny</td>
+<td>—（push前検査も可）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lintを通す</td>
+<td>手順を説明</td>
+<td>—（postで自動実行）</td>
+<td>pre-commitで検査</td>
+<td>必須チェック</td>
+</tr>
+<tr>
+<td>trailerを付ける</td>
+<td>形式を説明</td>
+<td>—</td>
+<td>commit-msgで検査</td>
+<td>全コミット検査</td>
+</tr>
+<tr>
+<td>クレジットを記録する</td>
+<td>意義を説明</td>
+<td>ツール名ログ</td>
+<td>trailer必須化</td>
+<td>trailer必須化</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="could-not-verify">Could not verify / 注意点</h2>
+<ul>
+<li><strong>VS Code Hooksの正確なGA状況</strong>: GitHub公式は「VS Codeではpublic preview」と明記（2026-12-17閲覧）。一方VS Code公式ページはpreview表記が弱く、harness統合が進行中。バージョンにより挙動が変わるため、導入時は診断フック（ツール名だけログする）から検証すること。</li>
+<li><strong>prompt filesの廃止時期（2027-02）</strong>: 複数の二次情報が一致するが、公式の廃止告知そのものは未確認⚠️。新規作成をSkillsに寄せる判断は安全側として妥当。</li>
+<li><strong>エージェントが指示を無視する研究の数値</strong>（20,574セッション、67%、36.2%等）: 二次要約経由で原典未読⚠️。方向性は公式設計思想と一致するが、引用する場合は原典確認が必要。</li>
+<li><strong>Skillsのコスト数値</strong>（約100トークン、5,000トークン推奨）: Anthropic公称値の二次要約。Copilotでの実測値ではない⚠️。</li>
+<li><strong>Copilot CLI固有のdenyルール記法</strong>: 本調査では公式に確認できなかったため、本レポートでは「VS Codeのask規則＋preToolUseフックdeny＋サンドボックス」で構成し、CLI固有記法を推測で書いていない。CLI中心の運用なら公式リファレンスで権限設定を確認すること。</li>
+<li><strong>クレジット数の自動取得</strong>: コミット単位のAI Creditsをフックから機械取得する方法は確認できなかった⚠️。trailerは当面自己申告＋利用レポート照合が現実解。</li>
+<li><strong>Microsoft 365 Copilotのフック</strong>: 開発者向けの相当機構は確認できず。本レポートのHooksはGitHub Copilot/Claude Code等のコーディングエージェントの話である。</li>
+<li>価格・プラン・モデル単価は変動する。金額の主張には公式pricingページの確認日を添えること。</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>公式（2026-12-17閲覧）:
+- GitHub Docs, Hooks for GitHub Copilot: https://docs.github.com/en/copilot/concepts/customizations/hooks
+- GitHub Docs, GitHub Copilot hooks reference: https://docs.github.com/en/copilot/reference/hooks-reference
+- VS Code Docs, Configure agent hooks: https://code.visualstudio.com/docs/agent-customization/hooks
+- VS Code Docs, Manage approvals and permissions: https://code.visualstudio.com/docs/agents/run/approvals
+- VS Code Docs, AI settings reference: https://code.visualstudio.com/docs/agents/reference/ai-settings
+- Claude Code Docs, Hooks reference: https://code.claude.com/docs/en/hooks
+- Claude Code Docs, Automate actions with hooks: https://code.claude.com/docs/en/hooks-guide
+- Claude Code Docs, Configure permissions: https://code.claude.com/docs/en/permissions
+- Anthropic, Effective context engineering for AI agents (2025-09): https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+- GitHub Docs, Models and pricing for GitHub Copilot: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+- GitHub Docs, cloud agentへのリソースアクセス/MCPポリシー: https://docs.github.com/en/copilot/tutorials/cloud-agent/give-access-to-resources
+- GitHub Docs, agent firewall: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall
+- Chroma, Context Rot (2025-07-14): https://research.trychroma.com/context-rot</p>
+<p>実践記事・二次解説（2026-12-17閲覧）:
+- Zenn (Microsoft), Skills？MCP？インストラクション？: https://zenn.dev/microsoft/articles/91e88d7914e5bc?redirected=1
+- Zenn, GitHub Copilot カスタマイズ機能の全体像と使い分け: https://zenn.dev/iwatos/articles/55aed4f8c6d39d
+- Zenn, Claude Codeのhooksで危険コマンドを自動ブロックする: https://zenn.dev/seeda_yuto/articles/claude-code-hooks-practical-guide
+- Qiita, Claude Code の hooks で自動チェックを仕込む (2026-09-01): https://qiita.com/Akinori901/items/1abf2a5d1360673ab2d2
+- Qiita, Claude Code Hooks完全ガイド (2026-03-15): https://qiita.com/long-910/items/fbdffe47bc5756402134
+- Kipt, GitHub Copilot hooks (2026-12-11確認と明記): https://kipt.me/guides/copilot-hooks
+- 指示無視に関する二次要約: https://docs.plannotator.ai/learn/ai-development/how-to-test-ai-agent-instructions
+- Skills段階的開示の二次要約: https://www.utilix.tech/blog/agent-skills-skill-md-progressive-disclosure</p>
+    <div class="point">このページは生成物です。直すときは <a href="research-hooks-glossary-2026-12-17.md">research-hooks-glossary-2026-12-17.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

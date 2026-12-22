@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗黙知の集約と構造化 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / slides</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>暗黙知の集約と構造化</h1>
+    <p>05-tacit-knowledge-structure.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">暗黙知の集約と構造化</a><ul>
+<li><a href="#_2">頭の中の知恵を、取り出せる形にする</a></li>
+<li><a href="#6">このデッキで紹介する6点</a></li>
+<li><a href="#_3">テーマは「暗黙知の集約」</a></li>
+<li><a href="#5">進め方の型は5ステップ</a></li>
+<li><a href="#ai">人とAIの役割分担</a></li>
+<li><a href="#3">構造は3つの層で考える</a></li>
+<li><a href="#3_1">骨格は3層の組み合わせ</a></li>
+<li><a href="#_4">ノートの書き方の約束</a></li>
+<li><a href="#_5">繋ぎ方にも意味を持たせる</a></li>
+<li><a href="#_6">知恵は「事例」から引き出す</a></li>
+<li><a href="#ai_1">AIインタビュアーは未検証の部分が多い</a></li>
+<li><a href="#_7">探し方は「索引→検索→該当だけ」</a></li>
+<li><a href="#_8">古くなった知識の扱い</a></li>
+<li><a href="#_9">価値は「再利用」で測る</a></li>
+<li><a href="#_10">実例と、始めるときの確認リスト</a></li>
+<li><a href="#_11">まとめ</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><!-- _class: title -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+<h1 id="_1">暗黙知の集約と構造化</h1>
+<h2 id="_2">頭の中の知恵を、取り出せる形にする</h2>
+<p>知識ファイル6点（30〜35）のやさしい紹介</p>
+<p>暗黙知＝言葉にしにくい、経験で身についた知恵</p>
+<hr />
+<!-- _header: "全体像" -->
+<!-- _footer: "集める・置く・引き出す・取り出す・測る、の6点です" -->
+
+<h2 id="6">このデッキで紹介する6点</h2>
+<table>
+<thead>
+<tr>
+<th>役割</th>
+<th>ファイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集める</td>
+<td><code>30-tacit-knowledge-repo.md</code></td>
+</tr>
+<tr>
+<td>置く土台</td>
+<td><code>31-knowledge-structure-foundation.md</code></td>
+</tr>
+<tr>
+<td>置き方の型</td>
+<td><code>32-structure-methods.md</code></td>
+</tr>
+<tr>
+<td>引き出す</td>
+<td><code>33-knowledge-elicitation.md</code></td>
+</tr>
+<tr>
+<td>取り出す</td>
+<td><code>34-retrieval-design.md</code></td>
+</tr>
+<tr>
+<td>測る</td>
+<td><code>35-knowledge-value-measurement.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<!-- _header: "30 集約のテーマ" -->
+<!-- _footer: "喋って外に出すことが、集約の始まりです" -->
+
+<h2 id="_3">テーマは「暗黙知の集約」</h2>
+<ul>
+<li>AIと喋って、自分の知識を詰めた<strong>置き場所</strong>を作る</li>
+<li>集める例：判断の理由、実験の記録、失敗と手戻り</li>
+<li>言葉にしにくい<strong>判断基準</strong>（境界の見分け方など）も対象</li>
+<li>個人の知が、他の人もAIも使える資産になる</li>
+</ul>
+<div class="src">元資料：knowledge/30-tacit-knowledge-repo.md</div>
+
+<hr />
+<!-- _header: "30 集約のテーマ" -->
+<!-- _footer: "感じたことを消さないのが、大事な約束です" -->
+
+<h2 id="5">進め方の型は5ステップ</h2>
+<div class="flow">
+<div class="box">喋る</div>
+<div class="arrow">→</div>
+<div class="box">言葉にする</div>
+<div class="arrow">→</div>
+<div class="box dark">構造化する</div>
+<div class="arrow">→</div>
+<div class="box">確かめる</div>
+</div>
+
+<ul>
+<li>断片メモを投げ、AIが番号付きで質問する</li>
+<li>自分の言葉を残し、AIの言い換えで<strong>上書きしない</strong></li>
+<li>疑問は「未解決」と明示して、後で確かめる</li>
+</ul>
+<hr />
+<!-- _header: "31 構造化の土台" -->
+<!-- _footer: "人は知を出し、AIは組み合わせる分担です" -->
+
+<h2 id="ai">人とAIの役割分担</h2>
+<ul>
+<li>人：経験・判断・感覚を、喋って<strong>外に出す</strong>（AIには代われない）</li>
+<li>AI：出てきた知を組み合わせ、分類し、必要な場面で取り出す</li>
+<li>置き場所：人とAIの接点。収納と取り出しの<strong>型を両方決める</strong></li>
+</ul>
+<div class="point">競馬の話は、原典が見つからなかった逸話です。根拠には使いません。</div>
+
+<hr />
+<!-- _header: "31 構造化の土台" -->
+<!-- _footer: "置き場所は1つ、切り口はたくさん" -->
+
+<h2 id="3">構造は3つの層で考える</h2>
+<ul>
+<li><strong>フォルダ</strong>：置き場所は1つだけに決める（迷わないため）</li>
+<li><strong>タグ</strong>：工程・対象・確からしさなど、切り口を増やす</li>
+<li><strong>リンク</strong>：ノート同士を繋ぐ。孤立したノートは取り出されない</li>
+<li>1ノート1テーマ。結論を冒頭に置く</li>
+</ul>
+<div class="src">元資料：knowledge/31-knowledge-structure-foundation.md</div>
+
+<hr />
+<!-- _header: "32 置き方の型" -->
+<!-- _footer: "新しい発明は要らず、部品の組み合わせでよい" -->
+
+<h2 id="3_1">骨格は3層の組み合わせ</h2>
+<div class="flow">
+<div class="box">生資料<br>そのまま保存</div>
+<div class="arrow">→</div>
+<div class="box dark">ノート<br>繋がった知識</div>
+<div class="arrow">→</div>
+<div class="box">運用ルール<br>決めごと</div>
+</div>
+
+<ul>
+<li>操作は、取り込む・検索して還元する・健全性を検査する、の3つ</li>
+<li>索引と履歴が、全体を見渡す地図になる</li>
+<li>規模が小さいうちは、難しい検索なしでも回るという主張がある（未検証）</li>
+</ul>
+<hr />
+<!-- _header: "32 置き方の型" -->
+<!-- _footer: "1ファイルに、1つの判断だけを書きます" -->
+
+<h2 id="_4">ノートの書き方の約束</h2>
+<ul>
+<li><strong>1ファイル1判断</strong>。長くなったら分ける</li>
+<li>手順・基準表・理由・事例を、1ファイルに混ぜない</li>
+<li>冒頭に結論と要約を置き、開くかどうか決められるように</li>
+<li>必須項目は少なく。多いと、書くことが止まってしまう</li>
+</ul>
+<div class="src">元資料：knowledge/32-structure-methods.md</div>
+
+<hr />
+<!-- _header: "32 置き方の型" -->
+<!-- _footer: "リンクに意味を持たせると、辿りやすくなります" -->
+
+<h2 id="_5">繋ぎ方にも意味を持たせる</h2>
+<ul>
+<li>リンクは「関連」だけでなく、裏付け・反証・置き換えと区別する</li>
+<li>逆向きのリンクは手書きせず、<strong>自動で作る</strong></li>
+<li>まだ書いていない領域へのリンクは、地図として残してよい</li>
+<li>入口は、運用ルール＋索引の3点セット</li>
+</ul>
+<div class="point">題名は「〜について」ではなく、結論を含む文にすると探しやすくなります。</div>
+
+<hr />
+<!-- _header: "33 引き出し方" -->
+<!-- _footer: "説明させるより、事例を語らせる方が出てきます" -->
+
+<h2 id="_6">知恵は「事例」から引き出す</h2>
+<ul>
+<li>抽象的に「大事なことは？」と聞いても、出てきにくい</li>
+<li>難しかった<strong>実事例1件</strong>を軸に、順に聞く型がある</li>
+<li>何に気づいたか、何を見ていたかを深掘りする</li>
+<li>「もし条件が違ったら？」も聞く</li>
+</ul>
+<div class="src">元資料：knowledge/33-knowledge-elicitation.md</div>
+
+<hr />
+<!-- _header: "33 引き出し方" -->
+<!-- _footer: "聞く側のAIも、まだ検証の途中です" -->
+
+<h2 id="ai_1">AIインタビュアーは未検証の部分が多い</h2>
+<ul>
+<li>模擬の相手では高い再現率が出たが、<strong>実在の専門家では未検証</strong></li>
+<li>質問は1回に数問まで。答えられない項目は「未確認」と残す</li>
+<li>まず生の記録を保存し、それから型に整える</li>
+<li>最後に要約を見せ、<strong>承認してから</strong>確定する</li>
+</ul>
+<div class="point">競馬で儲かった話は自己申告が中心で、反証もあります。逸話として扱います。</div>
+
+<hr />
+<!-- _header: "34 取り出し方" -->
+<!-- _footer: "索引から入り、必要なものだけ読みます" -->
+
+<h2 id="_7">探し方は「索引→検索→該当だけ」</h2>
+<ul>
+<li>AIは意味検索・文字検索・ファイル名検索を使い分ける</li>
+<li>全部が毎回渡るわけではない。大事なものは<strong>明示して渡す</strong></li>
+<li>関係ない生成物やログは、検索から外しておく</li>
+<li>常時読む指示は短く。知識そのものではなく<strong>場所の案内</strong>だけ</li>
+</ul>
+<div class="src">元資料：knowledge/34-retrieval-design.md</div>
+
+<hr />
+<!-- _header: "34 取り出し方" -->
+<!-- _footer: "守る部分は機械に、判断は人に" -->
+
+<h2 id="_8">古くなった知識の扱い</h2>
+<ul>
+<li>必須項目・リンク切れ・孤立ノートは、機械が点検する</li>
+<li>見直し期限は、知識の種類ごとに変える</li>
+<li>新旧が食い違ったら、古い方を消さず<strong>置き換えとして残す</strong></li>
+<li>週に少し、月に一度、棚卸しの時間を決めておく</li>
+</ul>
+<hr />
+<!-- _header: "35 価値の測り方" -->
+<!-- _footer: "かけた量と、再利用された回数を並べます" -->
+
+<h2 id="_9">価値は「再利用」で測る</h2>
+<ul>
+<li>費用側：使った量と時間を、記録に残す</li>
+<li>効果側：ノートが判断に<strong>使われた回数</strong>を数える</li>
+<li>見つからなかった質問も記録する（知識の穴が分かる）</li>
+<li>検索が速くなった等の宣伝数字は、根拠に使わない</li>
+</ul>
+<div class="src">元資料：knowledge/35-knowledge-value-measurement.md</div>
+
+<hr />
+<!-- _header: "35 価値の測り方" -->
+<!-- _footer: "実例はあるが、効果の保証ではありません" -->
+
+<h2 id="_10">実例と、始めるときの確認リスト</h2>
+<ul>
+<li>公開されている実例が表で整理されている（型の参考になる）</li>
+<li>始める前に、代表的な質問への回答時間を測っておく</li>
+<li>最初の1件は、失敗事例の聞き取りから始める提案</li>
+<li>週15分の棚卸しを、予定に固定する</li>
+</ul>
+<div class="point">「索引だけで足りる」等の主張は未検証です。自分の記録で判断します。</div>
+
+<hr />
+<!-- _header: "まとめ" -->
+<!-- _footer: "" -->
+
+<h2 id="_11">まとめ</h2>
+<div class="big">喋って出し、型に置き、<br>使われた回数で測る</div>
+
+<ul>
+<li>人は知を出し、AIは組み合わせて取り出す</li>
+<li>置き場所は1つ、切り口はタグとリンクで増やす</li>
+<li>逸話と実証を分け、未検証は未検証と書く</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="05-tacit-knowledge-structure.md">05-tacit-knowledge-structure.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

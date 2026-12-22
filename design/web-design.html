@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>web-design.md — Webページ用デザイン — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>web-design.md — Webページ用デザイン</h1>
+    <p>web-design.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#web-designmd-web">web-design.md — Webページ用デザイン</a><ul>
+<li><a href="#_1">基本</a></li>
+<li><a href="#_2">レイアウト</a></li>
+<li><a href="#_3">部品</a><ul>
+<li><a href="#_4">タブ</a></li>
+<li><a href="#_5">カード</a></li>
+<li><a href="#_6">可視化（バー）</a></li>
+<li><a href="#_7">検索・絞り込み</a></li>
+<li><a href="#_8">補足ボックス・空状態</a></li>
+</ul>
+</li>
+<li><a href="#_9">ライト／ダーク</a></li>
+<li><a href="#_10">やってよいこと</a></li>
+<li><a href="#_11">ダメなこと</a></li>
+<li><a href="#_12">確認の約束</a></li>
+<li><a href="#2026-12-23">もふもふ感（2026-12-23追加）</a></li>
+<li><a href="#_13">フォルダごとの軽いプレビュー</a></li>
+<li><a href="#md2026-12-23">記事ページ（MDの見返し用、2026-12-23追加）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="web-designmd-web">web-design.md — Webページ用デザイン</h1>
+<p><a href="DESIGN.html">DESIGN.md</a>（ゆずの基本土台デザイン）を、Webページに
+適用するときの部品とルールです。2026-12-23にTOOLs全体ページ
+（ルート <code>index.html</code>）を作る中で洗練した結果をまとめました。
+Museが次にWebページを作るときは、まずここを参照してください。</p>
+<h2 id="_1">基本</h2>
+<ul>
+<li>色・文字・哲学は DESIGN.md が正本。ここではWeb固有の部品だけを定める</li>
+<li>白背景（paper #FDFDFE）、本文18px以上、行間1.65、Noto Sans JP</li>
+<li>青基調＋ゆずイエロー（#F2C230）は面と線の差し色のみ。文字色に使わない</li>
+<li>装飾が文字を隠さない。1画面で全体が見渡せることを優先する</li>
+</ul>
+<h2 id="_2">レイアウト</h2>
+<ul>
+<li>上部バンド：紺→青→水色グラデーション＋斜めストライプ、
+  下端にゆず色の細線（5px）。タイトルは白字40px、説明は19pxで最大820px</li>
+<li>本文は最大幅1180px、左右padding 20px。スマホでは1カラムに落とす</li>
+<li>見出し（h2）30px、下に青→水色→ゆず色のアクセントバー（72×5px）</li>
+</ul>
+<h2 id="_3">部品</h2>
+<h3 id="_4">タブ</h3>
+<ul>
+<li>カテゴリ分けはタブで行う（全体／知識／日記／趣味／family／ツール／勉強会／デザイン）</li>
+<li>タブは丸ピル型。選択中は濃紺地＋白字＋下にゆず色の線（inset shadow）</li>
+<li>URLハッシュ（<code>#study</code> など）で直接開けるようにする</li>
+</ul>
+<h3 id="_5">カード</h3>
+<ul>
+<li>白地＋薄い枠（line色）＋上帯6px（青、またはゆず色）＋角丸16px＋薄い影</li>
+<li>中身は「タグ（丸ピル）→見出し22px→説明17px（muted色）→リンク一覧」</li>
+<li>グリッドは <code>repeat(auto-fill, minmax(320px, 1fr))</code>、間隔18px</li>
+<li>ゆず色の上帯は、日記・趣味・family・デザインなど温かいカテゴリに使う</li>
+</ul>
+<h3 id="_6">可視化（バー）</h3>
+<ul>
+<li>件数や割合は横バーで見せる。トラックは box-bg、塗りは青グラデーション</li>
+<li>ゆず色バーは「これから育てるもの」など意味を分けて使う</li>
+<li>数値は右端に太字で置く。バーの長さだけで読ませない</li>
+<li>時点（いつ時点の数か）を必ず書く。古い数値を今のものとして見せない</li>
+</ul>
+<h3 id="_7">検索・絞り込み</h3>
+<ul>
+<li>カードに <code>data-search</code> 属性（キーワード）を持たせ、入力で即時絞り込む</li>
+<li>検索対象はキーワード＋カード本文。ヒットしないカードは隠すだけ（消さない）</li>
+</ul>
+<h3 id="_8">補足ボックス・空状態</h3>
+<ul>
+<li>補足はクリーム地＋金の左帯（DESIGN.mdと同じ）</li>
+<li>まだ中身がないカテゴリは、破線枠の「置き場だけ」表示にして、
+  置き方READMEへの導線を置く。空っぽに見せない</li>
+</ul>
+<h2 id="_9">ライト／ダーク</h2>
+<ul>
+<li>CSS変数で色を切り替える。<code>prefers-color-scheme</code> を初期値にし、
+  手動切替ボタンで上書きできるようにする（選択は localStorage に保存）</li>
+<li>ダークでも本文コントラストを守る：背景 #0D1622、本文 #EDF3F9、
+  カード面 #16222F、枠 #33506B、リンクは明るい青 #8FB4FF</li>
+<li>ゆずイエローはダークでも面と線だけ。淡い地は濃い茶色系に落とす</li>
+</ul>
+<h2 id="_10">やってよいこと</h2>
+<ul>
+<li>タブ＋カードで全体を1画面に見渡せる形にする</li>
+<li>件数・割合の簡単な可視化で、今の姿を見せる</li>
+<li>検索でカードを絞り込めるようにする</li>
+<li>空のカテゴリも置き場として見せ、育て方への導線を置く</li>
+</ul>
+<h2 id="_11">ダメなこと</h2>
+<ul>
+<li>装飾やグラデーションの上に本文を置く</li>
+<li>ゆず色・水色を本文の文字色にする</li>
+<li>18pxより小さい本文、コントラスト不足のmuted色</li>
+<li>時点不明の数値を可視化する（古いまま放置しない）</li>
+<li>作り込みすぎて、見返す導線が埋もれる形にする</li>
+</ul>
+<h2 id="_12">確認の約束</h2>
+<ul>
+<li>完成前にスクリーンショットで目視確認する
+  （デスクトップ／スマホ幅、ライト／ダーク）</li>
+<li>確認できない環境がある場合は、その旨を正直に報告する</li>
+</ul>
+<h2 id="2026-12-23">もふもふ感（2026-12-23追加）</h2>
+<p>TOOLsのページは仕事の資料ではないので、少しだけ遊びを入れる。</p>
+<ul>
+<li>ゆずマスコット（SVG：ゆず色の丸＋葉っぱ＋ほっぺ）をタイトル横に置き、
+  ゆっくり浮かぶアニメーションを付ける</li>
+<li>バンド右側にゆず色の丸を浮かべる（面の差し色。文字は乗せない）</li>
+<li>カードは角丸20px、ホバーで少し浮いて傾く。タブもホバーで少し浮く</li>
+<li><code>prefers-reduced-motion</code> ではアニメーションを止める</li>
+<li>CSS/JSは <code>assets/tools.css</code> / <code>assets/tools.js</code> に分けて共有する</li>
+</ul>
+<h2 id="_13">フォルダごとの軽いプレビュー</h2>
+<ul>
+<li>各カテゴリフォルダに <code>index.html</code> を置き、ファイル一覧を
+  「パッと見る」形で並べる。細かい内容はリンク先のMDで見る</li>
+<li>共通CSS/JS（<code>../assets/</code>）を使い、検索とダーク切替も同じ動きにする</li>
+<li>ルートには <code>open_tools.bat</code> を置き、ダブルクリックで全体ページを開ける</li>
+</ul>
+<h2 id="md2026-12-23">記事ページ（MDの見返し用、2026-12-23追加）</h2>
+<p>MDを開くと単純なテキストになる寂しさをなくすため、全MDを
+洗練された記事ページへ変換する。MDが正本、HTMLは生成物。</p>
+<ul>
+<li>生成：<code>python scripts/build_pages.py</code>（または <code>build_pages.bat</code>）。
+  各MDの隣に同名HTMLを生成し、MDリンクはHTMLリンクへ寄せる</li>
+<li>見た目：ガラス風の固定ナビ（ぼかし背景）、大きなタイトル帯、
+  左に目次（スクロール追従で現在位置を太字）、本文19px・行間1.85</li>
+<li>表は薄青見出し＋ゼブラ＋角丸、コードは濃紺地、引用はゆず色の左帯</li>
+<li>スマホでは目次を本文の上へ積む</li>
+<li>部品は <code>assets/article.css</code> / <code>assets/article.js</code> に分ける</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="web-design.md">web-design.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

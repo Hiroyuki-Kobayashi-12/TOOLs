@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>00-summary — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>00-summary</h1>
+    <p>00-summary.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#executive-summary">要約（Executive Summary）</a></li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める知識メモです。出典と日付は本文中にあります。価格など変動する数値は使う直前に公式で再確認してください。</p>
+</blockquote>
+<h2 id="executive-summary">要約（Executive Summary）</h2>
+<ol>
+<li><strong>(a) 課金制度が2026-06-01に変わった。</strong> プレミアムリクエスト（1プロンプト×モデル倍率）は、既存の年額 Pro/Pro+ を除き廃止され、<strong>GitHub AI Credits（1 credit = $0.01）</strong>によるトークン課金になった。コストは「モデル単価 ×（入力＋出力＋キャッシュ）トークン」で決まる。したがって節約の本質は「回数を減らす」ことではなく、<strong>①安いモデルへの振り分け、②文脈（入力トークン）の肥大防止、③キャッシュ維持、④手戻り（再実行）の削減</strong>である。</li>
+<li><strong>(c) 「月10,000クレジット」は $100 相当。</strong> 公表プランの含みクレジット（Pro 1,500 / Pro+ 7,000 / Max 20,000 / Business 1,900・人 / Enterprise 3,900・人、いずれも2026年12月時点の二次集計＋公式価格表で裏付け）と比較すると、10,000は個人プランでは Max 未満・Pro+ 超、組織プランでは数人分のプールを1人で使う水準である。つまり「無制限化」の費用対効果を示すには、<strong>$100で何時間・何実験サイクルを買えたか</strong>を台帳で示すのが最も説得力がある。</li>
+<li><strong>(b) 生産性効果はタスク依存で、単一の数字はない。</strong> 小さな新規実装では55.8%高速化（Peng et al. 2023）、企業実務のランダム化試験では完了タスク+26.08%（Cui et al., Management Science 2026）、一方で熟練者が慣れた大規模コードベースで早期2025年ツールを使うと19%遅延（METR 2025）。<strong>「定型・新規・検証可能なタスク」に寄せるほど効果が大きく、「曖昧・広範囲・熟練者の暗黙知が支配的なタスク」では逆効果になり得る。</strong> モデル評価ワークフロー（評価スクリプト、スライス集計、誤差分析の定型化）は前者に寄せやすい。</li>
+<li><strong>(b) MLエンジニアリングの完全自動化はまだ遠い。</strong> MLE-bench（Kaggle 75コンペ）で最良構成でも銅メダル以上16.9%（8回試行の最良で34.1%）、DSBench の最良エージェントはデータ分析タスク34.12%解決。エージェントは「実験の手足」には強いが、<strong>評価設計・リーク判定・次実験の意思決定は人間が握る</strong>のが現実解である。</li>
+<li><strong>(c) 勝ち筋は「評価ハーネスへの投資」である。</strong> 固定評価セット＋スライス定義＋統計検定＋誤差分類を一度コード化すれば、以後の実験はエージェントに安く大量に回させられ、人間は結果の選別と次仮説に集中できる。クレジット効率が最も高いのは、生成そのものより<strong>再利用可能な評価・集計・レポート生成の自動化</strong>である。</li>
+</ol>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="00-summary.md">00-summary.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

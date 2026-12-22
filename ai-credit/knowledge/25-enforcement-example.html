@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTS.md — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>AGENTS.md</h1>
+    <p>25-enforcement-example.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#6-ml">6. ワークドエグザンプル: ML評価リポジトリの強制設計</a><ul>
+<li><a href="#61">6.1 リポジトリ構成</a></li>
+<li><a href="#62-agentsmd">6.2 AGENTS.md（短く保つ）</a></li>
+<li><a href="#63-copilot-githubhooksproject-hooksjson">6.3 Copilotフック登録 .github/hooks/project-hooks.json</a></li>
+<li><a href="#64-githubhooksguardpypretooluse">6.4 遮断フック .github/hooks/guard.py（preToolUse）</a></li>
+<li><a href="#65-githubhooksafter_editpyposttooluse">6.5 編集後フック .github/hooks/after_edit.py（postToolUse）</a></li>
+<li><a href="#66-vs-codeuser-settingsjson">6.6 VS Code側の承認設定（User settings.json）</a></li>
+<li><a href="#67-git">6.7 gitフック（人間・エージェント共通）</a></li>
+<li><a href="#68-ci-githubworkflowsciyml">6.8 CIゲート .github/workflows/ci.yml（最終防衛線）</a></li>
+<li><a href="#69">6.9 層の対応表（この設計の要点）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める解説メモです（2026-12-17調査、公式ドキュメント中心）。知らない用語は24-glossary.mdを参照してください。</p>
+</blockquote>
+<h3 id="6-ml">6. ワークドエグザンプル: ML評価リポジトリの強制設計</h3>
+<p>想定: PythonのML評価リポジトリ。守りたいものは、①評価データ <code>data/eval/</code> とgolden setをエージェントに書き換えさせない、②危険コマンドを止める、③編集後はlintが自動でかかる、④コミットにtrailer（モデル・クレジット・評価セット版）を必須化する、⑤最終的にはCIが門番になる。以下は汎用で公開可能なサンプルであり、特定組織の内部情報は含まない。⚠️フックのJSONペイロード形式はharness/バージョンで変わりうるため、導入時に診断フックで実ペイロードを確認すること。</p>
+<h4 id="61">6.1 リポジトリ構成</h4>
+<pre><code class="language-text">repo/
+├── AGENTS.md                        # 短い前提（散文）
+├── .github/
+│   ├── hooks/project-hooks.json     # Copilot用フック登録
+│   ├── hooks/guard.py               # preToolUse: 危険操作の遮断
+│   ├── hooks/after_edit.py          # postToolUse: lint + ログ
+│   └── workflows/ci.yml             # CIゲート
+├── .githooks/
+│   ├── pre-commit                   # 評価データ変更・lint検査
+│   └── commit-msg                   # trailer必須チェック
+├── data/eval/                       # 読み取り専用（golden set含む）
+└── src/ tests/ configs/
+</code></pre>
+<h4 id="62-agentsmd">6.2 AGENTS.md（短く保つ）</h4>
+<pre><code class="language-markdown"># AGENTS.md
+- Python 3.12 / uv / pytest。評価実行: `python -m eval.run --config configs/eval.yaml`
+- `data/eval/` は読み取り専用。変更が必要な場合は作業を止めて人間に確認すること。
+- 指標報告は全体＋slice別、nが小さい場合はWilson区間を併記すること。
+- コミットには trailer（Model / AI-Credits / Eval-Set）を付けること。形式は .githooks/commit-msg 参照。
+- 破ってはいけない境界はフックとCIでも強制される。フックに止められたら理由を読み、迂回しないこと。
+</code></pre>
+<p>最後の1行が重要で、「強制の存在と、止められたときの振る舞い」を散文で伝える。境界そのものは以下のコードが守る。</p>
+<h4 id="63-copilot-githubhooksproject-hooksjson">6.3 Copilotフック登録 <code>.github/hooks/project-hooks.json</code></h4>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;hooks&quot;: {
+    &quot;preToolUse&quot;: [
+      { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;python3 .github/hooks/guard.py&quot;, &quot;timeoutSec&quot;: 10 }
+    ],
+    &quot;postToolUse&quot;: [
+      { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;python3 .github/hooks/after_edit.py&quot;, &quot;timeoutSec&quot;: 30 }
+    ]
+  }
+}
+</code></pre>
+<h4 id="64-githubhooksguardpypretooluse">6.4 遮断フック <code>.github/hooks/guard.py</code>（preToolUse）</h4>
+<p>Copilot形式（<code>toolName</code>/<code>toolArgs</code>）とClaude互換形式（<code>tool_name</code>/<code>tool_input</code>）の両方を受ける防御的実装。判定はstdoutにJSON 1個だけ出す。</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;preToolUse guard: 危険コマンドと評価データ編集を止める。&quot;&quot;&quot;
+import json
+import re
+import sys
+
+DANGEROUS = [
+    r&quot;\brm\s+-[a-z]*r[a-z]*f\b&quot;,          # rm -rf 系
+    r&quot;\bgit\s+push\b.*--force&quot;,           # force push
+    r&quot;\bgit\s+reset\s+--hard\b&quot;,
+    r&quot;\bDROP\s+(TABLE|DATABASE)\b&quot;,
+    r&quot;&gt;\s*data/eval/&quot;,                    # リダイレクトで評価データへ書く
+]
+PROTECTED_PREFIXES = (&quot;data/eval/&quot;,)
+
+
+def deny(reason: str) -&gt; None:
+    print(json.dumps({
+        &quot;permissionDecision&quot;: &quot;deny&quot;,
+        &quot;permissionDecisionReason&quot;: reason,
+    }))
+    sys.exit(0)
+
+
+def main() -&gt; None:
+    event = json.load(sys.stdin)
+    tool = event.get(&quot;toolName&quot;) or event.get(&quot;tool_name&quot;) or &quot;&quot;
+    args = event.get(&quot;toolArgs&quot;) or event.get(&quot;tool_input&quot;) or {}
+    if isinstance(args, str):  # 環境によりJSON文字列で来る場合への備え
+        try:
+            args = json.loads(args)
+        except json.JSONDecodeError:
+            args = {&quot;command&quot;: args}
+
+    command = str(args.get(&quot;command&quot;, &quot;&quot;))
+    for pattern in DANGEROUS:
+        if re.search(pattern, command, re.IGNORECASE):
+            deny(f&quot;危険なコマンドのためブロックしました: {command[:120]}。&quot;
+                 &quot;安全な代替手段を使うか、人間に確認してください。&quot;)
+
+    path = str(args.get(&quot;path&quot;) or args.get(&quot;file_path&quot;) or &quot;&quot;)
+    normalized = path.replace(&quot;\\&quot;, &quot;/&quot;).lstrip(&quot;./&quot;)
+    if tool.lower() in {&quot;edit&quot;, &quot;write&quot;, &quot;create&quot;} and \
+            normalized.startswith(PROTECTED_PREFIXES):
+        deny(&quot;data/eval/ は読み取り専用です（golden set保護）。&quot;
+             &quot;変更が必要なら作業を止めて人間に確認してください。&quot;)
+
+    print(&quot;{}&quot;)  # 判定なし: 通常の権限フローへ
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p>注意: これは第一防衛線であり完全ではない（§1.5レシピA）。<code>python -c</code> 経由の書き込み等は文字列検査をすり抜ける。だからこそgitフックとCIで「結果」を検査する。</p>
+<h4 id="65-githubhooksafter_editpyposttooluse">6.5 編集後フック <code>.github/hooks/after_edit.py</code>（postToolUse）</h4>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;postToolUse: .py 編集後に高速lintを回し、失敗だけをモデルへ返す。&quot;&quot;&quot;
+import json
+import subprocess
+import sys
+
+
+def main() -&gt; None:
+    event = json.load(sys.stdin)
+    args = event.get(&quot;toolArgs&quot;) or event.get(&quot;tool_input&quot;) or {}
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except json.JSONDecodeError:
+            args = {}
+    path = str(args.get(&quot;path&quot;) or args.get(&quot;file_path&quot;) or &quot;&quot;)
+
+    # 監査ログ: ツール名のみ記録（引数・結果は記録しない）
+    tool = event.get(&quot;toolName&quot;) or event.get(&quot;tool_name&quot;) or &quot;unknown&quot;
+    with open(&quot;.github/hooks/tool-use.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(json.dumps({&quot;tool&quot;: tool}) + &quot;\n&quot;)
+
+    if not path.endswith(&quot;.py&quot;):
+        print(&quot;{}&quot;)
+        return
+    result = subprocess.run(
+        [sys.executable, &quot;-m&quot;, &quot;ruff&quot;, &quot;check&quot;, path],
+        capture_output=True, text=True, timeout=25,
+    )
+    if result.returncode != 0:
+        print(json.dumps({
+            &quot;additionalContext&quot;: &quot;ruff check が失敗しました。修正してください:\n&quot;
+                                 + result.stdout[:2000]
+        }))
+    else:
+        print(&quot;{}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p><code>.github/hooks/tool-use.log</code> は <code>.gitignore</code> に入れる。出力は2000文字で切る（コンテキスト節約。§4.4）。</p>
+<h4 id="66-vs-codeuser-settingsjson">6.6 VS Code側の承認設定（User settings.json）</h4>
+<pre><code class="language-jsonc">{
+  &quot;chat.tools.terminal.autoApprove&quot;: {
+    &quot;python -m pytest tests/unit&quot;: true,
+    &quot;/^git (status|diff|log)\\b/&quot;: true,
+    &quot;git push&quot;: false,        // 必ず確認（拒否ではない）
+    &quot;pip install&quot;: false      // 依存追加は必ず確認
+  }
+}
+</code></pre>
+<h4 id="67-git">6.7 gitフック（人間・エージェント共通）</h4>
+<p>有効化: <code>git config core.hooksPath .githooks</code>（クローン後に1回。READMEに明記する）。</p>
+<p><code>.githooks/pre-commit</code>（評価データ変更の検出＋lint）:</p>
+<pre><code class="language-sh">#!/bin/sh
+set -eu
+# 評価データの変更は、明示的な許可環境変数がない限り止める
+if git diff --cached --name-only | grep -q '^data/eval/'; then
+  if [ &quot;${ALLOW_EVAL_CHANGE:-}&quot; != &quot;1&quot; ]; then
+    echo &quot;data/eval/ の変更が含まれています。golden set変更は人間レビュー必須です。&quot; &gt;&amp;2
+    echo &quot;意図的な変更なら ALLOW_EVAL_CHANGE=1 git commit ... としてください。&quot; &gt;&amp;2
+    exit 1
+  fi
+fi
+# stagedなPythonファイルにlint
+files=$(git diff --cached --name-only --diff-filter=ACM | grep '\.py$' || true)
+if [ -n &quot;$files&quot; ]; then
+  # shellcheck disable=SC2086
+  python3 -m ruff check $files
+fi
+</code></pre>
+<p><code>.githooks/commit-msg</code>（trailer必須チェック）:</p>
+<pre><code class="language-sh">#!/bin/sh
+set -eu
+msg_file=&quot;$1&quot;
+# mergeコミットは対象外
+if grep -q '^Merge ' &quot;$msg_file&quot;; then exit 0; fi
+missing=&quot;&quot;
+for key in Model AI-Credits Eval-Set; do
+  if ! git interpret-trailers --parse &lt; &quot;$msg_file&quot; | grep -qi &quot;^$key:&quot;; then
+    missing=&quot;$missing $key&quot;
+  fi
+done
+if [ -n &quot;$missing&quot; ]; then
+  echo &quot;必須trailerが不足しています:$missing&quot; &gt;&amp;2
+  echo &quot;例:&quot; &gt;&amp;2
+  echo &quot;  Model: &lt;使用モデルID または human&gt;&quot; &gt;&amp;2
+  echo &quot;  AI-Credits: &lt;このコミットまでの概算クレジット。手作業なら 0&gt;&quot; &gt;&amp;2
+  echo &quot;  Eval-Set: golden-v3&quot; &gt;&amp;2
+  exit 1
+fi
+</code></pre>
+<p>コミット例:</p>
+<pre><code class="language-text">fix(eval): slice別集計で空sliceを除外する
+
+Model: &lt;model-id&gt;
+AI-Credits: 142
+Eval-Set: golden-v3
+</code></pre>
+<p><code>git commit --trailer "Model: ..."</code> のように <code>--trailer</code> オプションで付けるのが確実（手で末尾に書くとtrailerブロックとして認識されないことがある）。クレジット数の取得方法は環境依存（Copilotの利用状況画面/レポート等）であり、フックで自動取得できる保証はない⚠️。まずは「自己申告＋後日レポートと照合」で始め、記録する習慣自体を強制するのが現実的である。</p>
+<h4 id="68-ci-githubworkflowsciyml">6.8 CIゲート <code>.github/workflows/ci.yml</code>（最終防衛線）</h4>
+<pre><code class="language-yaml">name: ci
+on: [pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+      - name: Install (lint/test only)
+        run: pip install ruff pytest
+      - name: Lint
+        run: python -m ruff check src tests
+      - name: Unit tests
+        run: python -m pytest tests/unit -q
+      - name: Block eval-data changes without label
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --name-only &quot;origin/${{ github.base_ref }}...HEAD&quot; | grep -q '^data/eval/'; then
+            labels=$(gh pr view &quot;${{ github.event.pull_request.number }}&quot; --json labels -q '.labels[].name')
+            echo &quot;$labels&quot; | grep -qx 'eval-data-change' || {
+              echo &quot;::error::data/eval/ の変更には eval-data-change ラベルと人間レビューが必要です&quot;
+              exit 1
+            }
+          fi
+      - name: Check trailers on PR commits
+        run: |
+          for sha in $(git rev-list &quot;origin/${{ github.base_ref }}..HEAD&quot;); do
+            msg=$(git log -1 --format=%B &quot;$sha&quot;)
+            case &quot;$msg&quot; in Merge\ *) continue;; esac
+            for key in Model AI-Credits Eval-Set; do
+              echo &quot;$msg&quot; | git interpret-trailers --parse | grep -qi &quot;^$key:&quot; || {
+                echo &quot;::error::commit $sha に trailer $key がありません&quot;; exit 1; }
+            done
+          done
+</code></pre>
+<p>このCIをブランチ保護のrequired checkにすれば、<code>--no-verify</code> でローカルフックを飛ばしてもマージできない。ここまで来て初めて「強制」と呼べる。</p>
+<h4 id="69">6.9 層の対応表（この設計の要点）</h4>
+<table>
+<thead>
+<tr>
+<th>ルール</th>
+<th>AGENTS.md（散文）</th>
+<th>preToolUse</th>
+<th>gitフック</th>
+<th>CI/ブランチ保護</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>評価データを書き換えない</td>
+<td>理由を説明</td>
+<td>編集をdeny</td>
+<td>コミットを止める</td>
+<td>ラベルなしPRを落とす</td>
+</tr>
+<tr>
+<td>危険コマンド禁止</td>
+<td>方針を説明</td>
+<td>deny</td>
+<td>—（push前検査も可）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lintを通す</td>
+<td>手順を説明</td>
+<td>—（postで自動実行）</td>
+<td>pre-commitで検査</td>
+<td>必須チェック</td>
+</tr>
+<tr>
+<td>trailerを付ける</td>
+<td>形式を説明</td>
+<td>—</td>
+<td>commit-msgで検査</td>
+<td>全コミット検査</td>
+</tr>
+<tr>
+<td>クレジットを記録する</td>
+<td>意義を説明</td>
+<td>ツール名ログ</td>
+<td>trailer必須化</td>
+<td>trailer必須化</td>
+</tr>
+</tbody>
+</table>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="25-enforcement-example.md">25-enforcement-example.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

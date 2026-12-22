@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21-deny-permissions — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>21-deny-permissions</h1>
+    <p>21-deny-permissions.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#2-deny">2. Deny / 権限システム — 「誰が・何を・どこまで」</a><ul>
+<li><a href="#21-allow-ask-deny">2.1 基本概念: allow / ask / deny</a></li>
+<li><a href="#22-vs-code-copilot">2.2 VS Code Copilotの権限（現実に使うのはこちら）</a></li>
+<li><a href="#23">2.3 サンドボックス — 承認とは別の層</a></li>
+<li><a href="#24-mcp">2.4 MCPツール承認と組織ポリシー</a></li>
+<li><a href="#25">2.5 原則: 破ってはいけないルールは決定的強制へ</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める解説メモです（2026-12-17調査、公式ドキュメント中心）。知らない用語は24-glossary.mdを参照してください。</p>
+</blockquote>
+<h3 id="2-deny">2. Deny / 権限システム — 「誰が・何を・どこまで」</h3>
+<h4 id="21-allow-ask-deny">2.1 基本概念: allow / ask / deny</h4>
+<p>権限ルールは、ツール呼び出しごとに「聞かずに実行（allow）／人間に確認（ask）／絶対に実行しない（deny）」を決める表である。MLで言えば、モデル（方策）の外側にある制約条件で、サンプリング結果がどうであれ境界を越えさせない仕組み。</p>
+<p>Claude Codeが最も明示的で、<code>.claude/settings.json</code> の <code>permissions</code> に書く:</p>
+<pre><code class="language-json">{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [&quot;Bash(python -m pytest tests/unit -q)&quot;, &quot;Bash(git status*)&quot;],
+    &quot;ask&quot;:   [&quot;Bash(git push*)&quot;, &quot;Bash(pip install*)&quot;],
+    &quot;deny&quot;:  [&quot;Read(.env)&quot;, &quot;Read(secrets/**)&quot;, &quot;Bash(rm -rf*)&quot;]
+  }
+}
+</code></pre>
+<ul>
+<li>評価順序は <strong>deny → ask → allow</strong>、最初にマッチしたものが勝ち、具体性は順序を変えない。広いdenyは狭いallowで例外を作れない。</li>
+<li>公式の明言: 「Permission rules are enforced by Claude Code, not by the model（権限ルールはモデルではなくClaude Codeが強制する）」。だからCLAUDE.mdに「pushするな」と書くのとdenyルールは別物。</li>
+<li>権限モード（Manual / acceptEdits / Plan / Auto / dontAsk / bypassPermissions等）で全体の姿勢を決め、ルールで個別に上書きする。denyはbypassモードでも効く、という二次情報あり（⚠️バージョン依存、公式 https://code.claude.com/docs/en/permissions で確認）。</li>
+<li>出典: https://code.claude.com/docs/en/permissions （2026-12-17検索確認）。</li>
+</ul>
+<h4 id="22-vs-code-copilot">2.2 VS Code Copilotの権限（現実に使うのはこちら）</h4>
+<p>VS Code公式（https://code.visualstudio.com/docs/agents/run/approvals 、2026-12-17閲覧）に基づく整理:</p>
+<ul>
+<li><strong>権限レベル（セッション全体の姿勢）</strong>: Manual（デフォルト、未承認の操作を確認）／Assisted（別モデルが要否を判定。誤判定あり）／Allow all（通常確認をスキップ。組織ポリシーやサンドボックスは上書きしない）。Autopilotは「仕事を続ける」モードであって権限レベルではない。</li>
+<li><strong>ターミナルコマンド規則</strong> <code>chat.tools.terminal.autoApprove</code>（<strong>User設定</strong>に書く。Workspace設定ではない点に注意）:</li>
+</ul>
+<pre><code class="language-jsonc">{
+  &quot;chat.tools.terminal.autoApprove&quot;: {
+    &quot;python -m pytest tests/unit&quot;: true,          // 聞かずに実行
+    &quot;/^git (status|diff|log)\\b/&quot;: true,           // 正規表現（/で囲む）
+    &quot;git push&quot;: false,                              // ← 拒否ではなく「必ず確認」
+    &quot;/--fix\\b/&quot;: { &quot;approve&quot;: false, &quot;matchCommandLine&quot;: true }
+  }
+}
+</code></pre>
+<ul>
+<li><code>true</code>=自動承認、<code>false</code>=<strong>確認を求める</strong>。明示的なask規則はallow規則や保存済み承認より勝つ。</li>
+<li>デフォルトではサブコマンド単位でマッチ。<code>matchCommandLine: true</code> でコマンドライン全体を見る。</li>
+<li>コマンドマッチはベストエフォート。公式自身が「ファイル/ネットワークアクセスを制限したいならサンドボックスを使え」と言う。</li>
+<li><strong>ツール単位の承認</strong>: MCPツール含め、ツールごとに「承認なしで実行可／結果をレビューなしでコンテキストへ入れてよいか」を管理できる（<code>Chat: Manage Tool Approval</code>）。実行承認と「外部コンテンツを信頼する」ことは別、という公式の注意が重要。</li>
+<li><strong>URL承認</strong> <code>chat.tools.urls.autoApprove</code>: Web取得先ホスト単位。承認はコンテンツの信頼を意味しない。</li>
+<li><strong>ファイル編集の自動承認</strong> <code>chat.tools.edits.autoApprove</code>（globで対象ファイルを指定。⚠️設定の正確な意味はAI settings reference https://code.visualstudio.com/docs/agents/reference/ai-settings で要確認）: 評価データ等の重要ファイルを「自動承認の対象外」にして毎回確認させる用途。</li>
+<li><strong>保存済み承認のスコープ</strong>: Allow Once / In this Session / Always Allow。Always Allowは同じAgent Hostの将来セッションにも残る。安易に押すと「いつの間にか全部許可」状態になる。</li>
+</ul>
+<h4 id="23">2.3 サンドボックス — 承認とは別の層</h4>
+<p>承認は「実行してよいか」、サンドボックスは「実行してもどこまで触れるか」を制限する。VS Code公式: 「Allow allでも、サンドボックスが読み取り専用にしたフォルダには書けない。Manualでも、サンドボックス内コマンドは確認なしで走りうるが制限は同じ」。Claude CodeのサンドボックスはBashコマンドをOSレベルで隔離する（macOS/Linux/WSL2。ネイティブWindowsでは動かないという二次情報あり⚠️）。Copilot cloud agentは最初から一時Linuxサンドボックス＋agent firewall（アウトバウンド通信のallowlist）の中で動く。ただしfirewallはBashツール経由プロセスが対象で、MCPサーバーやセットアップ手順には直接適用されない等の制限が公式に明記されている（https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall 、2026-12-17検索確認）。</p>
+<p>ML実験で言えば、承認=「この実験を回してよいか」の決裁、サンドボックス=「GPU・データ・ネットワークの割当上限」。両方要る。</p>
+<h4 id="24-mcp">2.4 MCPツール承認と組織ポリシー</h4>
+<ul>
+<li>MCPサーバーは外部システムへの手足なので、接続自体とツール実行の両方に承認がかかる。組織側では「MCP servers in Copilot」ポリシーで第三者MCP利用を制御でき、デフォルトはオフ。enterprise managed settingsの <code>allowedMcpServers</code> / <code>deniedMcpServers</code> でallowlist/denylistも可能（ただしリポジトリのカスタムエージェントプロファイル定義のMCPには適用されない等の例外あり）。出典: https://docs.github.com/en/copilot/tutorials/cloud-agent/give-access-to-resources （2026-12-17検索確認）。</li>
+<li>ポリシー階層は enterprise &gt; organization &gt; repository/user の順に強い。enterpriseで無効化された機能はorganizationで有効化できない。Hooksについても、ポリシーフック（管理者がマシン全体に置く、ユーザーが無効化できない）や、managed settingsによるフックソース制限（<code>allowManagedHooksOnly</code> 等）がある（GitHub hooks reference）。</li>
+<li>実務的含意: 自分のリポジトリで完璧に設定しても、組織ポリシーでHooks/MCPが無効なら動かない。逆に、組織が強制するdenyは自分の設定では緩められない。まず管理者に「何が有効か」を確認するのが近道。</li>
+</ul>
+<h4 id="25">2.5 原則: 破ってはいけないルールは決定的強制へ</h4>
+<p>なぜAGENTS.mdの散文だけでは駄目なのか。理由は3つ。</p>
+<ol>
+<li><strong>仕組み上、散文は「入力トークン」に過ぎない。</strong> モデルには生成とは別の「規則遵守機関」がない。ルールは注意（attention）の重みとして競合し、文脈が長くなるほど、また目の前のタスクと衝突するほど、相対的に弱くなる。Anthropic自身、CLAUDE.mdは「強制される設定ではなくコンテキスト」として扱うと説明している（二次要約経由⚠️、https://docs.plannotator.ai/learn/ai-development/how-to-test-ai-agent-instructions ）。</li>
+<li><strong>実測でも無視は起きる。</strong> ⚠️以下は二次要約で原典未読のため数値は参考値: 実セッション20,574件の分析（Tang et al., 2026-05とされる）では制約違反が最大カテゴリ（38.33%）で、指示追従失敗が根本原因の36.49%。エージェント生成PR 4,550件の研究（2026-04とされる）では、明示されたロギング指示に67%従わなかった。長文ポリシー追従ベンチマークHANDBOOK.md（2026）では最強構成でも厳格採点で36.2%しか合格しなかった。これらが示す方向性（散文だけでは守られない）は、公式ドキュメントの設計思想とも一致する。</li>
+<li><strong>失敗が静かである。</strong> テストをスキップした、評価データを書き換えた、といった違反は、モデル自身の報告では「完了しました」になりうる。出口コード（exit code）による失敗は、モデルが言い繕えない「事実」として返る。</li>
+</ol>
+<p>したがって設計原則は:</p>
+<pre><code class="language-text">守ってほしい度合い        置き場所
+─────────────────────    ─────────────────────────────
+できれば守ってほしい      AGENTS.md / instructions（散文）
+毎回必ずやってほしい      postToolUseフック / gitフック（自動実行）
+絶対にやってはいけない    denyルール / preToolUseフック / サンドボックス
+マージ条件にしたい        CI必須チェック / ブランチ保護（--no-verifyでも逃げられない）
+</code></pre>
+<p>散文が不要なわけではない。散文は「なぜそのルールがあるか」「判断が要る場面でどう考えるか」を伝える。決定的強制は「境界」を守る。両方置くのが正解で、散文だけに境界を任せるのが誤りである。</p>
+    <div class="point">このページは生成物です。直すときは <a href="21-deny-permissions.md">21-deny-permissions.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

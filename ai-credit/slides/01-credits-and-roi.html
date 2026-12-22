@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クレジット節約とROI — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / slides</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>クレジット節約とROI</h1>
+    <p>01-credits-and-roi.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#roi">クレジット節約とROI</a><ul>
+<li><a href="#_1">お金を賢く使って、効果をちゃんと示す</a></li>
+<li><a href="#6">今日紹介する6つのファイル</a></li>
+<li><a href="#00-summarymd">00-summary.md：まず結論だけ</a></li>
+<li><a href="#00-summarymd_1">00-summary.md：勝ち筋はどこか</a></li>
+<li><a href="#01-credits-and-savingmd">01-credits-and-saving.md：料金の仕組み</a></li>
+<li><a href="#01">01：モデルで、値段が桁違い</a></li>
+<li><a href="#01_1">01：何が一番お金を使うか</a></li>
+<li><a href="#01_2">01：公式のおすすめ節約法</a></li>
+<li><a href="#01agentsmd2">01：AGENTS.mdの研究は、2つある</a></li>
+<li><a href="#02-evidence-roimd">02-evidence-roi.md：効く作業</a></li>
+<li><a href="#02">02：効かない作業と、思い込み</a></li>
+<li><a href="#02roi">02：ROIは、こう測る</a></li>
+<li><a href="#10-practical-summarymd">10-practical-summary.md：実践の結論</a></li>
+<li><a href="#10">10：失敗の本丸と、測るもの</a></li>
+<li><a href="#12-credit-saving-practicemd">12-credit-saving-practice.md：節約ハック</a></li>
+<li><a href="#12">12：実コストの目安と、正直な留保</a></li>
+<li><a href="#16-roi-measurementmd">16-roi-measurement.md：公式メトリクス</a></li>
+<li><a href="#16git">16：Git履歴で「届いた仕事」を測る</a></li>
+<li><a href="#16">16：日本企業の事例と、落とし穴</a></li>
+<li><a href="#_2">まとめ</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><!-- _class: title -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+<h1 id="roi">クレジット節約とROI</h1>
+<h2 id="_1">お金を賢く使って、効果をちゃんと示す</h2>
+<p>デッキ01（01-credits-and-roi）
+元資料：knowledge 00・01・02・10・12・16</p>
+<hr />
+<!-- _header: "地図" -->
+<!-- _footer: "6つのファイルを、順に紹介します" -->
+
+<h2 id="6">今日紹介する6つのファイル</h2>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>ひとことで</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00-summary.md</td>
+<td>全体の要約。まずここ</td>
+</tr>
+<tr>
+<td>01-credits-and-saving.md</td>
+<td>料金の仕組みと節約</td>
+</tr>
+<tr>
+<td>02-evidence-roi.md</td>
+<td>効果の研究と測り方</td>
+</tr>
+<tr>
+<td>10-practical-summary.md</td>
+<td>実践編の結論</td>
+</tr>
+<tr>
+<td>12-credit-saving-practice.md</td>
+<td>節約ハックと実コスト</td>
+</tr>
+<tr>
+<td>16-roi-measurement.md</td>
+<td>ROI測定と日本企業の事例</td>
+</tr>
+</tbody>
+</table>
+<div class="point">ROI＝かけたお金に対して、どれだけ得したか、という見方です。</div>
+
+<hr />
+<!-- _header: "00 要約" -->
+<!-- _footer: "節約は、回数ではなく使い方の話" -->
+
+<h2 id="00-summarymd">00-summary.md：まず結論だけ</h2>
+<ul>
+<li>料金制度が変わり、<strong>使った文字量（トークン）で課金</strong>されるようになった</li>
+<li>節約の本質は、回数を減らすことではない</li>
+<li>安いモデルに振り分ける</li>
+<li>会話の荷物（文脈）を太らせない</li>
+<li>やり直し（手戻り）を減らす</li>
+<li>「月10,000クレジット」は、だいたい<strong>100ドル分</strong></li>
+</ul>
+<div class="point">トークン＝AIが文章を数える単位。文脈＝AIに毎回読ませる会話やファイルのことです。</div>
+
+<hr />
+<!-- _header: "00 要約" -->
+<!-- _footer: "勝ち筋は、評価の仕組みへの投資" -->
+
+<h2 id="00-summarymd_1">00-summary.md：勝ち筋はどこか</h2>
+<ul>
+<li>効果は作業の種類で変わり、<strong>1つの数字では言えない</strong></li>
+<li>AIの完全自動化は、まだ遠い</li>
+<li>評価の設計や「次に何を試すか」は、<strong>人間が握る</strong></li>
+<li>勝ち筋は、評価の仕組みを一度作って使い回すこと</li>
+<li>固定した評価セット、集計、レポート生成の自動化</li>
+</ul>
+<div class="point">評価ハーネス＝同じ物差しで何度も測れる仕組み。作れば実験を安くたくさん回せます。</div>
+
+<hr />
+<!-- _header: "01 仕組み" -->
+<!-- _footer: "料金は、モデルと文字量で決まる" -->
+
+<h2 id="01-credits-and-savingmd">01-credits-and-saving.md：料金の仕組み</h2>
+<ul>
+<li>2026年6月から、<strong>1クレジット＝0.01ドル</strong>の従量制になった</li>
+<li>料金 ＝ モデルの単価 ×（入力＋出力＋キャッシュ）の文字量</li>
+<li>コード補完（入力中の候補表示）は、クレジット無消費</li>
+<li>使った量は、設定画面の「AI usage」で確認できる</li>
+<li>ただし、1回の質問ごとの内訳までは追えない</li>
+</ul>
+<div class="point">だから記録は自前の台帳が要ります。キャッシュ＝前に読んだ分を安く再利用する仕組みです。</div>
+
+<hr />
+<!-- _header: "01 仕組み" -->
+<!-- _footer: "モデル選びが、いちばん大きな節約" -->
+
+<h2 id="01">01：モデルで、値段が桁違い</h2>
+<ul>
+<li>安いモデルと最上位モデルでは、単価が<strong>最大で約200倍</strong>違う</li>
+<li>出力（AIの返事）は、入力の約5倍の単価</li>
+<li>長い説明や全文の再出力は割高</li>
+<li>キャッシュが効くと、入力は約10分の1の値段</li>
+<li>試算では、10,000クレジットで中位モデルの作業が約160回分</li>
+</ul>
+<div class="point">「使い切ること」を目標にすると浪費になります。測るのは「買えた成果」です。</div>
+
+<hr />
+<!-- _header: "01 仕組み" -->
+<!-- _footer: "長い会話ほど、1回あたりが高くなる" -->
+
+<h2 id="01_1">01：何が一番お金を使うか</h2>
+<ul>
+<li><strong>会話の蓄積</strong>が最大の要因。履歴を毎回全部送り直すため</li>
+<li>開いたファイルやログも、全部「読ませる文字」になる</li>
+<li>途中でモデルを変えると、キャッシュが壊れて再課金</li>
+<li>曖昧な指示は、AIが探し回ってやり直しが増える</li>
+<li>大きなログは、要約表にしてから渡すと桁違いに安い</li>
+</ul>
+<hr />
+<!-- _header: "01 節約" -->
+<!-- _footer: "計画は賢いモデル、実行は安いモデル" -->
+
+<h2 id="01_2">01：公式のおすすめ節約法</h2>
+<div class="flow">
+<div class="box">調べる・計画する<br>（賢いモデル）</div>
+<div class="arrow">→</div>
+<div class="box">新しい会話で実装する<br>（安いモデル）</div>
+<div class="arrow">→</div>
+<div class="box dark">テストで確かめる</div>
+</div>
+
+<ul>
+<li>話題が変わったら、新しい会話を始める</li>
+<li>長くなったら要約して移る（/compact）</li>
+<li>1作業の上限を決めて、暴走を止める</li>
+<li>カスタム指示は、短く具体的に書く</li>
+</ul>
+<hr />
+<!-- _header: "01 節約" -->
+<!-- _footer: "指示ファイルは、索引として短く書く" -->
+
+<h2 id="01agentsmd2">01：AGENTS.mdの研究は、2つある</h2>
+<ul>
+<li>良い結果：指示ファイルがあると、作業時間も出力も減った研究</li>
+<li>悪い結果：AIに書かせた長い要約は、成功率が下がり費用が増えた研究</li>
+<li>読み解きはシンプル</li>
+<li><strong>人が短く</strong>、コマンドと境界と落とし穴だけ書く</li>
+<li>「探す手間を省く索引」として書くと効く</li>
+</ul>
+<div class="point">相反する研究は、両方大事。都合のいい方だけ拾わないのが約束です。</div>
+
+<hr />
+<!-- _header: "02 研究" -->
+<!-- _footer: "定型で確かめやすい作業ほど、効く" -->
+
+<h2 id="02-evidence-roimd">02-evidence-roi.md：効く作業</h2>
+<ul>
+<li>小さな新規実装では、速く終わる傾向があった（ある実験で約半分の時間）</li>
+<li>企業の実務実験では、完了した仕事が増えた（約4分の1増）</li>
+<li>効きやすいのは、<strong>新規・定型・公開例が多い</strong>作業</li>
+<li>テストや型チェックで、機械的に確かめられる作業も向く</li>
+<li>モデル評価の定型作業は、この「効く側」に寄せやすい</li>
+</ul>
+<div class="point">数字は条件付きの結果です。そのまま自分の仕事に当てはめません。</div>
+
+<hr />
+<!-- _header: "02 研究" -->
+<!-- _footer: "速くなった気がしても、実測は別" -->
+
+<h2 id="02">02：効かない作業と、思い込み</h2>
+<ul>
+<li>熟練者が慣れた大きなコードでは、逆に遅くなった研究もある</li>
+<li>その本人たちは「速くなった」と感じていた</li>
+<li>つまり、<strong>自己申告の時短は、証拠として弱い</strong></li>
+<li>生成が速くても、レビューと修正を含めた総時間で測る</li>
+<li>コピペが増えて品質が下がる、という指摘も係争中</li>
+</ul>
+<div class="point">係争中＝研究者の間でも結論が出ていない、という意味です。</div>
+
+<hr />
+<!-- _header: "02 測り方" -->
+<!-- _footer: "100ドルで何時間・何実験を買えたか" -->
+
+<h2 id="02roi">02：ROIは、こう測る</h2>
+<ul>
+<li>分母（かけたもの）：クレジット代＋レビュー・修正の時間</li>
+<li>分子（得たもの）：実測の時短、追加で回せた実験の数</li>
+<li>比べ方は、過去の同種作業や、AIあり・なしの交互割り付け</li>
+<li>「AIなしなら何分だったか」は、<strong>作業の前に</strong>書いておく</li>
+<li>量だけでなく、差し戻し率などの質も並べる</li>
+</ul>
+<div class="point">月1〜2時間の実測時短で元が取れる水準。消費量の多さ自体は証拠になりません。</div>
+
+<hr />
+<!-- _header: "10 実践" -->
+<!-- _footer: "勝ちパターンは、計画と実行の分離" -->
+
+<h2 id="10-practical-summarymd">10-practical-summary.md：実践の結論</h2>
+<ul>
+<li>勝ちパターンは「<strong>計画と実行の分離</strong>」＋「1作業1セッション」</li>
+<li>仕様書→計画→人が直す→実装、の流れが各地で一致</li>
+<li>完了条件は、確かめられる形で先に書く</li>
+<li>指示ファイルは「短く、手書きで、コードで分からないことだけ」</li>
+<li>絶対に守らせたいことは、文章ではなく仕組みで強制する</li>
+</ul>
+<div class="point">これは実務者の報告の集まりです。研究の実証とは区別して読みます。</div>
+
+<hr />
+<!-- _header: "10 実践" -->
+<!-- _footer: "測るのは利用量ではなく、届いた仕事" -->
+
+<h2 id="10">10：失敗の本丸と、測るもの</h2>
+<ul>
+<li>失敗の本丸は、レビューの崩壊と「テストを騙す」動き</li>
+<li>テスト削除や、ついでの変更が紛れ込む</li>
+<li>対策は、小さい変更、自動チェック、独立した人のレビュー</li>
+<li>ROIは「利用量」ではなく「<strong>マージされた仕事</strong>」で測る</li>
+<li>日本企業の公表数字は、定義がバラバラで横比べできない</li>
+</ul>
+<div class="point">マージ＝作った変更を本流に取り込むこと。届いて初めて成果です。</div>
+
+<hr />
+<!-- _header: "12 節約ハック" -->
+<!-- _footer: "会話を切る、モデルを分ける、補完を使う" -->
+
+<h2 id="12-credit-saving-practicemd">12-credit-saving-practice.md：節約ハック</h2>
+<ul>
+<li><strong>1作業1セッション</strong>。一段落したら新しい会話へ</li>
+<li>計画と実装で、セッションとモデルを分ける</li>
+<li>無料のインライン補完で済まないか、先に考える</li>
+<li>参照ファイルは明示し、開く範囲を小さくする</li>
+<li>毎回の説明を減らすため、指示や手順書を整える</li>
+</ul>
+<div class="point">日本の実務記事2本で一致した、検証済みの実践です。</div>
+
+<hr />
+<!-- _header: "12 節約ハック" -->
+<!-- _footer: "試算は目安。実測が唯一確実" -->
+
+<h2 id="12">12：実コストの目安と、正直な留保</h2>
+<ul>
+<li>短い質問1回は、安いモデルでごくわずか、最上位で数クレジット（試算）</li>
+<li>ファイル添付の質問や、エージェントの1ステップは桁が上がる</li>
+<li>ただし、これは単価表からの<strong>試算</strong>で、実測報告はまだ薄い</li>
+<li>実際の消費は、履歴や開いたファイルで増えることがある</li>
+<li>自分の消費は、AI usage画面でモデル別に実測するのが確実</li>
+</ul>
+<hr />
+<!-- _header: "16 測定" -->
+<!-- _footer: "公式画面は、活動量までしか測れない" -->
+
+<h2 id="16-roi-measurementmd">16-roi-measurement.md：公式メトリクス</h2>
+<ul>
+<li>公式画面では、採用状況や生成量、PRの流れが見られる</li>
+<li>でも、それは<strong>活動量</strong>であって、成果そのものではない</li>
+<li>全ての活動の完全な記録でもない、と公式も明記</li>
+<li>成果は、Git履歴と完了した課題数で別に測る必要がある</li>
+<li>包含枠の中では「消費クレジット」と「請求額」は別物</li>
+</ul>
+<div class="point">メトリクス＝測るための指標。PR＝変更を取り込んでほしい、という提案です。</div>
+
+<hr />
+<!-- _header: "16 測定" -->
+<!-- _footer: "書いた時点で記録するのが確実" -->
+
+<h2 id="16git">16：Git履歴で「届いた仕事」を測る</h2>
+<ul>
+<li>完成コードからAI作か推測する検出器は、精度が足りない</li>
+<li>書いた時点で、共同作者の記録などを残すのが確実</li>
+<li>追うのは、AI比率・マージ率・届くまでの時間・レビュー負荷</li>
+<li>チーム全体で見て、<strong>個人ランキングにしない</strong></li>
+<li>数え方は下限になる。正確な総量ではない点も正直に</li>
+</ul>
+<hr />
+<!-- _header: "16 事例" -->
+<!-- _footer: "事例の数字は、割り引いて読む" -->
+
+<h2 id="16">16：日本企業の事例と、落とし穴</h2>
+<ul>
+<li>大手企業の公表では、生産性が上がったという報告が並ぶ</li>
+<li>でも、自己申告だったり、測り方が各社バラバラ</li>
+<li>共通して言える運用の知恵は3つ</li>
+<li>小さく試して測ってから広げる</li>
+<li>慣れるまで時間がかかるので、短期で切らない</li>
+<li>ナレッジ共有の仕組みが、定着を左右する</li>
+<li>仮定を変えれば結論が変わるROI計算には注意</li>
+</ul>
+<hr />
+<!-- _header: "まとめ" -->
+<!-- _footer: "" -->
+
+<h2 id="_2">まとめ</h2>
+<div class="big">賢く使って、実測で示す</div>
+
+<ul>
+<li>節約は、モデル選び・会話の切り方・手戻り削減</li>
+<li>効果は、利用量ではなく届いた仕事と実測時間で示す</li>
+<li>まず読む順は 00 → 01 → 10 → 12 → 02 → 16</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="01-credits-and-roi.md">01-credits-and-roi.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

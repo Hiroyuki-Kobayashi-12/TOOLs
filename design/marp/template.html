@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タイトルをここに — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design / marp</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>タイトルをここに</h1>
+    <p>template.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">タイトルをここに</a><ul>
+<li><a href="#1">サブタイトル（1行で何の資料か）</a></li>
+<li><a href="#_2">流れは図で見せる</a></li>
+</ul>
+</li>
+<li><a href="#x">第X部：セクションの区切り</a><ul>
+<li><a href="#_3">まとめ</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><!-- _class: title -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+<h1 id="_1">タイトルをここに</h1>
+<h2 id="1">サブタイトル（1行で何の資料か）</h2>
+<ul>
+<li>発表者（役割名でも大丈夫です）</li>
+<li>日付</li>
+</ul>
+<hr />
+<!-- _header: "目的" -->
+<!-- _footer: "1スライド1メッセージ、下部に結論を1行" -->
+
+<div class="title-area">
+<h2>見出しは「結論の形」で書く</h2>
+<div class="lead">右側の隙間にはリード文を1〜2行置けます。<br>問い・前提・一言説明用です。</div>
+</div>
+
+<div class="body">
+
+本文は28px、見出しは40px。文字は大きめが基本です。
+
+- 重要な語は **青字** で拾えるようにする
+- 本当に強調したい1語だけ <span class="red">赤字</span> にする
+- ゆず色は面と線の差し色だけに使う
+
+<div class="point">補足・注意・前提はクリーム色ボックスに入れる。本文と混ぜない。</div>
+
+<div class="src">根拠・参考：資料名やリンクをここに置く</div>
+
+</div>
+
+<hr />
+<!-- _header: "手順" -->
+<!-- _footer: "図は大きく置き、画面全体を使う" -->
+
+<h2 id="_2">流れは図で見せる</h2>
+<div class="body">
+
+<div class="flow">
+<div class="box">入力<small>何を受け取るか</small></div>
+<div class="arrow">→</div>
+<div class="box">処理<small>何をするか</small></div>
+<div class="arrow">→</div>
+<div class="box dark"><span><span class="num">核</span>核となる処理</span><small>一番伝えたい所</small></div>
+<div class="arrow">→</div>
+<div class="box yuzu">出力<small>何が残るか</small></div>
+</div>
+
+- 箱は薄青＋青枠、核の箱だけ濃紺＋白字
+- 矢印は文章で説明し直さない（図が説明を担う）
+
+</div>
+
+<hr />
+<!-- _class: divider -->
+
+<h1 id="x">第X部：セクションの区切り</h1>
+<hr />
+<!-- _header: "まとめ" -->
+<!-- _footer: "" -->
+
+<h2 id="_3">まとめ</h2>
+<div class="body">
+
+<div class="big">最後に残す1文を、大きく中央に置く</div>
+
+- 持ち帰りは3点まで
+- 次に議論したい問いを置いて終える
+
+</div>
+    <div class="point">このページは生成物です。直すときは <a href="template.md">template.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

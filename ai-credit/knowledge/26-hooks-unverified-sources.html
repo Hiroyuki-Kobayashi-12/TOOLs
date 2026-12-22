@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26-hooks-unverified-sources — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>26-hooks-unverified-sources</h1>
+    <p>26-hooks-unverified-sources.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#could-not-verify">Could not verify / 注意点</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める解説メモです（2026-12-17調査、公式ドキュメント中心）。知らない用語は24-glossary.mdを参照してください。</p>
+</blockquote>
+<h2 id="could-not-verify">Could not verify / 注意点</h2>
+<ul>
+<li><strong>VS Code Hooksの正確なGA状況</strong>: GitHub公式は「VS Codeではpublic preview」と明記（2026-12-17閲覧）。一方VS Code公式ページはpreview表記が弱く、harness統合が進行中。バージョンにより挙動が変わるため、導入時は診断フック（ツール名だけログする）から検証すること。</li>
+<li><strong>prompt filesの廃止時期（2027-02）</strong>: 複数の二次情報が一致するが、公式の廃止告知そのものは未確認⚠️。新規作成をSkillsに寄せる判断は安全側として妥当。</li>
+<li><strong>エージェントが指示を無視する研究の数値</strong>（20,574セッション、67%、36.2%等）: 二次要約経由で原典未読⚠️。方向性は公式設計思想と一致するが、引用する場合は原典確認が必要。</li>
+<li><strong>Skillsのコスト数値</strong>（約100トークン、5,000トークン推奨）: Anthropic公称値の二次要約。Copilotでの実測値ではない⚠️。</li>
+<li><strong>Copilot CLI固有のdenyルール記法</strong>: 本調査では公式に確認できなかったため、本レポートでは「VS Codeのask規則＋preToolUseフックdeny＋サンドボックス」で構成し、CLI固有記法を推測で書いていない。CLI中心の運用なら公式リファレンスで権限設定を確認すること。</li>
+<li><strong>クレジット数の自動取得</strong>: コミット単位のAI Creditsをフックから機械取得する方法は確認できなかった⚠️。trailerは当面自己申告＋利用レポート照合が現実解。</li>
+<li><strong>Microsoft 365 Copilotのフック</strong>: 開発者向けの相当機構は確認できず。本レポートのHooksはGitHub Copilot/Claude Code等のコーディングエージェントの話である。</li>
+<li>価格・プラン・モデル単価は変動する。金額の主張には公式pricingページの確認日を添えること。</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>公式（2026-12-17閲覧）:
+- GitHub Docs, Hooks for GitHub Copilot: https://docs.github.com/en/copilot/concepts/customizations/hooks
+- GitHub Docs, GitHub Copilot hooks reference: https://docs.github.com/en/copilot/reference/hooks-reference
+- VS Code Docs, Configure agent hooks: https://code.visualstudio.com/docs/agent-customization/hooks
+- VS Code Docs, Manage approvals and permissions: https://code.visualstudio.com/docs/agents/run/approvals
+- VS Code Docs, AI settings reference: https://code.visualstudio.com/docs/agents/reference/ai-settings
+- Claude Code Docs, Hooks reference: https://code.claude.com/docs/en/hooks
+- Claude Code Docs, Automate actions with hooks: https://code.claude.com/docs/en/hooks-guide
+- Claude Code Docs, Configure permissions: https://code.claude.com/docs/en/permissions
+- Anthropic, Effective context engineering for AI agents (2025-09): https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+- GitHub Docs, Models and pricing for GitHub Copilot: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+- GitHub Docs, cloud agentへのリソースアクセス/MCPポリシー: https://docs.github.com/en/copilot/tutorials/cloud-agent/give-access-to-resources
+- GitHub Docs, agent firewall: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall
+- Chroma, Context Rot (2025-07-14): https://research.trychroma.com/context-rot</p>
+<p>実践記事・二次解説（2026-12-17閲覧）:
+- Zenn (Microsoft), Skills？MCP？インストラクション？: https://zenn.dev/microsoft/articles/91e88d7914e5bc?redirected=1
+- Zenn, GitHub Copilot カスタマイズ機能の全体像と使い分け: https://zenn.dev/iwatos/articles/55aed4f8c6d39d
+- Zenn, Claude Codeのhooksで危険コマンドを自動ブロックする: https://zenn.dev/seeda_yuto/articles/claude-code-hooks-practical-guide
+- Qiita, Claude Code の hooks で自動チェックを仕込む (2026-09-01): https://qiita.com/Akinori901/items/1abf2a5d1360673ab2d2
+- Qiita, Claude Code Hooks完全ガイド (2026-03-15): https://qiita.com/long-910/items/fbdffe47bc5756402134
+- Kipt, GitHub Copilot hooks (2026-12-11確認と明記): https://kipt.me/guides/copilot-hooks
+- 指示無視に関する二次要約: https://docs.plannotator.ai/learn/ai-development/how-to-test-ai-agent-instructions
+- Skills段階的開示の二次要約: https://www.utilix.tech/blog/agent-skills-skill-md-progressive-disclosure</p>
+    <div class="point">このページは生成物です。直すときは <a href="26-hooks-unverified-sources.md">26-hooks-unverified-sources.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

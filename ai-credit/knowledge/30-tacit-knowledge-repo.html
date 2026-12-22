@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗黙知の集約リポジトリ（テーマ設計） — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>暗黙知の集約リポジトリ（テーマ設計）</h1>
+    <p>30-tacit-knowledge-repo.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">暗黙知の集約リポジトリ（テーマ設計）</a><ul>
+<li><a href="#_2">テーマ</a></li>
+<li><a href="#ai1">なぜこれがAI推進の第1歩になるか</a></li>
+<li><a href="#_3">集約するものの例</a></li>
+<li><a href="#_4">進め方の型</a></li>
+<li><a href="#_5">費用対効果の見せ方</a></li>
+<li><a href="#_6">未決定</a></li>
+<li><a href="#2026-12-17">本人の具体像（2026-12-17 追加）</a></li>
+<li><a href="#_7">構造化のたたき台</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="_1">暗黙知の集約リポジトリ（テーマ設計）</h1>
+<blockquote>
+<p>2026-12-17 本人の構想を言語化したもの。業務の具体情報は含めない。</p>
+</blockquote>
+<h2 id="_2">テーマ</h2>
+<p>今回のGitHub Copilot活用のテーマは「暗黙知の集約」。
+AIと喋りまくって、自分の知識を全部詰め込んだリポジトリを作る。
+それ自体を一つのテーマとして紹介できる形にする。</p>
+<h2 id="ai1">なぜこれがAI推進の第1歩になるか</h2>
+<ul>
+<li>研修の学び: みんなが同じようにAIを使えるようになると、暗黙知をデータ化できるかが優位性になる。目指す姿は「AI活用の暗黙知を言語化するスペシャリスト」。</li>
+<li>AXのステップで見ると、ステップ1（個人活用）を極めた先に、ステップ2（組織活用）への橋渡しになる。個人の頭の中にあった知識が、リポジトリという形で他者もAIも使える資産になるため。</li>
+<li>定着を阻む要因「使って良いかわからない」「つづく仕組みがない」への答えにもなる。集約の型（テンプレート＋質問の仕方）自体が、他の人が真似できる仕組みになる。</li>
+</ul>
+<h2 id="_3">集約するものの例</h2>
+<ul>
+<li>論文輪講のリポジトリ: 今まで調査した内容、疑問に思った点、自分の解釈、次に確かめたいこと</li>
+<li>モデル評価の判断: なぜそのテストを用意したか、結果をどう読んだか、採用／棄却の理由</li>
+<li>実験の記録: 1実験1変更、仮説、結果、次の一手</li>
+<li>失敗と手戻り: 効かなかった使い方、詰まった点と抜け方</li>
+<li>判断基準: ラベルの境界、品質の見分け方など、言葉にしにくい基準</li>
+</ul>
+<h2 id="_4">進め方の型</h2>
+<ol>
+<li>AIと喋る: 断片メモを投げ、AIが番号付きで質問し、本人が答える（研修メモで回った型）</li>
+<li>言語化する: 質問への回答をmdに整える。自分の言葉を残し、AIの言い換えで上書きしない</li>
+<li>構造化する: テーマごとにフォルダ／ファイルへ。索引（INDEX）で全体を見渡せる形に</li>
+<li>検証する: 疑問として残った点は「未解決」として明示し、後で確かめる</li>
+<li>コミット時にクレジットを記録する: 集約にかかったコストと、再利用できた回数で費用対効果を示す</li>
+</ol>
+<h2 id="_5">費用対効果の見せ方</h2>
+<ul>
+<li>集約した知識が、後の作業で何回再利用されたか</li>
+<li>同じ調査・同じ疑問を繰り返さなくなったこと</li>
+<li>他の人が読んで使えた場面（ステップ2への橋渡しの証拠）</li>
+<li>クレジット消費と、集約された知識量・再利用回数の対応</li>
+</ul>
+<h2 id="_6">未決定</h2>
+<ul>
+<li>リポジトリの範囲（論文だけか、評価・実験・推進まで含めるか）</li>
+<li>公開範囲と、業務情報をどこまで入れるか（境界の線引き）</li>
+<li>紹介の形（誰に・いつ・どう見せるか）</li>
+</ul>
+<h2 id="2026-12-17">本人の具体像（2026-12-17 追加）</h2>
+<ul>
+<li>論文は一例。まずは自分の業務の暗黙知集約から始める。</li>
+<li>学習環境のリポジトリの中で、評価の中で感じたこと・思ったことを全てナレッジ化する。</li>
+<li>ナレッジのまとめ方は、調査で得た型（短く手書き、索引、テンプレート、未解決の明示など）を使う。</li>
+<li>知の構造化自体もテーマにする。フォルダ分け、アノテーション、モデル評価、モデル構造の考え方など。外部から取ってきた知識も混ぜてよい。</li>
+<li>とにかくAIと喋って、リポジトリを洗練していく。</li>
+</ul>
+<h2 id="_7">構造化のたたき台</h2>
+<p>フォルダは「業務の流れ」で切る案:</p>
+<pre><code>knowledge/
+  INDEX.md            # 全体地図。まずここ
+  annotation/         # ラベル基準、境界の判断、品質の見分け方
+  data/               # データの作り方、Augmentationの考え方、固定化と汎化
+  model/              # モデル構造の考え方、選定理由、軽量化
+  evaluation/         # テスト設計、スライス評価、結果の読み方、採用/棄却
+  experiments/        # 1実験1変更の記録、仮説と結果
+  papers/             # 論文調査、疑問、自分の解釈
+  failures/           # 失敗・手戻り・詰まった点
+  questions/          # 未解決の疑問置き場
+</code></pre>
+<p>1ノートの型（frontmatter＋本文）:</p>
+<pre><code class="language-md">---
+title: 
+tags: [evaluation, annotation]
+status: 確定 / 仮説 / 未解決
+source: 自分の経験 / 論文 / 外部記事
+updated: YYYY-MM-DD
+---
+## 結論（1〜3行）
+## 根拠・具体例
+## 自分の考え・感じたこと
+## 未解決・次に確かめること
+## 関連ノート
+</code></pre>
+<p>運用の要点:</p>
+<ul>
+<li>感じたこと・思ったことを消さない。結論と感想を分けて書く（研修メモの型）</li>
+<li>statusで「確定した知識」と「仮説・疑問」を分ける。混ぜると後で信じてしまう</li>
+<li>外部知識は出典と日付を必ず付け、自分の経験と区別する</li>
+<li>INDEXは短く保ち、詳細は各ノートへ。AGENTS.mdと同じで、索引が短いほどAIも人も使いやすい</li>
+<li>喋る→質問→言語化→構造へ置く、を1サイクルにしてコミット時にクレジット記録</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="30-tacit-knowledge-repo.md">30-tacit-knowledge-repo.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

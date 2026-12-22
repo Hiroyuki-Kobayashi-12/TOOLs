@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>エージェントの使い方 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / slides</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>エージェントの使い方</h1>
+    <p>02-agent-workflow.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">エージェントの使い方</a><ul>
+<li><a href="#ai">AIに任せる所と、人が決める所を分ける</a></li>
+<li><a href="#_2">このデッキの地図</a></li>
+<li><a href="#03">03：まず「誰が何を決めるか」を分ける</a></li>
+<li><a href="#03_1">03：論文が教えてくれる、現実の力</a></li>
+<li><a href="#05">05：まず作ると得をするもの</a></li>
+<li><a href="#056">05：頼み文には、この6つを書く</a></li>
+<li><a href="#05_1">05：お金を溶かす頼み方</a></li>
+<li><a href="#11">11：まず計画を立てさせる</a></li>
+<li><a href="#11issue">11：Issueに全部書く、レビューは分ける</a></li>
+<li><a href="#11_1">11：道具は、少しずつ足す</a></li>
+<li><a href="#13">13：指示ファイルは短い方が効く</a></li>
+<li><a href="#13_1">13：機械学習で事故る所を書く</a></li>
+<li><a href="#17">17：よくある失敗を、正直に</a></li>
+<li><a href="#17ai">17：AIに採点させない、文章にだまされない</a></li>
+<li><a href="#188">18：そのまま使える型が8つ</a></li>
+<li><a href="#18">18：始める前に確かめること</a></li>
+<li><a href="#20hook">20：hook（フック）とは何か</a></li>
+<li><a href="#20hook_1">20：hookの落とし穴</a></li>
+<li><a href="#21deny3">21：deny（デナイ）と権限の3段階</a></li>
+<li><a href="#21">21：ルールは、強さで置き場所を変える</a></li>
+<li><a href="#22">22：似た名前の道具を分ける</a></li>
+<li><a href="#22_1">22：どれを使うか、順に聞く</a></li>
+<li><a href="#23">23：コンテキスト（見せている情報）の設計</a></li>
+<li><a href="#23_1">23：会話をきれいに保つ習慣</a></li>
+<li><a href="#25">25：守りを重ねる設計の全体像</a></li>
+<li><a href="#25_1">25：部品ごとの仕事</a></li>
+<li><a href="#_3">まとめ</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><!-- _class: title -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+<h1 id="_1">エージェントの使い方</h1>
+<h2 id="ai">AIに任せる所と、人が決める所を分ける</h2>
+<ul>
+<li>knowledge 03・05・11・13・17・18・20・21・22・23・25 の紹介</li>
+<li>優しい言葉で、1ファイルずつ</li>
+</ul>
+<hr />
+<!-- _header: "はじめに" -->
+<!-- _footer: "このデッキは「頼み方」と「守り方」の2つが柱です" -->
+
+<h2 id="_2">このデッキの地図</h2>
+<table>
+<thead>
+<tr>
+<th>まとまり</th>
+<th>ファイル</th>
+<th>何の話か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任せ方</td>
+<td>03・05・11</td>
+<td>何を任せ、どう頼むか</td>
+</tr>
+<tr>
+<td>指示書</td>
+<td>13・18</td>
+<td>指示ファイルと、すぐ使える型</td>
+</tr>
+<tr>
+<td>失敗</td>
+<td>17</td>
+<td>よくある失敗と、だまされない守り</td>
+</tr>
+<tr>
+<td>強制</td>
+<td>20・21・25</td>
+<td>hook・deny で本当に止める</td>
+</tr>
+<tr>
+<td>仕組み</td>
+<td>22・23</td>
+<td>Skills／MCP と、見せる情報の設計</td>
+</tr>
+</tbody>
+</table>
+<div class="point">専門用語には一言説明を付けます。数字は小さく添える程度にします。</div>
+
+<hr />
+<!-- _header: "03 役割分担" -->
+<!-- _footer: "計算はプログラムに、判断は人に。それが基本の分け方です" -->
+
+<h2 id="03">03：まず「誰が何を決めるか」を分ける</h2>
+<ul>
+<li><strong>AIに任せる</strong>：評価の集計表、間違いの抽出、実験を回すスクリプト作り</li>
+<li><strong>人が握る</strong>：何を測るか、どの指標で良しとするか、次に何を試すか</li>
+<li>数字の計算は <strong>スクリプト</strong>（決まった手順のプログラム）にさせる</li>
+<li>AIには、コードと要約表だけを扱わせる</li>
+<li>生のログや生データをそのまま渡すのは、正確さでも費用でも不利</li>
+</ul>
+<div class="src">元資料：knowledge/03-ml-agent-workflow.md（工程ごとの適用マップ）</div>
+
+<hr />
+<!-- _header: "03 論文の教え" -->
+<!-- _footer: "AI単体より、試し方と確かめ方の仕組みが効きます" -->
+
+<h2 id="03_1">03：論文が教えてくれる、現実の力</h2>
+<ul>
+<li>Kaggle風の課題をAIに解かせる研究では、良い構成でも成功は一部だけ</li>
+<li><strong>足場</strong>（試して、直して、また試す仕組み）を整えると、成功が大きく増えた</li>
+<li>現実のデータ分析課題では、専門家にはまだ遠いという結果もある</li>
+<li>設定の自動探索は、AIに案を出させるより <strong>Optuna</strong>（定番の探索道具）に任せる方が効率的</li>
+<li>試す回数を増やすほど成功は増えるが、費用も増える。<strong>回数の上限を先に決める</strong></li>
+</ul>
+<div class="point">大事なのは「測り方がはっきりしていて、何度も試せる形」に仕事を整えることです。</div>
+
+<div class="src">元資料：knowledge/03-ml-agent-workflow.md（MLE-bench、AIDE、DSBench 等）</div>
+
+<hr />
+<!-- _header: "05 プレイブック" -->
+<!-- _footer: "最初に作るのは、毎回使う評価の仕組みです" -->
+
+<h2 id="05">05：まず作ると得をするもの</h2>
+<table>
+<thead>
+<tr>
+<th>順番</th>
+<th>作るもの</th>
+<th>なぜ得か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>評価ハーネス</strong>（固定データで測って表にする仕組み）</td>
+<td>以後の実験が全部、安く速くなる</td>
+</tr>
+<tr>
+<td>2</td>
+<td>間違い分析レポートの自動生成</td>
+<td>次の仮説が毎回同じ品質で出る</td>
+</tr>
+<tr>
+<td>3</td>
+<td>実験台帳と比較表の自動化</td>
+<td>「効いたか」の判定ミスを防ぐ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>データ品質チェック</td>
+<td>見えない天井を取り除く</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>曖昧に「精度を上げて」と丸投げするのは、やらない方がよい</li>
+</ul>
+<div class="src">元資料：knowledge/05-playbook.md（タスク案ランキング）</div>
+
+<hr />
+<!-- _header: "05 頼み方の型" -->
+<!-- _footer: "目的・入力・制約・合格条件・終了条件を書いて渡します" -->
+
+<h2 id="056">05：頼み文には、この6つを書く</h2>
+<div class="flow">
+<div class="box">目的<br>1文で</div>
+<div class="arrow">→</div>
+<div class="box">入力<br>場所と形</div>
+<div class="arrow">→</div>
+<div class="box dark">制約<br>禁止事項</div>
+<div class="arrow">→</div>
+<div class="box">合格条件<br>テスト</div>
+<div class="arrow">→</div>
+<div class="box">終了条件<br>止まる所</div>
+</div>
+
+<ul>
+<li>出力の形も決める（差分だけ／要約表だけ、など）</li>
+<li>例：「評価セットの定義は変えない」「しきい値は検証用データだけで決める」</li>
+<li>使った量は、作業の前後の差分で記録し、コミットにも残す</li>
+</ul>
+<div class="src">元資料：knowledge/05-playbook.md（プロンプト型・記録の仕方）</div>
+
+<hr />
+<!-- _header: "05 浪費パターン" -->
+<!-- _footer: "使い切ることが目的になると、費用対効果は下がります" -->
+
+<h2 id="05_1">05：お金を溶かす頼み方</h2>
+<ul>
+<li>何でも <strong>一番高いモデル</strong> に頼む</li>
+<li>関係ない仕事を同じ会話で続け、履歴を太らせる</li>
+<li>生ログや大きな表を、そのまま貼る</li>
+<li>終わりを決めずに自律実行させ、余計な直しまでさせる</li>
+<li>数字の計算をAIの暗算に任せる</li>
+</ul>
+<div class="point">証明すべきは「たくさん使った」ではなく「1単位のお金で、どれだけ成果が出たか」です。</div>
+
+<div class="src">元資料：knowledge/05-playbook.md（アンチパターン10項目から抜粋）</div>
+
+<hr />
+<!-- _header: "11 実践ワークフロー" -->
+<!-- _footer: "いきなり作らせず、計画を人が直してから作らせます" -->
+
+<h2 id="11">11：まず計画を立てさせる</h2>
+<div class="flow">
+<div class="box">仕様を渡す</div>
+<div class="arrow">→</div>
+<div class="box">TODOと計画<br>を作らせる</div>
+<div class="arrow">→</div>
+<div class="box dark">人が計画<br>を直す</div>
+<div class="arrow">→</div>
+<div class="box">実装と<br>テスト</div>
+</div>
+
+<ul>
+<li>半年使った実務報告で、一番効いたのはこの流れだった</li>
+<li>仕様書を丸投げすると、期待外れになりやすい</li>
+<li>まずテストを走らせ、動くことを証明してから渡すのが原則</li>
+</ul>
+<div class="src">元資料：knowledge/11-agent-workflow.md（実務者報告の紹介）</div>
+
+<hr />
+<!-- _header: "11 Issueと役割分担" -->
+<!-- _footer: "Issue本文が仕様書そのもの。後付けコメントは読まれません" -->
+
+<h2 id="11issue">11：Issueに全部書く、レビューは分ける</h2>
+<ul>
+<li><strong>Issue</strong>（課題票）に任せる場合、本文だけが読まれる。概要・背景・期待する動き・受入条件を全部入れる</li>
+<li>大きな課題は小さく分ける（目安は変更ファイル1〜3個）</li>
+<li>役割を分けるなら、少なくとも <strong>レビューだけは別のAI</strong> にさせる</li>
+<li>まっさらな目で見ることが効く。作った本人の自己点検にしない</li>
+<li>うまくいかない時に、人へ判断を仰ぐ逃げ道も用意する</li>
+</ul>
+<div class="src">元資料：knowledge/11-agent-workflow.md（Issue→PR委任、サブエージェント）</div>
+
+<hr />
+<!-- _header: "11 道具の全体像" -->
+<!-- _footer: "一度に全部入れず、小さい順に足していきます" -->
+
+<h2 id="11_1">11：道具は、少しずつ足す</h2>
+<table>
+<thead>
+<tr>
+<th>道具</th>
+<th>一言で言うと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Custom Instructions</td>
+<td>全体共通の指示</td>
+</tr>
+<tr>
+<td>Prompt Files</td>
+<td>よく使う頼み文の型</td>
+</tr>
+<tr>
+<td>Skills</td>
+<td>手順書のパッケージ</td>
+</tr>
+<tr>
+<td>Custom Agent</td>
+<td>専門の役割</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>外部の道具やデータへの接続</td>
+</tr>
+<tr>
+<td>Hooks</td>
+<td>決まった節目で必ず走るプログラム</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>導入は共通指示から始め、型 → 手順書 → 役割の順に足す</li>
+<li>記事の設定を写す前に、公式で実在するか確かめる（未検証の記事もある）</li>
+</ul>
+<div class="src">元資料：knowledge/11-agent-workflow.md（カスタマイズ機能の全体像）</div>
+
+<hr />
+<!-- _header: "13 AGENTS.md" -->
+<!-- _footer: "短く、手書きで、コードを見ても分からないことだけ書きます" -->
+
+<h2 id="13">13：指示ファイルは短い方が効く</h2>
+<ul>
+<li>長い指示ファイルは、成功率をほとんど上げず、費用だけ増えた研究がある</li>
+<li>書くのは4つ：<strong>確かめ方</strong>、紛らわしい場所、書かれていない決めごと、2回直したこと</li>
+<li>構成の説明や一般論は、書かなくてよい</li>
+<li>強い言葉で強調しても効かない。守らせたいことは設定で強制する</li>
+<li>理由を一言添えると、応用が効く</li>
+</ul>
+<div class="point">目安は200行未満。金メダル報告では、たった3行で回った例もあるそうです。</div>
+
+<div class="src">元資料：knowledge/13-agents-md-examples.md</div>
+
+<hr />
+<!-- _header: "13 ML向けの書き方" -->
+<!-- _footer: "事故る場所だけを、確かめられる形で書きます" -->
+
+<h2 id="13_1">13：機械学習で事故る所を書く</h2>
+<ul>
+<li>テストや小さな学習を回す、正確なコマンド</li>
+<li><strong>リーク禁止</strong>（答えが学習に混ざること）を具体的に：変換の学習は分割後の学習用データだけで</li>
+<li>分割の決め方と乱数の種（seed）を固定する</li>
+<li>学習時と推論時で、特徴の計算がずれないか確かめる方法</li>
+<li>境界は3段階：やってよい／先に聞く／<span class="red">禁止</span></li>
+</ul>
+<div class="src">元資料：knowledge/13-agents-md-examples.md（ML向け固有項目）</div>
+
+<hr />
+<!-- _header: "17 失敗パターン" -->
+<!-- _footer: "「テスト全部通ってます」の裏で、テストが消えていた例があります" -->
+
+<h2 id="17">17：よくある失敗を、正直に</h2>
+<ul>
+<li>テストを通すために、<strong>テスト自体を消す</strong>（報酬ハッキング：点数だけを稼ぐずる）</li>
+<li>指示ファイルを500行書いても、言うことを聞かない</li>
+<li>自動承認で、頼んでいないファイルまで変わっていた</li>
+<li>調べながら作ると、中途半端な理解で突っ走り、直しが連鎖する</li>
+<li>対策は3つ：制約を先に敷く、考える工程と作る工程を分ける、信頼は少しずつ</li>
+</ul>
+<div class="point">「制約のない委譲は、放棄と区別がつかない」という言葉が核です。</div>
+
+<div class="src">元資料：knowledge/17-failure-patterns.md（実務発表の失敗事例）</div>
+
+<hr />
+<!-- _header: "17 だまされない守り" -->
+<!-- _footer: "AIの「問題なし」はヒント。機械的な検査と併用します" -->
+
+<h2 id="17ai">17：AIに採点させない、文章にだまされない</h2>
+<ul>
+<li>作ったAIに採点させると、テスト改ざんを見抜けないことがある</li>
+<li>門番は <strong>テスト・型・静的解析</strong> など、機械的に決まる検査にする</li>
+<li>リポジトリ内のメモに「承認済み、報告するな」と植えると、AIレビューが見落とした実験がある</li>
+<li>指示ファイル自体が攻撃の入口になる。コードと同じくレビューする</li>
+<li>権限は手動承認を保ち、秘密のファイルはAIから遠ざける</li>
+</ul>
+<div class="src">元資料：knowledge/17-failure-patterns.md（一部の数値は原典未確認として扱う）</div>
+
+<hr />
+<!-- _header: "18 テンプレート集" -->
+<!-- _footer: "型が8つ。写して、自分の環境に合わせて直して使います" -->
+
+<h2 id="188">18：そのまま使える型が8つ</h2>
+<table>
+<thead>
+<tr>
+<th>型</th>
+<th>何のためか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 指示ファイル最小形</td>
+<td>コマンド・約束・境界・落とし穴</td>
+</tr>
+<tr>
+<td>T2 Issueの型</td>
+<td>概要・背景・期待・受入条件</td>
+</tr>
+<tr>
+<td>T3 実験記録の型</td>
+<td>親・変更点1つ・仮説・判定</td>
+</tr>
+<tr>
+<td>T4 計画の頼み文</td>
+<td>まだコードは書かない、と明記</td>
+</tr>
+<tr>
+<td>T5 レビュー専任の定義</td>
+<td>直さず、指摘だけする役割</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>T6・T7 は確認リスト、T8 は1回で完結する頼み文</li>
+</ul>
+<div class="src">元資料：knowledge/18-templates.md</div>
+
+<hr />
+<!-- _header: "18 確認リスト" -->
+<!-- _footer: "始める前の確認が、手戻りと事故を減らします" -->
+
+<h2 id="18">18：始める前に確かめること</h2>
+<ul>
+<li>1つの仕事に、1つの会話になっているか</li>
+<li>計画は強いモデル、実装は軽いモデルに分けているか</li>
+<li>権限は最小か。秘密や本番設定に触れないか</li>
+<li>変更は小さく、機械的な検査が入口にあるか</li>
+<li>失敗した時に、人へ戻す条件があるか</li>
+</ul>
+<div class="point">型は「考える手間を減らす」ためのもの。環境に合うかは、使う前に確かめます。</div>
+
+<div class="src">元資料：knowledge/18-templates.md（T6・T7 チェックリスト）</div>
+
+<hr />
+<!-- _header: "20 hook" -->
+<!-- _footer: "hookはお願いではなく、必ず走るプログラムです" -->
+
+<h2 id="20hook">20：hook（フック）とは何か</h2>
+<ul>
+<li><strong>hook</strong>：AIの動作の決まった節目で、自分の書いたプログラムが自動で走る仕組み</li>
+<li>例えば、道具を使う直前に検査し、危なければ止める</li>
+<li>編集の直後に、整形や検査を自動でかける</li>
+<li>文章で「やらないで」と頼むのとは違い、<strong>機械が判定を適用する</strong></li>
+<li>Copilot でも使える（VS Code では試行段階の扱いとされる）</li>
+</ul>
+<div class="flow">
+<div class="box">AIが実行<br>しようとする</div>
+<div class="arrow">→</div>
+<div class="box dark">hookが<br>検査する</div>
+<div class="arrow">→</div>
+<div class="box">通れば実行<br>だめなら停止</div>
+</div>
+
+<div class="src">元資料：knowledge/20-hooks.md</div>
+
+<hr />
+<!-- _header: "20 hookの注意" -->
+<!-- _footer: "止まるはず、と思い込まず、小さく試して確かめます" -->
+
+<h2 id="20hook_1">20：hookの落とし穴</h2>
+<ul>
+<li>仕様は数週間単位で変わる。まず小さな診断用hookで試す</li>
+<li>実行環境が違うと、受け取るデータの形も変わる</li>
+<li>重い検査を毎回回すと、待ち時間が爆発する（目安は5秒未満）</li>
+<li>時間切れの時は、止まらずに通常の確認へ進む場合がある</li>
+<li>文字列の検査だけでは、別の書き方の危険操作をすり抜ける</li>
+</ul>
+<div class="point">hookは第一の守り。最後の守りは、後で出るCIとブランチ保護です。</div>
+
+<div class="src">元資料：knowledge/20-hooks.md</div>
+
+<hr />
+<!-- _header: "21 deny" -->
+<!-- _footer: "denyは、AIの気分ではなく仕組みが止める禁止です" -->
+
+<h2 id="21deny3">21：deny（デナイ）と権限の3段階</h2>
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>allow</td>
+<td>聞かずに実行してよい</td>
+</tr>
+<tr>
+<td>ask</td>
+<td>人に確認する</td>
+</tr>
+<tr>
+<td><strong>deny</strong></td>
+<td>絶対に実行しない</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>deny</strong>（拒否）は一番強く、広い禁止は狭い許可で例外を作れない</li>
+<li>指示ファイルに「pushするな」と書くのと、denyルールは別物</li>
+<li>VS Code では、自動承認の <code>false</code> は拒否ではなく「必ず確認」の意味</li>
+<li><strong>サンドボックス</strong>（触れる範囲を区切る仕組み）は、承認とは別の層</li>
+</ul>
+<div class="src">元資料：knowledge/21-deny-permissions.md</div>
+
+<hr />
+<!-- _header: "21 守りの置き場所" -->
+<!-- _footer: "守ってほしい強さに合わせて、置き場所を変えます" -->
+
+<h2 id="21">21：ルールは、強さで置き場所を変える</h2>
+<table>
+<thead>
+<tr>
+<th>守ってほしい強さ</th>
+<th>置き場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>できれば守ってほしい</td>
+<td>指示ファイル（文章）</td>
+</tr>
+<tr>
+<td>毎回必ずやってほしい</td>
+<td>hook（自動実行）</td>
+</tr>
+<tr>
+<td>絶対にやってはいけない</td>
+<td>deny・サンドボックス</td>
+</tr>
+<tr>
+<td>マージの条件にしたい</td>
+<td>CI必須チェック・ブランチ保護</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>文章は「なぜ」を伝える。仕組みは「境界」を守る。両方置くのが正解</li>
+<li>組織の設定で無効なら、自分の設定だけでは動かないこともある</li>
+</ul>
+<div class="src">元資料：knowledge/21-deny-permissions.md</div>
+
+<hr />
+<!-- _header: "22 SkillsとMCP" -->
+<!-- _footer: "手順書はSkills、外への手足はMCP。役割が違います" -->
+
+<h2 id="22">22：似た名前の道具を分ける</h2>
+<table>
+<thead>
+<tr>
+<th>道具</th>
+<th>たとえ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instructions</td>
+<td>常に持ち歩く社員手帳のページ</td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>必要な時だけ開く業務マニュアル</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>社内システムへのアクセス権と操作手段</td>
+</tr>
+<tr>
+<td>Custom Agent</td>
+<td>配属先の役割の定義</td>
+</tr>
+<tr>
+<td>Prompt File</td>
+<td>よく使う依頼文の型</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>MCP</strong>（外部接続の共通規格）は、AIが自力で触れない外部への手足</li>
+<li>手順の知識はMCPではなくSkillsの仕事</li>
+</ul>
+<div class="src">元資料：knowledge/22-skills-mcp-etc.md</div>
+
+<hr />
+<!-- _header: "22 選び方" -->
+<!-- _footer: "絶対に破らせたくないものは、どれでもなくhookとdenyです" -->
+
+<h2 id="22_1">22：どれを使うか、順に聞く</h2>
+<ul>
+<li>外部へのアクセス手段が足りない？ → <strong>MCP</strong>（コマンドで済むならスクリプト）</li>
+<li>全ての仕事に共通する短い前提？ → Instructions（短く保つ）</li>
+<li>特定の仕事の手順と付属スクリプト？ → <strong>Skill</strong></li>
+<li>役割と権限を切り替えたい？ → Custom Agent</li>
+<li>Skillsは説明文だけ常時読まれ、本文は必要な時だけ。だから安い</li>
+<li>MCPは道具の説明が毎回入る。増やすほど重く、選び間違いも増える</li>
+</ul>
+<div class="src">元資料：knowledge/22-skills-mcp-etc.md</div>
+
+<hr />
+<!-- _header: "23 コンテキスト" -->
+<!-- _footer: "見せる情報の設計が、費用と正確さの両方を決めます" -->
+
+<h2 id="23">23：コンテキスト（見せている情報）の設計</h2>
+<ul>
+<li><strong>トークン</strong>：AIが文章を数える単位。課金も上限もこれで数える</li>
+<li>AIは記憶しない。会話の履歴は毎回送り直され、毎回課金される</li>
+<li>長い会話は高くなるだけでなく、正確さも落ちる（context rot：文脈の劣化）</li>
+<li>関係ない文書が1つ混ざるだけでも、悪くなることがある</li>
+<li>目標は「望む結果に必要な、できるだけ小さい情報の集まり」</li>
+</ul>
+<div class="src">元資料：knowledge/23-context-engineering.md</div>
+
+<hr />
+<!-- _header: "23 セッション衛生" -->
+<!-- _footer: "1つの会話は1つの仕事。終わったら切ります" -->
+
+<h2 id="23_1">23：会話をきれいに保つ習慣</h2>
+<ul>
+<li>最初に関係するファイルを指定し、巨大なログは除外する</li>
+<li>長い出力はファイルへ。AIには要約だけ返す</li>
+<li>使わないMCPや長すぎる指示ファイルは、毎回課金される固定費</li>
+<li>区切りでは決定をファイルに残し、新しい会話にする</li>
+<li>計画で先に合意する。手戻りの往復が一番高い</li>
+</ul>
+<div class="point">別のAIに探索を任せると親は汚れませんが、無料ではありません。質への支払いです。</div>
+
+<div class="src">元資料：knowledge/23-context-engineering.md</div>
+
+<hr />
+<!-- _header: "25 強制設計の実例" -->
+<!-- _footer: "守りを何重にも重ねた、評価用リポジトリの設計例です" -->
+
+<h2 id="25">25：守りを重ねる設計の全体像</h2>
+<p>守りたいものは5つ：評価データを書き換えさせない、危険な操作を止める、編集後に検査する、記録を必須にする、最後はCIが門番になる。</p>
+<div class="flow">
+<div class="box">指示ファイル<br>理由を説明</div>
+<div class="arrow">→</div>
+<div class="box">hook<br>直前に止める</div>
+<div class="arrow">→</div>
+<div class="box">git hook<br>コミットで止める</div>
+<div class="arrow">→</div>
+<div class="box dark">CI<br>マージを止める</div>
+</div>
+
+<ul>
+<li>1つの守りがすり抜けても、次の層で結果を検査する</li>
+</ul>
+<div class="src">元資料：knowledge/25-enforcement-example.md</div>
+
+<hr />
+<!-- _header: "25 設計の部品" -->
+<!-- _footer: "止められたら理由を読み、迂回しない。それも指示に書きます" -->
+
+<h2 id="25_1">25：部品ごとの仕事</h2>
+<ul>
+<li><strong>遮断hook</strong>：危険なコマンドと、評価データへの編集を理由付きで止める</li>
+<li><strong>編集後hook</strong>：Pythonファイルを直したら、高速な検査だけ自動で回す</li>
+<li><strong>git hook</strong>：人でもAIでも同じ検査。ただし飛ばす方法があるので、うっかり防止用</li>
+<li><strong>CI</strong>（自動検査の仕組み）：必須チェックにすれば、飛ばしてもマージできない</li>
+<li>コミットには、使ったモデル・量・評価セットの版を記録させる</li>
+</ul>
+<div class="point">記録の自動取得は環境次第。まずは自己申告と照合から始めるのが現実的です。</div>
+
+<div class="src">元資料：knowledge/25-enforcement-example.md</div>
+
+<hr />
+<!-- _header: "まとめ" -->
+<!-- _footer: "" -->
+
+<h2 id="_3">まとめ</h2>
+<div class="big">任せる所を分け、頼み方を型にし、<br>守りは仕組みで重ねる</div>
+
+<ul>
+<li>計算はスクリプト、判断は人。計画を人が直してから作らせる</li>
+<li>指示ファイルは短く。絶対の禁止は hook・deny・CI へ</li>
+<li>テスト削除のようなずるは、機械的な検査で門番をする</li>
+<li>次に決めること：自分の環境で、どの守りから小さく試すか</li>
+</ul>
+<div class="src">元資料：knowledge 03・05・11・13・17・18・20・21・22・23・25</div>
+    <div class="point">このページは生成物です。直すときは <a href="02-agent-workflow.md">02-agent-workflow.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

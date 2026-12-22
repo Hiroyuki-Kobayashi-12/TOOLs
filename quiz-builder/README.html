@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クイズ — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">quiz-builder</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>クイズ</h1>
+    <p>README.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">クイズ</a><ul>
+<li><a href="#_2">使い方</a></li>
+<li><a href="#_3">編集</a></li>
+<li><a href="#_4">ローカルビルド</a></li>
+<li><a href="#github-actions">GitHub Actions</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="_1">クイズ</h1>
+<p>選択式・オープン形式の問題を出すクイズアプリです。Windows EXE化に対応しています。</p>
+<h2 id="_2">使い方</h2>
+<ul>
+<li>スタート画面で「ランダムで始める」か「選んで始める」を選びます。</li>
+<li>ランダム：全テーマから1問ずつランダムに出て、答え発表のあと「次の問題へ」で続けて進みます。</li>
+<li>選んで始める：テーマを選んで、そのテーマの問題一覧から出します。</li>
+<li>一度開いた問題は使用済みになり、リセットするまで出てきません（アプリを再起動しても保持されます）。</li>
+<li>リセットは画面右上のボタンから行います（確認が出ます）。</li>
+<li>矢印キー（→）や PageDown でも「答え発表／次へ」が進められます。プレゼンリモコン対応です。</li>
+</ul>
+<h2 id="_3">編集</h2>
+<ul>
+<li>問題は <code>quiz.json</code>、写真は <code>image</code> フォルダで管理します。</li>
+<li>選択式の問題は <code>type: "choice"</code> と <code>choices</code>、<code>answer_index</code> を設定します。答え合わせの写真は <code>media.answer_image</code> に指定できます。</li>
+<li>データを編集したら、ビルド前に <code>python validate.py</code> でチェックしてください（ID重複、答え番号の範囲外、画像ファイルの有無などを見ます）。</li>
+</ul>
+<h2 id="_4">ローカルビルド</h2>
+<p>Windows 10/11、64bit Python 3.11または3.12で <code>BUILD_EXE.bat</code> を実行します。配布物は <code>dist/Quiz_Distribution.zip</code> です。</p>
+<h2 id="github-actions">GitHub Actions</h2>
+<p>Actionsタブから <code>Build Quiz Builder EXE</code> を実行し、ArtifactsからWindows版ZIPを取得できます。</p>
+<p>サンプル画像はMicrosoft Copilotで生成した架空のビジュアルです。</p>
+    <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

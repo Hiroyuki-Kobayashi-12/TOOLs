@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI活用の第1歩 — 暗黙知の集約とクレジット実証 — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>AI活用の第1歩 — 暗黙知の集約とクレジット実証</h1>
+    <p>README.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#ai1">AI活用の第1歩 — 暗黙知の集約とクレジット実証</a><ul>
+<li><a href="#_1">まず、考えをやさしい言葉で</a></li>
+<li><a href="#_2">全体の地図</a></li>
+<li><a href="#marp">スライドで読む（Marp原稿）</a></li>
+<li><a href="#_3">入口別の読み方</a></li>
+<li><a href="#_4">テーマ別 資料一覧</a><ul>
+<li><a href="#_5">土台と調査レポート</a></li>
+<li><a href="#knowledge-0002-10-12-16">クレジット節約と費用対効果（knowledge 00〜02, 10, 12, 16）</a></li>
+<li><a href="#knowledge-03-05-11-13-17-18-2023-25">エージェントの使い方（knowledge 03, 05, 11, 13, 17, 18, 20〜23, 25）</a></li>
+<li><a href="#knowledge-04-06-14-27-28">モデル評価とアノテーション（knowledge 04, 06, 14, 27, 28）</a></li>
+<li><a href="#ms365knowledge-07-15-19-24-26-29">MS365と実践・用語・報告（knowledge 07, 15, 19, 24, 26, 29）</a></li>
+<li><a href="#knowledge-3035">暗黙知の集約と構造化（knowledge 30〜35）</a></li>
+<li><a href="#knowledge-3644">理想像の根拠と気をつけること（knowledge 36〜44）</a></li>
+</ul>
+</li>
+<li><a href="#_6">正直な注意点</a></li>
+<li><a href="#_7">更新の記録</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="ai1">AI活用の第1歩 — 暗黙知の集約とクレジット実証</h1>
+<p>GitHub Copilot のクレジットを節約しながら、AIと喋って知識を集め、
+仕事を速くし、みんなが学べる形にするための資料一式です。</p>
+<blockquote>
+<p>このフォルダには業務の具体情報は入っていません。
+考えと気持ちの正本は <a href="VISION.html">VISION.md</a>、知識の索引は <a href="knowledge/INDEX.html">knowledge/INDEX.md</a> です。</p>
+</blockquote>
+<h2 id="_1">まず、考えをやさしい言葉で</h2>
+<ul>
+<li>仕事の中で感じたこと・判断したことを、AIと喋って<strong>言葉にして集める</strong>。
+  これが「暗黙知（あんもくち）の集約」です。暗黙知とは、頭の中にあるけれど、
+  まだ言葉になっていない知恵のことです。</li>
+<li>集めた知恵は、AIが取り出して使える形に<strong>整理</strong>する。</li>
+<li>そうすると、仕事が速くなる。特定の人しかできない状態（属人化）が減る。</li>
+<li>さらに、集めた知恵で<strong>人も勉強できる</strong>。新しく入った人もAIと喋って学び、
+  その人だけのアイデアが出てくる。知恵がぐるぐる回る形を目指します。</li>
+<li>AIには、上司や相棒のように、<strong>都合のいい返事だけをせず</strong>、
+  集めた知恵と事実に基づいて率直に言ってほしい。温かみは人それぞれで調整します。</li>
+</ul>
+<p>詳しい考えと気持ちは <a href="VISION.html">VISION.md</a> に残してあります。
+根拠（研究で分かったこと）は理想像と混ぜず、別に集めてあります。
+正直な結論は「条件付きで強く支持」です。条件は
+<a href="knowledge/36-vision-and-evidence.html">knowledge/36-vision-and-evidence.md</a> 以降に書いてあります。</p>
+<h2 id="_2">全体の地図</h2>
+<pre><code class="language-mermaid">flowchart TD
+    V[&quot;VISION.md&lt;br/&gt;考えと気持ちの正本&quot;]
+    V --&gt; A[&quot;集める&lt;br/&gt;暗黙知の集約・構造化&lt;br/&gt;knowledge 30〜35&quot;]
+    V --&gt; B[&quot;使う&lt;br/&gt;クレジット節約・エージェント活用&lt;br/&gt;knowledge 00〜29&quot;]
+    V --&gt; C[&quot;確かめる&lt;br/&gt;理想像の根拠と気をつけること&lt;br/&gt;knowledge 36〜44&quot;]
+    A --&gt; D[&quot;学習環境&lt;br/&gt;人が学び、アイデアが増える&quot;]
+    B --&gt; E[&quot;業務の加速&lt;br/&gt;効率化と属人化の解決&quot;]
+    C --&gt; F[&quot;設計の条件&lt;br/&gt;ヒント型・非迎合・出典明示&quot;]
+    D --&gt; V
+    E --&gt; V
+    F --&gt; A
+</code></pre>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph 調査レポート5本
+        R1[&quot;理論編&lt;br/&gt;research-2026-12-17.md&quot;]
+        R2[&quot;実践編&lt;br/&gt;research-practical-*.md&quot;]
+        R3[&quot;解説編&lt;br/&gt;research-hooks-glossary-*.md&quot;]
+        R4[&quot;知の構造化&lt;br/&gt;research-knowledge-structure-*.md&quot;]
+        R5[&quot;理想像の根拠&lt;br/&gt;research-vision-evidence-*.md&quot;]
+    end
+    R1 --&gt; K[&quot;knowledge/ 00〜44&lt;br/&gt;単体で読める知識メモ&quot;]
+    R2 --&gt; K
+    R3 --&gt; K
+    R4 --&gt; K
+    R5 --&gt; K
+    K --&gt; S[&quot;slides/ 00〜06&lt;br/&gt;やさしい言葉の紹介スライド&quot;]
+    K --&gt; T[&quot;template.md / ms365-handoff.md&lt;br/&gt;すり合わせの土台&quot;]
+</code></pre>
+<h2 id="marp">スライドで読む（Marp原稿）</h2>
+<p>全部をやさしい言葉で紹介したスライドです。まず 00 からどうぞ。</p>
+<table>
+<thead>
+<tr>
+<th>スライド</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="slides/00-overview.html">slides/00-overview.md</a></td>
+<td>全体紹介。考え・理想像・資料の地図</td>
+</tr>
+<tr>
+<td><a href="slides/01-credits-and-roi.html">slides/01-credits-and-roi.md</a></td>
+<td>クレジット節約と費用対効果</td>
+</tr>
+<tr>
+<td><a href="slides/02-agent-workflow.html">slides/02-agent-workflow.md</a></td>
+<td>エージェントの使い方、hook・deny・失敗パターン</td>
+</tr>
+<tr>
+<td><a href="slides/03-evaluation-and-annotation.html">slides/03-evaluation-and-annotation.md</a></td>
+<td>モデル評価とアノテーション品質</td>
+</tr>
+<tr>
+<td><a href="slides/04-ms365-and-practice.html">slides/04-ms365-and-practice.md</a></td>
+<td>MS365 Copilot、用語集、月末報告の型</td>
+</tr>
+<tr>
+<td><a href="slides/05-tacit-knowledge-structure.html">slides/05-tacit-knowledge-structure.md</a></td>
+<td>暗黙知の集約と構造化</td>
+</tr>
+<tr>
+<td><a href="slides/06-vision-evidence.html">slides/06-vision-evidence.md</a></td>
+<td>理想像の根拠と、気をつけること</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">入口別の読み方</h2>
+<table>
+<thead>
+<tr>
+<th>こんなとき</th>
+<th>読む順番</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初めて見る</td>
+<td><a href="VISION.html">VISION.md</a> → <a href="slides/00-overview.html">slides/00-overview.md</a> → <a href="knowledge/00-summary.html">knowledge/00-summary.md</a></td>
+</tr>
+<tr>
+<td>クレジットを節約したい</td>
+<td><a href="knowledge/01-credits-and-saving.html">knowledge/01-credits-and-saving.md</a> → <a href="knowledge/12-credit-saving-practice.html">knowledge/12-credit-saving-practice.md</a> → <a href="knowledge/05-playbook.html">knowledge/05-playbook.md</a></td>
+</tr>
+<tr>
+<td>費用対効果を説明したい</td>
+<td><a href="knowledge/02-evidence-roi.html">knowledge/02-evidence-roi.md</a> → <a href="knowledge/16-roi-measurement.html">knowledge/16-roi-measurement.md</a> → <a href="knowledge/29-month-end-report.html">knowledge/29-month-end-report.md</a></td>
+</tr>
+<tr>
+<td>評価を良くしたい</td>
+<td><a href="knowledge/04-model-evaluation.html">knowledge/04-model-evaluation.md</a> → <a href="knowledge/27-evaluation-statistics.html">knowledge/27-evaluation-statistics.md</a> → <a href="knowledge/28-annotation-quality.html">knowledge/28-annotation-quality.md</a></td>
+</tr>
+<tr>
+<td>暗黙知を集めたい</td>
+<td><a href="knowledge/30-tacit-knowledge-repo.html">knowledge/30-tacit-knowledge-repo.md</a> → <a href="knowledge/31-knowledge-structure-foundation.html">knowledge/31-knowledge-structure-foundation.md</a> → <a href="knowledge/33-knowledge-elicitation.html">knowledge/33-knowledge-elicitation.md</a></td>
+</tr>
+<tr>
+<td>根拠と注意点を知りたい</td>
+<td><a href="knowledge/36-vision-and-evidence.html">knowledge/36-vision-and-evidence.md</a> → <a href="knowledge/37-sycophancy-measurement-and-warmth.html">knowledge/37-sycophancy-measurement-and-warmth.md</a> → <a href="knowledge/40-cognitive-offloading-and-deskilling.html">knowledge/40-cognitive-offloading-and-deskilling.md</a></td>
+</tr>
+<tr>
+<td>言葉が分からない</td>
+<td><a href="knowledge/24-glossary.html">knowledge/24-glossary.md</a></td>
+</tr>
+<tr>
+<td>すり合わせを始めたい</td>
+<td><a href="template.html">template.md</a> → <a href="ms365-handoff.html">ms365-handoff.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">テーマ別 資料一覧</h2>
+<h3 id="_5">土台と調査レポート</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="VISION.html">VISION.md</a></td>
+<td>考えと気持ちの正本。やりたいこと・理想像・原体験</td>
+</tr>
+<tr>
+<td><a href="template.html">template.md</a></td>
+<td>業務情報を含まない空の土台。すり合わせで埋める用</td>
+</tr>
+<tr>
+<td><a href="ms365-handoff.html">ms365-handoff.md</a></td>
+<td>Microsoft 365 Copilot へ渡すためのすり合わせ用パッケージ</td>
+</tr>
+<tr>
+<td><a href="research-2026-12-17.html">research-2026-12-17.md</a></td>
+<td>理論編（公式・論文）の調査レポート全文</td>
+</tr>
+<tr>
+<td><a href="research-practical-2026-12-17.html">research-practical-2026-12-17.md</a></td>
+<td>実践編（Qiita・Zenn等）の調査レポート全文</td>
+</tr>
+<tr>
+<td><a href="research-hooks-glossary-2026-12-17.html">research-hooks-glossary-2026-12-17.md</a></td>
+<td>解説編（hook・deny・用語集）の調査レポート全文</td>
+</tr>
+<tr>
+<td><a href="research-knowledge-structure-2026-12-17.html">research-knowledge-structure-2026-12-17.md</a></td>
+<td>知の構造化の調査レポート全文</td>
+</tr>
+<tr>
+<td><a href="research-vision-evidence-2026-12-17.html">research-vision-evidence-2026-12-17.md</a></td>
+<td>理想像の根拠調査レポート全文</td>
+</tr>
+</tbody>
+</table>
+<h3 id="knowledge-0002-10-12-16">クレジット節約と費用対効果（knowledge 00〜02, 10, 12, 16）</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="knowledge/00-summary.html">knowledge/00-summary.md</a></td>
+<td>調査結果の要約と重要な結論</td>
+</tr>
+<tr>
+<td><a href="knowledge/01-credits-and-saving.html">knowledge/01-credits-and-saving.md</a></td>
+<td>クレジット課金、モデル単価、消費要因、節約方法</td>
+</tr>
+<tr>
+<td><a href="knowledge/02-evidence-roi.html">knowledge/02-evidence-roi.md</a></td>
+<td>生産性と費用対効果の研究</td>
+</tr>
+<tr>
+<td><a href="knowledge/10-practical-summary.html">knowledge/10-practical-summary.md</a></td>
+<td>実践編の結論</td>
+</tr>
+<tr>
+<td><a href="knowledge/12-credit-saving-practice.html">knowledge/12-credit-saving-practice.md</a></td>
+<td>節約ハックと実コスト報告</td>
+</tr>
+<tr>
+<td><a href="knowledge/16-roi-measurement.html">knowledge/16-roi-measurement.md</a></td>
+<td>ROI測定・日本企業事例</td>
+</tr>
+</tbody>
+</table>
+<h3 id="knowledge-03-05-11-13-17-18-2023-25">エージェントの使い方（knowledge 03, 05, 11, 13, 17, 18, 20〜23, 25）</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="knowledge/03-ml-agent-workflow.html">knowledge/03-ml-agent-workflow.md</a></td>
+<td>MLワークフローへのエージェント適用と限界</td>
+</tr>
+<tr>
+<td><a href="knowledge/05-playbook.html">knowledge/05-playbook.md</a></td>
+<td>タスク選定、指示テンプレート、AGENTS.md、台帳、報告の型</td>
+</tr>
+<tr>
+<td><a href="knowledge/11-agent-workflow.html">knowledge/11-agent-workflow.md</a></td>
+<td>agent mode／coding agentの実践ワークフロー</td>
+</tr>
+<tr>
+<td><a href="knowledge/13-agents-md-examples.html">knowledge/13-agents-md-examples.md</a></td>
+<td>AGENTS.md実例の良し悪し</td>
+</tr>
+<tr>
+<td><a href="knowledge/17-failure-patterns.html">knowledge/17-failure-patterns.md</a></td>
+<td>失敗事例とガード策</td>
+</tr>
+<tr>
+<td><a href="knowledge/18-templates.html">knowledge/18-templates.md</a></td>
+<td>再利用テンプレート8点</td>
+</tr>
+<tr>
+<td><a href="knowledge/20-hooks.html">knowledge/20-hooks.md</a></td>
+<td>hookとは何か、Copilotでの使い方</td>
+</tr>
+<tr>
+<td><a href="knowledge/21-deny-permissions.html">knowledge/21-deny-permissions.md</a></td>
+<td>deny・権限システム、真の遮断の仕方</td>
+</tr>
+<tr>
+<td><a href="knowledge/22-skills-mcp-etc.html">knowledge/22-skills-mcp-etc.md</a></td>
+<td>Skills／MCP／prompt files等の違い</td>
+</tr>
+<tr>
+<td><a href="knowledge/23-context-engineering.html">knowledge/23-context-engineering.md</a></td>
+<td>コンテキストの設計とセッション衛生</td>
+</tr>
+<tr>
+<td><a href="knowledge/25-enforcement-example.html">knowledge/25-enforcement-example.md</a></td>
+<td>強制設計のワークドエグザンプル（コードつき）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="knowledge-04-06-14-27-28">モデル評価とアノテーション（knowledge 04, 06, 14, 27, 28）</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="knowledge/04-model-evaluation.html">knowledge/04-model-evaluation.md</a></td>
+<td>固定評価セット、スライス評価、誤差分析、統計的な見方</td>
+</tr>
+<tr>
+<td><a href="knowledge/06-action-recognition-papers.html">knowledge/06-action-recognition-papers.md</a></td>
+<td>行動認識・効率的CNNに関する補足論文</td>
+</tr>
+<tr>
+<td><a href="knowledge/14-ml-agent-practice.html">knowledge/14-ml-agent-practice.md</a></td>
+<td>MLでの活用実践（Kaggle含む）</td>
+</tr>
+<tr>
+<td><a href="knowledge/27-evaluation-statistics.html">knowledge/27-evaluation-statistics.md</a></td>
+<td>モデル評価の統計：検定・区間・必要サンプル数・判定ルール</td>
+</tr>
+<tr>
+<td><a href="knowledge/28-annotation-quality.html">knowledge/28-annotation-quality.md</a></td>
+<td>アノテーション品質の測り方：一致度・gold set・裁定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ms365knowledge-07-15-19-24-26-29">MS365と実践・用語・報告（knowledge 07, 15, 19, 24, 26, 29）</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="knowledge/07-uncertainty-and-sources.html">knowledge/07-uncertainty-and-sources.md</a></td>
+<td>未確認事項、変動しやすい数値、出典一覧</td>
+</tr>
+<tr>
+<td><a href="knowledge/15-ms365-copilot-practice.html">knowledge/15-ms365-copilot-practice.md</a></td>
+<td>M365 Copilotを計画役に使う実践</td>
+</tr>
+<tr>
+<td><a href="knowledge/19-unverified-and-sources.html">knowledge/19-unverified-and-sources.md</a></td>
+<td>未検証主張のフラグと出典</td>
+</tr>
+<tr>
+<td><a href="knowledge/24-glossary.html">knowledge/24-glossary.md</a></td>
+<td>用語集（MLの具体例つき）</td>
+</tr>
+<tr>
+<td><a href="knowledge/26-hooks-unverified-sources.html">knowledge/26-hooks-unverified-sources.md</a></td>
+<td>解説編の未確認事項と出典</td>
+</tr>
+<tr>
+<td><a href="knowledge/29-month-end-report.html">knowledge/29-month-end-report.md</a></td>
+<td>12月末報告の型：台帳から判断材料を作るテンプレート</td>
+</tr>
+</tbody>
+</table>
+<h3 id="knowledge-3035">暗黙知の集約と構造化（knowledge 30〜35）</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="knowledge/30-tacit-knowledge-repo.html">knowledge/30-tacit-knowledge-repo.md</a></td>
+<td>暗黙知集約リポジトリのテーマ設計</td>
+</tr>
+<tr>
+<td><a href="knowledge/31-knowledge-structure-foundation.html">knowledge/31-knowledge-structure-foundation.md</a></td>
+<td>知の構造化の土台（収納しやすく、取り出しやすく）</td>
+</tr>
+<tr>
+<td><a href="knowledge/32-structure-methods.html">knowledge/32-structure-methods.md</a></td>
+<td>構造化の方法</td>
+</tr>
+<tr>
+<td><a href="knowledge/33-knowledge-elicitation.html">knowledge/33-knowledge-elicitation.md</a></td>
+<td>知識の引き出し方</td>
+</tr>
+<tr>
+<td><a href="knowledge/34-retrieval-design.html">knowledge/34-retrieval-design.md</a></td>
+<td>取り出しの設計</td>
+</tr>
+<tr>
+<td><a href="knowledge/35-knowledge-value-measurement.html">knowledge/35-knowledge-value-measurement.md</a></td>
+<td>知識の価値の測定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="knowledge-3644">理想像の根拠と気をつけること（knowledge 36〜44）</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="knowledge/36-vision-and-evidence.html">knowledge/36-vision-and-evidence.md</a></td>
+<td>目的と根拠の置き方（ディスカッション記録）</td>
+</tr>
+<tr>
+<td><a href="knowledge/37-sycophancy-measurement-and-warmth.html">knowledge/37-sycophancy-measurement-and-warmth.md</a></td>
+<td>迎合の測定と対策、温かみと真理性のトレードオフ</td>
+</tr>
+<tr>
+<td><a href="knowledge/38-cognitive-apprenticeship-and-fading.html">knowledge/38-cognitive-apprenticeship-and-fading.md</a></td>
+<td>認知徒弟制と支援の外し方</td>
+</tr>
+<tr>
+<td><a href="knowledge/39-idea-homogenization-and-diversity.html">knowledge/39-idea-homogenization-and-diversity.md</a></td>
+<td>アイデアの均質化と多様性の守り方</td>
+</tr>
+<tr>
+<td><a href="knowledge/40-cognitive-offloading-and-deskilling.html">knowledge/40-cognitive-offloading-and-deskilling.md</a></td>
+<td>認知オフロードとスキル低下：答え型AIの害とヒント型の設計</td>
+</tr>
+<tr>
+<td><a href="knowledge/41-seci-critique-and-what-can-be-captured.html">knowledge/41-seci-critique-and-what-can-be-captured.md</a></td>
+<td>SECIモデル批判と集められる知の切り分け</td>
+</tr>
+<tr>
+<td><a href="knowledge/42-key-person-risk-and-redundancy.html">knowledge/42-key-person-risk-and-redundancy.md</a></td>
+<td>属人化・キーパーソンリスクと判断の冗長性</td>
+</tr>
+<tr>
+<td><a href="knowledge/43-communities-of-practice-and-newcomers.html">knowledge/43-communities-of-practice-and-newcomers.md</a></td>
+<td>実践共同体と新人育成</td>
+</tr>
+<tr>
+<td><a href="knowledge/44-japanese-enterprise-cases.html">knowledge/44-japanese-enterprise-cases.md</a></td>
+<td>日本企業の暗黙知×AI事例</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">正直な注意点</h2>
+<ul>
+<li>価格・含みクレジットなどの数値は変わりやすいです。使う直前に公式情報で確かめてください。</li>
+<li>研究の数字は、条件がそろったときの結果です。そのまま自分の仕事に当てはめないでください。</li>
+<li>答えだけをくれるAIは、学びを弱くすることが研究で示されています。ヒント型で使う設計が大事です。</li>
+<li>AIは都合のいい返事に寄りやすい（迎合）ので、出典を出させ、測り続けることが必要です。</li>
+<li>暗黙知は完全には言葉にできません。集めたものは「痕跡と手がかり」として扱います。</li>
+<li>事例の数字には自己申告のものが混ざっています。効果の根拠は論文側に置いています。</li>
+</ul>
+<h2 id="_7">更新の記録</h2>
+<ul>
+<li>2026-12-17: 理論編・実践編・解説編・深掘り編（knowledge 00〜29）と調査レポート、土台テンプレートを作成</li>
+<li>2026-12-17〜18: 暗黙知集約編（knowledge 30〜44）と VISION.md を追加</li>
+<li>2026-12-18: 紹介スライド（slides/00〜06）とこのREADMEを作成</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

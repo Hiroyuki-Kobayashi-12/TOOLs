@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02-evidence-roi — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>02-evidence-roi</h1>
+    <p>02-evidence-roi.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#2-copilotai-b">2. Copilot／AIコーディングエージェントの生産性・費用対効果のエビデンス (b)</a><ul>
+<li><a href="#21">2.1 測定された効果と研究デザイン</a></li>
+<li><a href="#22">2.2 効くタスク／効かないタスク、リスク</a></li>
+<li><a href="#23-roi-c">2.3 組織のROI測定方法 (c、研究デザインからの推論)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める知識メモです。出典と日付は本文中にあります。価格など変動する数値は使う直前に公式で再確認してください。</p>
+</blockquote>
+<h2 id="2-copilotai-b">2. Copilot／AIコーディングエージェントの生産性・費用対効果のエビデンス (b)</h2>
+<h3 id="21">2.1 測定された効果と研究デザイン</h3>
+<table>
+<thead>
+<tr>
+<th>研究</th>
+<th>デザイン</th>
+<th>対象・タスク</th>
+<th>結果</th>
+<th>留意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peng et al. (2023) arXiv:2302.06590 https://arxiv.org/abs/2302.06590</td>
+<td>RCT、95名（Upwork）</td>
+<td>JSでHTTPサーバを新規実装、Copilot（2022年版補完）</td>
+<td>完了時間 71.17分 vs 160.89分、<strong>55.8%短縮</strong>（95%CI 21–89%、p=0.0017）。成功率+7ptは有意でない</td>
+<td>小さく自己完結・公開例の多いタスク。品質未測定。著者にGitHub/Microsoft関係者</td>
+</tr>
+<tr>
+<td>Cui et al. (2026) Management Science, DOI 10.1287/mnsc.2025.00535 https://doi.org/10.1287%2Fmnsc.2025.00535 （WP 2025-02 https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf ）</td>
+<td>企業実務のRCT×3（Microsoft/Accenture/Fortune 100）、計4,867名、2–8か月</td>
+<td>日常業務、Copilot補完</td>
+<td>完了タスク（主にPR）<strong>+26.08%</strong>（SE 10.3%）、コミット+13.55%、ビルド+38.38%。経験の浅い開発者ほど採用率・効果大</td>
+<td>各実験単独はノイジー。IV推定（使用者への効果）。2022–23年の旧ツール。量の指標で品質・価値は別</td>
+</tr>
+<tr>
+<td>Becker et al. / METR (2025) arXiv:2507.09089</td>
+<td>RCT、16名・246タスク</td>
+<td>熟練OSS開発者が平均5年関与した大規模リポジトリで実タスク、Cursor Pro＋Claude 3.5/3.7 Sonnet（2025年初頭）</td>
+<td>AI許可で完了時間 <strong>+19%</strong>（95%CI +2〜+39%）。本人の事後評価は「20%速くなった」</td>
+<td>n小、熟練者×慣れたコード×高い品質基準という条件。2026-02の追試（57名・800+タスク）は高速化方向だが、METR自身が「信頼できない信号」とし設計変更中</td>
+</tr>
+<tr>
+<td>DORA (2024) Accelerate State of DevOps</td>
+<td>大規模サーベイ（約39,000名、AI質問は約3,000名）、ベイズモデル</td>
+<td>組織のデリバリ性能</td>
+<td>AI採用+25%が、スループット −1.5%、安定性 −7.2% と関連。一方で個人の生産性・フローは上昇</td>
+<td>相関であり因果でない</td>
+</tr>
+<tr>
+<td>DORA (2025) State of AI-assisted Software Development</td>
+<td>サーベイ約5,000名＋100時間超インタビュー</td>
+<td>同上</td>
+<td>90%がAI使用、80%超が個人生産性向上を実感。AI採用はスループットと正、<strong>不安定性とも正</strong>の関連に転化。「AIは増幅器（amplifier）」</td>
+<td>自己申告中心。個人の速さと組織の成果の乖離が論点</td>
+</tr>
+<tr>
+<td>GitClear (2025-02) AI Copilot Code Quality https://gitclear-public.s3.us-west-2.amazonaws.com/GitClear-AI-Copilot-Code-Quality-2025.pdf</td>
+<td>リポジトリ計測、2020–2024年・2.11億変更行</td>
+<td>コード品質プロキシ</td>
+<td>2週間以内に書き直される churn が3.1%→5.7%、リファクタ（moved）24.8%→9.5%、コピペ8.4%→12.3%。2024年にコピペがmovedを初めて上回る</td>
+<td>ベンダー調査、AI関与は時期からの推定で因果未証明。GenAI使用を明示した151リポジトリでは churn 増加なしとする反証研究（Xiao et al. 2025、二次要約）もあり<strong>係争中</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="22">2.2 効くタスク／効かないタスク、リスク</h3>
+<ul>
+<li><strong>効きやすい (b)+(c)</strong>: 新規・定型・公開例が多い実装、テスト生成、ボイラープレート、ドキュメント、既知パターンの変換、検証（テスト・型・lint）が機械的にできる作業。Peng の条件と公式の cloud agent 向け推奨が一致する。</li>
+<li><strong>効きにくい／逆効果</strong>: 熟練者が暗黙知で速く解ける既存大規模コードの微妙な変更（METR条件）、要件が曖昧で探索が発散する作業、検証手段がなく「もっともらしい誤り」が混入する作業。</li>
+<li><strong>知覚と実測の乖離 (b)</strong>: METRでは遅くなった本人が「速くなった」と感じた。<strong>自己申告の時短見積もりはROI証拠として弱い</strong>。台帳では実測（開始・終了時刻、レビュー時間含む）を使うこと。</li>
+<li><strong>手戻り・レビュー負荷 (b)</strong>: DORA 2025周辺の二次集計ではPR数増と同時にPRサイズ・レビュー時間・バグ率の増加が報告される。生成が速くても、レビューと修正を含めた総時間で測らなければ費用対効果は過大評価になる。</li>
+<li><strong>品質リスク (b)</strong>: コピペ増・重複増・リファクタ減という GitClear の傾向は、評価スクリプトの乱立（似た集計コードのコピー）という形でMLワークフローにも現れやすい。共通ライブラリ化とテストで抑える。</li>
+</ul>
+<h3 id="23-roi-c">2.3 組織のROI測定方法 (c、研究デザインからの推論)</h3>
+<ul>
+<li><strong>分母</strong>: クレジット費用（$換算）＋レビュー・修正の人件費時間。<strong>分子</strong>: 実測の時間短縮×人件費単価、または「追加で回せた実験サイクル数」「発見できた誤差スライス数」等の成果物。</li>
+<li><strong>対照の作り方</strong>: 厳密なRCTは個人では無理でも、①同種タスクの過去実績との比較、②AI使用／不使用をタスク単位で交互に割り付ける簡易AB、③「AIなしなら何分だったか」の事前見積もりを作業前に記録（事後見積もりはMETRの知覚バイアスで汚染される）——のいずれかを明記する。</li>
+<li><strong>量だけでなく質</strong>: マージ率、差し戻し率、2週間 churn、テスト通過率を併記する。Cui et al. の「完了タスク数」だけでは価値は測れない、という批判への先回りになる。</li>
+<li><strong>単価感</strong>: 10,000クレジット=$100。エンジニアの時間単価を仮に $50–100/h と置けば、<strong>月1–2時間の実測時短で元が取れる</strong>水準である。逆に言えば、無制限化の主張には「$100で○時間・○実験」を示せば十分で、クレジット消費量そのものの多さは証拠にならない。</li>
+</ul>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="02-evidence-roi.md">02-evidence-roi.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

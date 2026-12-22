@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14-ml-agent-practice — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>14-ml-agent-practice</h1>
+    <p>14-ml-agent-practice.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#4-mlai">4. ML/深層学習でのAIエージェント活用実践</a><ul>
+<li><a href="#41-5">4.1 データサイエンス5エージェントチーム実験（日本語・詳細）【実務者報告・本文確認】</a></li>
+<li><a href="#42-kagglenttrsna86299">4.2 Kaggle金メダル体制（NTTテクノクロス、RSNA膝異常検出8位/6299チーム）【実務者報告・本文確認】</a></li>
+<li><a href="#43">4.3 誤差解析・スライス評価をエージェントにやらせる型</a></li>
+<li><a href="#44">4.4 データクリーニング/アノテーション支援</a></li>
+<li><a href="#45-pytorchonnx">4.5 PyTorch学習コード支援とONNX変換（エージェント前提の検証手順）</a></li>
+<li><a href="#46">4.6 再現性の固定（エージェント時代の最低ライン）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める実践知識メモです（Qiita・Zenn等の実務者ソース中心、2026-12-17調査）。逸話・未検証の主張は本文中で区別しています。</p>
+</blockquote>
+<h3 id="4-mlai">4. ML/深層学習でのAIエージェント活用実践</h3>
+<h4 id="41-5">4.1 データサイエンス5エージェントチーム実験（日本語・詳細）【実務者報告・本文確認】</h4>
+<p>VS Code × GitHub Copilotで5人のAIエージェントによるDSチームを作り、訪日外客数予測（20か国、2003年以降）をPhase 5〜8まで進めたQiita報告（2026-07-28）。本稿で最も再利用価値が高いML実践である。</p>
+<p>分担の結論:</p>
+<blockquote>
+<p>AIエージェントが検証を回し、人間は結果を見て次の一手を決める</p>
+</blockquote>
+<p>Phase 5（特徴量）: 23特徴量を共通ロジックで生成、Train/Validation/Testをモデル別に分割、学習時/推論時パリティテスト、0と欠損の区別、重複・無限値・期間・対象国・列定義の自動検査、特徴量定義書・欠損レポート・品質レビュー更新まで実施。</p>
+<p>品質事故と自律復旧（重要）: データ再作成過程で、(1)「11月」が「1月」にも部分一致し全年の1・2月を11・12月の値で上書き、(2)0人の月を欠損とみなして除外し時系列ラグがずれる、(3)為替系列に100倍級の単位断層、(4)国名部分一致で地域集計行を米国として上書き、という事故が発生。データ作成とは別の役割のエージェントが元データとの不整合を検知し、影響範囲確認・修正・再検証まで進んだ。教訓は「単独エージェントは間違える。役割を分けて相互確認させると発見と復旧が速い」ことであり、部分一致・単位・欠損扱いというMLデータの古典的落とし穴がそのまま出ている。</p>
+<p>Phase 6（ベースライン）: LightGBM 6モデル+単純ベースライン2種、R²/MAE/RMSE/MAPE/sMAPE/WAPE/方向性一致率、20か国×3期間のグラフ60枚、モデル保存・再読込・同一予測確認、入力とモデルのSHA256保存、Test未使用の監査まで一式。精度はMAPE 21〜27%と悪かったが、「精度が良くないので問題を整理して」と依頼すると、需要構造の変化、木モデルの外挿の苦手さ、全体R²が国の規模差に引っ張られること、国別MAPEとWAPE併用の必要性まで整理された。<strong>悪い結果を隠さず判断できる形に変換すること</strong>にも価値がある、という指摘は評価自動化の本質である。</p>
+<p>Phase 7（改善ループ）: 改善候補をS00〜S07に列挙し、検証ルールを固定した。</p>
+<ol>
+<li>1回の実験で変更するものは1つだけ</li>
+<li>親シナリオと変更点を記録</li>
+<li>入力データと設定を固定</li>
+<li>学習・保存・再読込・推論再現性を確認</li>
+<li>全体・予測期間別・20か国別に評価（スライス評価）</li>
+<li>改善だけでなく悪化と副作用も考察</li>
+<li>採用・一部採用・棄却を記録</li>
+<li>採用した変更だけを次へ引き継ぐ</li>
+</ol>
+<p>1シナリオ体感15分。目的変数を人数から前年同月比へ変えたS01でMAPE 22.8%→16.4%、方向性一致率67.7%→78.3%に改善。一方、期間分割というルール自体を疑う大胆な提案はAIから出にくく、人間が「コロナ後・円安時代のデータも学習させるべきでは」と提案して初めて改善した。S04〜S07は過適合・トークン浪費を避けるため人間判断で中止した。</p>
+<p>LLM単独予測実験の結論も実務的である: 一部条件でLightGBMを上回ったが安定性で不採用。LLMはモデル間乖離理由・外部リスク候補提示に限定し、数値計算と品質判定はPythonで固定する、という責任分界までチームが設計した。</p>
+<p>Phase 8（運用）: 月次パイプライン+ローカルアプリ（国・地域切替、予測値だけでなく背景・リスク・確認事項を表示）まで構築。成果物としてモデル・予測CSV・評価指標・国別グラフ・実験ログ・入力ハッシュ・PPTX・テストが同時生成され、後から条件を追える。</p>
+<p>課題として挙げられた3点: (1)高速に回せるからこそ実験を止める基準が必要（Validationを見ながらの調整は過適合）、(2)ドメイン知識をSkills/参照資料へどう落とすか、(3)最終判断の責任は人間に残る。</p>
+<p>出典: https://qiita.com/mimocihz/items/f44649fb8babce02567c （本文確認、2026-07-28公開）</p>
+<h4 id="42-kagglenttrsna86299">4.2 Kaggle金メダル体制（NTTテクノクロス、RSNA膝異常検出8位/6299チーム）【実務者報告・本文確認】</h4>
+<p>人間は課題設定と実験の採用判断に集中し、実装・学習実行・実験管理はエージェントに任せる体制（2026-11-26公開）。</p>
+<p>ワークフロー:</p>
+<ol>
+<li>検討: 壁打ち相手（常駐型エージェント）と音声も含めて案を詰め、why/what/howを整理してIssue化。ここまで詰めると実装側はIssue番号だけで走り始められる</li>
+<li>設計・実装: Issueごとにgit worktreeを切り、subagentが実装・テスト、別モデル（Codex）がレビュー。実装前に方針を人間に確認して合意する。入力プロンプトは「issue #36」だけ</li>
+<li>学習: worktreeからSlurmにジョブ投入。ローカルGPU+不足時のみVast.aiをTailscaleでクラスタ参加。10本以上のジョブがキューに積まれ、夜中も次が始まる。Vast.aiは終了後自動停止で請求膨張を防ぐ</li>
+<li>進捗管理: タスクボード（自作、MCPで更新可能）と実験メモを節目ごとに更新し、完了したらIssueに実験記録を書く。人間の判断が必要なものは「自分の対応待ち」に回る</li>
+<li>判断: 人間がCV/LBを見て提出実験とmainへ取り込むworktreeを決める</li>
+</ol>
+<p>worktreeの効用は具体的である: 学習中の実験コードに触れずに次の実装を進められるため、「学習が終わるまで実装を止める」必要がなくなり、睡眠時間への影響も減った。並行IssueはGPU制約で2〜3本が「脳に収まる範囲」だったという上限感覚も実務的である。凝ったスキルやハーネスは作らず、既存機能をエージェントに使わせただけ、という点も重要である。</p>
+<p>出典: https://qiita.com/yuitomo/items/8d19970914996b62ea80 （本文確認）</p>
+<p>対照的に、Claude CodeでKaggle完全自動化を試みたZenn報告（AIMO）の結論は「純粋なロジック実装は人間を凌駕しつつあるが、クラウドや特殊環境へのデプロイまで完全自動化は現状非推奨。人間がインフラを整え、AIにロジックを書かせる分業制が最適解」だった。失敗はKaggle環境にvLLMがない→pip install追記→インターネット接続オフで通らない、存在しないモデル重みを指定する、といった環境依存の泥沼である。長時間の非同期待ち処理が苦手で、環境相性が悪いとAPI破産する、という警告もある。</p>
+<p>出典: https://zenn.dev/lluminai_tech/articles/7bd423768740a0 （index）</p>
+<h4 id="43">4.3 誤差解析・スライス評価をエージェントにやらせる型</h4>
+<p>§4.1の実践を一般化すると、エージェントに任せるべきは「同じ指標・同じスライス・同じ図表で比較し続ける地味な繰り返し」であり、手順をSkillsに固定すると粘り強く繰り返す。誤差解析の古典手順（誤分類100件を読む→仮説列を足す→カテゴリ別に数える→天井効果（そのカテゴリが誤差の8%なら完全修正でも誤差は最大8%しか減らない）→優先順位付け）は、エージェントに集計・グラフ・タグ付けをやらせ、人間が仮説と優先順位を決める形にそのまま移せる。スライスは国別・期間別・ソース別・信頼度別（高信頼度誤りはラベル誤り/リークの兆候）で切る。全体指標が局所失敗を隠す（例: 全体13%誤差でも電話チケットだけ36%）ため、平均だけ見ないことが要点である。</p>
+<p>出典: https://three-doctors.com/?page_id=10039 （index、data-centric AI教材）／ https://prepareai.in/interview/machine-learning/error-analysis （index）</p>
+<h4 id="44">4.4 データクリーニング/アノテーション支援</h4>
+<p>令和トラベル（NEWT）のLLMデータアノテーション実践（2025-04-09）: ツアーへのタグ付け（分類器学習用ラベル生成）をLLMで行う。前処理で入力文脈を選別し、ガイドライン+構造化出力形式を与え、後処理でルールベース判定を重ねる。落とし穴は、(1)形式を守らない無効出力（検証で検知して再呼び出し）、(2)temperature=0でも残るランダム性とハルシネーション（大きいモデル・推論・プロンプト設計で低減）、(3)専門家による監督を開発サイクルに組み込む必要性、である。「非専門家向けガイドラインが必要なら、それをLLMに渡せばよい」という発想が核である。</p>
+<p>出典: https://engineering.reiwatravel.co.jp/blog/Advent-Calendar-20250409 （index、2025-04-09）</p>
+<h4 id="45-pytorchonnx">4.5 PyTorch学習コード支援とONNX変換（エージェント前提の検証手順）</h4>
+<p>ONNX変換そのものの日本語実践記事は多いが、エージェントに任せる場合に固定すべき検証は次の5段である: 変換→ロード→前処理→推論→検証。特に前処理と検証を省くと「動いているのに結果が違う」で詰まる。</p>
+<ul>
+<li><code>torch.onnx.export()</code> はダミー入力が要り、<code>dynamic_axes</code> を指定しないとバッチサイズが固定される。入力名・出力名・可変軸は変換時に決め切る</li>
+<li>PyTorch 2.5以降は新方式 <code>dynamo=True</code> が推奨、旧TorchScript方式は非推奨という整理がある</li>
+<li>検証: <code>onnx.checker.check_model()</code>、PyTorch出力とONNX Runtime出力の差分確認（<code>np.allclose(rtol=1e-5, atol=1e-6)</code> 等）、Netron可視化</li>
+<li>前処理は学習時とまったく同じ（リサイズ、正規化）を推論側で再現する。ONNXはPyTorchの全型を表現できないため入力契約を固定する</li>
+<li>エッジ配備ではPyTorch環境（数GB）を切り離し、ONNX Runtimeだけで推論できることが利点。工場ライン等のオフライン自己完結が目的になる</li>
+</ul>
+<p>エージェントへの指示例としては「変換スクリプトと、元モデルとの出力一致を検証するテストをセットで作り、許容誤差を明記して実行結果を報告せよ」が、§1の「テスト生成と実行を必ず含める」と同型である。</p>
+<p>出典: https://qiita.com/GeneLab_999/items/a092082b68eacdd21a4e （index）／ https://zenn.dev/headwaters/articles/d28770bcd5ba3d （index）／ https://qiita.com/Toshiaki0315/items/97a141a425ee8d96dca5 （index、2026-06-07）</p>
+<h4 id="46">4.6 再現性の固定（エージェント時代の最低ライン）</h4>
+<p>§4.1・§4.2から抽出できる再現性パッケージ: 入力データハッシュ（SHA256）、設定固定、seed、分割定義、モデル保存・再読込・同一予測確認、実験ログ（親シナリオ・変更点・採用/棄却）、評価表とグラフの同時生成、Test未使用監査。エージェントはこれらを「ついでに」生成できるため、指示ファイル/Skillsに成果物リストとして固定しておく価値が高い。逆に固定しないと、高速ループの成果物が追跡不能になる。</p>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="14-ml-agent-practice.md">14-ml-agent-practice.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

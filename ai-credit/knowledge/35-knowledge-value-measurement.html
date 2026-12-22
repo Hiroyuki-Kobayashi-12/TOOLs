@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>35-knowledge-value-measurement — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>35-knowledge-value-measurement</h1>
+    <p>35-knowledge-value-measurement.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#5">5. 価値の測定</a><ul>
+<li><a href="#51">5.1 費用側: クレジット台帳</a></li>
+<li><a href="#52">5.2 効果側: 再利用の引用を数える</a></li>
+<li><a href="#53-roi">5.3 ROIの枠組み（ベンダー主張は割り引く）</a></li>
+</ul>
+</li>
+<li><a href="#6">6. 具体的なリポジトリテンプレート・実例</a></li>
+<li><a href="#could-not-verify">Could not verify</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める知識メモです（2026-12-17調査）。</p>
+</blockquote>
+<h3 id="5">5. 価値の測定</h3>
+<h4 id="51">5.1 費用側: クレジット台帳</h4>
+<ul>
+<li>2026-06-01以降、CopilotのChat/CLI/クラウドエージェント等はトークン従量のGitHub AI Creditsで課金され、1クレジット=$0.01。コストはモデルとトークン数で決まる。コード補完は対象外。出典（公式）: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing?format=full 、https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing （Business 1,900/Enterprise 3,900クレジット/人/月をプール）</li>
+<li>コミット規約: コミットメッセージにトレーラーを付ける。</li>
+</ul>
+<pre><code class="language-text">knowledge(evaluation): 閾値判断基準を追加
+
+Credits: 42
+Model: &lt;使用モデル名&gt;
+Notes-Added: eval-20261217-threshold-tuning
+Notes-Updated: eval-20261210-metric-choice
+Session-Minutes: 35
+</code></pre>
+<ul>
+<li><code>metrics/credits-ledger.md</code> に「日付/コミット/クレジット/追加・更新ノート数/所要時間」を1行ずつ追記（AIが自動記録）。これで「1ノートあたり何クレジット・何分」が後から出せる。クレジット実測値がセッション単位で取れない場合は、開始/終了時の残高差分を記録する運用でもよい（正確さより継続性）。</li>
+</ul>
+<h4 id="52">5.2 効果側: 再利用の引用を数える</h4>
+<ul>
+<li>ノートを判断に使ったら、使う側（コードのPR、実験レポート、別ノート）に <code>Refs: eval-20261217-threshold-tuning</code> と書く規約にする。<code>git log --grep</code> とgrepで再利用回数が集計できる。AIには「知識ベースを参照して回答したら、参照ノートIDを末尾に列挙する」とL0指示で義務づける。</li>
+<li><code>knowledge/log.md</code> に Query操作（質問→参照ノート→役立ったか）を追記すると、検索成功率と「見つからなかった質問（＝知識の穴）」が蓄積される。</li>
+</ul>
+<h4 id="53-roi">5.3 ROIの枠組み（ベンダー主張は割り引く）</h4>
+<p>知識管理ROIの一般式は (帰属可能な価値 − 総コスト) ÷ 総コスト。指標候補として、検索所要時間の中央値、検索成功率、繰り返し質問の件数、オンボーディング期間、問い合わせ削減が挙げられる。出典（ベンダー記事、枠組みとしてのみ採用）: https://www.golinks.com/blog/knowledge-management-roi/</p>
+<p>個人・小チーム向けに翻訳した測定セット:</p>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>測り方</th>
+<th>ベースライン</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知識生産コスト</td>
+<td>クレジット＋専門家時間 ÷ 追加ノート数</td>
+<td>開始1か月目</td>
+</tr>
+<tr>
+<td>再利用率</td>
+<td>引用されたノート数 ÷ 全ノート数、引用総回数</td>
+<td>月次</td>
+</tr>
+<tr>
+<td>検索成功率</td>
+<td>log.mdのQueryで「役立った」割合</td>
+<td>月次</td>
+</tr>
+<tr>
+<td>回答時間短縮</td>
+<td>同種の質問への回答時間（前後比較、サンプルで可）</td>
+<td>開始前に5〜10問を計測</td>
+</tr>
+<tr>
+<td>判断の再現性</td>
+<td>基準ノート適用前後で判断がぶれた件数（アノテーション一致率等）</td>
+<td>適用前</td>
+</tr>
+<tr>
+<td>陳腐化率</td>
+<td>review_by超過ノート割合</td>
+<td>月次</td>
+</tr>
+</tbody>
+</table>
+<p>注意: 「検索時間35〜70%削減」のような数値はベンダー白書の主張であり根拠として使わない。出典（ベンダー白書）: https://askmaisy.com/wp-content/uploads/2026/07/Measuring_the_ROI_of_Institutional_Knowledge_Management.pdf 。自リポジトリのlogと台帳から出した実測だけを費用対効果の証拠にする。競馬事例の教訓（リークと自己申告）と同じ規律である。</p>
+<hr />
+<h3 id="6">6. 具体的なリポジトリテンプレート・実例</h3>
+<table>
+<thead>
+<tr>
+<th>実例</th>
+<th>構成の要点</th>
+<th>学べる点</th>
+<th>出典・信頼度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Karpathy LLM Wiki（gist、2026-04-04）</td>
+<td><code>raw/</code>（不変）＋<code>wiki/</code>（AI維持）＋<code>AGENTS.md</code>/<code>CLAUDE.md</code>（スキーマ）、<code>index.md</code>＋<code>log.md</code>、Ingest/Query/Lint</td>
+<td>本レポートの骨格。ObsidianはIDE、LLMはプログラマ、wikiはコードベースという比喩</td>
+<td>https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f （原典。解説: https://dexio.wiki/guides/llm-wiki/ ）</td>
+</tr>
+<tr>
+<td>Foam（foambubble/foam）＋foam-template</td>
+<td>VS Code＋GitHub、wikilink、グラフ、バックリンク、テンプレート</td>
+<td>GitHub完結で始める最小構成。原子ノートの規約</td>
+<td>https://github.com/foambubble/foam/ （公式リポジトリ）</td>
+</tr>
+<tr>
+<td>Zenn archicraft_dev事例</td>
+<td>5種ノート、行数上限、軸分離（構成要素×環境）、<code>_inbox</code> のtype振り分け、rg優先のトークン規約、質問最大3つ</td>
+<td>Copilot×エージェント分担と「量を増やさない」設計の具体例</td>
+<td>https://zenn.dev/archicraft_dev/articles/ba9b713378d5e8 （実践記事）</td>
+</tr>
+<tr>
+<td>Zenn minewo事例</td>
+<td>PARA型フォルダ、MEMORY.md索引（1行1記憶）、1ファイル1事実、Why/How to apply必須、週次昇格、記録しないものの明示</td>
+<td>エージェント長期記憶としての正本設計</td>
+<td>https://zenn.dev/minewo/articles/ai-second-brain-multi-agent-memory （実践記事）</td>
+</tr>
+<tr>
+<td>Mozilla Add-ons ADR</td>
+<td>MADR 4.0.0、索引表、status運用、採択後不変・置換方式</td>
+<td><code>architecture/</code>（判断記録）の運用手本</td>
+<td>https://mozilla.github.io/addons/adr/README.html （実組織の公開運用）</td>
+</tr>
+<tr>
+<td>github/awesome-copilot（create-agentsmdスキル等）</td>
+<td>AGENTS.md生成スキル、指示ファイルの実例集</td>
+<td>入口ファイルの書き方の実例</td>
+<td>https://skillhub.build/github/awesome-copilot/create-agentsmd/ （二次紹介）</td>
+</tr>
+<tr>
+<td>memory-atlas調査ノート</td>
+<td>Obsidian/Foam/Dendron比較、frontmatter慣習、型付きノート</td>
+<td>ツール選定とスキーマ慣習の俯瞰</td>
+<td>https://github.com/muslewski/memory-atlas/blob/HEAD/.claude/research/2026-07-17/r2-obsidian-dev-vaults.md （個人の調査ノート）</td>
+</tr>
+</tbody>
+</table>
+<p>開始チェックリスト（12月の運用開始用）:</p>
+<ul>
+<li>[ ] リポジトリ作成、上記ディレクトリ構成と <code>templates/</code>（criterion/case/decision/paper/failure/question）を配置</li>
+<li>[ ] <code>AGENTS.md</code> にスキーマ（frontmatter定義、型一覧、検索手順、インタビュー手順、禁止事項）を記述</li>
+<li>[ ] <code>.github/copilot-instructions.md</code> は短く（索引の場所、参照ID列挙の義務、クレジット記録の義務のみ）</li>
+<li>[ ] <code>.github/skills/elicit/SKILL.md</code>（2.5のプロトコル）、<code>ingest</code>、<code>lint-knowledge</code> を作成</li>
+<li>[ ] <code>taxonomy.md</code> に初期統制語彙（domain/applies_to/tags）を定義</li>
+<li>[ ] CI（markdownlint＋lychee内部リンク＋frontmatter検査）を有効化。警告中心で開始し、慣れたら必須項目だけエラー化</li>
+<li>[ ] ベースライン計測: 代表質問5〜10問への回答時間と、現状の「思い出せない判断」の件数を記録</li>
+<li>[ ] 最初のセッションは失敗事例1件のCDMインタビューから（抽象論より事例が知識を引き出す）</li>
+<li>[ ] コミットトレーラー（Credits/Notes-Added）と台帳・log.mdの運用開始</li>
+<li>[ ] 週次15分の昇格・棚卸しをカレンダーに固定</li>
+</ul>
+<hr />
+<h2 id="could-not-verify">Could not verify</h2>
+<ul>
+<li><strong>競馬40年の実践者の原典</strong>: 特定できなかった。類似事例は自己申告中心で、独立検証のある成功例は確認できず、むしろJockeyBench（全構成マイナス）という反証がある。動機づけの逸話として扱い、効果の根拠にしないこと。</li>
+<li><strong>Karpathy LLM Wikiの「100ソース・数百ページなら埋め込み不要」</strong>: 本人の主張で、統制された評価は見つからなかった。索引方式の限界は自リポジトリの検索成功率（log.md）で判断すること。</li>
+<li><strong>LLMインタビュアーの実専門家への有効性</strong>: Zuin et al.は合成シミュレーション。実務での効果は未検証であり、質問設計（CDM）と専門家の承認ステップで補う前提。</li>
+<li><strong>Copilot意味検索の内部チャンク仕様・Markdownの扱いの詳細</strong>: 公式ドキュメントは「テキストファイルが対象、バイナリ除外」までで、チャンク粒度は非公開。RAG一般知見は保険として適用した。</li>
+<li><strong>AGENTS.mdのCopilot対応範囲</strong>: 機能・クライアントで差があり、公式の対応表で都度確認が必要。<code>copilot-instructions.md</code> を併置するのが安全。</li>
+<li><strong>知識管理ROIの業界数値</strong>（検索時間削減率等）: ベンダー主張が中心で、独立した根拠を確認できなかった。自リポジトリの実測で代替すること。</li>
+<li>料金・クレジット単価は2026-12-17時点の公式ドキュメントに基づく。プラン別の付与量は変更されうる。</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>公式ドキュメント:
+- https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions （2026-12-17閲覧）
+- https://docs.github.com/en/copilot/reference/customization-cheat-sheet （2026-12-17閲覧）
+- https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing?format=full （2026-12-17閲覧）
+- https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing （2026-12-17閲覧）
+- https://code.visualstudio.com/docs/agents/reference/workspace-context#_semantic-search （ページ日付2026-12-15、2026-12-17閲覧）
+- https://ubuntu.com/blog/diataxis-a-new-foundation-for-canonical-documentation （2026-06-16更新）
+- https://github.com/foambubble/foam/
+- https://mozilla.github.io/addons/adr/README.html</p>
+<p>論文（プレプリント含む）:
+- https://arxiv.org/html/2507.03811v1 （Zuin et al. 2025、合成シミュレーション）
+- https://arxiv.org/html/2610.19589v1 （JockeyBench、2026-10、プレプリント）
+- https://arxiv.org/pdf/2603.14541v1.pdf （Expert Mind、2026-03、提案論文）
+- http://www.modsimworld.com/papers/2025/MODSIM_2025_paper_11.pdf （CTA×AI、MODSIM World 2025）</p>
+<p>原典・実践記事（自己申告を含む）:
+- https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f （2026-04-04）
+- https://zenn.dev/archicraft_dev/articles/ba9b713378d5e8
+- https://zenn.dev/minewo/articles/ai-second-brain-multi-agent-memory
+- https://note.com/lisalisaann/n/ncf0c9c81f0e7 （競馬×AI事例の集約、自己申告の明記あり）
+- https://github.com/muslewski/memory-atlas/blob/HEAD/.claude/research/2026-07-17/r2-obsidian-dev-vaults.md
+- https://github.com/agentpatternscatalog/patterns/blob/HEAD/patterns/tacit-knowledge-elicitation-agent.md
+- https://markata.dev/docs/guides/quality-assurance/github-actions/
+- https://github.com/craftos-dev/craftbot-agent-bundles/blob/HEAD/agents/knowledge-base-manager/skills/content-audit-stale-inaccurate-redundant/SKILL.md
+- https://aitip.tech/en/posts/pdf-to-markdown-chunking/</p>
+<p>二次解説（枠組み・比較の参考。数値は要割り引き）:
+- https://dexio.wiki/guides/llm-wiki/ 、https://aaif.io/blog/karpathys-llm-wiki-as-agent-memory 、https://sharedbrain.fyi/articles/karpathy-llm-wiki-tools-2026
+- https://www.bigiron.cc/guides/zettelkasten-vs-para-vs-johnny-decimal-organizing-self-hosted-notes 、https://scribelet.app/blog/zettelkasten-method 、https://vinodsharma.ai/blog/second-brain-concepts
+- https://agenticweb.wiki/compare/llms-txt-vs-agents-md/ 、https://seoprocheck.com/research/ai-search/agents-md-vs-llms-txt/ 、https://gustavogarcia.tech/en/articles/agents-md-and-skills-that-work
+- https://www.utilix.tech/blog/agent-skills-skill-md-progressive-disclosure 、https://www.llms.blog/posts/how-agent-skills-work
+- http://dev.to/who_ai/chunking-strategies-for-rag-matching-split-rules-to-document-types-3na8 、https://www.engineer-atlas.dev/agentic/learn/ingestion-parsing-chunking
+- https://information-architecture-playbook.vercel.app/articles/taxonomies-ontologies-and-controlled-vocabularies
+- https://frontierdatareview.com/guides/annotation-guidelines 、https://rillor.com/insights/writing-annotation-guidelines
+- https://eztoolset.com/expert-systems-in-ai-how-they-work-examples-benefits-limitations-and-modern-uses/
+- https://fenbs.ai/blog/architecture-decision-record-template
+- https://www.zesto.dev/learn/knowledge-base/knowledge-base-review 、https://www.docsie.io/blog/glossary/knowledge-decay/
+- https://www.golinks.com/blog/knowledge-management-roi/ 、https://askmaisy.com/wp-content/uploads/2026/07/Measuring_the_ROI_of_Institutional_Knowledge_Management.pdf
+- https://www.linkedin.com/pulse/tacit-knowledge-ai-capture-incident-explanation-samer-salhi-apdac
+- https://bhaskarjitsarmah.github.io/visual-summary/51-institutional-memory/
+- https://skillhub.build/github/awesome-copilot/create-agentsmd/</p>
+    <div class="point">このページは生成物です。直すときは <a href="35-knowledge-value-measurement.md">35-knowledge-value-measurement.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

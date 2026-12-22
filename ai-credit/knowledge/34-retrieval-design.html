@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>34-retrieval-design — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>34-retrieval-design</h1>
+    <p>34-retrieval-design.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#3">3. コーディングエージェント向け検索設計</a><ul>
+<li><a href="#31-copilot">3.1 Copilotが実際にどう探すか（公式）</a></li>
+<li><a href="#32-progressive-disclosure">3.2 段階的開示（progressive disclosure）の設計</a></li>
+<li><a href="#33">3.3 ファイル名・索引・タグの規約</a></li>
+<li><a href="#34">3.4 コンテキスト予算の目安</a></li>
+</ul>
+</li>
+<li><a href="#4">4. 検証・保守</a><ul>
+<li><a href="#41-ci">4.1 CIで機械的に守るもの</a></li>
+<li><a href="#42">4.2 陳腐化・知識の減衰</a></li>
+<li><a href="#43">4.3 定期レビューワークフロー</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める知識メモです（2026-12-17調査）。</p>
+</blockquote>
+<h3 id="3">3. コーディングエージェント向け検索設計</h3>
+<h4 id="31-copilot">3.1 Copilotが実際にどう探すか（公式）</h4>
+<ul>
+<li>VS Code Copilotエージェントは意味検索（<code>#codebase</code>、ワークスペースインデックス必須）・テキスト検索・grep（インデックス不要）・ファイル検索（名前/glob）・usages・ディレクトリ一覧・ファイル読み取りを使い分け、複数ツールを反復実行する。インデックスは「関連断片を見つける」もので、ワークスペース全体が毎リクエストに入るわけではない。関連ファイルが全て見つかる保証はないため、重要ファイルは明示参照が推奨される。出典（公式）: https://code.visualstudio.com/docs/agents/reference/workspace-context#_semantic-search</li>
+<li>意味検索インデックスはGitHubホストのリポジトリではGitHub側で構築・更新され、<code>.gitignore</code>/<code>files.exclude</code> の除外対象とバイナリ（画像・PDF）は含まれない。同上。</li>
+<li>検索のヒットは、ファイルを開かなくても会話コンテキストに入る。生成物・ログ・大容量データのノイズはコンテキストとクレジットを圧迫するため、除外設定（<code>.gitignore</code>、<code>files.exclude</code>、<code>search.exclude</code>）の整備が公式に推奨されている。同上。</li>
+<li>カスタム指示は「短く自己完結した文」が最も効き、毎チャット送信されるため広く当てはまるものだけに絞る。パス限定指示でリポジトリ全体用を太らせない。出典（公式）: https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions</li>
+</ul>
+<h4 id="32-progressive-disclosure">3.2 段階的開示（progressive disclosure）の設計</h4>
+<p>Agent Skillsの3層（メタデータ約100トークン常時→本文5,000トークン未満/500行未満を発動時→参照ファイルは必要時のみ）は、知識ベース全体にもそのまま適用できる。出典（二次解説、Anthropic仕様の要約）: https://www.utilix.tech/blog/agent-skills-skill-md-progressive-disclosure 、https://www.llms.blog/posts/how-agent-skills-work</p>
+<table>
+<thead>
+<tr>
+<th>層</th>
+<th>実体</th>
+<th>常時コスト</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 常時</td>
+<td><code>.github/copilot-instructions.md</code>＋<code>AGENTS.md</code></td>
+<td>毎リクエスト</td>
+<td>運用ルール、索引の場所、検索手順（「まずindex.md→grep→該当のみ読む」）</td>
+</tr>
+<tr>
+<td>L1 索引</td>
+<td><code>knowledge/index.md</code>（ID・タイトル・summary・type・statusを1行ずつ）</td>
+<td>質問時に読む</td>
+<td>開くべきノートの選別。数百件まではこれで足りる（Karpathyの主張）</td>
+</tr>
+<tr>
+<td>L2 本文</td>
+<td>個別ノート（30〜80行）</td>
+<td>該当時のみ</td>
+<td>判断基準・事例の本体</td>
+</tr>
+<tr>
+<td>L3 生資料</td>
+<td><code>raw/</code>（書き起こし、論文、実験ログ）</td>
+<td>明示時のみ</td>
+<td>根拠確認。全文読み込み禁止を規約化</td>
+</tr>
+</tbody>
+</table>
+<p>実践記事のトークン節約ルール（archicraft_dev）が具体的: 起動時に読むのは規約ファイルとindexのみ／<code>sources/</code> は全文読まず <code>rg</code> で該当箇所＋前後だけ／新規作成前に <code>rg</code> で重複確認／3ファイル以上開くときは事前確認／報告時にノート本文を再掲せずパスだけ伝える。出典: https://zenn.dev/archicraft_dev/articles/ba9b713378d5e8</p>
+<h4 id="33">3.3 ファイル名・索引・タグの規約</h4>
+<ul>
+<li>ファイル名: <code>{type}-{slug}.md</code> または日付入り <code>{YYYY-MM-DD}-{slug}.md</code>（事例・失敗）。slugは英語ケバブケース（grep・URL安定性）、日本語タイトルはfrontmatterとH1に。IDはファイル名と一致させ、改名時はIDを変えない。</li>
+<li>索引 <code>index.md</code> はスクリプト生成（frontmatterから）＋MOC部分だけ手書き。手書き索引は必ず腐る。</li>
+<li>タグは統制語彙のみ（<code>taxonomy.md</code> に定義と許可値）。自由タグは表記ゆれで検索を壊す。新しいタグは「3件以上のノートで使う見込み」で追加。</li>
+<li>同義語・旧名称・英語訳は <code>aliases</code> に集約し、本文に散らさない。</li>
+<li>要約（summary）と全文の分担: summaryは「判断の結論＋適用条件」を1文で。本文は根拠・例・反例。summaryだけ読んで誤判断しない文にする（条件を落とした断定は危険）。</li>
+</ul>
+<h4 id="34">3.4 コンテキスト予算の目安</h4>
+<ul>
+<li>常時指示（L0）は合計で数百〜1,000トークン程度に抑える。知識そのものをL0に入れない（ポインタだけ）。</li>
+<li>1回の質問で読むノートは3〜5件を目安に規約化し、超える場合は索引/MOCの不足として記録する（検索設計の改善材料になる）。</li>
+<li>除外設定: <code>raw/</code> の大容量ファイル、生成された索引の重複、バイナリは検索対象から外すか、少なくとも意味検索のノイズ源にしない。ただし <code>raw/</code> を完全除外すると根拠確認ができなくなるため、「grep対象には残すが、全文読み込み禁止」の規約で制御するのが現実的。</li>
+</ul>
+<hr />
+<h3 id="4">4. 検証・保守</h3>
+<h4 id="41-ci">4.1 CIで機械的に守るもの</h4>
+<p>docs-as-codeの定番構成: markdownlint（見出し階層MD001、コードフェンス言語MD040、H1必須MD041等）＋lychee（リンク検査。内部リンクのみに絞るとネットワーク起因の不安定さを避けられる）＋frontmatter検証（必須キー、許可値、日付形式）。出典（実践記事）: https://markata.dev/docs/guides/quality-assurance/github-actions/ 、https://github.com/curdriceaurora/Local-File-Organizer/pull/595</p>
+<p>知識ベース固有の検査（自作スクリプト、数十行で足りる）:</p>
+<ul>
+<li>[ ] frontmatter必須キー（id/title/type/status/summary/created）と許可値（type/status/tagsがtaxonomy内）</li>
+<li>[ ] id重複なし、ファイル名とidの対応</li>
+<li>[ ] <code>links</code>/<code>supersedes</code> の参照先IDが存在する</li>
+<li>[ ] 孤立ノート（被リンク0かつindex未掲載）を警告</li>
+<li>[ ] <code>review_by</code> 超過を警告（エラーにしない。ブロックすると追加が止まる）</li>
+<li>[ ] summaryが空・長すぎ（例: 120字超）を警告</li>
+<li>[ ] <code>status: superseded</code> なのに <code>superseded_by</code> が空、等の整合性</li>
+<li>[ ] index.mdがfrontmatterから再生成したものと一致（生成漏れ検出）</li>
+</ul>
+<h4 id="42">4.2 陳腐化・知識の減衰</h4>
+<ul>
+<li>技術文書の「半減期90日」という主張や、90日ごとの監査（KEEP/REVISE/RETIRE）提案があるが、これはサポート記事向けのベンダー系コンテンツであり数値の根拠は弱い。<strong>方向性（定期監査）だけ採用し、周期は知識の種類で変える</strong>: 評価基準・アノテーション基準は3か月、論文ノートは12か月、失敗事例は原則不変（歴史的事実）。出典（二次解説・要割り引き）: https://www.zesto.dev/learn/knowledge-base/knowledge-base-review 、https://www.docsie.io/blog/glossary/knowledge-decay/</li>
+<li><code>review_by</code> は作成時に「この知識が変わりうる速さ」で決める。期限超過は即削除でなく「未検証」フラグとして検索結果で分かるようにする（AIが引用時に注記できる）。</li>
+<li>矛盾の扱い: 新旧が食い違ったら古い方を消さず、<code>status: superseded</code>＋置換リンクで履歴を残す（ADR方式）。矛盾したまま両方activeな状態をLintで検出するのがAIの役目（KarpathyのLint操作）。</li>
+</ul>
+<h4 id="43">4.3 定期レビューワークフロー</h4>
+<ul>
+<li>週次（15分）: Inbox/rawの未処理をノート化または破棄、MOC更新、未解決の問いの棚卸し（minewoの週次昇格）。</li>
+<li>月次: <code>review_by</code> 超過リストをAIに提示させ、専門家が「維持/改訂/引退」を判定。孤立ノートと被リンク上位（＝重要ノート）を確認。</li>
+<li>四半期: タグ・ファセット語彙の見直し（使われていない値、増えすぎた値）、索引と検索の失敗事例（見つけられなかった質問）を集めてaliases・summaryを改善。</li>
+<li>GitHub Actionsのscheduleで月次監査レポートをIssue化する構成例がある（lychee＋frontmatter鮮度＋重複検出）。出典（実践的スキル定義）: https://github.com/craftos-dev/craftbot-agent-bundles/blob/HEAD/agents/knowledge-base-manager/skills/content-audit-stale-inaccurate-redundant/SKILL.md</li>
+</ul>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="34-retrieval-design.md">34-retrieval-design.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

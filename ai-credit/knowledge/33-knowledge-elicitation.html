@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{結論を含むタイトル} — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>{結論を含むタイトル}</h1>
+    <p>33-knowledge-elicitation.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#2-llmelicitation">2. LLMによる専門家知識の引き出し（elicitation）</a><ul>
+<li><a href="#21-cta-critical-decision-method-acta">2.1 古典的手法: CTA / Critical Decision Method / ACTA</a></li>
+<li><a href="#22-llm">2.2 LLMインタビュアーの研究状況</a></li>
+<li><a href="#23">2.3 実践事例（競馬・トレーディング等）と、その信頼度</a></li>
+<li><a href="#24">2.4 教えた知識の形式（型別テンプレート）</a></li>
+<li><a href="#25-copilot">2.5 インタビュー運用プロトコル（Copilotに持たせる手順）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める知識メモです（2026-12-17調査）。</p>
+</blockquote>
+<h3 id="2-llmelicitation">2. LLMによる専門家知識の引き出し（elicitation）</h3>
+<h4 id="21-cta-critical-decision-method-acta">2.1 古典的手法: CTA / Critical Decision Method / ACTA</h4>
+<ul>
+<li>認知タスク分析（CTA）は、観察可能な行動の背後にある知識・手がかり・判断を引き出す手法群。中心技法のCritical Decision Method（CDM）は、専門家の<strong>非定型で困難だった実事例1件</strong>を軸に、(1)自由に語らせる、(2)タイムラインと判断点を確認、(3)何に気づいたか・何を見ていたかを深掘り、(4)what-if（もし条件が違ったら）を問う、という複数回のスイープで進める。専門家は状況認識で動くため（Recognition-Primed Decision）、抽象的な説明を求めても出てこない。出典（二次解説、原典Sieck &amp; Klein 2007等を引用）: https://www.linkedin.com/pulse/tacit-knowledge-ai-capture-incident-explanation-samer-salhi-apdac</li>
+<li>CTAは高コストなため、簡略版ACTA（Applied CTA）が作られた経緯がある。AI併用CTAのレビュー（MODSIM World 2025）でも、置換でなく人間＋AIのハイブリッドが有望とされる。出典（学会論文）: http://www.modsimworld.com/papers/2025/MODSIM_2025_paper_11.pdf</li>
+<li>「説明でなく事例を捕まえる」方向の最新動向として、解決の瞬間に記録する方式（トレーディング会社のSlackボタン、PagerDuty SRE Agent等）が紹介されているが、出典はLinkedIn記事経由の二次情報であり<strong>逸話的</strong>。同上LinkedIn記事。</li>
+<li>エネルギー分野のExpert Mind（arXiv、2026-03）は、CTA式構造化インタビュー（60〜90分）＋think-aloud＋書き起こしをLLMで「事実／判断基準・ヒューリスティクス／異常認識パターン／ベストプラクティスと教訓」の4種に抽出する構成を提案。実験的システムの提案論文であり効果検証は限定的。出典（論文・プレプリント）: https://arxiv.org/pdf/2603.14541v1.pdf</li>
+</ul>
+<h4 id="22-llm">2.2 LLMインタビュアーの研究状況</h4>
+<ul>
+<li>Zuin et al.（2025、arXiv:2507.03811、IJCNN採択とされる）: LLMエージェントが組織内を巡回インタビューしてデータセット説明を再構成する枠組み。864回の<strong>合成シミュレーション</strong>（従業員もLLM）で94.9%の完全知識再現率、自己批判スコアが外部評価と強く相関。<strong>実在の専門家相手の検証ではない</strong>点が重要。ただし設計要素（自己批判による不足検出→次の質問生成、終了条件）は実務に転用できる。出典（論文）: https://arxiv.org/html/2507.03811v1</li>
+<li>SECIモデル（野中・竹内）の外部化（Externalization）にLLMインタビューを位置づける整理や、HAC-SECI等の拡張提案が2024〜2026年に複数あるが、多くは概念提案段階。出典（二次解説）: https://bhaskarjitsarmah.github.io/visual-summary/51-institutional-memory/</li>
+<li>エージェントパターン集にも「Tacit-Knowledge Elicitation Agent」（事例に紐づけた開放質問→判断基準の抽出・分類）が新興パターンとして登録されている。出典: https://github.com/agentpatternscatalog/patterns/blob/HEAD/patterns/tacit-knowledge-elicitation-agent.md</li>
+</ul>
+<h4 id="23">2.3 実践事例（競馬・トレーディング等）と、その信頼度</h4>
+<ul>
+<li><strong>競馬40年の原典は特定できなかった</strong>（日本語で複数クエリ検索）。類似の公開事例は多数あるが、note集約記事（2026-09観測、16主体）によれば馬券成績は投稿者の自己申告で独立検証なし。「複勝回収率100%超」が調べ直すとバグ（未来情報混入）だった例、バックテスト単勝回収率113.8%の自己申告などが混在する。出典（実践記事）: https://note.com/lisalisaann/n/ncf0c9c81f0e7</li>
+<li>反証: JockeyBench（arXiv:2610.19589、2026-10、プレプリント）はJRDBの日本競馬2015〜2026年・40,357レースで、情報カットオフと有料データツールを制御し28構成を評価。<strong>全構成が平均マイナス</strong>（控除率20%込み）。「多角的推論はAIの強み」という前提自体は否定されないが、知識集約だけで市場に勝てる根拠にはならない。出典（論文）: https://arxiv.org/html/2610.19589v1</li>
+<li>教訓の転用: ①評価はリーク制御とコスト込みで（知識ベースのROI測定でも同じ、5節）、②「うまくいった事例」だけでなく失敗・反証を同格に記録する（<code>failures/</code>）、③自己申告の成功談は <code>confidence: low</code> で入れる。</li>
+</ul>
+<h4 id="24">2.4 教えた知識の形式（型別テンプレート）</h4>
+<p>専門家知識の表現形式は、エキスパートシステム以来「事実・ルール（IF-THEN）・ヒューリスティクス・決定表・事例・制約」の組み合わせが定番で、優先度・確信度・例外・有効日・出典を付けられる。出典（二次解説）: https://eztoolset.com/expert-systems-in-ai-how-they-work-examples-benefits-limitations-and-modern-uses/</p>
+<p>アノテーション基準の知見が特に転用しやすい: ラベル定義は「概念の説明」でなく「判定テスト」として書き、包含条件・除外条件・優先順位（両方当てはまる場合）・境界事例（near-miss）とその理由・逃げ道（判定不能時の扱い）を揃える。詳細ガイドラインで一致率が72.5%→93.7%に上がった実験（2022、二値ラベル200件）の紹介もある。出典（二次解説）: https://frontierdatareview.com/guides/annotation-guidelines 、https://rillor.com/insights/writing-annotation-guidelines （2026-11-09）</p>
+<p>型別テンプレート（<code>templates/</code> に置く）:</p>
+<pre><code class="language-markdown">&lt;!-- type: criterion（判断基準） --&gt;
+# {結論を含むタイトル}
+## 結論（3行以内）
+## 適用条件（いつ使うか / いつ使わないか）
+## 判定手順（番号付きチェックリスト or 決定表）
+| 条件A | 条件B | 判断 | 理由 |
+## 例（当てはまる例1つ）／反例（似ているが当てはまらない例1つと理由）
+## 例外・境界事例
+## 根拠（事例・実験・論文へのリンク）と確信度
+</code></pre>
+<pre><code class="language-markdown">&lt;!-- type: case / failure（CDM型事例） --&gt;
+# {事例名と結末}
+## 状況（いつ・何が起きていたか）
+## タイムラインと判断点（何に気づき、何を選んだか／選ばなかったか）
+## 手がかり（熟練者だけが見る信号）
+## what-if（条件が違えばどう判断が変わるか）
+## 教訓（一般化できる基準へのリンク）
+</code></pre>
+<pre><code class="language-markdown">&lt;!-- type: decision（ADR型。モデル構成の判断） --&gt;
+# {決定}
+## 文脈と制約 / ## 検討した選択肢と却下理由 / ## 決定 / ## 結果（良し悪し両方） / ## 見直し条件
+</code></pre>
+<p>ADRは「1決定1ファイル、採択後は編集せず置換（supersede）で更新、番号は再利用しない、索引READMEに1行ずつ」が確立した運用。MADR 4.0.0（2024-09-17）が代表テンプレート。出典: https://mozilla.github.io/addons/adr/README.html （Mozilla実例）、https://fenbs.ai/blog/architecture-decision-record-template （二次解説）</p>
+<h4 id="25-copilot">2.5 インタビュー運用プロトコル（Copilotに持たせる手順）</h4>
+<p><code>.github/skills/elicit/SKILL.md</code> に以下を書き、専門家は「今日は評価基準について話す」と言うだけで開始できるようにする。</p>
+<ol>
+<li>開始前に <code>index.md</code> と対象ドメインの既存ノートsummaryだけ読み、<strong>既知を聞き直さない</strong>。不足・矛盾・<code>confidence: low</code> を質問候補にする（Zuin型の自己批判ループの転用）。</li>
+<li>質問は<strong>事例起点</strong>: 「最近、判断に迷った評価結果は？」「そのとき最初に何を見た？」「逆に、数字は良いのに採用しなかった例は？」抽象質問（「評価で大事なことは？」）は最後に回す。</li>
+<li>1セッションの質問は最大5〜8問、1問ずつ。archicraft_devの実践では「資料から読めない項目は最大3つまで質問、それ以上聞かない」「答えられない項目は空にせず <code>#未確認</code>」が継続のコツとされる。</li>
+<li>回答はまず <code>raw/</code> に書き起こしとして保存（不変）、次に型別テンプレートでノート化し、既存ノートとの重複・矛盾を提示してから確定する。</li>
+<li>終了時に「今日得た知識の要約・新規/更新ノート一覧・未解決の問い」を提示し、専門家が承認してからコミット（クレジット記録は5節）。</li>
+</ol>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="33-knowledge-elicitation.md">33-knowledge-elicitation.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

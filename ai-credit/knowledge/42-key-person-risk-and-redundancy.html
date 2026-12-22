@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>42 属人化・キーパーソンリスク — 「その人がいなくても回る」をどう測るか — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>42 属人化・キーパーソンリスク — 「その人がいなくても回る」をどう測るか</h1>
+    <p>42-key-person-risk-and-redundancy.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#42">42 属人化・キーパーソンリスク — 「その人がいなくても回る」をどう測るか</a><ul>
+<li><a href="#_1">結論（先に）</a></li>
+<li><a href="#1">1. トラックファクター（バスファクター）とは</a></li>
+<li><a href="#2">2. 実際に抜けたらどうなるか</a></li>
+<li><a href="#3">3. 反証・留保: 集中そのものは悪ではない</a></li>
+<li><a href="#4">4. 日本の調査（ベンダー調査であることに注意）</a></li>
+<li><a href="#5">5. コストの数字の使い方</a></li>
+<li><a href="#6">6. 暗黙知集約への含意（このファイルの提案）</a></li>
+<li><a href="#_2">出典</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="42">42 属人化・キーパーソンリスク — 「その人がいなくても回る」をどう測るか</h1>
+<p>作成: 2026-12-18（夜間調査）
+位置づけ: VISION.md の「属人化の解決」を、感覚ではなく測定可能なリスクとして点検する。30〜36が集約の設計、37〜40がAI対話の条件、41が「集められる知」の切り分けを扱ったのに対し、ここでは「知が1人に寄っている状態はどれだけ普通で、実際に何が起き、どこまで減らすべきか」を扱う。</p>
+<h2 id="_1">結論（先に）</h2>
+<ol>
+<li><strong>知の集中は例外ではなく通常状態である。</strong> 人気GitHubプロジェクト133件では65%がトラックファクター（その人数が抜けると継続が危うくなる最小人数）2以下だった（Avelino et al. 2016）。別の1,932件では57%が1、25%が2だった（Avelino et al. 2019）。「自分しか分からない」は怠慢の証拠ではなく、専門化の自然な帰結としてまず扱うべきである。</li>
+<li><strong>集中には利益もある。</strong> Windows Vista／7の大規模分析では、少数の主要担当者に所有が寄っているコンポーネントほど欠陥が少なく、浅く関わる人が多いほど欠陥が多かった（Bird et al. 2011）。目標は「全員が全部を知る」ことではなく、<strong>重要な判断だけに代替可能性（冗長性）を作る</strong>ことである。</li>
+<li><strong>キーパーソンが抜けても必ず終わるわけではないが、終わる確率は無視できない。</strong> 1,932件中315件（16%）でトラックファクター該当者全員が離脱し、そのうち新しい中核者が引き継いで存続したのは128件（41%）だった（Avelino et al. 2019）。裏返すと、該当者全員の離脱を経験したプロジェクトの約6割は存続しなかった。</li>
+<li><strong>離職コストの有名な数字は、知識損失そのものの測定ではない。</strong> Gallupの「年収の0.5〜2倍、技術職で約80%」は交代コスト全体の推計であり、集約で全額を取り戻せるという意味ではない。報告ではこの数字を上限の目安として使い、実際に測るのは「後任が自走するまでの時間」と「不在時に止まる判断の数」にすべきである。</li>
+</ol>
+<h2 id="1">1. トラックファクター（バスファクター）とは</h2>
+<ul>
+<li>定義は「何人抜けたらプロジェクトが深刻な trouble に陥るか」という最小人数。Avelino et al.（2016, ICPC）はファイルごとの著者度（Degree of Authorship）をコミット履歴から推定し、主要著者を順に除いて、残りの著者がカバーするファイルが50%を切るまでの人数をトラックファクターとした。</li>
+<li>133件の人気GitHubプロジェクト（37万ファイル超、200万コミット超）で、65%が2以下。開発者調査（67プロジェクト）では、84%が「名指しされた主要著者は正しい」と全部または部分的に同意したが、推定値そのものへの肯定的回答は53%にとどまった。</li>
+<li>つまりこの指標は、<strong>「知がどこに溜まっているか」を見つける道具としては妥当だが、「どれだけ困るか」を言い当てる道具としては弱い</strong>。ファイルのカバー率は、判断の代替可能性そのものではない。コードを書いた人と、なぜその設計・その評価条件にしたかを説明できる人は一致しないことがある。</li>
+</ul>
+<h2 id="2">2. 実際に抜けたらどうなるか</h2>
+<ul>
+<li>Avelino, Constantinou, Valente &amp; Serebrenik（2019, ESEM）は人気GitHubプロジェクト1,932件を追跡した。57%がトラックファクター1、25%が2。315件（16%）で該当者全員が離脱し、128件（41%）は新しい中核者が引き継いで存続した。</li>
+<li>存続の主因は、引き継いだ人がそのシステムの利用者だったこと、人間的・社会的な要因が大きかったこと。障壁は時間のなさと、リポジトリへの書き込み権限の得にくさだった。</li>
+<li>留保: オープンソースは「引き継ぎたい利用者」が外部に存在しうる点で、企業内プロジェクトと条件が違う。企業内では存続率がこれより高いとも低いとも、この研究からは言えない。言えるのは「全員離脱は現実に起き、存続は自動ではない」ということまでである。</li>
+<li>組織一般では、Park &amp; Shaw（2013, Journal of Applied Psychology）のメタ分析（300の相関、N=309,245）が、離職率と組織成果の間に ρ = -.15 の負の関係を示した。自発的離職で -.15、人員削減で -.17、非自発的離職では -.01。相関であり、離職が成果低下の原因だと単独では言えない（成果の悪い組織ほど人が辞める、という逆向きも混ざる）。</li>
+<li>Massingham（2018, Journal of Knowledge Management）は、豪州政府部門（主に技術職118人）の5年縦断事例で、知識損失の影響が最も大きかったのは生産性低下、能力ギャップ、仕事の量・質の低下、習熟までの時間の長期化、タスク完了の遅さ（探す時間の増加）だった。単一事例であり、一般化には注意が要る。</li>
+</ul>
+<h2 id="3">3. 反証・留保: 集中そのものは悪ではない</h2>
+<ul>
+<li>Bird, Nagappan, Murphy, Gall &amp; Devanbu（2011, ESEC/FSE）はWindows VistaとWindows 7を分析し、主要所有者の所有割合が高い（＝所有が寄っている）ほど欠陥が少なく、所有の薄い（minorな）貢献者が多いほどリリース前後の欠陥が多い関係を見出した。複雑さ・規模・変更量を統制しても残ったとされる。</li>
+<li>解釈: 深く知る人が責任を持つ状態は品質に寄与する。属人化対策を「誰でも触れるようにする」と誤解すると、浅い関与を増やして品質を落とす危険がある。</li>
+<li>したがって目指す形は、<strong>所有者は1人のまま、判断の根拠と再現手順だけが第2の人（とAI）に渡る状態</strong>である。VISION.mdの「その人がいなくても回る」は、全員が同じ知を持つことではなく、重要な判断が再現可能であること、と定義し直すのが正確である。</li>
+</ul>
+<h2 id="4">4. 日本の調査（ベンダー調査であることに注意）</h2>
+<ul>
+<li>株式会社Stockの『「非IT企業」における情報共有・ナレッジ管理の実態調査（2026年）』（会社員・経営者等1,800名、2026年9月実施とされるプレスリリース）では、中堅・大手企業の部長・課長の76.1%が「属人化で、その人に確認しないと業務が進まない」経験があり、67.7%が異動・退職時の引き継ぎで支障が出たと答えた。一般社員ではそれぞれ58.5%、50.3%。</li>
+<li>「情報共有に特に課題はない」と答えた人の64.2%も、情報探しや属人化の問題を「ときどきある」以上の頻度で経験していた。属人化は、聞けば答えが返る間は課題として自覚されにくい、という解釈が提示されている。</li>
+<li>留保: ナレッジツールを売る企業の調査であり、設問設計や標本の偏りは未精査。数値は「日本企業の実態の確定値」ではなく、「管理職層ほど属人化の負担を感じている」という方向性の参考として使う。非IT企業が対象であり、開発現場へそのまま当てはめない。</li>
+</ul>
+<h2 id="5">5. コストの数字の使い方</h2>
+<ul>
+<li>Gallupは、従業員1人の交代コストを年収の0.5〜2倍とし、職種別では現場職約40%、技術・専門職約80%、管理職・リーダー約200%という推計を示している（2019年の記事と、その後の職種別推計。一次資料の精査は未実施で、二次引用で確認した範囲）。</li>
+<li>これは採用・育成・生産性低下を含む交代コスト全体の推計であり、「知識損失の価格」ではない。暗黙知集約で防げるのは、そのうち「後任が前任の判断を再現できずに失う時間・誤り・手戻り」の部分だけである。</li>
+<li>報告で使うなら、「交代コストは技術職で年収の約8割と推計される。集約が効くのはその一部であり、効き目は後任の自走までの時間で測る」と分けて書くのが誠実である。29（月末報告の型）の反論想定と接続する。</li>
+</ul>
+<h2 id="6">6. 暗黙知集約への含意（このファイルの提案）</h2>
+<ol>
+<li><strong>ファイルではなく判断でトラックファクターを数える。</strong> 「この評価条件を変えてよいか」「この結果を採用してよいか」のような重要な判断ごとに、根拠を説明して再現できる人を数える。1人しかいない判断が、集約の優先順位リストになる。コードの著者度より、判断の代替可能性の方がVISION.mdの価値（属人化解決）に直結する。</li>
+<li><strong>不在訓練（absence drill）で測る。</strong> 所有者が答えられない前提で、第2の人（またはAI＋リポジトリだけ）で判断を再現できるかを試す。再現できなかった箇所が、次に書くべき知である。35（知識の価値の測定）の再利用回数と組み合わせ、「書いた量」ではなく「再現できた判断の数」で進捗を見る。</li>
+<li><strong>所有は薄めない。</strong> Bird et al.の知見に従い、責任と深い理解は所有者に残し、根拠・事例・手順の共有で冗長性を作る。「誰でもできる化」ではなく「いなくても再現できる化」である。</li>
+<li><strong>引き継ぎは離脱時ではなく日常に置く。</strong> 日本の調査が示すように、引き継ぎ期間に判断の背景まで書き残すのは難しい。評価のたびに感じたことをその場で残す本人の構想は、この「引き継ぎ時に書けない問題」への直接の処方である。41の「生の痕跡を残す」とも一致する。</li>
+<li><strong>存続の条件は社会的なものも含む。</strong> Avelino et al.（2019）で存続を決めたのは利用者であることと人間的要因だった。リポジトリを作るだけでは足りず、使う人・ディスカッションする場が要る。VISION.mdの循環（学び・ディスカッション・アイデア）は、この条件への処方として位置づけられる。</li>
+</ol>
+<h2 id="_2">出典</h2>
+<ul>
+<li>Avelino, G., Passos, L., Hora, A. &amp; Valente, M. T. (2016). A novel approach for estimating truck factors. ICPC 2016. arXiv:1604.06766（要旨を確認）</li>
+<li>Avelino, G., Constantinou, E., Valente, M. T. &amp; Serebrenik, A. (2019). On the abandonment and survival of open source projects: An empirical investigation. ESEM 2019. arXiv:1906.08058（要旨と本文冒頭を確認）</li>
+<li>Bird, C., Nagappan, N., Murphy, B., Gall, H. &amp; Devanbu, P. (2011). Don't touch my code! Examining the effects of ownership on software quality. ESEC/FSE 2011.（要旨と表を確認）</li>
+<li>Park, T.-Y. &amp; Shaw, J. D. (2013). Turnover rates and organizational performance: A meta-analysis. Journal of Applied Psychology, 98(2), 268–309. DOI: 10.1037/a0030723（要旨を確認）</li>
+<li>Massingham, P. R. (2018). Measuring the impact of knowledge loss: A longitudinal study. Journal of Knowledge Management, 22(4), 721–758. DOI: 10.1108/JKM-08-2016-0338（要旨を確認）</li>
+<li>Gallupの交代コスト推計（年収の0.5〜2倍、技術職約80%）は二次引用で確認。一次記事の精査は未実施のため、報告で使う前に要確認。</li>
+<li>株式会社Stock『「非IT企業」における情報共有・ナレッジ管理の実態調査（2026年）』プレスリリース（FNN掲載、2026年確認）。ベンダー調査であり、設問・標本の精査は未実施。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="42-key-person-risk-and-redundancy.md">42-key-person-risk-and-redundancy.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

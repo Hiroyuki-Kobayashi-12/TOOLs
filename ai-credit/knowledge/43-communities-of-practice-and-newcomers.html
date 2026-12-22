@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>43 実践共同体と新人育成 — リポジトリだけでは「参加」にならない — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>43 実践共同体と新人育成 — リポジトリだけでは「参加」にならない</h1>
+    <p>43-communities-of-practice-and-newcomers.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#43">43 実践共同体と新人育成 — リポジトリだけでは「参加」にならない</a><ul>
+<li><a href="#_1">結論（先に）</a></li>
+<li><a href="#1">1. 正統的周辺参加とは</a></li>
+<li><a href="#2-3">2. 実践共同体の3要素と、リポジトリの担当範囲</a></li>
+<li><a href="#3">3. 実践共同体の効果エビデンスは弱い</a></li>
+<li><a href="#4">4. 新人社会化の定量研究</a></li>
+<li><a href="#5-ai">5. AI対話が新人育成で担えること、担えないこと</a></li>
+<li><a href="#6">6. 暗黙知集約への含意（このファイルの提案）</a></li>
+<li><a href="#_2">出典</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="43">43 実践共同体と新人育成 — リポジトリだけでは「参加」にならない</h1>
+<p>作成: 2026-12-18（夜間調査）
+位置づけ: VISION.md の「新しく入った人もAIと喋ってスキルアップし、その人だけのアイデアが出てくる循環」を点検する。38が個人の学び方（認知徒弟制）、41が書ける知／書けない知、42が属人化リスクを扱ったのに対し、ここでは「集約した知を新人が使う場面で、人はどうやって一人前になるのか」を扱う。</p>
+<h2 id="_1">結論（先に）</h2>
+<ol>
+<li><strong>新人育成の古典理論は、学習を「知識の受け取り」ではなく「参加の深まり」と見る。</strong> Lave &amp; Wenger（1991）の正統的周辺参加（legitimate peripheral participation）では、新人は実務の周辺にある低リスクだが本物の仕事から入り、習熟とともに中心へ移る。文書を読ませるだけでは、この移動は起きない。</li>
+<li><strong>集約リポジトリは実践共同体の3要素のうち1つしか担えない。</strong> Wenger, McDermott &amp; Snyder（2002）の3要素は領域（domain）・共同体（community）・実践（practice）。リポジトリが担えるのは実践の共有レパートリー（事例・手順・判断記録）の保存と取り出しであり、領域への同一化と、人同士の関係・信頼は担えない。</li>
+<li><strong>新人の適応は3つの近位状態で測れる。</strong> Bauer et al.（2007）のメタ分析（70サンプル）では、役割明確性・自己効力感・社会的受容が、満足・コミットメント・業績・定着意向・離職への媒介だった。AI対話が効くのは主に最初の2つで、社会的受容は人との関係が要る。</li>
+<li><strong>「その人だけのアイデア」は、組織色に染める社会化より、個人の強みを出す社会化で出やすい。</strong> Cable, Gino &amp; Staats（2013）のフィールド実験（インドのBPO、新人605名）では、個人のアイデンティティを強調した初期社会化が、組織アイデンティティ型・従来の技能訓練型より6か月後の顧客満足と定着で上回った。VISION.mdの循環は、この知見と整合する。</li>
+</ol>
+<h2 id="1">1. 正統的周辺参加とは</h2>
+<ul>
+<li>Lave &amp; Wenger（1991, <em>Situated Learning</em>）は、メキシコの助産師、西アフリカの仕立屋、米海軍の需品係、スーパーの肉切り職人、断酒会の5事例から、新人が教示の受け取りではなく実務への参加の深まりで学ぶことを示した。</li>
+<li>3語すべてに意味がある。<strong>正統的</strong>＝新人として認められた居場所がある。<strong>周辺的</strong>＝最初は責任の小さい仕事を担う。<strong>参加</strong>＝見学ではなく本物の仕事の一部を担う。</li>
+<li>学習とアイデンティティは一体で、「仕事ができるようになる」と「その仕事の人として認められる」は同じ過程である。実務から遠ざけられた新人や、メンバーとして認められない新人は、どれだけ研修を受けても学びが遅い、というのがこの理論の予測である。</li>
+<li>反例として同書の肉切り職人の徒弟制は失敗例である。徒弟が包装機械に固定され、切る作業を見られない配置では学びが進まなかった。周辺に置くこと自体ではなく、<strong>中心の仕事が見え、やがて担える経路があること</strong>が条件になる。</li>
+<li>留保: これは民族誌に基づく理論であり、効果量を測る実験ではない。「参加が大事」という命題の強さは、後述の社会化研究のような定量研究と組み合わせて判断すべきである。</li>
+</ul>
+<h2 id="2-3">2. 実践共同体の3要素と、リポジトリの担当範囲</h2>
+<p>Wenger, McDermott &amp; Snyder（2002, <em>Cultivating Communities of Practice</em>）は実践共同体を次の3要素で定義した。</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>中身</th>
+<th>集約リポジトリ＋AI対話で担えるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>領域（domain）</td>
+<td>何についての共同体かという共有された関心と同一性</td>
+<td>部分的。テーマの明示と事例の蓄積は領域を可視化するが、同一化そのものは人の側で起きる</td>
+</tr>
+<tr>
+<td>共同体（community）</td>
+<td>関係・信頼・相互の関与</td>
+<td>担えない。AIとの対話は関係の代替にならず、むしろ人への質問を減らす危険がある（後述）</td>
+</tr>
+<tr>
+<td>実践（practice）</td>
+<td>共有レパートリー（事例・手順・道具・言い回し・判断基準）</td>
+<td>担える。ここが集約の主戦場であり、41の「関係的暗黙知」と重なる</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>同書の育成原則7つ（進化する設計、内と外の対話、参加レベルの多様性の容認、公私両方の場、価値への集中、親しみと刺激の両立、リズム作り）は、リポジトリ運用にも翻訳できる。特に「参加レベルの多様性」は、読むだけの人・質問する人・書く人がいてよいという設計であり、全員に書かせる運用への反証になる。</li>
+<li>ただし Roberts（2006, <em>Journal of Management Studies</em>）の批判がある。実践共同体は管理者が「作る」ものではなく、自発的に生じるものを支えることしかできない。権力関係（誰の知が正統とされるか）や信頼の欠如を無視すると、共同体は特定の解釈だけを吸収・再生産し、他の見方を排除する装置になりうる。</li>
+<li>集約への含意: 誰の判断記録がリポジトリに残り、誰の異論が残らないかは権力の問題である。反対意見・採用しなかった案・失敗事例を残す設計（39の多様性、37の非迎合と接続）は、この批判への直接の処方になる。</li>
+</ul>
+<h2 id="3">3. 実践共同体の効果エビデンスは弱い</h2>
+<ul>
+<li>Li et al.（2009, <em>Implementation Science</em>）の系統的レビューは、ビジネスと医療の実践共同体を調べ、構造が「自発的な非公式ネットワーク」から「正式な教育セッション」まで大きくばらつき、4特徴（社会的相互作用、知識共有、知識創造、アイデンティティ形成）が常には揃わないことを示した。医療分野では定量分析の適格基準を満たす論文がなく、効果は不明と結論された。</li>
+<li>Noar et al.（2023, <em>PLoS ONE</em>）の医療分野の系統的レビュー（50論文）では、統計的に有意な効果を示したのは9研究で、うち臨床アウトカムの改善は2研究だった。著者らはRCTなど厳密な方法の必要性を指摘している。</li>
+<li>つまり「実践共同体を作れば成果が出る」は実証された命題ではない。概念が広く使われすぎて、何を指すかが曖昧になっているという批判（Roberts 2006）も含め、<strong>共同体という言葉を成果の保証として使わない</strong>のが誠実である。</li>
+<li>測るべきは共同体の有無ではなく、後述する新人の適応状態と、判断の再現可能性（42の不在訓練）である。</li>
+</ul>
+<h2 id="4">4. 新人社会化の定量研究</h2>
+<ul>
+<li>Bauer, Bodner, Erdogan, Truxillo &amp; Tucker（2007, <em>Journal of Applied Psychology</em>）は70の独立サンプルのメタ分析で、組織の社会化戦術と新人の情報探索が、<strong>役割明確性・自己効力感・社会的受容</strong>を経由して、職務満足・組織コミットメント・業績・定着意向・離職に結びつくモデルを概ね支持した。</li>
+<li>Saks, Uggerslev &amp; Fassina（2007）のメタ分析では、制度化された社会化（集団で、正式に、順序と時期が決まっており、先輩が手本になる形）が、放任型より役割曖昧さ・離職意向が低く、適合・満足・コミットメント・業績が高い方向と関連した。ただし多くは相関研究であり、戦術を操作した実験的確認は限られる。</li>
+<li>Cable, Gino &amp; Staats（2013, <em>Administrative Science Quarterly</em>）は因果に踏み込んだ。インドの大手BPOの新人605名を対象としたフィールド実験で、個人のアイデンティティ（自分の強み・本当の自分らしさ）を強調する初期社会化が、組織アイデンティティ型と従来の技能訓練型を、6か月後の顧客満足と定着で上回った。米国の実験室実験でも再現し、自己表現が媒介した。</li>
+<li>解釈: 新人を「組織の型にはめる」社会化は、定着と業績の両面で不利になりうる。VISION.mdの「その人だけのアイデアが出てくる」は、型にはめない社会化の帰結として、実験知見に裏づけがある。ただし対象はBPOの電話・チャット業務と学生実験であり、研究開発職へそのまま外挿はできない。</li>
+</ul>
+<h2 id="5-ai">5. AI対話が新人育成で担えること、担えないこと</h2>
+<ul>
+<li>担えること: 役割明確性（何が期待され、判断基準は何か）と自己効力感（聞きにくい質問を何度でも聞ける）への支援。IBM ResearchのChandar et al.（2017）は、新人344名を対象に1か月、対話エージェントによるオンボーディング支援を運用し、メッセージ単位の正確さ約60%で、既存ツールと競合しうる利用継続を確認した。ただしLLM以前のシステムであり、正確さ60%は「答えを鵜呑みにできない」水準である点に注意が要る。</li>
+<li>担えないこと: 社会的受容。AIに聞くことが増えるほど先輩への質問とメンタリングが減る、という懸念は実務調査でも出ている（Clutch 2026、AIを日常利用する正社員669名の調査。ベンダー調査であり方向性の参考）。正統的周辺参加の言葉では、AI対話は「周辺の仕事」にはなっても「正統性を与える共同体」にはならない。</li>
+<li>設計含意: AI対話の出口を人につなぐこと。たとえば「AIと話して出た疑問・自分の案を、週1回人が集まる場（勉強会・レビュー）に持ち込む」形にすると、リポジトリが参加への入口になり、共同体の代替にならない。VISION.mdの循環（ディスカッションでアイデアが溢れる）は、この接続があって初めて回る。</li>
+</ul>
+<h2 id="6">6. 暗黙知集約への含意（このファイルの提案）</h2>
+<ol>
+<li><strong>新人向けの「周辺の仕事」をリポジトリ側に用意する。</strong> 読むだけの入口ではなく、低リスクで本物の判断に触れる課題（過去事例の判断を自分で下してから記録と照合する、など）を置く。38の認知徒弟制（思考過程の可視化）と組み合わせると、記録が教材になる。</li>
+<li><strong>適応の3状態で測る。</strong> 役割明確性・自己効力感・社会的受容を新人に定期的に聞く。AI対話の利用量ではなく、この3つが動いたかで集約の価値を判断する（35の価値測定と接続）。</li>
+<li><strong>型にはめる集約にしない。</strong> 判断記録は「正解集」ではなく「なぜそう判断したか＋別の見方」を残す。Cable et al.（2013）の知見と39の均質化対策が同じ方向を指す。新人の異なる案を記録に残すことが、共同体の再生産装置化（Roberts 2006）への歯止めになる。</li>
+<li><strong>参加レベルを強制しない。</strong> 読むだけ・聞くだけの人を許容し、書く人を増やす圧力をかけない（Wenger et al. 2002の原則3）。書く動機は、自分の判断が再利用された実感（42の再現可能性、35の再利用回数）から作る。</li>
+<li><strong>AI対話と人の場を接続する。</strong> AIとの対話ログから疑問と案を人のディスカッションへ運ぶ経路を設計する。接続がない集約は、社会的受容を痩せさせる方向に働きうる。</li>
+</ol>
+<h2 id="_2">出典</h2>
+<ul>
+<li>Lave, J. &amp; Wenger, E. (1991). <em>Situated Learning: Legitimate Peripheral Participation</em>. Cambridge University Press.（二次要約で内容を確認。原著の精査は未実施）</li>
+<li>Wenger, E., McDermott, R. &amp; Snyder, W. M. (2002). <em>Cultivating Communities of Practice: A Guide to Managing Knowledge</em>. Harvard Business School Press.（7原則の抜粋と書評で確認）</li>
+<li>Roberts, J. (2006). Limits to communities of practice. <em>Journal of Management Studies</em>, 43(3), 623–639. DOI: 10.1111/j.1467-6486.2006.00618.x（要旨と本文抜粋を確認）</li>
+<li>Li, L. C. et al. (2009). Use of communities of practice in business and health care sectors: A systematic review. <em>Implementation Science</em>, 4, 27. DOI: 10.1186/1748-5908-4-27（要旨を確認）</li>
+<li>Noar, A. P. et al. (2023). The aims and effectiveness of communities of practice in healthcare: A systematic review. <em>PLoS ONE</em>, 18(10), e0292343.（要旨を確認）</li>
+<li>Bauer, T. N., Bodner, T., Erdogan, B., Truxillo, D. M. &amp; Tucker, J. S. (2007). Newcomer adjustment during organizational socialization: A meta-analytic review of antecedents, outcomes, and methods. <em>Journal of Applied Psychology</em>, 92(3), 707–721.（要旨を確認）</li>
+<li>Saks, A. M., Uggerslev, K. L. &amp; Fassina, N. E. (2007). Socialization tactics and newcomer adjustment: A meta-analytic review and test of a model. <em>Journal of Vocational Behavior</em>, 70(3), 413–446.（二次要約で確認。原典精査は未実施）</li>
+<li>Cable, D. M., Gino, F. &amp; Staats, B. R. (2013). Breaking them in or eliciting their best? Reframing socialization around newcomers' authentic self-expression. <em>Administrative Science Quarterly</em>, 58(1), 1–36. DOI: 10.1177/0001839213477098（要旨と本文冒頭を確認）</li>
+<li>Chandar, P. et al. (2017). Leveraging conversational systems to assist new hires during onboarding. IBM Research.（要旨を確認）</li>
+<li>Clutch (2026). Employee onboarding in the age of AI.（ベンダー調査。669名。方向性の参考としてのみ使用）</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="43-communities-of-practice-and-newcomers.md">43-communities-of-practice-and-newcomers.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

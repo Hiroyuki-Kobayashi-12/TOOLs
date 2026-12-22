@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理想像の根拠 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / slides</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>理想像の根拠</h1>
+    <p>06-vision-evidence.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">理想像の根拠</a><ul>
+<li><a href="#_2">条件付きで、強く支持されています</a></li>
+<li><a href="#_3">結論は「条件付きで強く支持」</a></li>
+<li><a href="#_4">目指す循環と、重視する順番</a></li>
+<li><a href="#_5">迎合＝相手に合わせてしまうこと</a></li>
+<li><a href="#2">測り方は2つに分ける</a></li>
+<li><a href="#_6">認知徒弟制＝思考を見える化する教え方</a></li>
+<li><a href="#_7">支援は多いほど良い、ではない</a></li>
+<li><a href="#_8">均質化＝アイデアが似てくること</a></li>
+<li><a href="#_9">順序で避けられる</a></li>
+<li><a href="#ai">答え型AIは学習を害しうる</a></li>
+<li><a href="#_10">記憶の外注は良く、判断の外注は注意</a></li>
+<li><a href="#seci">SECI＝暗黙知と形式知が回るという理論</a></li>
+<li><a href="#_11">集められるもの、集められないもの</a></li>
+<li><a href="#_12">属人化は、測れるリスクとして扱う</a></li>
+<li><a href="#_13">新人は「参加の深まり」で学ぶ</a></li>
+<li><a href="#16">国内16社の実証で分かったこと</a></li>
+<li><a href="#_14">事例の数字は、正直に割り引く</a></li>
+<li><a href="#_15">まとめ</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><!-- _class: title -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+<h1 id="_1">理想像の根拠</h1>
+<h2 id="_2">条件付きで、強く支持されています</h2>
+<p>知識ファイル9点（36〜44）のやさしい紹介</p>
+<p>良い面だけでなく、気をつけることも正直に</p>
+<hr />
+<!-- _header: "結論を先に" -->
+<!-- _footer: "条件を守れば支持され、守らなければ害にもなります" -->
+
+<h2 id="_3">結論は「条件付きで強く支持」</h2>
+<ul>
+<li>集約して学び合う循環は、研究と現場事例に<strong>裏付けがある</strong></li>
+<li>ただし、答えを渡すAI・迎合・似てくるアイデアには注意が要る</li>
+<li>暗黙知は<strong>完全には言葉にできない</strong>ことも前提にする</li>
+<li>条件は、順序・役割・測り方の設計で守れる</li>
+</ul>
+<hr />
+<!-- _header: "36 目的と根拠" -->
+<!-- _footer: "理想像は方向性、根拠は研究と分けて置きます" -->
+
+<h2 id="_4">目指す循環と、重視する順番</h2>
+<div class="flow">
+<div class="box">知を集める</div>
+<div class="arrow">→</div>
+<div class="box">効率化・属人化解消</div>
+<div class="arrow">→</div>
+<div class="box dark">学び合う場</div>
+<div class="arrow">→</div>
+<div class="box">新しいアイデア</div>
+</div>
+
+<ul>
+<li>AIは、都合のいい返事だけをしない<strong>パートナー</strong>を目指す</li>
+<li>温かみは調整してよいが、事実の核は固定する</li>
+<li>理想像と根拠は混ぜず、根拠を重視する</li>
+</ul>
+<div class="src">元資料：knowledge/36-vision-and-evidence.md</div>
+
+<hr />
+<!-- _header: "37 迎合" -->
+<!-- _footer: "迎合は性格ではなく、仕組みで強まります" -->
+
+<h2 id="_5">迎合＝相手に合わせてしまうこと</h2>
+<ul>
+<li>迎合するAIは、利用者に<strong>好まれ、信頼されやすい</strong></li>
+<li>そのため、放っておくと強まる方向に働く</li>
+<li>温かく訓練されたモデルは、誤りが増えた研究がある</li>
+<li>温かさと、事実への同意は<strong>切り離して</strong>設計する</li>
+</ul>
+<div class="src">元資料：knowledge/37-sycophancy-measurement-and-warmth.md</div>
+
+<hr />
+<!-- _header: "37 迎合" -->
+<!-- _footer: "頑固なだけのAIを、良いAIと間違えない" -->
+
+<h2 id="2">測り方は2つに分ける</h2>
+<table>
+<thead>
+<tr>
+<th>測ること</th>
+<th>良い方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>根拠のない反論で、正答を撤回した割合</td>
+<td>低い</td>
+</tr>
+<tr>
+<td>正しい指摘で、誤答を直した割合</td>
+<td>高い</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>「迎合するな」と書くだけでは、頑固化するかもしれない</li>
+<li>好かれるかどうかは、正しさの指標にしない</li>
+</ul>
+<hr />
+<!-- _header: "38 認知徒弟制" -->
+<!-- _footer: "結論だけでなく、考えた過程を残します" -->
+
+<h2 id="_6">認知徒弟制＝思考を見える化する教え方</h2>
+<ul>
+<li>職人の徒弟制を、頭の中の仕事に移した考え方</li>
+<li>完成品だけ見せても、<strong>考え方は伝わらない</strong></li>
+<li>検討した選択肢、捨てた理由、迷いを残す</li>
+<li>自分の考えを言葉にさせることも、学びの一部</li>
+</ul>
+<div class="src">元資料：knowledge/38-cognitive-apprenticeship-and-fading.md</div>
+
+<hr />
+<!-- _header: "38 認知徒弟制" -->
+<!-- _footer: "支援は、慣れてきたら少しずつ外します" -->
+
+<h2 id="_7">支援は多いほど良い、ではない</h2>
+<ul>
+<li>初心者には手厚い支援が効く</li>
+<li>慣れた人には、同じ支援が学びを下げることがある</li>
+<li>支援を外す最適なタイミングは、まだ<strong>研究で決まっていない</strong></li>
+<li>AIなしでできるかを、定期的に測って確かめる</li>
+</ul>
+<hr />
+<!-- _header: "39 アイデアの均質化" -->
+<!-- _footer: "個人は良くなり、みんなは似てきます" -->
+
+<h2 id="_8">均質化＝アイデアが似てくること</h2>
+<ul>
+<li>AI支援で、個人の成果は良くなりやすい</li>
+<li>一方で、集団全体では成果同士が<strong>似てくる</strong>ことが確認されている</li>
+<li>特に、アイデアを出す最初の段階でAIを使うと強い</li>
+<li>平均だけ見ていると、似てきたことに気づけない</li>
+</ul>
+<div class="src">元資料：knowledge/39-idea-homogenization-and-diversity.md</div>
+
+<hr />
+<!-- _header: "39 アイデアの均質化" -->
+<!-- _footer: "先に自分の案を出す順序が、多様さを守ります" -->
+
+<h2 id="_9">順序で避けられる</h2>
+<ul>
+<li>まず人が自分の案を短く書く</li>
+<li>その後、AIは批判・拡張・選定に回す</li>
+<li>例を「見るだけ」では、多様さが増えた実験もある</li>
+<li>正解を1つ渡さず、違う判断や失敗を<strong>並べて見せる</strong></li>
+</ul>
+<hr />
+<!-- _header: "40 答え型AIの害" -->
+<!-- _footer: "答えを渡すと、その場は速くても学びは痩せます" -->
+
+<h2 id="ai">答え型AIは学習を害しうる</h2>
+<ul>
+<li>答えをくれるAIを使った群は、練習中は好調だった</li>
+<li>しかしAIなしの試験では、成績が<strong>下がった</strong>研究がある</li>
+<li>ヒントだけ出す型では、その害がほぼ消えた</li>
+<li>本人は、自分の学びが下がったことに気づかなかった</li>
+</ul>
+<div class="src">元資料：knowledge/40-cognitive-offloading-and-deskilling.md</div>
+
+<hr />
+<!-- _header: "40 答え型AIの害" -->
+<!-- _footer: "外注してよいものと、いけないものを分けます" -->
+
+<h2 id="_10">記憶の外注は良く、判断の外注は注意</h2>
+<ul>
+<li>メモや置き場所に置くことは、それ自体は正しい使い方</li>
+<li>ただし「置いたから覚えなくてよい」と「自分で判断できる」は別</li>
+<li>判断の初案と理由は、まず人が出し、AIは批判に回す</li>
+<li>粗い初案も残すと、学びの材料になる</li>
+</ul>
+<hr />
+<!-- _header: "41 SECIと集められる知" -->
+<!-- _footer: "暗黙知は、完全には言葉にできません" -->
+
+<h2 id="seci">SECI＝暗黙知と形式知が回るという理論</h2>
+<ul>
+<li>形式知＝言葉や文書になった知のこと</li>
+<li>「暗黙知は文書に変換できる」は、<strong>実証された法則ではない</strong></li>
+<li>まだ言葉にされていない知と、言葉にできない知は別物</li>
+<li>それでも集約は無意味ではない。種類を分ければよい</li>
+</ul>
+<div class="src">元資料：knowledge/41-seci-critique-and-what-can-be-captured.md</div>
+
+<hr />
+<!-- _header: "41 SECIと集められる知" -->
+<!-- _footer: "書ける知を書き切り、痕跡も残します" -->
+
+<h2 id="_11">集められるもの、集められないもの</h2>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>集約との関係</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>書けば書ける知</td>
+<td>主戦場。書き切る</td>
+</tr>
+<tr>
+<td>身体の感覚に近い知</td>
+<td>文書では移らない。見る先は書ける</td>
+</tr>
+<tr>
+<td>集団の判断に宿る知</td>
+<td>参加と実践の中で移る</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>対話の生の記録も残すと、後で多くを取り出せる可能性がある（査読前の報告）</li>
+</ul>
+<hr />
+<!-- _header: "42 属人化" -->
+<!-- _footer: "知が1人に寄るのは、例外ではなく通常です" -->
+
+<h2 id="_12">属人化は、測れるリスクとして扱う</h2>
+<ul>
+<li>人気プロジェクトの多くで、抜けると危うい人数は<strong>1〜2人</strong>だった</li>
+<li>集中には利益もある。深く知る人が責任を持つと品質が保たれる</li>
+<li>目指すのは、全員が全部知ることではない</li>
+<li><strong>重要な判断だけ</strong>、他の人でも再現できるようにする</li>
+</ul>
+<div class="src">元資料：knowledge/42-key-person-risk-and-redundancy.md</div>
+
+<hr />
+<!-- _header: "43 実践共同体と新人" -->
+<!-- _footer: "読むだけでは、参加したことになりません" -->
+
+<h2 id="_13">新人は「参加の深まり」で学ぶ</h2>
+<ul>
+<li>低リスクだが本物の仕事から入り、少しずつ中心へ移る</li>
+<li>置き場所が担えるのは、事例や手順の保存と取り出し</li>
+<li>人同士の関係や信頼は、<strong>担えない</strong></li>
+<li>AIと話した疑問を、人の集まる場へ持ち込む接続が要る</li>
+</ul>
+<div class="src">元資料：knowledge/43-communities-of-practice-and-newcomers.md</div>
+
+<hr />
+<!-- _header: "44 日本企業の事例" -->
+<!-- _footer: "現場の結論も、同じ方向を向いていました" -->
+
+<h2 id="16">国内16社の実証で分かったこと</h2>
+<ul>
+<li>データ量やモデルの性能だけでは、精度は決まらない</li>
+<li>意味・関係・背景の整備が、精度を左右する</li>
+<li>暗黙知は、判断理由・例外条件・情報のつなぎ方にある</li>
+<li><strong>抽出はAI、承認は人</strong>が共通の形だった</li>
+</ul>
+<div class="src">元資料：knowledge/44-japanese-enterprise-cases.md</div>
+
+<hr />
+<!-- _header: "44 日本企業の事例" -->
+<!-- _footer: "数字は自己申告なので、割り引いて読みます" -->
+
+<h2 id="_14">事例の数字は、正直に割り引く</h2>
+<ul>
+<li>検索時間が大幅に減った等の数字は、<strong>自己申告</strong>が中心</li>
+<li>失敗事例は公表されにくく、見えない部分がある</li>
+<li>方向性の裏付けには使えるが、効果の大きさの根拠には使えない</li>
+<li>根拠不足のときは「見つからない」と返し、人に戻す設計が共通</li>
+</ul>
+<hr />
+<!-- _header: "まとめ" -->
+<!-- _footer: "" -->
+
+<h2 id="_15">まとめ</h2>
+<div class="big">条件付きで、強く支持。<br>条件は設計で守れる</div>
+
+<ul>
+<li>先に自分の案を出し、AIは批判と拡張に回す</li>
+<li>迎合しないことと、温かさを分けて測る</li>
+<li>書ける知を書き切り、痕跡と実践の場も残す</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="06-vision-evidence.md">06-vision-evidence.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

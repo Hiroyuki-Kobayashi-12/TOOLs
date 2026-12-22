@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIエージェント Hooks・Deny・Skills/MCP・コンテキストエンジニアリング・用語集（Round 3） — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>AIエージェント Hooks・Deny・Skills/MCP・コンテキストエンジニアリング・用語集（Round 3）</h1>
+    <p>20-hooks.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#ai-hooksdenyskillsmcpround-3">AIエージェント Hooks・Deny・Skills/MCP・コンテキストエンジニアリング・用語集（Round 3）</a><ul>
+<li><a href="#summary">Summary（結論先出し）</a></li>
+<li><a href="#findings">Findings</a><ul>
+<li><a href="#1-hooks">1. Hooks — 「お願い」ではなく「必ず走るコード」</a><ul>
+<li><a href="#11">1.1 フックとは何か（ゼロから）</a></li>
+<li><a href="#12">1.2 イベント一覧と使いどころ</a></li>
+<li><a href="#13">1.3 どこで使えるか（ここが一番大事な区別）</a></li>
+<li><a href="#14-copilot">1.4 書き方（Copilot形式の最小例）</a></li>
+<li><a href="#15-4">1.5 実践レシピ4つ</a></li>
+<li><a href="#16-git-hooks">1.6 git hooks（エージェント以前からある仕組み）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める解説メモです（2026-12-17調査、公式ドキュメント中心）。知らない用語は24-glossary.mdを参照してください。</p>
+</blockquote>
+<h1 id="ai-hooksdenyskillsmcpround-3">AIエージェント Hooks・Deny・Skills/MCP・コンテキストエンジニアリング・用語集（Round 3）</h1>
+<ul>
+<li>対象読者: MLエンジニア（Python/PyTorch、VS Code、GitHub Copilot、Microsoft 365 Copilot）。AIエージェント用語は初学者想定。</li>
+<li>調査日: 2026-12-17。公式ドキュメントを優先し、Qiita/Zenn等の実践記事で補った。日付・URLを明記する。</li>
+<li><strong>重要な前提（2026-12-17時点）</strong>: 機能名・設定キーは数週間単位で変わる。特にVS CodeのHooksはpublic preview扱いで、セッションがどの「harness（実行基盤）」で動くかで仕様が変わる。導入前に必ず自分の環境で小さな診断フックから検証すること。未確認・二次情報は「⚠️未検証」と明記した。</li>
+</ul>
+<h2 id="summary">Summary（結論先出し）</h2>
+<ol>
+<li><strong>HooksはCopilotにもある。Claude Code専用ではない。</strong> GitHub公式によればHooksはGitHub Copilot app、Copilot CLI、Copilot cloud agent、VS Code（public preview）で使える。VS CodeではSession Targetで「Copilot」を選んだセッションがCopilot CLI/appと共通のharness・フック形式を使う。「Claude」「Codex」を選ぶとそれぞれ独自形式になる。出典: https://docs.github.com/en/copilot/concepts/customizations/hooks （2026-12-17閲覧）、https://code.visualstudio.com/docs/agent-customization/hooks （同日閲覧）。</li>
+<li><strong>「絶対に破ってはいけないルール」はAGENTS.md等の散文に書くだけでは不十分。</strong> 散文はモデルへの「お願い（コンテキスト）」であり、確率的に無視されうる。決定的な強制は、①権限ルール（deny）、②<code>preToolUse</code>フック、③git hooks、④CI/ブランチ保護、の層に置く。GitHub公式も「custom instructionsと違い、hooksはモデルにルール遵守を求めるのではなくコードを実行する」と明言している（上記GitHub Docs）。</li>
+<li><strong>VS Codeのターミナル自動承認ルールで <code>false</code> は「拒否」ではなく「確認を求める（ask）」。</strong> 本当に止めたいものは<code>preToolUse</code>フックのdeny、Claude Codeのdenyルール、サンドボックス、CIで止める。出典: https://code.visualstudio.com/docs/agents/run/approvals （2026-12-17閲覧）。</li>
+<li><strong>Skills / MCP / prompt files / custom agents / instructionsは競合ではなくレイヤーが違う。</strong> Instructions=常時入る前提、Skills=必要なときだけ読まれる手順書パッケージ、MCP=外部システムへの「手足（ツール）」、custom agent=役割＋使えるツールの束、prompt file=人間が <code>/</code> で呼ぶ定型文。コスト（コンテキスト消費）の付き方が決定的に違う。</li>
+<li><strong>長いセッションは高く・悪くなる。</strong> 毎ターン履歴全体が再送され（キャッシュが効いても割引止まり）、入力が長いほど精度が落ちる「context rot」が実測されている（Chroma、2025-07-14、18モデル）。セッション衛生（短く切る、要約して移る、サブエージェントに探索を任せる）がクレジット効率の本丸。</li>
+<li><strong>2026-06-01以降、Copilotはトークン従量のAI Credits制</strong>（1 credit = $0.01、input/output/cachedで単価が違う。コード補完は対象外）。出典: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing （2026-12-17閲覧）。だから「何トークン・どの種類を・なぜ使ったか」を記録できる設計（trailer、フックでのログ、CIゲート）が、12月のクレジット効率の証明に直結する。</li>
+</ol>
+<hr />
+<h2 id="findings">Findings</h2>
+<h3 id="1-hooks">1. Hooks — 「お願い」ではなく「必ず走るコード」</h3>
+<h4 id="11">1.1 フックとは何か（ゼロから）</h4>
+<p>フック（hook）とは、<strong>エージェントの動作の決まった節目で、あなたの書いたプログラムが自動的に実行される仕組み</strong>である。PyTorchで言えば <code>register_forward_hook</code> に近い発想で、「forwardの直前/直後に必ずこの処理を挟む」と登録しておくものだ。違いは、対象がテンソルではなく「ツール呼び出し」である点。</p>
+<p>AIコーディングエージェントは、内部で「考える→ツールを呼ぶ（ファイルを読む、編集する、ターミナルでコマンドを実行する）→結果を見る→また考える」というループを回す。フックはこのループの節目に割り込む:</p>
+<pre><code class="language-text">ユーザーのプロンプト
+  → [sessionStart / userPromptSubmitted フック]
+  → モデルが「bashで rm -rf ... を実行したい」と決める
+  → [preToolUse フック] ← ここで検査して deny すれば実行されない
+  → ツール実行
+  → [postToolUse フック] ← ここで lint / format / ログ記録
+  → モデルが結果を見て次を決める …（繰り返し）
+  → [agentStop / Stop フック] ← 完了チェック、通知
+  → [sessionEnd フック]
+</code></pre>
+<p>フックプログラムは標準入力（stdin）で「何が起きようとしているか」をJSONで受け取り、標準出力（stdout）にJSONで判定を返す、というのが共通パターンである。モデルはこの判定を「お願い」として解釈するのではなく、harness（実行基盤）が機械的に適用する。ここがinstructionsファイルとの本質的な違いである。</p>
+<h4 id="12">1.2 イベント一覧と使いどころ</h4>
+<p>GitHub Copilot（CLI/cloud/VS CodeのCopilot harness）の代表的イベント（公式: https://docs.github.com/en/copilot/concepts/customizations/hooks 、詳細リファレンス: https://docs.github.com/en/copilot/reference/hooks-reference 、いずれも2026-12-17閲覧）:</p>
+<table>
+<thead>
+<tr>
+<th>イベント</th>
+<th>いつ発火するか</th>
+<th>止められるか</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sessionStart</code></td>
+<td>新規/再開セッションの最初のプロンプト時</td>
+<td>追加コンテキスト注入可</td>
+<td>環境初期化、監査ログ開始、プロジェクト状態の検証</td>
+</tr>
+<tr>
+<td><code>userPromptSubmitted</code></td>
+<td>ユーザーがプロンプトを送った直後</td>
+<td>プロンプト自体のブロック可（VS Code公式）</td>
+<td>利用ログ、禁止語チェック</td>
+</tr>
+<tr>
+<td><code>preToolUse</code></td>
+<td>ツール実行の直前</td>
+<td><strong>可（allow/deny/ask、引数の書き換えも）</strong></td>
+<td>危険コマンド遮断、評価データ編集の禁止、承認要求</td>
+</tr>
+<tr>
+<td><code>postToolUse</code></td>
+<td>ツール成功直後</td>
+<td>不可（もう実行済み）。<code>additionalContext</code>追加可</td>
+<td>自動format/lint、結果ログ、統計</td>
+</tr>
+<tr>
+<td><code>postToolUseFailure</code></td>
+<td>ツール失敗時</td>
+<td>不可</td>
+<td>エラー記録、通知</td>
+</tr>
+<tr>
+<td><code>agentStop</code>（Claude Codeでは <code>Stop</code>）</td>
+<td>メインエージェントが応答を終えたとき</td>
+<td>場合により継続を強制</td>
+<td>完了前チェック（テスト未実行なら差し戻し）</td>
+</tr>
+<tr>
+<td><code>subagentStart</code> / <code>subagentStop</code></td>
+<td>サブエージェント開始/完了</td>
+<td>限定的</td>
+<td>委任の監査</td>
+</tr>
+<tr>
+<td><code>preCompact</code></td>
+<td>コンテキスト圧縮の直前</td>
+<td>—</td>
+<td>要約で消える前に重要情報をファイルへ退避</td>
+</tr>
+<tr>
+<td><code>errorOccurred</code></td>
+<td>エラー発生時</td>
+<td>不可</td>
+<td>デバッグログ、通知</td>
+</tr>
+<tr>
+<td><code>sessionEnd</code></td>
+<td>セッション終了/打ち切り時</td>
+<td>不可</td>
+<td>後始末、レポート生成</td>
+</tr>
+</tbody>
+</table>
+<p>Claude Code側はイベントがさらに多く（2026年時点で30超という二次情報あり。⚠️正確な数はバージョン依存、公式 https://code.claude.com/docs/en/hooks で確認）、名前はPascalCase（<code>PreToolUse</code>、<code>PostToolUse</code>、<code>Stop</code>、<code>SessionStart</code>、<code>UserPromptSubmit</code>、<code>Notification</code>等）。CopilotもPascalCaseエイリアスを受け付けるが、<strong>イベント名の書き方で受け取るJSONのフィールド名が変わる</strong>点に注意: Copilotの <code>preToolUse</code> はcamelCase（<code>toolName</code>、<code>toolArgs</code>）、互換エイリアス <code>PreToolUse</code> はsnake_case（<code>tool_name</code>、<code>tool_input</code>）で、ツール名もClaude式（<code>Read</code>/<code>Write</code>/<code>Edit</code>）になりうる（VS Code公式、2026-12-17閲覧）。「同じフックファイルが置ける＝同じように動く」ではない。</p>
+<h4 id="13">1.3 どこで使えるか（ここが一番大事な区別）</h4>
+<table>
+<thead>
+<tr>
+<th>表面（surface）</th>
+<th>Hooks</th>
+<th>設定場所</th>
+<th>実行環境・注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code Copilot（Session Target=Copilot）</td>
+<td><strong>public preview</strong></td>
+<td>ワークスペース <code>.github/hooks/*.json</code>、ユーザー <code>~/.copilot/hooks/</code></td>
+<td>Copilot CLI/appと共通harness。信頼済みフォルダが必要。<code>chat.useHooks=false</code>（User設定）でリポジトリ/カスタムエージェントのフックを止められるが、ユーザーフックやポリシーフックは止まらない</td>
+</tr>
+<tr>
+<td>VS Code（Session Target=Claude / Codex）</td>
+<td>各自の形式</td>
+<td>Claude: <code>.claude/settings.json</code> 等</td>
+<td>モデル名ではなくharnessで仕様が決まる。ClaudeモデルでもCopilotセッションならCopilotルール</td>
+</tr>
+<tr>
+<td>Copilot CLI</td>
+<td>対応（全イベント）</td>
+<td><code>.github/hooks/*.json</code>、<code>~/.copilot/hooks/*.json</code>、<code>.github/copilot/settings.json</code> の <code>hooks</code>、<code>.claude/settings.json</code> も読む、プラグイン、ポリシー（<code>/etc/github-copilot/policy.d/*.json</code> 等）</td>
+<td>ローカルマシンで実行。複数ソースは上書きでなく合算される</td>
+</tr>
+<tr>
+<td>Copilot cloud agent</td>
+<td>対応（<strong>イベントはサブセット</strong>）</td>
+<td>クローンされたリポジトリの <code>.github/hooks/*.json</code> のみ（デフォルトブランチに存在必須という二次情報あり）</td>
+<td>一時的なLinuxサンドボックス内。<code>bash</code>/<code>command</code>のみ有効（PowerShell無視）。対話不可なので <code>ask</code> はdeny扱い。書いたログはジョブ終了で消える</td>
+</tr>
+<tr>
+<td>GitHub Copilot app</td>
+<td>対応</td>
+<td>リポジトリフック＋プラグイン</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>対応（最も成熟）</td>
+<td><code>~/.claude/settings.json</code>、<code>.claude/settings.json</code>（共有可）、<code>.claude/settings.local.json</code>（個人）</td>
+<td>exit code 2でブロック、またはJSONで <code>permissionDecision: deny</code></td>
+</tr>
+<tr>
+<td>Microsoft 365 Copilot</td>
+<td>⚠️該当する開発者向けフック機構は確認できず</td>
+<td>—</td>
+<td>業務アプリ側のCopilotであり、コーディングエージェントのフックとは別物と考えるべき</td>
+</tr>
+</tbody>
+</table>
+<p>出典: GitHub Docs上記2件、VS Code公式 https://code.visualstudio.com/docs/agent-customization/hooks （いずれも2026-12-17閲覧）。二次解説として、2026-12-11確認と明記した https://kipt.me/guides/copilot-hooks も上記と整合。</p>
+<h4 id="14-copilot">1.4 書き方（Copilot形式の最小例）</h4>
+<p><code>.github/hooks/project-hooks.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;hooks&quot;: {
+    &quot;preToolUse&quot;: [
+      { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;python3 .github/hooks/guard.py&quot;, &quot;timeoutSec&quot;: 10 }
+    ],
+    &quot;postToolUse&quot;: [
+      { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;python3 .github/hooks/after_edit.py&quot;, &quot;timeoutSec&quot;: 30 }
+    ]
+  }
+}
+</code></pre>
+<p>ポイント:
+- <code>"version": 1</code> が必須。イベント名→エントリ配列。
+- エントリは <code>bash</code>（Unix）、<code>powershell</code>（Windows）、<code>command</code>（共通フォールバック）、<code>cwd</code>、<code>env</code>、<code>timeoutSec</code>（デフォルト30秒）。CLIではシェルを介さない <code>exec</code>+<code>args</code> 形式もある。
+- フックは同期実行でエージェントを止める。公式は「可能なら5秒未満」を推奨。重いテストを毎編集で回すと、クレジット以前に待ち時間が爆発する。
+- stdoutには最終判定JSONを<strong>1個だけ</strong>出す。診断ログはstderrへ。余計なstdout出力はJSONパースを壊し、判定が無効化されうる。
+- <code>preToolUse</code> で何も決めない場合は <code>{}</code> を返す（＝通常の権限フローに委ねる。自動承認ではない）。
+- エラー時の挙動は非対称: Copilotではコマンド型 <code>preToolUse</code> のエラーはdeny扱いだが、<strong>タイムアウトは通常権限にフォールスルー</strong>する（VS Code公式）。「フックが落ちれば止まるはず」と思い込まないこと。テストで確認する。</p>
+<p>Claude Code形式（参考。<code>.claude/settings.json</code>）は3階層（イベント→matcher→ハンドラ）:</p>
+<pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 .claude/hooks/format.py&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>Claude Codeではexit code <code>0</code>=続行、<code>2</code>=ブロック（stderrの理由がモデルに返る）、それ以外は非ブロックエラー。<code>1</code>では止まらないのが有名な落とし穴（公式ガイド https://code.claude.com/docs/en/hooks-guide 、2026-12-17検索確認）。</p>
+<h4 id="15-4">1.5 実践レシピ4つ</h4>
+<p><strong>レシピA: 危険コマンドを止める（preToolUse）</strong>
+モデルが <code>rm -rf /</code>、<code>git push --force origin main</code>、<code>DROP TABLE</code> 等を実行しようとした瞬間にdenyし、理由を返す。理由がモデルに返るので、モデルは安全な代替案に切り替えられる。「単なる拒否」ではなく「理由つきガードレール」になる（Qiita実践記事、2026-09-01: https://qiita.com/Akinori901/items/1abf2a5d1360673ab2d2 ）。Zennの検証記事では危険コマンド遮断・シークレット検出・自動lintの3レシピを21件のテストで全PASSさせている（https://zenn.dev/seeda_yuto/articles/claude-code-hooks-practical-guide 、閲覧2026-12-17）。⚠️パターンマッチは完全ではない。<code>python -c "import shutil; shutil.rmtree(...)"</code> のような迂回は文字列検査では止まらない。サンドボックスと併用する（§2）。</p>
+<p><strong>レシピB: 編集後にlint/testを自動実行（postToolUse）</strong>
+<code>.py</code> が編集されたら <code>ruff format</code> / <code>ruff check</code> を回し、結果を <code>additionalContext</code> でモデルに返す。モデルが「lintを忘れる」問題が構造的に消える。ただし毎回フルテストは遅く高い。編集ファイルに対応する高速テストだけ、失敗時のみ詳細を返す、が定石。Qiita完全ガイド（2026-03-15）: https://qiita.com/long-910/items/fbdffe47bc5756402134 。</p>
+<p><strong>レシピC: 利用量・クレジットをコミット時に記録する</strong>
+<code>sessionStart</code>/<code>userPromptSubmitted</code>/<code>postToolUse</code> で「いつ・どのツールが・何回」呼ばれたかをJSONLに追記し（引数や結果の中身は記録しない。シークレット混入防止）、コミット時に集計をtrailerへ入れる（§5 trailer、§6）。cloud agentではサンドボックス内ログが消えるため、残したいものはhttpフックで外部へ送るか、PR本文/CI側で集計する必要がある（GitHub hooks reference）。</p>
+<p><strong>レシピD: コミットメッセージtrailerを強制する</strong>
+これはエージェントフックではなくgitフック（<code>commit-msg</code>）の仕事。§1.6と§6参照。エージェントがコミットしても人間がコミットしても同じ検査がかかるのが利点。</p>
+<h4 id="16-git-hooks">1.6 git hooks（エージェント以前からある仕組み）</h4>
+<p>git hooksは、gitの操作の節目で実行されるスクリプト。<code>.git/hooks/</code> はリポジトリに含まれないため、チーム共有には <code>.githooks/</code> 等に置いて <code>git config core.hooksPath .githooks</code> で指すのが定番。</p>
+<table>
+<thead>
+<tr>
+<th>gitフック</th>
+<th>いつ</th>
+<th>非ゼロ終了で</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pre-commit</code></td>
+<td>コミット作成前（メッセージ入力前）</td>
+<td>コミット中止</td>
+<td>stagedファイルのlint/format、シークレット検査、評価データ変更の検出</td>
+</tr>
+<tr>
+<td><code>prepare-commit-msg</code></td>
+<td>デフォルトメッセージ生成後、エディタ前</td>
+<td>中止</td>
+<td>ブランチ名からチケットID挿入、trailer自動付与</td>
+</tr>
+<tr>
+<td><code>commit-msg</code></td>
+<td>メッセージ保存後</td>
+<td>中止</td>
+<td>trailer必須チェック、メッセージ規約</td>
+</tr>
+<tr>
+<td><code>pre-push</code></td>
+<td>push前</td>
+<td>push中止</td>
+<td>高速テスト、禁止ブランチへのpush防止</td>
+</tr>
+</tbody>
+</table>
+<p>注意: クライアント側gitフックは <code>git commit --no-verify</code> でスキップできる。つまり「うっかり防止」には効くが「悪意・迂回防止」にはならない。最終防衛線はCIとブランチ保護（required checks）である。この多層構造が§6の骨格になる。</p>
+    <div class="point">このページは生成物です。直すときは <a href="20-hooks.md">20-hooks.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>images — 説明画像の使い方 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design / images</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>images — 説明画像の使い方</h1>
+    <p>README.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#images">images — 説明画像の使い方</a><ul>
+<li><a href="#_1">基本</a></li>
+<li><a href="#_2">生成するとき</a></li>
+<li><a href="#_3">確認すること</a></li>
+<li><a href="#_4">置き場</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="images">images — 説明画像の使い方</h1>
+<p>スライドや文書で使う説明画像のルールです。
+画像は全体像を示すために使い、図解と役割を分けます。</p>
+<h2 id="_1">基本</h2>
+<ul>
+<li>説明画像は<strong>全体像を1枚</strong>で示す用途に使います</li>
+<li>同じ内容を、画像と図解の両方で繰り返しません</li>
+<li>配置は画面の半分以上を占める大きさで、小さく添えるだけにしません</li>
+<li>キャプションで「何の図か、どう読むか」を1行添えます</li>
+<li>代替テキスト（alt）にも、図の内容を短く書きます</li>
+</ul>
+<h2 id="_2">生成するとき</h2>
+<ul>
+<li>プロンプトは <a href="prompts.html">prompts.md</a> の雛形から作ります</li>
+<li>画像内の文字は<strong>大きく短く</strong>。長い文章を画像に入れません</li>
+<li>色は青基調にゆずイエローを少し。白背景で、余白を広く取ります</li>
+<li>人物・ロゴ・会社名は入れません</li>
+</ul>
+<h2 id="_3">確認すること</h2>
+<ul>
+<li>誤字・文字化け・不自然な表現がないか、必ず目で確認します</li>
+<li>文字が背景に隠れていないか、スマホサイズでも読めるか見ます</li>
+<li>数値や固有名詞が正しいか、元の資料と照らします</li>
+<li>確認できない点がある場合は、その旨を正直に伝えます</li>
+</ul>
+<h2 id="_4">置き場</h2>
+<ul>
+<li>画像ファイルは、使う資料の近くに置きます
+  （例：スライドと同じフォルダの <code>images/</code>）</li>
+<li>GitHubへ載せるかどうかは資料ごとに決めます。
+  大きな画像は、必要なものだけを載せます</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

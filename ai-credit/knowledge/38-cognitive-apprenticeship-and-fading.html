@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>認知徒弟制（cognitive apprenticeship）— 思考を見える化し、支援を外していく設計 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>認知徒弟制（cognitive apprenticeship）— 思考を見える化し、支援を外していく設計</h1>
+    <p>38-cognitive-apprenticeship-and-fading.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#cognitive-apprenticeship">認知徒弟制（cognitive apprenticeship）— 思考を見える化し、支援を外していく設計</a><ul>
+<li><a href="#3">結論（3行）</a></li>
+<li><a href="#6collins-brown-newman-1989">理論: 6つの方法（Collins, Brown &amp; Newman 1989）</a></li>
+<li><a href="#_1">実証データ</a><ul>
+<li><a href="#1-belland-et-al-2017">1. 足場かけ全体は効くが、フェーディングの優位は未検出（Belland et al. 2017）</a></li>
+<li><a href="#2-tetzlaff-et-al-2025">2. 支援は習熟で逆転する: 専門性逆転効果（Tetzlaff et al. 2025）</a></li>
+<li><a href="#3-6matsuo-2024">3. 職場では6段階は順番通りではない（Matsuo 2024、日本の病院）</a></li>
+</ul>
+</li>
+<li><a href="#_2">暗黙知リポジトリへの適用（設計案）</a></li>
+<li><a href="#_3">未確認・注意</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="cognitive-apprenticeship">認知徒弟制（cognitive apprenticeship）— 思考を見える化し、支援を外していく設計</h1>
+<p>作成: 2026-12-17（夜間調査）
+位置づけ: VISION.md の「新しく入った人もAIと喋ってスキルアップし、その人だけのアイデアが出てくる循環」と、原体験「理解できるまでAIと話し続けてスキルアップしてきた」への根拠データ。AIチューターのRCTや自己説明の効果は research-vision-evidence-2026-12-17.md §3 に既出のため、ここでは「熟達者の思考をどう見せ、支援をどう外すか」という徒弟制の設計原理と、その実証・反証に絞る。</p>
+<h2 id="3">結論（3行）</h2>
+<ol>
+<li>暗黙知リポジトリが溜めるのは「結論（成果物）」だが、徒弟制が伝えるのは「思考の過程」である。結論だけを検索して渡すAIは、学校教育が批判されてきた「完成品だけ見せる」形の再生産になりうる。判断に至る過程・捨てた選択肢・迷いを残すことが、リポジトリを教材に変える条件になる。</li>
+<li>支援は「多いほどよい」ではない。初心者には手厚い支援が効き（d=0.505）、習熟者には同じ支援が学習を下げた（d=-0.428）という専門性逆転効果が、60実験のメタ分析で確認されている。AIパートナーは相手の習熟に合わせて支援量を下げる（フェーディング）設計が要る。</li>
+<li>ただし「フェーディングすれば必ずよい」も実証は弱い。コンピュータ支援の足場かけ全体は中程度の効果（g=0.46）だが、フェーディングの有無による差はメタ分析で検出されなかった。外すタイミングの正解は未確立で、無支援での測定とセットで自分たちで確かめる領域である。</li>
+</ol>
+<h2 id="6collins-brown-newman-1989">理論: 6つの方法（Collins, Brown &amp; Newman 1989）</h2>
+<p>認知徒弟制は、職人の徒弟制（見て、真似て、少しずつ任される）を、読み書き・数学のような「思考が見えない」領域へ移した枠組み。核の主張は「学校は熟達者の完成品（整った文章、正しい証明）だけを見せ、そこへ至る思考過程を見せない。思考を見える化（making thinking visible）せよ」というもの。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>内容</th>
+<th>暗黙知リポジトリ＋AIでの対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>モデリング</td>
+<td>熟達者が思考を声に出しながら実演する</td>
+<td>判断記録に「なぜそう判断したか、他に何を検討して捨てたか」を残す。AIがそれを再生して見せる</td>
+</tr>
+<tr>
+<td>コーチング</td>
+<td>学習者の試行を観察し、ヒント・フィードバック・再モデリングで寄せる</td>
+<td>新人の試行（評価の解釈、実験案）にAIが即時フィードバックする</td>
+</tr>
+<tr>
+<td>スキャフォールディング（足場かけ）</td>
+<td>学習者ができる部分はやらせ、できない部分だけ支える</td>
+<td>テンプレート、チェックリスト、部分的に埋まった記入例</td>
+</tr>
+<tr>
+<td>アーティキュレーション（言語化）</td>
+<td>学習者に自分の思考を言葉にさせる</td>
+<td>「なぜその結論か」を新人自身に言わせ、それ自体を新しい判断記録として溜める</td>
+</tr>
+<tr>
+<td>リフレクション（省察）</td>
+<td>自分の過程を熟達者・他者・理想像と比べる</td>
+<td>自分の判断と過去の判断記録を並べて差分を議論する</td>
+</tr>
+<tr>
+<td>エクスプロレーション（探索）</td>
+<td>問題設定そのものを学習者に任せる</td>
+<td>新人が自分で問いを立て、その人だけのアイデアを出す段階</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>出典: Collins, Brown &amp; Newman, "Cognitive apprenticeship: Teaching the crafts of reading, writing, and mathematics", in Resnick (ed.) Knowing, Learning, and Instruction (1989), pp.453–494。https://psycnet.apa.org/record/1989-98135-013</li>
+<li>一般向け解説: Collins, Brown &amp; Holum, "Cognitive apprenticeship: Making thinking visible", American Educator 15(3)（1991）。https://www.aft.org:443/ae/winter1991/collins_brown_holum</li>
+</ul>
+<h2 id="_1">実証データ</h2>
+<h3 id="1-belland-et-al-2017">1. 足場かけ全体は効くが、フェーディングの優位は未検出（Belland et al. 2017）</h3>
+<ul>
+<li>STEM教育のコンピュータベース足場かけ144実験・333成果のメタ分析で、認知成果への効果は g=0.46（中程度）で、文脈・対象・評価水準を通じて一貫して正だった。</li>
+<li>一方、支援を段階的に外す（fading）かどうかの比較では、効果の差は検出されなかった。フェーディングのみを行った成果の数が少なく（12件程度とされる）、検出力不足の可能性が指摘されている。「差が検出されなかった」は「差がない」ではない。</li>
+<li>含意: 足場（テンプレート、ヒント、部分例）を用意すること自体には根拠がある。外し方の最適解は、既存研究からは決められない。</li>
+<li>出典: Belland, Walker, Kim &amp; Lefler, "Synthesizing results from empirical research on computer-based scaffolding in STEM education: A meta-analysis", Review of Educational Research 87(2), 309–344（2017年4月）。https://eric.ed.gov/?id=EJ1133348</li>
+</ul>
+<h3 id="2-tetzlaff-et-al-2025">2. 支援は習熟で逆転する: 専門性逆転効果（Tetzlaff et al. 2025）</h3>
+<ul>
+<li>60実験・176効果量・参加者5,924名のメタ分析。事前知識が低い学習者は手厚い支援でよく学び（d=0.505）、事前知識が高い学習者は支援が少ない方がよく学んだ（d=-0.428）。</li>
+<li>効果は非対称で、「初心者に支援を与える」利益の方が「習熟者から支援を外す」利益より大きい。つまり迷ったら初心者側を手厚くする方が安全で、習熟者向けには速い抜け道を用意するのがよい。</li>
+<li>限界: 対象は主に学校・大学の学習実験であり、職場の新人育成やAI対話そのものを測ったものではない。年少者や人文・言語領域では証拠が弱いと著者らも述べている。</li>
+<li>出典: Tetzlaff, Simonsmeier, Peters &amp; Brod, "A cornerstone of adaptivity: A meta-analysis of the expertise reversal effect", Learning and Instruction 98, 102142（2025年4月17日オンライン公開）。https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf</li>
+</ul>
+<h3 id="3-6matsuo-2024">3. 職場では6段階は順番通りではない（Matsuo 2024、日本の病院）</h3>
+<ul>
+<li>日本の大学病院の看護師41名への自由記述調査をグラウンデッド・セオリーで分析した質的研究。新人看護師の指導者（プリセプター）は、コーチング・足場かけ・探索の最中に言語化と省察を差し挟んでおり、足場かけと探索は密接に関連していた。</li>
+<li>つまり実務では「言語化・省察は後半の段階」ではなく、最初から並行して起きる。6方法を直線のカリキュラムとして実装するより、どの段階でも「なぜそう思うか言ってみて」「過去の判断と比べてどう違うか」を挟める設計が実態に近い。</li>
+<li>限界: 1病院・41名・回想に基づく質的研究であり、効果の大きさを示すものではない。構造の示唆として扱う。</li>
+<li>出典: Matsuo, "A revised model of cognitive apprenticeship: A qualitative study", International Journal of Training and Development（2024年6月21日初出）。https://onlinelibrary.wiley.com/doi/abs/10.1111/ijtd.12336</li>
+</ul>
+<h2 id="_2">暗黙知リポジトリへの適用（設計案）</h2>
+<ol>
+<li><strong>過程を残す</strong>: 判断記録の型に「検討した選択肢」「捨てた理由」「迷った点」を必須欄として入れる。結論だけの記録は検索には使えても、モデリング（思考の実演）には使えない。</li>
+<li><strong>支援レベルの梯子を持つ</strong>: AIの応答を段階化する（例: L1 完成例を見せる → L2 部分的に埋まった例 → L3 ヒントのみ → L4 質問のみ → L5 新人が問題設定から行う）。学習者の成功・失敗に応じて上げ下げする「随伴性（contingency）」が足場かけの定義上の核であり、固定した丁寧さは足場かけではない。</li>
+<li><strong>習熟で支援を下げる</strong>: 同じ種類の判断で無支援の成功が続いたら、デフォルトの支援レベルを下げる（専門性逆転効果）。逆に初心者には最初から手厚くしてよい（非対称性）。</li>
+<li><strong>言語化を溜める</strong>: 新人が言語化した理由づけ自体を判断記録として保存する。これが「集約→学習→新しいアイデア→再集約」の循環の実体になり、属人化解決と学習環境が同じ仕組みで回る。</li>
+<li><strong>無支援で測る</strong>: 支援ありの成果と、AIなしで同じ判断ができるかを分けて定期測定する。フェーディングの最適タイミングは研究で未確立（Belland 2017）なため、ここの実測が自分たちの答えになる。</li>
+</ol>
+<h2 id="_3">未確認・注意</h2>
+<ul>
+<li>認知徒弟制をそのままLLM対話に実装して長期の学習効果を測った大規模RCTは、今回の調査では確認できなかった。AI応用の研究は2024年以降に増えているが、小規模・短期・査読前のものが多い。上の設計案は「理論＋近接領域の実証」からの組み立てであり、直接の実証ではない。</li>
+<li>専門性逆転効果の数値（d=0.505 / -0.428）は学校・大学の学習実験の統合であり、職場の業務判断へそのまま当てはめない。方向性（習熟したら支援を下げる）の根拠として使う。</li>
+<li>Matsuo 2024は質的研究であり、「言語化・省察が並行する」構造の示唆にとどまる。因果や効果量の主張には使わない。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="38-cognitive-apprenticeship-and-fading.md">38-cognitive-apprenticeship-and-fading.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

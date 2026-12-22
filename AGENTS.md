@@ -31,6 +31,8 @@ MD自体はざっくりでよいが、構造と導線はしっかりさせる。
 | `training/` | 研修の学び |
 | `design/` | デザインの正本（DESIGN.md、Marp、Web） |
 
+- MDを足したり直したりしたら `python scripts/build_pages.py` で
+  見返し用HTMLを再生成する（HTMLは生成物なので手で編集しない）
 - 新しいフォルダを作るときは README.md を置いて、目的と置き方を書く
   （空フォルダはGitHubに残らない）
 - ファイル名は内容が分かる名前にする。日付が大事なものは `YYYY-MM-DD` を付ける

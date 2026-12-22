@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04-model-evaluation — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>04-model-evaluation</h1>
+    <p>04-model-evaluation.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#4">4. モデル評価のベストプラクティス（精度改善に直結）</a><ul>
+<li><a href="#41-bc">4.1 固定評価セット、スライス／アノテーション別評価、誤差分類体系 (b)+(c)</a></li>
+<li><a href="#42-b">4.2 統計的有意性・信頼区間、データリーク、分布シフト (b)</a></li>
+<li><a href="#43-ai-b">4.3 ラベルノイズ検出、能動学習、データ中心AI (b)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><blockquote>
+<p>このファイルは単体で読める知識メモです。出典と日付は本文中にあります。価格など変動する数値は使う直前に公式で再確認してください。</p>
+</blockquote>
+<h2 id="4">4. モデル評価のベストプラクティス（精度改善に直結）</h2>
+<h3 id="41-bc">4.1 固定評価セット、スライス／アノテーション別評価、誤差分類体系 (b)+(c)</h3>
+<ul>
+<li><strong>固定評価セット</strong>: バージョン管理（データハッシュ、作成日、包含基準）し、変更時は新バージョンとして並行評価する。開発用（繰り返し見る）と最終確認用（滅多に見ない）を分け、後者で意思決定の最終確認をする。</li>
+<li><strong>スライス評価</strong>: 全体精度が高くても特定部分集合で系統的に失敗する、というのがスライス発見研究の出発点。<strong>Domino</strong>（Eyuboglu et al. 2022, ICLR 2022 Oral, arXiv:2203.14960） http://arxiv.org/abs/2203.14960?context=cs はクロスモーダル埋め込み＋誤差を意識した混合モデルで、1,235設定中36%のスライスを正確に同定（従来比+12pt）、自然言語でのスライス説明も生成。アノテーション属性が既にある場合は、まず<strong>属性別集計（既知スライス）</strong>を網羅し、次に埋め込みクラスタ等で<strong>未知スライス</strong>を探す二段構えが実務的 (c)。</li>
+<li><strong>スライス報告の最低条件 (c)</strong>: スライスごとに n（件数）、指標、信頼区間、全体との差を併記。nが小さいスライス（目安 n&lt;100、指標により調整）は「参考」扱いにし、結論を引かない。多重比較になるため、事前に主要スライスを決めておく（事後的に最悪スライスだけ拾うと過大評価になる）。</li>
+<li><strong>誤差分類体系 (c)</strong>: 例: ①ラベル誤り／曖昧、②入力品質（欠損・ノイズ・切り取り）、③希少条件、④似たクラスとの混同、⑤分布外（撮影条件・時期・対象の違い）、⑥前処理バグ、⑦モデル容量／学習不足。誤分類サンプルをこの体系でタグ付けし、件数×改善可能性で優先順位を付ける。タグ付け自体はエージェントに下書きさせ、人間がサンプル監査する。</li>
+</ul>
+<h3 id="42-b">4.2 統計的有意性・信頼区間、データリーク、分布シフト (b)</h3>
+<ul>
+<li><strong>精度の不確実性</strong>: 正解率 p̂、件数 n なら標準誤差は概ね √(p(1−p)/n)。例: p=0.85, n=200 では95%CI半幅は約±5pt——<strong>200件の評価セットで数pt差を論じることはできない</strong>。Wilson区間やブートストラップ区間を使う。</li>
+<li><strong>モデル間比較は対応のある検定で</strong>: 同じ評価セットでの2モデル比較は、不一致サンプルだけを見る <strong>McNemar検定</strong>（正確二項版）や <strong>対応ブートストラップ</strong>（差のCI）が適切。Dietterich (1998) の古典的検討でも、1回だけ学習する場合にMcNemarが妥当な選択とされる。</li>
+<li><strong>seed分散</strong>: Bouthillier et al. (2021, MLSys, arXiv:2103.03098)「Accounting for Variance in Machine Learning Benchmarks」は、データ分割（サンプリング）が最大の分散源で、初期化seedはその半分以下、HPOの揺れも同程度であることを示した。<strong>単一seed・単一分割の差は改善の証拠として弱い</strong>。最低でも複数seedの平均±標準偏差、可能なら分割も変えた評価を併記する。</li>
+<li><strong>データリーク</strong>: Kapoor &amp; Narayanan (2023, Patterns) https://pmc.ncbi.nlm.nih.gov:443/articles/PMC10499856/ は17分野・294論文にリーク起因の再現性問題を見出し、8類型（テストセットなし／前処理を全体で実施／重複／不正な特徴／時間的リーク／train-test非独立／サンプリングバイアス等）を整理。実務チェック (c): 同一対象・同一セッションのサンプルが train/test に跨っていないか（グループ分割）、正規化・特徴選択・閾値決定が test を見ていないか、拡張・重複除去の順序は正しいか。</li>
+<li><strong>分布シフト</strong>: WILDS（Koh et al. 2021, ICML 2021） http://proceedings.mlr.press/v139/koh21a/koh21a.pdf は実世界のシフト10データセットで、標準学習のOOD性能がIDより大幅に落ちることを示した（例: Camelyon17 病院シフトで93.2%→70.3%、CivilComments 最悪グループ56.0% vs 平均92.2%）。示唆 (c): <strong>平均だけでなく最悪スライス／最悪ドメイン</strong>を報告し、時期・取得条件で分けた評価セット（時間分割、条件分割）を固定評価に含める。</li>
+</ul>
+<h3 id="43-ai-b">4.3 ラベルノイズ検出、能動学習、データ中心AI (b)</h3>
+<ul>
+<li><strong>Confident Learning / cleanlab</strong>（Northcutt, Jiang &amp; Chuang 2021, JAIR 70:1373–1411） https://arxiv.org/html/1911.00068v2 : アウトオブサンプルの予測確率とノイズラベルから、ラベル誤りの推定・特定・除去を行うモデル非依存手法。ImageNetやCIFARで有効性、CIFARではノイズ学習の既存7手法を上回る結果。実務 (c): 誤差分析で「モデルが自信を持って反対するサンプル」はラベル誤り候補として優先目視する。ただし<strong>自動除去はせず人間確認を挟む</strong>（難しい正例を消す危険）。</li>
+<li><strong>能動学習</strong>: BADGE（Ash et al. 2020, ICLR 2020, arXiv:1906.03671） https://arxiv.org/pdf/1906.03671 は「不確実かつ多様」なバッチ選択で、不確実性のみ／多様性のみの手法より安定して良い結果。追加アノテーション予算がある場合、ランダム追加より、誤差スライス＋不確実性＋多様性で選ぶ方が効率的 (c)。ただし評価セットは能動学習の対象に混ぜない（評価の独立性維持）。</li>
+<li><strong>データ中心AIの含意 (c)</strong>: 精度改善の律速がラベル品質・スライス不足にある場合、モデル改変よりデータ修正・追加収集の方が効く。エージェントの使い所は、候補抽出・集計・可視化の自動化であり、判定は人間。</li>
+</ul>
+<hr />
+    <div class="point">このページは生成物です。直すときは <a href="04-model-evaluation.md">04-model-evaluation.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

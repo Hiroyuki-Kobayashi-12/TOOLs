@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>モデル評価とアノテーション — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit / slides</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>モデル評価とアノテーション</h1>
+    <p>03-evaluation-and-annotation.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">モデル評価とアノテーション</a><ul>
+<li><a href="#_2">「良くなった」と言える測り方と、正解ラベルの守り方</a></li>
+<li><a href="#_3">このデッキの地図</a></li>
+<li><a href="#04">04：物差しを固定し、部分ごとにも見る</a></li>
+<li><a href="#04_1">04：間違いを種類に分け、混ざりを防ぐ</a></li>
+<li><a href="#04_2">04：ラベルの誤りを見つけ、足りない所を足す</a></li>
+<li><a href="#063">06：軽い行動認識モデルの論文3本</a></li>
+<li><a href="#14ai">14：AIチームで回した実践と、品質事故</a></li>
+<li><a href="#148">14：改善ループの8つの約束</a></li>
+<li><a href="#14">14：間違い分析の型と、再現性の最低ライン</a></li>
+<li><a href="#27">27：精度差は「勝ち負けの内訳」で決まる</a></li>
+<li><a href="#27_1">27：不確かさの幅と、差の判定</a></li>
+<li><a href="#27_2">27：引き直し、学習の揺れ、比べ過ぎ</a></li>
+<li><a href="#27_3">27：採用するかは、先に決めた物差しで</a></li>
+<li><a href="#27_4">27：コピペできる計算と、報告の確認</a></li>
+<li><a href="#28">28：一致と正しさを分けて見る</a></li>
+<li><a href="#28_1">28：κ（カッパ）係数とは何か</a></li>
+<li><a href="#28_2">28：一致率が高くても安心できない例</a></li>
+<li><a href="#28gold-set2">28：gold set（正解が確定した参照）の2種類</a></li>
+<li><a href="#28_3">28：ラベル誤りの候補出しと、裁定</a></li>
+<li><a href="#28_4">28：ガイドラインの作り方</a></li>
+<li><a href="#28_5">28：手間の配分と、付け直しの優先順位</a></li>
+<li><a href="#28_6">28：報告はセットで、未確認は未確認と</a></li>
+<li><a href="#_4">まとめ</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><!-- _class: title -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+<h1 id="_1">モデル評価とアノテーション</h1>
+<h2 id="_2">「良くなった」と言える測り方と、正解ラベルの守り方</h2>
+<ul>
+<li>knowledge 04・06・14・27・28 の紹介</li>
+<li>優しい言葉で、1ファイルずつ</li>
+</ul>
+<hr />
+<!-- _header: "はじめに" -->
+<!-- _footer: "測る物差しと、正解ラベル。その両方を守る話です" -->
+
+<h2 id="_3">このデッキの地図</h2>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>何の話か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04</td>
+<td>評価の基本：固定セット、部分ごとの評価、リーク</td>
+</tr>
+<tr>
+<td>06</td>
+<td>軽い行動認識モデルの論文メモ</td>
+</tr>
+<tr>
+<td>14</td>
+<td>AIチームで評価と改善を回した実践</td>
+</tr>
+<tr>
+<td>27</td>
+<td>精度差が本物かを見分ける統計</td>
+</tr>
+<tr>
+<td>28</td>
+<td>人が付ける正解ラベルの品質の測り方</td>
+</tr>
+</tbody>
+</table>
+<div class="point">専門用語には一言説明を付けます。数字は小さく添える程度にします。</div>
+
+<hr />
+<!-- _header: "04 評価の基本" -->
+<!-- _footer: "物差しを固定しないと、良くなったかどうか分かりません" -->
+
+<h2 id="04">04：物差しを固定し、部分ごとにも見る</h2>
+<ul>
+<li><strong>固定評価セット</strong>：測るデータを版で管理し、変えたら新しい版として並べて測る</li>
+<li>繰り返し見る開発用と、滅多に見ない最終確認用を分ける</li>
+<li><strong>スライス評価</strong>：属性で切った部分ごとに測る。全体が良くても、特定の部分で失敗し続けることがある</li>
+<li>部分ごとに、件数・指標・不確かさの幅・全体との差を並べる</li>
+<li>件数が小さい部分は「参考」とし、結論を引かない</li>
+</ul>
+<div class="src">元資料：knowledge/04-model-evaluation.md</div>
+
+<hr />
+<!-- _header: "04 間違いの分け方" -->
+<!-- _footer: "間違いを種類で数えると、直す順番が見えます" -->
+
+<h2 id="04_1">04：間違いを種類に分け、混ざりを防ぐ</h2>
+<ul>
+<li>間違いの種類：ラベルの誤り、入力の悪さ、珍しい条件、似たクラスとの混同、条件の違い、前処理の不具合、学習不足</li>
+<li>件数と直しやすさで、直す順番を決める</li>
+<li><strong>リーク</strong>（答えが学習に混ざること）：同じ対象が学習と評価に跨っていないか確かめる</li>
+<li>正規化やしきい値決めが、評価データを見ていないかも確かめる</li>
+<li><strong>分布シフト</strong>（実運用の条件が評価と違うこと）では、平均だけでなく一番悪い部分も報告する</li>
+</ul>
+<div class="src">元資料：knowledge/04-model-evaluation.md</div>
+
+<hr />
+<!-- _header: "04 ラベルとデータ" -->
+<!-- _footer: "モデルより先に、ラベルとデータが天井になっていることがあります" -->
+
+<h2 id="04_2">04：ラベルの誤りを見つけ、足りない所を足す</h2>
+<ul>
+<li>モデルが自信を持って反対する例は、ラベル誤りの候補として先に目で見る</li>
+<li>ただし自動で消さない。難しい正例を消す危険がある</li>
+<li><strong>能動学習</strong>（迷う例を優先して人に付けてもらう方法）で、追加の手間を効く所へ使う</li>
+<li>評価用データは、能動学習の対象に混ぜない</li>
+<li>AIの使い所は候補出しと集計。判定は人</li>
+</ul>
+<div class="point">精度の天井がラベル品質にある時は、モデル改変よりデータ修正が効きます。</div>
+
+<div class="src">元資料：knowledge/04-model-evaluation.md</div>
+
+<hr />
+<!-- _header: "06 論文メモ" -->
+<!-- _footer: "軽くしても精度を保つ設計が主題。採用は自分の物差しで決めます" -->
+
+<h2 id="063">06：軽い行動認識モデルの論文3本</h2>
+<table>
+<thead>
+<tr>
+<th>論文の方向</th>
+<th>工夫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>骨格のグラフを軽くする</td>
+<td>チャネル分割、多階層、注意の仕組み</td>
+</tr>
+<tr>
+<td>3Dの畳み込みを分ける</td>
+<td>空間は2D、時間は1Dに分解して組込み向けに</td>
+</tr>
+<tr>
+<td>大事なフレームだけ使う</td>
+<td>キーフレーム抽出＋軽いCNN</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>評価では、精度だけでなく大きさ・計算量・速さの表を同じ物差しで作る</li>
+<li>小さい公開データでの高精度は、分割に依存している疑いが強い</li>
+<li>自分の評価セットで部分ごとに確かめずに、採用を決めない</li>
+</ul>
+<div class="src">元資料：knowledge/06-action-recognition-papers.md（概要のみのメモ）</div>
+
+<hr />
+<!-- _header: "14 実践報告" -->
+<!-- _footer: "AIが検証を回し、人は結果を見て次の一手を決めます" -->
+
+<h2 id="14ai">14：AIチームで回した実践と、品質事故</h2>
+<ul>
+<li>役割を分けた5つのAIで、予測の仕事を進めた報告</li>
+<li>事故も起きた：「11月」が「1月」にも部分一致して値を上書き、0を欠損とみなしてずれ、単位が100倍ずれる、など</li>
+<li>別の役割のAIが元データとの食い違いを見つけ、直して再検証した</li>
+<li>教訓：単独のAIは間違える。役割を分けて相互確認させると発見が速い</li>
+<li>精度が悪い結果も、隠さず判断できる形に変えることに価値がある</li>
+</ul>
+<div class="src">元資料：knowledge/14-ml-agent-practice.md（実務者報告）</div>
+
+<hr />
+<!-- _header: "14 改善ループ" -->
+<!-- _footer: "1回の実験で変えるのは1つだけ。悪化も記録します" -->
+
+<h2 id="148">14：改善ループの8つの約束</h2>
+<div class="flow">
+<div class="box">変更は<br>1つだけ</div>
+<div class="arrow">→</div>
+<div class="box">親と変更点<br>を記録</div>
+<div class="arrow">→</div>
+<div class="box dark">全体と部分<br>で評価</div>
+<div class="arrow">→</div>
+<div class="box">採用か棄却か<br>理由付きで</div>
+</div>
+
+<ul>
+<li>入力と設定を固定し、保存・再読込で同じ予測になるか確かめる</li>
+<li>改善だけでなく、悪化と副作用も考える</li>
+<li>採用した変更だけを次へ引き継ぐ</li>
+<li>大胆な前提の疑いはAIから出にくく、人の提案で初めて改善した例もある</li>
+</ul>
+<div class="src">元資料：knowledge/14-ml-agent-practice.md</div>
+
+<hr />
+<!-- _header: "14 型と再現性" -->
+<!-- _footer: "地味な繰り返しをAIに、仮説と優先順位を人に" -->
+
+<h2 id="14">14：間違い分析の型と、再現性の最低ライン</h2>
+<ul>
+<li>間違いを100件読み、種類で数え、直しても最大どれだけ減るかを見て優先順位を付ける</li>
+<li>全体の平均は、部分の失敗を隠す。平均だけ見ない</li>
+<li>ラベル付けをAIにさせる時は、手順書と出力の形を与え、人の監督を組み込む</li>
+<li><strong>ONNX</strong>（モデルを別環境で動かす形式）変換は、変換→読込→前処理→推論→検証の5段で確かめる</li>
+<li>再現性：入力の指紋（ハッシュ）、設定、乱数の種、分割、実験ログを残す</li>
+</ul>
+<div class="src">元資料：knowledge/14-ml-agent-practice.md</div>
+
+<hr />
+<!-- _header: "27 精度差の統計" -->
+<!-- _footer: "何ポイント上がったかだけでは、判定できません" -->
+
+<h2 id="27">27：精度差は「勝ち負けの内訳」で決まる</h2>
+<ul>
+<li>同じ評価セットで新旧を比べる時、両方正解・両方不正解の例は、どちらが良いか語らない</li>
+<li>情報を持つのは <strong>不一致ペア</strong>（片方だけ正解した例）だけ</li>
+<li>同じ少しの差でも、「勝ちが一方的」な場合と「大きく入れ替わって差し引き小さい」場合では、証拠の強さが全く違う</li>
+<li>大きく入れ替わっている時は、精度が同じでも挙動の安定性を確かめる</li>
+<li>別々の評価セットで比べると、不確かさは大きくなる。同じセットで対応を取るのが最大の工夫</li>
+</ul>
+<div class="src">元資料：knowledge/27-evaluation-statistics.md</div>
+
+<hr />
+<!-- _header: "27 区間と検定" -->
+<!-- _footer: "区間が重なるかではなく、差そのものを見ます" -->
+
+<h2 id="27_1">27：不確かさの幅と、差の判定</h2>
+<ul>
+<li><strong>Wilson区間</strong>：1つのモデルの精度の不確かさの幅。件数が少ないと、見た目よりずっと広い</li>
+<li>例えば200件で85%でも、本当の精度はおおむね79〜89%の幅でしか分からない（小さく添える数字）</li>
+<li><strong>McNemar検定</strong>：同じセットでの新旧比較で、不一致の勝ち負けが偶然の範囲かを見る方法</li>
+<li>旧と新の区間が重なっていても、「差がない」とは言えない</li>
+<li><strong>p値</strong>（偶然でこれだけ偏る確率）は、「新が本当に良い確率」ではない</li>
+</ul>
+<div class="point">500件で1ポイント少しの差は、勝ちが極端に一方的でない限り、改善と言い切れないことが多いです。</div>
+
+<div class="src">元資料：knowledge/27-evaluation-statistics.md</div>
+
+<hr />
+<!-- _header: "27 揺れと偶然" -->
+<!-- _footer: "たくさん比べると、偶然の「有意」が紛れ込みます" -->
+
+<h2 id="27_2">27：引き直し、学習の揺れ、比べ過ぎ</h2>
+<ul>
+<li><strong>対応ブートストラップ</strong>：手元の例を引き直すことを何千回も繰り返し、差の幅を近似する方法</li>
+<li>学習の揺れも別にある。乱数の種（seed）やデータ分割を変えると結果が動く</li>
+<li>一番良い種の結果だけ載せるのは、系統的に高く出る</li>
+<li><strong>多重比較</strong>：20回比べると、偶然の「有意」が少なくとも1回出る確率はかなり高い</li>
+<li>主要な比較を先に決め、それ以外は探索的と明記する</li>
+</ul>
+<div class="src">元資料：knowledge/27-evaluation-statistics.md</div>
+
+<hr />
+<!-- _header: "27 採用の決め方" -->
+<!-- _footer: "判定ルールは、結果を見る前に決めて記録します" -->
+
+<h2 id="27_3">27：採用するかは、先に決めた物差しで</h2>
+<ul>
+<li>先に決める4点：意味のある最小の差、許せる悪化幅、重要部分の守るライン、証拠の水準</li>
+<li>「有意でない」は「差がない」ではない</li>
+<li>速さや軽さで採用する時は、「悪くないこと」を示す判定が合う</li>
+<li>小さい部分の悪化は、件数と幅を並べ、まず間違いを全件目で見る</li>
+<li>1ポイントの改善を主張するには、数千件規模か、入れ替わりの少ない比較が要る</li>
+</ul>
+<div class="point">件数を増やせない時は、主張を弱めるか、判定基準を切り替えます。</div>
+
+<div class="src">元資料：knowledge/27-evaluation-statistics.md</div>
+
+<hr />
+<!-- _header: "27 道具と確認" -->
+<!-- _footer: "計算の型と確認リストが、そのまま使える形で入っています" -->
+
+<h2 id="27_4">27：コピペできる計算と、報告の確認</h2>
+<ul>
+<li>依存なしで動くPythonの型：Wilson区間、McNemar検定、ブートストラップ、多重比較の補正</li>
+<li>ライブラリ版の型もあるが、作成環境で実行確認が済んでいないものは未確認と明記されている</li>
+<li>報告では、正解数と件数、勝ち負けの内訳、差の幅をセットで出す</li>
+<li>試した案の総数も記録する（勝者の呪い：一番良い結果は偶然分だけ水増しされる）</li>
+<li>同じ対象の似た例が多い時は、グループ単位で扱う</li>
+</ul>
+<div class="src">元資料：knowledge/27-evaluation-statistics.md</div>
+
+<hr />
+<!-- _header: "28 アノテーション品質" -->
+<!-- _footer: "一致していることと、正しいことは別物です" -->
+
+<h2 id="28">28：一致と正しさを分けて見る</h2>
+<ul>
+<li><strong>アノテーション</strong>：人がデータに正解ラベルを付ける作業</li>
+<li><strong>一致度</strong>：複数人が同じラベルを付けた度合い。課題の定義が安定しているかを測る</li>
+<li>全員が同じ誤解をしていれば、一致が高くても全員間違っている</li>
+<li>分けて持つ3系統：ガイドライン、一致度の測定、正解が確定した参照と裁定</li>
+<li>1つを直しても、他は直らない</li>
+</ul>
+<div class="flow">
+<div class="box">ガイドライン<br>境界の決め方</div>
+<div class="arrow">+</div>
+<div class="box">一致度<br>安定しているか</div>
+<div class="arrow">+</div>
+<div class="box dark">参照と裁定<br>本当に正しいか</div>
+</div>
+
+<div class="src">元資料：knowledge/28-annotation-quality.md</div>
+
+<hr />
+<!-- _header: "28 κ係数" -->
+<!-- _footer: "偶然でも一致する分を差し引いたのが、κ係数です" -->
+
+<h2 id="28_1">28：κ（カッパ）係数とは何か</h2>
+<ul>
+<li><strong>κ係数</strong>：偶然でも一致する分を差し引いた一致度。1で完全一致、0で偶然と同程度</li>
+<li>単純な一致率は、多数派ラベルを付けるだけでも高くなる</li>
+<li>2人なら Cohen κ、人数や欠けが変動するなら Krippendorff α（アルファ）が実務の既定</li>
+<li>順序のある段階ラベルでは、遠い不一致を重く罰する重み付き版を使う</li>
+<li>目安の区切りは任意のもので、普遍的な合格ラインではない</li>
+</ul>
+<div class="point">閾値は、誤ラベルが後でいくら損するかから先に決めます。</div>
+
+<div class="src">元資料：knowledge/28-annotation-quality.md</div>
+
+<hr />
+<!-- _header: "28 κの落とし穴" -->
+<!-- _footer: "一致率97%でも、肝心の珍しいクラスで一致していないことがあります" -->
+
+<h2 id="28_2">28：一致率が高くても安心できない例</h2>
+<ul>
+<li>珍しい陽性が2%の例では、一致率97%でもκは低く、陽性の一致は4件に1件だけだった</li>
+<li>補助の指標に取り替えると、この失敗が見えなくなる</li>
+<li>正しい報告は、一致率・κ・クラス別の一致・ラベルの分布のセット</li>
+<li>件数が少ないとκ自体が大きく振れる（20件では目安を跨いで動く例）</li>
+<li>対処は指標の取り替えではなく、珍しい側を厚く測り直し、定義を見直すこと</li>
+</ul>
+<div class="src">元資料：knowledge/28-annotation-quality.md（数値例は検算済み）</div>
+
+<hr />
+<!-- _header: "28 gold set" -->
+<!-- _footer: "物差し用の参照と、作業に混ぜる参照は、役割が違います" -->
+
+<h2 id="28gold-set2">28：gold set（正解が確定した参照）の2種類</h2>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>評価用 gold set</td>
+<td>モデルやガイドラインを測る物差し。凍結して版管理</td>
+</tr>
+<tr>
+<td>混入用 gold task</td>
+<td>作業列に密かに混ぜ、各人を継続的に測る</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>評価用には、代表性と難所の両方を入れる。学習や調整には使わない</li>
+<li>100件の参照で、90%と92%の差は論じられない</li>
+<li>ラベルに少し誤りがあるだけで、改善幅は圧縮され、天井も下がる</li>
+<li>混入用は易しい側に寄る弱点がある。不一致の監査と併用する</li>
+</ul>
+<div class="src">元資料：knowledge/28-annotation-quality.md</div>
+
+<hr />
+<!-- _header: "28 ラベル誤りと裁定" -->
+<!-- _footer: "候補は機械に出させ、直すかどうかは人が決めます" -->
+
+<h2 id="28_3">28：ラベル誤りの候補出しと、裁定</h2>
+<ul>
+<li><strong>cleanlab</strong>：モデルの予測確率で「ラベルが誤りらしい例」を順位付けする道具</li>
+<li>予測は、対象自身を学習に使っていないモデルで作る（覚えた誤りは検出できない）</li>
+<li>自動削除・自動置換はしない。難しい正例や珍しい正例が混ざる</li>
+<li><strong>裁定</strong>：不一致を上位判定者が決める手続き。理由を1文残すことが本質</li>
+<li>同じ境界で繰り返されたら、個別裁定ではなくガイドライン改訂へ</li>
+</ul>
+<div class="src">元資料：knowledge/28-annotation-quality.md</div>
+
+<hr />
+<!-- _header: "28 ガイドライン" -->
+<!-- _footer: "辞書ではなく、迷った時に答えが決まる手順書にします" -->
+
+<h2 id="28_4">28：ガイドラインの作り方</h2>
+<ul>
+<li>目的を1段落、確認の順序を固定した判定手順</li>
+<li>ラベルごとに、該当例と「該当しそうで該当しない例」を理由付きで</li>
+<li>両方に当てはまる時の優先順位を、名前付きで決める</li>
+<li>段階ラベルは、全段階に目安の記述と例を置く</li>
+<li>本番前に小さく試し、不一致の理由で直し、新しい対象で測り直す</li>
+</ul>
+<div class="point">初めて見る人が文書だけで同じ結論に着けなければ、欠陥は人ではなく文書にあります。</div>
+
+<div class="src">元資料：knowledge/28-annotation-quality.md</div>
+
+<hr />
+<!-- _header: "28 配分と優先順位" -->
+<!-- _footer: "全件を何重にも付けるより、難しい所に集中させます" -->
+
+<h2 id="28_5">28：手間の配分と、付け直しの優先順位</h2>
+<ul>
+<li>人数を増やす効果は逓減する。腕前が低い時は、人数よりガイドラインと訓練が安い</li>
+<li>全員が同じ誤解をするなら、人数を増やしても同じ誤りが確定するだけ</li>
+<li>優先順位：モデルが強く反対、人同士の不一致、モデルの迷い、珍しいクラス</li>
+<li>無作為に監査する枠を必ず残す（選ばれなかった領域の品質が分からなくなる）</li>
+<li>評価用の参照は、付け直しの対象から外す</li>
+</ul>
+<div class="src">元資料：knowledge/28-annotation-quality.md</div>
+
+<hr />
+<!-- _header: "28 報告の型" -->
+<!-- _footer: "数値1個ではなく、セットで報告します" -->
+
+<h2 id="28_6">28：報告はセットで、未確認は未確認と</h2>
+<ul>
+<li>指標名、件数と抽出方法、人数と設計、ガイドラインの版</li>
+<li>一致率、ラベル分布、クラス別の一致、参照に対する正解率</li>
+<li>クラス別・人別・属性別・時間別に分けて見る（全体の1個では壊れた所が分からない）</li>
+<li>ライブラリ版の計算型は実行未確認。使う前に公式で引数とデータの向きを確かめる</li>
+<li>混入率などの慣行値は、一実践記事の目安で普遍的基準ではない</li>
+</ul>
+<div class="src">元資料：knowledge/28-annotation-quality.md</div>
+
+<hr />
+<!-- _header: "まとめ" -->
+<!-- _footer: "" -->
+
+<h2 id="_4">まとめ</h2>
+<div class="big">物差しを固定し、差の内訳を見て、<br>正解ラベルを守る</div>
+
+<ul>
+<li>全体だけでなく部分ごとに、件数と不確かさの幅を並べる</li>
+<li>精度差は不一致の勝ち負けで判定し、ルールは先に決める</li>
+<li>一致と正しさは別。κ係数はクラス別の一致とセットで読む</li>
+<li>次に決めること：主要な比較と、守るべき重要部分はどれか</li>
+</ul>
+<div class="src">元資料：knowledge 04・06・14・27・28</div>
+    <div class="point">このページは生成物です。直すときは <a href="03-evaluation-and-annotation.md">03-evaluation-and-annotation.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

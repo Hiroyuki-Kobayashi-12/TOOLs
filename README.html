@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOLs — TOOLs</title>
+<link rel="stylesheet" href="assets/tools.css">
+<link rel="stylesheet" href="assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">TOOLs</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>TOOLs</h1>
+    <p>README.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#tools">TOOLs</a><ul>
+<li><a href="#_1">地図</a></li>
+<li><a href="#_2">ツール一覧</a></li>
+<li><a href="#_3">ビルド</a></li>
+<li><a href="#_4">配布時の注意（両ツール共通）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="tools">TOOLs</h1>
+<p>知識・考え・日記・趣味・ツール・勉強会を、公開できる形で
+構造化して残す場所です。MD自体はざっくりでよいが、
+構造と導線はしっかりと。見返す仕組みを大事にします。</p>
+<p>全体を1画面で見渡せる入口ページ：<a href="index.html">index.html</a>
+（タブでカテゴリ分け、検索・絞り込み付き）</p>
+<p>AI（Museなど）が作業するときは、まず <a href="AGENTS.html">AGENTS.md</a> を読んでください。</p>
+<h2 id="_1">地図</h2>
+<table>
+<thead>
+<tr>
+<th>フォルダ</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="knowledge/index.html">knowledge</a></td>
+<td>テーマ横断の知識・考えの置き場</td>
+</tr>
+<tr>
+<td><a href="diary/index.html">diary</a></td>
+<td>日々の記録の置き場</td>
+</tr>
+<tr>
+<td><a href="hobbies/index.html">hobbies</a></td>
+<td>趣味（旅行・グルメ・ゲームなど）の置き場</td>
+</tr>
+<tr>
+<td><a href="family/index.html">family</a></td>
+<td>公開して楽しいものだけ（公開ルール厳守）</td>
+</tr>
+<tr>
+<td><a href="study-group/index.html">study-group</a></td>
+<td>勉強会（DLC26）の土台とナレッジ。ワークショップ型の進め方、来年の顔検出に向けた導線、実験台帳の型</td>
+</tr>
+<tr>
+<td><a href="ai-credit/index.html">ai-credit</a></td>
+<td>AI活用の第1歩（クレジット実証）と暗黙知集約の資料</td>
+</tr>
+<tr>
+<td><a href="training/index.html">training</a></td>
+<td>研修の学びの記録</td>
+</tr>
+<tr>
+<td><a href="design/index.html">design</a></td>
+<td>ゆずの基本土台デザイン。DESIGN.md（正本）、Webページ用デザイン、Marpテンプレート、図解部品集、説明画像の使い方</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">ツール一覧</h2>
+<ul>
+<li><a href="quiz-builder/index.html">quiz-builder</a> — クイズ（問題は <code>quiz.json</code>、写真は <code>image</code> フォルダで管理）</li>
+<li><a href="intro-quiz-builder/index.html">intro-quiz-builder</a> — イントロクイズ（曲データは <code>songs.json</code> で管理、YouTube接続が必要）</li>
+</ul>
+<h2 id="_3">ビルド</h2>
+<p>各ツールとも Windows 10/11、64bit Python 3.11または3.12 で、ツールフォルダ内の <code>BUILD_EXE.bat</code> を実行すると配布用ZIPが作られます。</p>
+<p>GitHub Actions でもビルドできます。Actionsタブから対象ツールのワークフロー（<code>Build Quiz Builder EXE</code> / <code>Build Intro Quiz Builder EXE</code>）を手動で実行し、ArtifactsからWindows版ZIPを取得してください。push では自動でビルドされません。</p>
+<h2 id="_4">配布時の注意（両ツール共通）</h2>
+<ul>
+<li>配布先のPCで初めて実行すると、Windows の警告（SmartScreen）が出ることがあります。「詳細情報」→「実行」で進められます。</li>
+<li>画面表示に Microsoft Edge WebView2 ランタイムが必要です。最近の Windows 10/11 には通常入っています。起動しない場合は WebView2 をインストールしてください。</li>
+<li>起動に失敗すると、EXEと同じフォルダに <code>app_error.log</code> が残ります。</li>
+<li>問題・曲データ（JSONと画像）だけの差し替えなら、再ビルドは不要です。配布フォルダ内のファイルを差し替えるだけで反映されます。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="assets/tools.js"></script>
+<script src="assets/article.js"></script>
+</body>
+</html>

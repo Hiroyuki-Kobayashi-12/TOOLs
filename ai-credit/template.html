@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIクレジット実証テンプレート（空の土台） — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">ai-credit</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>AIクレジット実証テンプレート（空の土台）</h1>
+    <p>template.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#ai">AIクレジット実証テンプレート（空の土台）</a><ul>
+<li><a href="#1">1. 目的（すり合わせて埋める）</a></li>
+<li><a href="#2">2. すり合わせ質問（エージェントが最初に聞くこと）</a></li>
+<li><a href="#3">3. 役割分担（すり合わせて埋める）</a></li>
+<li><a href="#4">4. クレジット節約のルール</a></li>
+<li><a href="#5">5. コミット時の記録</a></li>
+<li><a href="#6">6. 台帳</a></li>
+<li><a href="#7-agentsmd">7. AGENTS.md 追記案</a></li>
+<li><a href="#8">8. 期間の最後にまとめること</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="ai">AIクレジット実証テンプレート（空の土台）</h1>
+<blockquote>
+<p>使い方: このファイルは空の土台です。実務の文脈はここには書かず、使う場所でエージェントとすり合わせて埋めてください。
+埋める前に、エージェントは下の「すり合わせ質問」を番号付きで提示し、回答を得てから作業に入ること。推測で埋めないこと。</p>
+</blockquote>
+<h2 id="1">1. 目的（すり合わせて埋める）</h2>
+<ul>
+<li>期間: ____年__月中</li>
+<li>クレジット目安: ____（上限 / 使い切る目安 のどちらか）</li>
+<li>判断したいこと: ____（例: 無制限化する価値があるか）</li>
+<li>対象ツール: ____</li>
+<li>対象外ツールと理由: ____</li>
+</ul>
+<h2 id="2">2. すり合わせ質問（エージェントが最初に聞くこと）</h2>
+<ol>
+<li>報告先と報告の形は？（誰に・いつ・何枚で見せるか）</li>
+<li>対象タスクの範囲は？（どの作業を効率化の対象にするか）</li>
+<li>クレジット使用量はどこで確認できるか？（画面・管理画面・自己申告）</li>
+<li>クレジット目安は上限か、使い切る目安か？</li>
+<li>節約と攻めのバランスは？（節約の証明 / 使い倒した効果 / 両方）</li>
+<li>記録はどこに置くか？（リポジトリ内 / 別ファイル / その他）</li>
+<li>人が必ず判断する部分はどこか？（エージェントに任せない範囲）</li>
+<li>成果として何を数えるか？（削減時間 / 成果物の質 / 手戻り回数 など）</li>
+</ol>
+<h2 id="3">3. 役割分担（すり合わせて埋める）</h2>
+<ul>
+<li>エージェントに任せること: ____</li>
+<li>人が選定・判断すること: ____</li>
+<li>エージェントは判断材料（比較表・根拠）の提示までとし、最終決定は人が行う。</li>
+</ul>
+<h2 id="4">4. クレジット節約のルール</h2>
+<ul>
+<li>作業開始前に、目的・対象ファイル・完了条件を短く確認する。関係ないファイルを読まない。</li>
+<li>大きな探索の前に、まず小さい範囲で試し、結果を見てから広げる。</li>
+<li>同じ指示を繰り返さない。再利用できる指示・手順はファイルに残し、次回はそれを参照させる。</li>
+<li>変更は小さく分け、1つの作業で1つの成果にする。</li>
+<li>作業終了時は、変更内容・確認結果・クレジット記録の下書きを出す。</li>
+<li>モデルはタスクに合わせる。調査・計画は強いモデル、実装・定型作業は安いモデル、という分離を基本にする。モデル単価の差は非常に大きいため、ここが最大の節約ポイントになる。</li>
+<li>文脈を痩せさせる。新しい話題ではセッションを切り替え、長い履歴を引きずらない。途中のモデル切替など、キャッシュを壊す操作を避ける。</li>
+<li>テスト・lintなどの決定論的な確認はスクリプトに任せ、エージェントに目視確認させない。</li>
+<li>AGENTS.mdは人間が短く書く。コマンド・境界・落とし穴だけに絞り、長い説明や自動生成文を入れない（長い指示ファイルはコスト増と成功率低下の要因になり得る）。</li>
+<li>クレジット配分の目安を先に決める（例: 基盤づくり3割 / 日常の作業5割 / 挑戦2割上限）。</li>
+</ul>
+<h2 id="5">5. コミット時の記録</h2>
+<p>公式にはプロンプト／セッション単位の消費追跡は通常できないため、自前の台帳が必須になる。
+作業を始める前に「AIなしなら何時間かかるか」を見積もって記録しておくこと。後からの見積もりは、速くなったと感じやすい知覚バイアスで膨らむ。</p>
+<p>コミットメッセージ本文に、以下のフッターを入れる。</p>
+<pre><code>AI-Credits: &lt;このコミットまでの使用量&gt;
+AI-Task: &lt;タスク種別&gt;
+AI-Time: &lt;実時間&gt; (AIなし見積もり: &lt;時間&gt;)
+AI-Saving: &lt;節約の工夫を1行&gt;
+Human-Decision: &lt;自分が選定・判断したこと&gt;
+</code></pre>
+<h2 id="6">6. 台帳</h2>
+<p>1コミット1行で追記し、期間の最後に集計できる形にする。</p>
+<table>
+<thead>
+<tr>
+<th>日付</th>
+<th>コミット</th>
+<th>タスク種別</th>
+<th>クレジット</th>
+<th>実時間</th>
+<th>AIなし見積もり</th>
+<th>成果</th>
+<th>節約の工夫</th>
+<th>自分の判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-agentsmd">7. AGENTS.md 追記案</h2>
+<pre><code class="language-md">## AIクレジット実証の運用
+- 作業開始前に目的・対象・完了条件を確認し、関係ないファイルを読まない。
+- 小さい範囲で試してから広げる。再利用できる指示はファイルに残す。
+- 作業終了時に、変更内容・確認結果・クレジット記録の下書き（AI-Credits形式）を出す。
+- 最終的な選定と次の方針の決定は人間が行う。エージェントは比較と根拠の提示まで。
+</code></pre>
+<h2 id="8">8. 期間の最後にまとめること</h2>
+<ul>
+<li>総クレジット使用量と、目安に対する割合</li>
+<li>削減できた時間の合計（AIなし見積もりとの差）</li>
+<li>タスク種別ごとの費用対効果</li>
+<li>効いた節約の工夫、効かなかった使い方</li>
+<li>再利用できる指示・テンプレートとして残ったもの</li>
+<li>無制限化についての判断材料と提案</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="template.md">template.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESIGN.md — ゆずの基本土台デザイン — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>DESIGN.md — ゆずの基本土台デザイン</h1>
+    <p>DESIGN.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#designmd">DESIGN.md — ゆずの基本土台デザイン</a><ul>
+<li><a href="#overview">Overview（雰囲気・哲学）</a></li>
+<li><a href="#colors">Colors（色の役割と用途）</a><ul>
+<li><a href="#_1">ゆず色の使い方</a></li>
+</ul>
+</li>
+<li><a href="#typography">Typography（文字）</a></li>
+<li><a href="#layout">Layout（レイアウト）</a></li>
+<li><a href="#components">Components（部品）</a></li>
+<li><a href="#images">Images（画像）</a></li>
+<li><a href="#dos-and-donts">Do's and Don'ts（やってよいこと・避けること）</a></li>
+<li><a href="#agent-prompt-guideai">Agent Prompt Guide（AIへの指示文）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="designmd">DESIGN.md — ゆずの基本土台デザイン</h1>
+<p>ゆずが作るスライド・文書・ページの共通デザインです。
+洗練版v3を核に、文字を大きくし、Noto Sans JPを使い、
+ゆずらしい温かみと爽やかさを少し足した形にしています。</p>
+<h2 id="overview">Overview（雰囲気・哲学）</h2>
+<ul>
+<li><strong>読めることが最優先</strong>：白背景、十分なコントラスト、大きめの文字と余白。
+  装飾が文字を隠す形にはしません</li>
+<li><strong>爽やかで、少し温かい</strong>：青のグラデーションが基調。
+  ゆずイエローは差し色として、面や線で控えめに使います</li>
+<li><strong>全体を使う</strong>：余白は大事にしつつ、画面を無駄に空けません。
+  図解は大きく置き、本文は上から組んで下に偏らせません</li>
+<li><strong>図解で語る</strong>：流れ・比較・構造は文章で説明し直さず、図に担わせます</li>
+<li><strong>1画面1メッセージ</strong>：見出しは結論の形で書き、下部に1行結論を置きます</li>
+</ul>
+<h2 id="colors">Colors（色の役割と用途）</h2>
+<table>
+<thead>
+<tr>
+<th>役割</th>
+<th>色</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ink</td>
+<td>#14202E</td>
+<td>本文の黒（純黒にしない）</td>
+</tr>
+<tr>
+<td>navy</td>
+<td>#0E2841</td>
+<td>バンドの基調、濃い箱</td>
+</tr>
+<tr>
+<td>blue</td>
+<td>#156082</td>
+<td>枠線、部のラベル、矢印</td>
+</tr>
+<tr>
+<td>cyan</td>
+<td>#0F9ED5</td>
+<td>グラデーション、番号チップ、細いアクセント</td>
+</tr>
+<tr>
+<td>accent</td>
+<td>#0033CC</td>
+<td>強調語、下部の結論</td>
+</tr>
+<tr>
+<td>yuzu</td>
+<td>#F2C230</td>
+<td>ゆずイエロー。差し色（下記）</td>
+</tr>
+<tr>
+<td>yuzu-soft</td>
+<td>#FFF3D6</td>
+<td>ゆず色の淡い地（カードや見出し帯の背景）</td>
+</tr>
+<tr>
+<td>danger</td>
+<td>#C81E3A</td>
+<td>1画面に1語だけの最強調</td>
+</tr>
+<tr>
+<td>paper</td>
+<td>#FDFDFE</td>
+<td>背景（わずかに青みのある白）</td>
+</tr>
+<tr>
+<td>cream</td>
+<td>#F7F0DC</td>
+<td>補足ボックス地</td>
+</tr>
+<tr>
+<td>cream-ink</td>
+<td>#6E5F1E</td>
+<td>補足ボックス文字</td>
+</tr>
+<tr>
+<td>line</td>
+<td>#B9C6D6</td>
+<td>表・罫線のやわらかい境界</td>
+</tr>
+<tr>
+<td>box-bg</td>
+<td>#EAF2FA</td>
+<td>図解の箱の地</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">ゆず色の使い方</h3>
+<ul>
+<li>文字色には使いません（白地でも濃地でも、本文のコントラストを落とすため）</li>
+<li>使う場所は面と線だけ：バンド下端の細線、番号チップ（濃紺箱の上）、
+  見出し下のアクセントバーの端、カードの上帯、表紙の小さな円のモチーフ</li>
+<li>1画面でゆず色が占める面積は、全体のごく一部に留めます。
+  「爽やかな青に、ゆずの温かみが少し」が狙いです</li>
+</ul>
+<h2 id="typography">Typography（文字）</h2>
+<ul>
+<li>フォント：<strong>Noto Sans JP</strong> を第一候補にします。
+  フォールバック順は
+  <code>'Noto Sans JP', 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif</code>
+  （Linux環境では Noto Sans CJK JP が同じ字形で使えます）</li>
+<li>文字は従来（洗練版v3）より一段大きくします</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>役割</th>
+<th>サイズ</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表紙タイトル</td>
+<td>54px</td>
+<td>太字</td>
+</tr>
+<tr>
+<td>見出し</td>
+<td>40px</td>
+<td>左寄せ、太字</td>
+</tr>
+<tr>
+<td>小見出し</td>
+<td>30px</td>
+<td></td>
+</tr>
+<tr>
+<td>本文</td>
+<td>28px</td>
+<td>行間1.65</td>
+</tr>
+<tr>
+<td>リード文</td>
+<td>22px</td>
+<td>タイトル右側の補足。行間1.5、やや薄い色</td>
+</tr>
+<tr>
+<td>表</td>
+<td>23px</td>
+<td>行間1.45（あふれ防止の例外）</td>
+</tr>
+<tr>
+<td>キャプション・根拠</td>
+<td>20px</td>
+<td></td>
+</tr>
+<tr>
+<td>最小サイズ</td>
+<td>18px</td>
+<td>これより小さい文字は置きません（ページ番号を除く）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>強調は青字（accent）。本当に強調したい1語だけ赤字（danger）にします</li>
+<li><strong>改行は文節単位を意識します</strong>。助詞だけ、1文字だけが次行に残る折り返しは避け、
+  不自然なら文を短くするか、文節の切れ目で明示改行（<code>&lt;br&gt;</code>）します。
+  CSSでは <code>line-break: strict</code> と <code>text-wrap: pretty</code> を基本とし、
+  リード文・カード・補足ボックスには <code>text-wrap: balance</code> で行の長さをそろえます。
+  特にリード文は2行目に数文字だけ残る形にせず、文を分けて書きます</li>
+<li>見出しは左寄せが基本。表紙と「大きな1文」の見せ場だけ中央にします</li>
+</ul>
+<h2 id="layout">Layout（レイアウト）</h2>
+<ul>
+<li>スライドは16:9。上部にバンド（高さ84px）、下部に結論行を置きます</li>
+<li><strong>タイトル（見出し）は上部の真ん中あたりの固定位置に置きます</strong>。バンドの下に
+  固定高さ184px（見出し2行分＋上余白56px）のタイトル領域を取り、左寄せにします。
+  タイトルが1行でも2行でも、本文・図解の開始位置は全ページでそろいます</li>
+<li><strong>タイトル右側の隙間にはリード文を置けます</strong>。<code>.title-area</code> でタイトルと
+  <code>.lead</code> を横に並べ、このページの問い・前提・一言説明を1〜2行で置きます。
+  リード文は本文より少し小さめ（22px）・やや薄い色で、タイトルより目立たせません。
+  左にゆず色の細い線を引いて、補足であることが分かる形にします。
+  リード文があってもなくても、タイトル領域の高さは固定で、本文の開始位置は変わりません</li>
+<li>本文・図解は、タイトル領域の下から結論行の上までを固定の作業領域とし、
+  <code>&lt;div class="body"&gt;</code> で囲みます。<strong>メインは作業領域の真ん中に置き、
+  タイトル下端と結論行の間という全体の位置と相対的に見て判断します</strong>。
+  作業領域だけの中央に寄せると、内容が少ない画面では下がって見えるため、
+  <code>.body</code> は上下の余白を均等に配る <code>space-evenly</code> を基本とし、
+  見た目の真ん中に来るよう18px上へ光学補正します。
+  部品側の上下marginで位置を調整せず、中央配置に任せます。
+  図解は作業領域の中で大きく使い、内容が多い画面でも結論行に重ねません</li>
+<li><strong>結論行の安全領域を守ります</strong>。作業領域（<code>.body</code>）は最大高さ360pxとし、
+  本文・図解は結論行の上端より手前で必ず終わらせます。内容が多い画面では
+  部品側の余白と最小高さが縮む形にし、結論行・ページ番号への重なりを
+  仕組みで防ぎます。収まらない場合は文字を小さくするのではなく、
+  文を短くするか部品を減らします</li>
+<li><strong>タイトルが2行の画面は、本文の使える高さが減る前提で組みます</strong>。
+  タイトル領域は固定高さ184pxのままで本文の開始位置は変わりませんが、
+  流れ図＋カードのような2段構成では、部品の最小高さ（カード168pxなど）を
+  守っても合計が作業領域360pxを超えないよう、事前に見積もります</li>
+<li>本文の余白は左右48px。図解は横幅いっぱいに広げて大きく置きます</li>
+<li>表紙と区切りスライドは中央配置で、位置をそろえます</li>
+<li>箇条書きは1項目を短く。長くなる場合は2列に分けるか、図解に変えます</li>
+<li>スマホとデスクトップ、ライトとダークの両方で読めるかを確認します。
+  確認できない環境がある場合は、その旨を正直に伝えます</li>
+</ul>
+<h2 id="components">Components（部品）</h2>
+<ul>
+<li><strong>バンド</strong>：紺→青→水色のグラデーションに斜めストライプを重ね、
+  下端にゆず色の細線を引く。セクション名は白字・太字・字間広めで左に置く</li>
+<li><strong>見出し</strong>：左寄せ40px。下に短いアクセントバー（青→水色→ゆず色のグラデーション）</li>
+<li><strong>リード文</strong>：タイトル右側の隙間に置く1〜2行の補足（22px、やや薄い色、左にゆず色の細線）。問い・前提・一言説明用で、結論や本文の繰り返しには使いません</li>
+<li><strong>結論行</strong>：下部にグラデーション罫線＋青字1行。頭に小さな四角マーカー</li>
+<li><strong>補足ボックス</strong>：クリーム地＋金の左帯。本文と混ぜず、前提・注意を入れる</li>
+<li><strong>図解の箱</strong>：薄青地＋青枠＋角丸12px＋ごく薄い影。核の箱だけ濃紺＋白字</li>
+<li><strong>番号チップ</strong>：水色の丸に白字。濃紺箱の上ではゆず色の丸に濃紺字</li>
+<li><strong>スイムレーン</strong>：担当や工程で分ける図は、左にラベル、右に箱の列</li>
+<li><strong>表</strong>：見出し行は薄青、下線だけ紺。偶数行にごく薄い青のゼブラ</li>
+<li><strong>カード</strong>：白地＋薄い枠＋上帯（青またはゆず色）。並べて比べる用途。
+  最小高さ168px、paddingは24px 26px、行間1.5が基準です。
+  流れ図と並べる2段構成でも作業領域に収まる大きさに留め、
+  大きく見せたい画面ではカード単独で置きます</li>
+<li><strong>図解の箱</strong>：paddingは22px 10px、行間1.45が基準です。
+  箱の中の文は短くし、折り返しが2行を超える場合は文を見直します</li>
+<li>部品のコピー用HTML/CSSは <a href="marp/components.html">marp/components.md</a> にあります</li>
+</ul>
+<h2 id="images">Images（画像）</h2>
+<ul>
+<li>説明画像は全体像を1枚で示す用途に使います。図解と役割を分け、
+  同じ内容を画像と図解の両方で繰り返しません</li>
+<li>画像内の文字は大きく短く。誤字・文字化けがないか、必ず目で確認します</li>
+<li>配置は画面の半分以上を占める大きさで。キャプションと代替テキストを添えます</li>
+<li>詳しくは <a href="images/README.html">images/README.md</a> と
+  <a href="images/prompts.html">images/prompts.md</a> を見てください</li>
+</ul>
+<h2 id="dos-and-donts">Do's and Don'ts（やってよいこと・避けること）</h2>
+<p>やってよいこと：</p>
+<ul>
+<li>図解をふんだんに使う。流れ・比較・構造はまず図で考える</li>
+<li>ゆず色を面と線で少しだけ足す</li>
+<li>画面全体を使って、図解やカードを大きく置く</li>
+<li>根拠・参考を小さく明示する</li>
+</ul>
+<p>避けること：</p>
+<ul>
+<li>装飾や背景が文字を隠す形（グラデーションの上に本文を置くなど）</li>
+<li>本文・図解が結論行やページ番号に重なる形（少しの重なりでも直します）</li>
+<li>助詞だけ、1文字だけが次行に残る不自然な改行</li>
+<li>ゆず色や水色を本文の文字色にする</li>
+<li>18pxより小さい文字を置く</li>
+<li>1画面に赤字を2語以上置く</li>
+<li>企業のロゴ・名前・製品画像を真似る（仕組みだけを参考にします）</li>
+</ul>
+<h2 id="agent-prompt-guideai">Agent Prompt Guide（AIへの指示文）</h2>
+<p>Copilotなどに資料作成を頼むときは、この文を添えてください。</p>
+<pre><code class="language-text">デザインは design/DESIGN.md に従ってください。
+白背景、Noto Sans JP、本文28px・見出し40pxを基本に、文字は大きめに。
+青基調にゆずイエロー（#F2C230）は面と線の差し色だけに使い、文字色には使わないでください。
+装飾が文字を隠さないこと、図解を大きくふんだんに使うこと、
+1画面1メッセージで下部に青字1行の結論を置くことが大事です。
+Marpの場合は design/marp/template.md をコピーして使い、
+部品は design/marp/components.md から選んでください。
+タイトル右側の隙間には、必要に応じてリード文（.lead）を1〜2行置いてください。
+本文・図解は結論行に重ねず、作業領域（最大高さ360px）の中に収めてください。
+改行は文節単位を意識し、助詞や1文字だけが次行に残る形は避けてください。
+</code></pre>
+    <div class="point">このページは生成物です。直すときは <a href="DESIGN.md">DESIGN.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

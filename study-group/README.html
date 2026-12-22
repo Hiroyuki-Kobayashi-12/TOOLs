@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勉強会（DLC26） — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">study-group</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>勉強会（DLC26）</h1>
+    <p>README.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#dlc26">勉強会（DLC26）</a><ul>
+<li><a href="#13">1年を通して深めたい3つ</a></li>
+<li><a href="#_1">体験の核</a></li>
+<li><a href="#_2">考えを形にする流れ</a></li>
+<li><a href="#_3">外せない軸</a></li>
+<li><a href="#_4">評価・分析に重きを置く理由</a></li>
+<li><a href="#_5">進め方の考え方</a></li>
+<li><a href="#3">ナレッジの3層</a></li>
+<li><a href="#1">1周の流れ</a></li>
+<li><a href="#_6">資料</a></li>
+<li><a href="#_7">関連リポジトリ</a></li>
+<li><a href="#_8">提示の仕方について</a></li>
+<li><a href="#_9">注意</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="dlc26">勉強会（DLC26）</h1>
+<p>社内勉強会DLC26の土台とナレッジをまとめる場所です。
+テーマが変わっても同じ型で回せるように、考え方・導線・記録の形をここに残します。</p>
+<p>みんなに見せる説明資料は <a href="slides.html">slides.md</a>（Marp）です。</p>
+<h2 id="13">1年を通して深めたい3つ</h2>
+<ul>
+<li><strong>コミュニケーション</strong>：話して、聞いて、違いを比べる力</li>
+<li><strong>分析</strong>：結果を見て、理由を考え、次に試すことを決める力</li>
+<li><strong>深層学習への興味</strong>：自分でもっと色々なことをやりたい、と思う気持ち</li>
+</ul>
+<h2 id="_1">体験の核</h2>
+<p>自分で考えた結果は、モデルの精度に<strong>しっかり影響を与えます</strong>。
+良くなるかもしれないし、悪くなるかもしれません。でも、それは悪くありません。</p>
+<p>影響を与えるということは、<strong>考える理由になる</strong>からです。
+その影響を自分の目で見て、楽しいと思えること。
+自分でもっと色々なことをやりたいと思えること。
+それがこの勉強会で一番体験してほしいことです。</p>
+<p>その人ならではのアイデアは、AIを使って出してもかまいません。
+一緒に話して出た結果だからです。大事なのは、
+<strong>実施して、結果を出して、発表すること</strong>。
+考えを形にすることが重要です。</p>
+<h2 id="_2">考えを形にする流れ</h2>
+<pre><code class="language-text">話す → 考える → 実施する → 結果を出す → 発表する
+  ↑                                          │
+  └──────── 次の問いが生まれる ──────────────┘
+</code></pre>
+<p>評価は採点ではありません。<strong>自分の考えの影響を見ること</strong>です。
+影響が見えるから、次を考えたくなります。</p>
+<h2 id="_3">外せない軸</h2>
+<ul>
+<li><strong>GitHub／Kaggleを扱う</strong>：コードと記録はGitHub、学習はKaggle</li>
+<li><strong>ディスカッションを重視する</strong>：そのための仕組み（グループ、比較共有、知のカード）を用意する</li>
+<li><strong>リポジトリで学べること</strong>：現状のリポジトリ（DLC-FaceDetection）でできることとして提示する</li>
+<li><strong>評価・分析に重きを置く</strong>：理由は下のとおりです</li>
+</ul>
+<h2 id="_4">評価・分析に重きを置く理由</h2>
+<p>AI時代において、<strong>考えることが重要</strong>になると思います。
+さらに、その考えたこと、その人の知が、これからの価値になると考えます。</p>
+<p>手を動かして実際に実現させる力を身につけるにも、
+深層学習の精度向上という、答えのない研究的な取り組みは効果的です。
+自分で評価する仕組みも作ることになります。
+だからこの勉強会では、評価と分析に重きを置きます。</p>
+<h2 id="_5">進め方の考え方</h2>
+<ul>
+<li>講義ではなくワークショップ型。毎回テーマを決めてディスカッションし、
+  人数次第でグループ分けして、全員が話せる環境にする</li>
+<li>別々のチームの考えは、発表ではなく比較で共有する
+  （「うちはこう考えた」ではなく「あっちと何が違ったか」）</li>
+<li>GitHubでナレッジ管理し、社内コミュニケーションと関わりを強める仕組みにする</li>
+<li>ディスカッションの内容はTeamsでも随時展開する。
+  <strong>Teamsは入口</strong>（テーマ＋結論3行＋GitHubリンク）、<strong>GitHubが正本</strong></li>
+</ul>
+<h2 id="3">ナレッジの3層</h2>
+<ol>
+<li><strong>手順（How）</strong>：GitHubの使い方、Kaggleの回し方、評価の実行方法。
+   読めば再現できる形で、各フォルダのREADMEと入口ページに残す</li>
+<li><strong>判断（Why）</strong>：なぜその施策を選んだか、なぜ効かなかったと思うか。
+   知のカード（決まったこと・割れた意見・次に試すこと・根拠）に残す</li>
+<li><strong>結果（What）</strong>：実験の数値と固定プロット。
+   軽量記録だけをGitHubに置き、重い実体はローカルに置く</li>
+</ol>
+<p>この3層がそろうと、後から来た人が
+「手順を真似る → 結果を比べる → 判断の理由を読む → 自分の実験を足す」
+という循環に入れます。</p>
+<h2 id="1">1周の流れ</h2>
+<pre><code class="language-text">VS Codeで変更
+  → GitHubへPush（各自の実験Branch）
+  → Kaggleで学習（冒頭セルで確認 → Save Versionで本学習）
+  → ローカルで評価（実験台帳へEXP自動採番で記録）
+  → ビューアで実験を比較（数値・カテゴリ別・苦手画像・差分）
+  → ディスカッションして知のカードに残す
+</code></pre>
+<h2 id="_6">資料</h2>
+<ul>
+<li><a href="slides.html">slides.md</a> — みんなに見せる説明資料（Marp）</li>
+<li><a href="face-detection-2027.html">来年の顔検出に向けた導線とナレッジの残し方</a>
+  — 6か月メソッド、初学者用に優しく広げる形、入口ページの考え方</li>
+<li><a href="workshop-knowledge-card.html">ワークショップ型勉強会「知のカード」</a>
+  — 60分の型、カードの具体例、GitHubの置き方、Copilotへの聞き方</li>
+<li><a href="experiment-ledger.html">実験台帳の型</a>
+  — GitHub＝共有・記録、ローカル＝実体・詳細分析の役割分担、カテゴリ別評価とビューア</li>
+<li><a href="templates/index.html">templates/</a> — 知のカードと各回記録の雛形</li>
+</ul>
+<h2 id="_7">関連リポジトリ</h2>
+<ul>
+<li>DLC-FaceDetection — 顔検出（WIDER FACE）。現状の土台はここにあります</li>
+<li>DLC-Bert — BERTで文章の目的を判断するAI（4カ月プランと設計書）</li>
+</ul>
+<h2 id="_8">提示の仕方について</h2>
+<p>この資料は「これをやりたい」という要望ではなく、
+<strong>現状のリポジトリでできること</strong>として提示するものです。
+会社や周りの都合に合わせて、時期・人数・進め方は調整できます。</p>
+<h2 id="_9">注意</h2>
+<ul>
+<li>参加者等の個人名、勤務先・所属・顧客の固有名詞は書かない</li>
+<li>公開でよい議論と、社内に閉じる議論を分ける</li>
+<li>精度が出なかったときの考察も成果として扱う</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>
