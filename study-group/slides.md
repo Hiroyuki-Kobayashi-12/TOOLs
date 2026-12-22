@@ -192,12 +192,13 @@ style: |
 
 ## 考えを形にする、ワークショップ型の勉強会
 
-- 現状のリポジトリでできることの紹介
+- 前半は、現状のリポジトリでできることの紹介
+- 後半は、議題としての提案・相談
 - 会社や周りの都合に合わせて調整できます
 
 ---
 
-<!-- _header: "目的" -->
+<!-- _header: "前半｜できること" -->
 <!-- _footer: "1年を通して、3つの力を少しずつ深める" -->
 
 <div class="title-area">
@@ -228,7 +229,7 @@ style: |
 
 ---
 
-<!-- _header: "体験の核" -->
+<!-- _header: "前半｜できること" -->
 <!-- _footer: "影響を与えるから、考える理由になる" -->
 
 <div class="title-area">
@@ -250,39 +251,13 @@ style: |
 
 <div class="big">影響を自分の目で見て、<span class="red">楽しい</span>と思えること</div>
 
-</div>
-
----
-
-<!-- _header: "進め方" -->
-<!-- _footer: "考えを形にすることが重要" -->
-
-<div class="title-area">
-<h2>考えを形にする流れ</h2>
-<div class="lead">その人ならではのアイデアは、AIを使って出してもかまいません。</div>
-</div>
-
-<div class="body">
-
-<div class="flow">
-<div class="box">話す</div>
-<div class="arrow">→</div>
-<div class="box">考える</div>
-<div class="arrow">→</div>
-<div class="box dark">実施する</div>
-<div class="arrow">→</div>
-<div class="box">結果を出す</div>
-<div class="arrow">→</div>
-<div class="box yuzu">発表する</div>
-</div>
-
-<div class="point">一緒に話して出た結果だから、発表するところまでが1セットです。</div>
+<div class="point">その人ならではのアイデアを実施し、結果を出して発表するところまでが1セットです。</div>
 
 </div>
 
 ---
 
-<!-- _header: "メソッド" -->
+<!-- _header: "前半｜できること" -->
 <!-- _footer: "環境構築 → 理解 → 実践 → まとめ" -->
 
 <div class="title-area">
@@ -305,42 +280,7 @@ style: |
 
 ---
 
-<!-- _header: "初学者への広げ方" -->
-<!-- _footer: "ゴールを下げるのではなく、入口を広げる" -->
-
-<div class="title-area">
-<h2>初学者用に優しく広げる</h2>
-<div class="lead">詰まったら聞ける場所と、後から追いつける記録を残します。</div>
-</div>
-
-<div class="body">
-
-<div class="grid2">
-<div class="card">
-<h3>用語は図と直感で</h3>
-AP、IoU、難易度の意味を絵でつかむ
-</div>
-<div class="card yuzu">
-<h3>評価手法を具体的に</h3>
-TP／FP／FN、Precision／Recallの意味から
-</div>
-<div class="card">
-<h3>ハイパーパラメータを示す</h3>
-「これをいじったら変わる」が分かれば実験できる
-</div>
-<div class="card yuzu">
-<h3>挑戦課題も選べる</h3>
-評価スクリプトなど、自分で必要だと思った技術を実践
-</div>
-</div>
-
-<div class="point">最初の実験は小さく1つだけ。記録はテンプレートとビューアでそろえます。</div>
-
-</div>
-
----
-
-<!-- _header: "土台" -->
+<!-- _header: "前半｜できること" -->
 <!-- _footer: "現状のリポジトリで、ここまでできる" -->
 
 <div class="title-area">
@@ -373,7 +313,7 @@ TP／FP／FN、Precision／Recallの意味から
 
 ---
 
-<!-- _header: "実験の回し方" -->
+<!-- _header: "前半｜できること" -->
 <!-- _footer: "実験1回＝1コミット、記録が自動で残る" -->
 
 <div class="title-area">
@@ -399,7 +339,7 @@ TP／FP／FN、Precision／Recallの意味から
 
 ---
 
-<!-- _header: "評価・分析" -->
+<!-- _header: "前半｜できること" -->
 <!-- _footer: "評価は採点ではなく、自分の考えの影響を見ること" -->
 
 <div class="title-area">
@@ -430,7 +370,7 @@ AI時代に重要になるのは、考えること
 
 ---
 
-<!-- _header: "実験台帳" -->
+<!-- _header: "前半｜できること" -->
 <!-- _footer: "影響が見えるから、次を考えたくなる" -->
 
 <div class="title-area">
@@ -452,63 +392,122 @@ AI時代に重要になるのは、考えること
 
 ---
 
-<!-- _header: "ディスカッション" -->
-<!-- _footer: "比較で共有すると、意見の違いが見える" -->
+<!-- _class: divider -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+# ここからは提案・
+# 相談したいこと
+
+- 1年のプランとして、優しく広げること
+- できると嬉しいこと
+- GitHubの持ち方
+
+---
+
+<!-- _header: "後半｜提案" -->
+<!-- _footer: "ゴールを下げるのではなく、入口を広げる" -->
 
 <div class="title-area">
-<h2>ディスカッションの手法</h2>
-<div class="lead">講義ではなく、毎回テーマを決めて話すワークショップ型です。60分の型を決めておきます。</div>
+<h2>1年のプランとして、優しく広げる</h2>
+<div class="lead">6か月メソッドを土台に、1年を通して無理なく続けられる形にできます。</div>
 </div>
 
 <div class="body">
 
-<div class="flow flow5">
-<div class="box">問い共有<small>5分・問いを1つ</small></div>
-<div class="arrow">→</div>
-<div class="box">グループ討議<small>25分・3〜4人</small></div>
-<div class="arrow">→</div>
-<div class="box dark">比較共有<small>15分・何が違ったか</small></div>
-<div class="arrow">→</div>
-<div class="box">カード化<small>10分・1枚書く</small></div>
-<div class="arrow">→</div>
-<div class="box yuzu">締め<small>5分・次を1つ決める</small></div>
+<div class="loop">6か月で一通り体験 → 残りの期間で深める。最初の実験は小さく1つだけ</div>
+
+<div class="grid2">
+<div class="card">
+<h3>用語は図と直感で</h3>
+AP、IoU、難易度の意味を絵でつかむ
+</div>
+<div class="card yuzu">
+<h3>評価手法を具体的に</h3>
+TP／FP／FN、Precision／Recallの意味から
+</div>
+<div class="card">
+<h3>ハイパーパラメータを示す</h3>
+「これをいじったら変わる」が分かれば実験できる
+</div>
+<div class="card yuzu">
+<h3>挑戦課題も選べる</h3>
+評価スクリプトなど、自分で必要だと思った技術を実践
+</div>
 </div>
 
-<div class="point">発表ではなく比較で共有します。「うちはこう考えた」ではなく「あっちと何が違ったか」を話すと、判断の理由が見えます。</div>
 
 </div>
 
 ---
 
-<!-- _header: "ナレッジ化" -->
-<!-- _footer: "残すことで、見返して学び、次に試せる" -->
+<!-- _header: "後半｜提案" -->
+<!-- _footer: "議題として、相談したいことはこの4つ" -->
 
 <div class="title-area">
-<h2>ナレッジ化とAI活用</h2>
-<div class="lead">話し合った内容や実験の判断を、短い「知のカード」にして残します。</div>
+<h2>できると嬉しいこと</h2>
+<div class="lead">勉強会として続けるために、相談したい提案の一覧です。</div>
 </div>
 
 <div class="body">
 
-<div class="flow flow5">
-<div class="box">知のカード<small>決まったこと<br>割れた意見</small></div>
-<div class="arrow">→</div>
-<div class="box">索引に載せる<small>次に試すこと<br>根拠も一緒に</small></div>
-<div class="arrow">→</div>
-<div class="box dark">後から見返す<small>判断を振り返る</small></div>
-<div class="arrow">→</div>
-<div class="box">AIと整理する<small>アイデア出しも</small></div>
-<div class="arrow">→</div>
-<div class="box yuzu">新しい問い<small>次の実験につながる</small></div>
+<div class="grid2">
+<div class="card">
+<h3>GitHubとKaggleを継続する</h3>
+実際に扱うことを、学びの軸として続ける
 </div>
-
-<div class="loop">残しておくと、参加者自身が後から見返して学べます。次に試すことにもつながります。</div>
+<div class="card yuzu">
+<h3>最初にディスカッションを実施する</h3>
+コミュニケーションの活性化として、話す時間を入れる
+</div>
+<div class="card">
+<h3>リポジトリをしっかり作る</h3>
+入口から辿れる導線と、記録の置き場を整える
+</div>
+<div class="card yuzu">
+<h3>会社としてのGitHubを持つ</h3>
+権限と公開範囲を、会社として管理できる形にする
+</div>
+</div>
 
 </div>
 
 ---
 
-<!-- _header: "土台づくり" -->
+<!-- _header: "後半｜提案" -->
+<!-- _footer: "話すことから、コミュニケーションが活性化する" -->
+
+<div class="title-area">
+<h2>最初にディスカッションを<br>入れませんか</h2>
+<div class="lead">勉強会の最初に30〜60分、話す時間を入れる提案です。</div>
+</div>
+
+<div class="body">
+
+<div class="flow">
+<div class="box">テーマを選ぶ<small>何でもテーマにできる</small></div>
+<div class="arrow">→</div>
+<div class="box dark">話し合う<small>30〜60分</small></div>
+<div class="arrow">→</div>
+<div class="box yuzu">本編へ<small>顔検出の実験と共有</small></div>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>テーマの選び方</h3>
+勉強会側で出したり、前回盛り上がった話題を選んだりできます
+</div>
+<div class="card yuzu">
+<h3>進め方</h3>
+グループ分けは人数次第。全員で話す形も選べます
+</div>
+</div>
+
+</div>
+
+---
+
+<!-- _header: "後半｜提案" -->
 <!-- _footer: "土台がしっかりしていると、参加者が迷わない" -->
 
 <div class="title-area">
@@ -520,17 +519,17 @@ AI時代に重要になるのは、考えること
 
 <div class="layers">
 <div class="layer"><span class="tag">手順 How</span>入口ページ（README）から、GitHub・Kaggle・評価の手順へ辿れる</div>
-<div class="layer"><span class="tag llm">判断 Why</span>知のカードに、なぜそう決めたか・割れた意見を残す</div>
+<div class="layer"><span class="tag llm">判断 Why</span>なぜそう決めたか、理由を短く残す</div>
 <div class="layer"><span class="tag env">結果 What</span>実験台帳とビューアで、数値と影響を比べられる</div>
 </div>
 
-<div class="point">テンプレートと置き場がそろうと、来年以降のテーマにも同じ型を転用できます。</div>
+<div class="point">記録を残すことは、今後のAI時代に重要になると考えています。</div>
 
 </div>
 
 ---
 
-<!-- _header: "運用の提案" -->
+<!-- _header: "後半｜提案" -->
 <!-- _footer: "権限・公開範囲を、会社として管理できる形に" -->
 
 <div class="title-area">
@@ -566,7 +565,7 @@ AI時代に重要になるのは、考えること
 
 <div class="title-area">
 <h2>調整相談</h2>
-<div class="lead">これは要望ではなく、現状のリポジトリでできることの提示です。</div>
+<div class="lead">前半はできることの提示、後半は議題としての提案です。どちらも調整できます。</div>
 </div>
 
 <div class="body">
@@ -578,7 +577,7 @@ AI時代に重要になるのは、考えること
 </div>
 <div class="card yuzu">
 <h3>進め方</h3>
-6か月メソッドと60分の型を土台に、入口を広げます
+1年のプランと、最初のディスカッションの入れ方を相談できます
 </div>
 <div class="card">
 <h3>GitHubの持ち方</h3>
