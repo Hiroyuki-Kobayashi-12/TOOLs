@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>クイズ — TOOLs</title>
+<title>エフネット忘年会クイズ2026！ 作成者向けREADME（関連画像対応） — TOOLs</title>
 <link rel="stylesheet" href="../assets/tools.css">
 <link rel="stylesheet" href="../assets/article.css">
 </head>
@@ -23,45 +23,136 @@
 <header class="band article-band">
   <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
-    <h1>クイズ</h1>
+    <h1>エフネット忘年会クイズ2026！ 作成者向けREADME（関連画像対応）</h1>
     <p>README.md を見返し用に整えたページです。正本はMDです。</p>
   </div>
 </header>
 <div class="wrap article-layout">
   <aside class="toc"><h2>目次</h2><div class="toc">
 <ul>
-<li><a href="#_1">クイズ</a><ul>
-<li><a href="#_2">使い方</a></li>
-<li><a href="#_3">編集</a></li>
-<li><a href="#_4">ローカルビルド</a></li>
-<li><a href="#github-actions">GitHub Actions</a></li>
+<li><a href="#2026-readme">エフネット忘年会クイズ2026！ 作成者向けREADME（関連画像対応）</a><ul>
+<li><a href="#_1">変更したファイルと修正箇所</a></li>
+<li><a href="#_2">回答型クイズの画面構成</a></li>
+<li><a href="#json">JSON設定例</a></li>
+<li><a href="#_3">画像の保存方法</a></li>
+<li><a href="#_4">既存機能の維持</a></li>
+<li><a href="#_5">反映方法</a></li>
+<li><a href="#_6">本番前チェック</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </aside>
-  <main class="article reveal"><h1 id="_1">クイズ</h1>
-<p>選択式・オープン形式の問題を出すクイズアプリです。Windows EXE化に対応しています。</p>
-<h2 id="_2">使い方</h2>
+  <main class="article reveal"><h1 id="2026-readme">エフネット忘年会クイズ2026！ 作成者向けREADME（関連画像対応）</h1>
+<h2 id="_1">変更したファイルと修正箇所</h2>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>修正対象</th>
+<th>変更内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td><code>#question</code>内</td>
+<td><code>#questionMessage</code>を追加。問題文・中央画像・下部メッセージの3段構成</td>
+</tr>
+<tr>
+<td><code>style.css</code></td>
+<td>問題画面のスタイル</td>
+<td>回答型の画像を中央いっぱいに表示。画像なしではメッセージを拡大。4択は従来の配置を維持</td>
+</tr>
+<tr>
+<td><code>app.js</code></td>
+<td><code>openQuiz()</code></td>
+<td><code>question_message</code>と<code>media.question_image</code>を読み込み、画像有無による表示を切り替え</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>このファイル</td>
+<td>設定方法と運用手順を追記</td>
+</tr>
+</tbody>
+</table>
+<p><code>quiz.json</code>、イントロクイズ、EXEビルダーは変更していません。</p>
+<h2 id="_2">回答型クイズの画面構成</h2>
+<ol>
+<li><strong>上部</strong>：問題文とカテゴリー名</li>
+<li><strong>中央</strong>：問題に関連する画像（日本地図など）</li>
+<li><strong>下部</strong>：問題ごとのメッセージと「答えを発表」ボタン</li>
+</ol>
+<p>ページ全体はスクロールさせません。画像がない場合は、中央の画像枠を隠してメッセージを大きく表示します。</p>
+<h2 id="json">JSON設定例</h2>
+<p>既存の<code>quizzes</code>内の1問に、以下の項目を追加・設定します。</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;hrbrain-04&quot;,
+  &quot;type&quot;: &quot;open&quot;,
+  &quot;question&quot;: &quot;社員の出身地で3番目に多い都道府県はどこでしょう？&quot;,
+  &quot;question_message&quot;: &quot;日本地図をヒントに、みんなで考えてみよう！&quot;,
+  &quot;answer&quot;: &quot;静岡県&quot;,
+  &quot;explanation&quot;: &quot;HRBrainの集計結果を確認してから解説を記入してください。&quot;,
+  &quot;media&quot;: {
+    &quot;question_image&quot;: &quot;image/japan_map.png&quot;,
+    &quot;question_image_alt&quot;: &quot;日本列島の地図&quot;,
+    &quot;answer_image&quot;: &quot;image/shizuoka.png&quot;,
+    &quot;answer_image_alt&quot;: &quot;静岡県を示す画像&quot;,
+    &quot;fit&quot;: &quot;contain&quot;,
+    &quot;position&quot;: &quot;center&quot;
+  }
+}
+</code></pre>
+<p>上記は説明用の部分例です。実際の問題では、<code>panel_name</code>、<code>order</code>、<code>enabled</code>など既存の必須項目も残してください。</p>
 <ul>
-<li>スタート画面で「ランダムで始める」か「選んで始める」を選びます。</li>
-<li>ランダム：全テーマから1問ずつランダムに出て、答え発表のあと「次の問題へ」で続けて進みます。</li>
-<li>選んで始める：テーマを選んで、そのテーマの問題一覧から出します。</li>
-<li>一度開いた問題は使用済みになり、リセットするまで出てきません（アプリを再起動しても保持されます）。</li>
-<li>リセットは画面右上のボタンから行います（確認が出ます）。</li>
-<li>矢印キー（→）や PageDown でも「答え発表／次へ」が進められます。プレゼンリモコン対応です。</li>
+<li><code>question_message</code>：問題画面下部のメッセージ。省略時は「みんなで相談して答えてみよう！」</li>
+<li><code>media.question_image</code>：問題画面中央に表示する画像</li>
+<li><code>media.answer_image</code>：正解発表画面に表示する画像</li>
+<li><code>media.fit</code>：<code>contain</code>（画像全体を表示）または<code>cover</code>（枠いっぱいに表示）</li>
+<li><code>media.position</code>：画像の位置。通常は<code>center</code></li>
+<li><code>media: null</code>：画像なし</li>
 </ul>
-<h2 id="_3">編集</h2>
+<p>画像は4択・回答型のどちらでも指定可能です。4択では選択肢を優先して、画像と選択肢を左右に表示します。<code>question_message</code>は回答型のみ表示します。</p>
+<h2 id="_3">画像の保存方法</h2>
+<p>アプリの<code>image</code>フォルダーへ、JPG・PNG・WebP・GIFを保存してください。</p>
+<pre><code class="language-text">BonenkaiQuiz/
+├─ BonenkaiQuiz.exe
+├─ quiz.json
+├─ image/
+│  ├─ japan_map.png
+│  └─ shizuoka.png
+├─ index.html
+├─ app.js
+└─ style.css
+</code></pre>
+<p>JSONでは<code>image/japan_map.png</code>のような<strong>相対パス</strong>を指定します。<code>C:\Users\...</code>などの絶対パスは使わないでください。</p>
+<h2 id="_4">既存機能の維持</h2>
 <ul>
-<li>問題は <code>quiz.json</code>、写真は <code>image</code> フォルダで管理します。</li>
-<li>選択式の問題は <code>type: "choice"</code> と <code>choices</code>、<code>answer_index</code> を設定します。答え合わせの写真は <code>media.answer_image</code> に指定できます。</li>
-<li>データを編集したら、ビルド前に <code>python validate.py</code> でチェックしてください（ID重複、答え番号の範囲外、画像ファイルの有無などを見ます）。</li>
+<li>ランダム出題・カテゴリー選択</li>
+<li>4択・回答型</li>
+<li>使用済み記録と再出題防止</li>
+<li>正解発表・解説・正解画像</li>
+<li>プレゼンリモコン操作</li>
+<li>カテゴリー内のクイズ数無制限、一覧のみスクロール</li>
 </ul>
-<h2 id="_4">ローカルビルド</h2>
-<p>Windows 10/11、64bit Python 3.11または3.12で <code>BUILD_EXE.bat</code> を実行します。配布物は <code>dist/Quiz_Distribution.zip</code> です。</p>
-<h2 id="github-actions">GitHub Actions</h2>
-<p>Actionsタブから <code>Build Quiz Builder EXE</code> を実行し、ArtifactsからWindows版ZIPを取得できます。</p>
-<p>サンプル画像はMicrosoft Copilotで生成した架空のビジュアルです。</p>
+<h2 id="_5">反映方法</h2>
+<ol>
+<li>既存の<code>index.html</code>、<code>style.css</code>、<code>app.js</code>をバックアップします。</li>
+<li>3ファイルを<strong>セットで</strong>置き換えます。</li>
+<li><code>quiz.json</code>へ画像とメッセージの設定を追加します。</li>
+<li>画像ファイルを<code>image</code>フォルダーへ保存します。</li>
+<li>EXEを再起動して表示を確認します。</li>
+</ol>
+<p>配布用EXEが外部のHTML・CSS・JS・JSONを読み込む構成なら、通常はEXEの再ビルドなしで反映できます。</p>
+<h2 id="_6">本番前チェック</h2>
+<ul>
+<li>[ ] 回答型＋画像ありで「問題→画像→メッセージ」が上下に表示される</li>
+<li>[ ] 回答型＋画像なしでメッセージが大きく表示される</li>
+<li>[ ] 4択＋画像ありで選択肢が押せる</li>
+<li>[ ] 4択＋画像なしで2×2表示される</li>
+<li>[ ] 正解発表と解説が従来どおり動く</li>
+<li>[ ] 1366×768と1920×1080でボタンが画面外へ出ない</li>
+</ul>
     <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>
   </main>
