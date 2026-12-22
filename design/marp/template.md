@@ -48,8 +48,20 @@ style: |
   h2 {
     color: #14202e; font-size: 40px; font-weight: 800; text-align: left;
     line-height: 1.3; margin: 0; border: none;
-    flex: 0 0 128px; height: 128px; box-sizing: border-box;
+    flex: 0 0 136px; height: 136px; box-sizing: border-box; padding-top: 8px;
     display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  /* タイトル＋リード文の領域。右側の隙間に1〜2行の補足を置ける。
+     リード文があってもなくても本文の開始位置は変わらない */
+  .title-area {
+    flex: 0 0 136px; height: 136px; box-sizing: border-box; padding-top: 8px;
+    display: flex; align-items: flex-start; gap: 36px; width: 100%;
+  }
+  .title-area h2 { flex: 0 1 auto; height: auto; padding-top: 0; max-width: 54%; }
+  .lead {
+    flex: 1 1 0; min-width: 0;
+    font-size: 22px; line-height: 1.5; font-weight: 500; color: #445364;
+    border-left: 4px solid #f2c230; padding: 12px 0 0 16px;
   }
   h2::after {
     content: ""; display: block; width: 88px; height: 5px; border-radius: 3px;
@@ -177,7 +189,10 @@ style: |
 <!-- _header: "目的" -->
 <!-- _footer: "1スライド1メッセージ、下部に結論を1行" -->
 
-## 見出しは「結論の形」で書く
+<div class="title-area">
+<h2>見出しは「結論の形」で書く</h2>
+<div class="lead">右側の隙間にはリード文（問い・前提・一言説明）を1〜2行置けます。</div>
+</div>
 
 <div class="body">
 

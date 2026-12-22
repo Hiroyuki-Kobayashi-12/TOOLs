@@ -48,8 +48,20 @@ style: |
   h2 {
     color: #14202e; font-size: 40px; font-weight: 800; text-align: left;
     line-height: 1.3; margin: 0; border: none;
-    flex: 0 0 128px; height: 128px; box-sizing: border-box;
+    flex: 0 0 136px; height: 136px; box-sizing: border-box; padding-top: 8px;
     display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  /* タイトル＋リード文の領域。右側の隙間に1〜2行の補足を置ける。
+     リード文があってもなくても本文の開始位置は変わらない */
+  .title-area {
+    flex: 0 0 136px; height: 136px; box-sizing: border-box; padding-top: 8px;
+    display: flex; align-items: flex-start; gap: 36px; width: 100%;
+  }
+  .title-area h2 { flex: 0 1 auto; height: auto; padding-top: 0; max-width: 54%; }
+  .lead {
+    flex: 1 1 0; min-width: 0;
+    font-size: 22px; line-height: 1.5; font-weight: 500; color: #445364;
+    border-left: 4px solid #f2c230; padding: 12px 0 0 16px;
   }
   h2::after {
     content: ""; display: block; width: 88px; height: 5px; border-radius: 3px;
@@ -177,7 +189,10 @@ style: |
 <!-- _header: "考え方" -->
 <!-- _footer: "読めることが最優先、装飾は文字を隠さない" -->
 
-## 読めることが、すべての土台
+<div class="title-area">
+<h2>読めることが、すべての土台</h2>
+<div class="lead">デザインの判断に迷ったら、まず「読めるか」で決める。それがゆずデザインの出発点です。</div>
+</div>
 
 <div class="body">
 
@@ -195,7 +210,10 @@ style: |
 <!-- _header: "流れ" -->
 <!-- _footer: "流れは文章ではなく、図に語らせる" -->
 
-## 考えを形にする流れ
+<div class="title-area">
+<h2>考えを形にする流れ</h2>
+<div class="lead">話して終わりにせず、実施して結果を見て、発表までを1セットにします。</div>
+</div>
 
 <div class="body">
 
@@ -264,7 +282,10 @@ style: |
 <!-- _header: "表" -->
 <!-- _footer: "表の見出し行は薄青、数字はそろえて読む" -->
 
-## 6か月メソッドの進み方
+<div class="title-area">
+<h2>6か月メソッドの進み方</h2>
+<div class="lead">環境構築から最終まとめまで、各時期に「残るもの」を決めて進みます。</div>
+</div>
 
 <div class="body">
 
@@ -298,7 +319,10 @@ style: |
 <!-- _header: "分担" -->
 <!-- _footer: "担当で分ける図はスイムレーンで見せる" -->
 
-## 誰が何をするか
+<div class="title-area">
+<h2>誰が何をするか</h2>
+<div class="lead">人は問いと判断、AIは候補と記録。分担を決めると、AIを使っても自分の考えが残ります。</div>
+</div>
 
 <div class="body">
 
