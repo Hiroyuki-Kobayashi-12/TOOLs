@@ -26,7 +26,7 @@ style: |
   /* タイトル領域は固定高さ。1行でも2行でも本文の開始位置は変わらない */
   .body {
     flex: 1 1 auto; min-height: 0; width: 100%;
-    display: flex; flex-direction: column; justify-content: space-evenly;
+    display: flex; flex-direction: column; justify-content: space-evenly; gap: 20px;
     /* タイトル下端と結論行の間で見た目の真ん中に置くための光学補正 */
     transform: translateY(-18px);
   }
@@ -179,6 +179,8 @@ style: |
   .grid2 .card { min-height: 0; padding: 16px 24px; font-size: 24px; }
   .grid2 .card h3 { font-size: 27px; margin-bottom: 6px; }
   .lane .box { padding: 18px 8px; }
+  .flow5 .box { font-size: 24px; padding: 20px 6px; }
+  .flow5 .box small { font-size: 19px; }
 ---
 
 <!-- _class: title -->
@@ -451,26 +453,109 @@ AI時代に重要になるのは、考えること
 ---
 
 <!-- _header: "ディスカッション" -->
-<!-- _footer: "全員が話せる環境と、残る記録" -->
+<!-- _footer: "比較で共有すると、意見の違いが見える" -->
 
 <div class="title-area">
-<h2>ディスカッションの仕組み</h2>
-<div class="lead">毎回テーマを決め、人数次第でグループ分けして全員が話せる環境にします。</div>
+<h2>ディスカッションの手法</h2>
+<div class="lead">講義ではなく、毎回テーマを決めて話すワークショップ型です。60分の型を決めておきます。</div>
 </div>
 
 <div class="body">
 
-<div class="flow">
-<div class="box">テーマを決める</div>
+<div class="flow flow5">
+<div class="box">問い共有<small>5分・問いを1つ</small></div>
 <div class="arrow">→</div>
-<div class="box">グループで話す</div>
+<div class="box">グループ討議<small>25分・3〜4人</small></div>
 <div class="arrow">→</div>
-<div class="box dark">比較で共有<small>あっちと何が違ったか</small></div>
+<div class="box dark">比較共有<small>15分・何が違ったか</small></div>
 <div class="arrow">→</div>
-<div class="box yuzu">知のカードに残す</div>
+<div class="box">カード化<small>10分・1枚書く</small></div>
+<div class="arrow">→</div>
+<div class="box yuzu">締め<small>5分・次を1つ決める</small></div>
 </div>
 
-<div class="loop">決まったこと・割れた意見・次に試すこと・根拠を残し、Teamsでも随時展開します（Teamsは入口、GitHubが正本）</div>
+<div class="point">発表ではなく比較で共有します。「うちはこう考えた」ではなく「あっちと何が違ったか」を話すと、判断の理由が見えます。</div>
+
+</div>
+
+---
+
+<!-- _header: "ナレッジ化" -->
+<!-- _footer: "残すことで、見返して学び、次に試せる" -->
+
+<div class="title-area">
+<h2>ナレッジ化とAI活用</h2>
+<div class="lead">話し合った内容や実験の判断を、短い「知のカード」にして残します。</div>
+</div>
+
+<div class="body">
+
+<div class="flow flow5">
+<div class="box">知のカード<small>決まったこと<br>割れた意見</small></div>
+<div class="arrow">→</div>
+<div class="box">索引に載せる<small>次に試すこと<br>根拠も一緒に</small></div>
+<div class="arrow">→</div>
+<div class="box dark">後から見返す<small>判断を振り返る</small></div>
+<div class="arrow">→</div>
+<div class="box">AIと整理する<small>アイデア出しも</small></div>
+<div class="arrow">→</div>
+<div class="box yuzu">新しい問い<small>次の実験につながる</small></div>
+</div>
+
+<div class="loop">残しておくと、参加者自身が後から見返して学べます。次に試すことにもつながります。</div>
+
+</div>
+
+---
+
+<!-- _header: "土台づくり" -->
+<!-- _footer: "土台がしっかりしていると、参加者が迷わない" -->
+
+<div class="title-area">
+<h2>リポジトリをしっかり作る</h2>
+<div class="lead">勉強会の質は、置き場と導線の作り込みでも決まります。入口から辿れる形にします。</div>
+</div>
+
+<div class="body">
+
+<div class="layers">
+<div class="layer"><span class="tag">手順 How</span>入口ページ（README）から、GitHub・Kaggle・評価の手順へ辿れる</div>
+<div class="layer"><span class="tag llm">判断 Why</span>知のカードに、なぜそう決めたか・割れた意見を残す</div>
+<div class="layer"><span class="tag env">結果 What</span>実験台帳とビューアで、数値と影響を比べられる</div>
+</div>
+
+<div class="point">テンプレートと置き場がそろうと、来年以降のテーマにも同じ型を転用できます。</div>
+
+</div>
+
+---
+
+<!-- _header: "運用の提案" -->
+<!-- _footer: "権限・公開範囲を、会社として管理できる形に" -->
+
+<div class="title-area">
+<h2>GitHub運用の提案</h2>
+<div class="lead">現状は個人のGitHubでオープンに実施しています。勉強会として続けるなら、持ち方も相談したいところです。</div>
+</div>
+
+<div class="body">
+
+<div class="cards">
+<div class="card">
+<h3>現状</h3>
+個人アカウントで公開実施。管理は個人に寄ります
+</div>
+<div class="card yuzu">
+<h3>提案</h3>
+会社としてのGitHub（Organization）を持つと、権限と公開範囲を管理しやすくなります
+</div>
+<div class="card">
+<h3>費用</h3>
+無料版で問題ないと考えています。privateも含め必要な範囲はまかなえます
+</div>
+</div>
+
+<div class="point">公開でよい議論と、社内に閉じる議論の境界も、ここで決められます。</div>
 
 </div>
 
@@ -488,16 +573,16 @@ AI時代に重要になるのは、考えること
 
 <div class="cards">
 <div class="card">
-<h3>時期</h3>
-開始時期と間隔を相談できます
+<h3>時期・人数</h3>
+開始時期と間隔、グループ分けを相談できます
 </div>
 <div class="card yuzu">
-<h3>人数</h3>
-人数次第でグループ分けを調整します
+<h3>進め方</h3>
+6か月メソッドと60分の型を土台に、入口を広げます
 </div>
 <div class="card">
-<h3>進め方</h3>
-6か月メソッドを土台に、入口を広げます
+<h3>GitHubの持ち方</h3>
+会社としてのGitHubと、公開範囲の決め方を相談できます
 </div>
 </div>
 
