@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOLs — 全体の地図</title>
+<style>
+  :root{
+    --ink:#14202E; --navy:#0E2841; --blue:#156082; --cyan:#0F9ED5;
+    --accent:#0033CC; --yuzu:#F2C230; --yuzu-soft:#FFF3D6;
+    --paper:#FDFDFE; --surface:#FFFFFF; --line:#B9C6D6; --box-bg:#EAF2FA;
+    --muted:#4A5B6C; --cream:#F7F0DC; --cream-ink:#6E5F1E;
+    --shadow:0 2px 8px rgba(14,40,65,.10);
+  }
+  html[data-theme="dark"]{
+    --ink:#EDF3F9; --paper:#0D1622; --surface:#16222F; --line:#33506B;
+    --box-bg:#1B2E40; --muted:#A9BCCB; --accent:#8FB4FF;
+    --yuzu-soft:#3A331B; --cream:#332D1B; --cream-ink:#E8D9A8;
+    --shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    font-size:18px; line-height:1.65; line-break:strict;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.band{
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, rgba(255,255,255,0) 2px 14px),
+      linear-gradient(115deg,#0E2841 0%,#156082 55%,#0F9ED5 100%);
+    color:#fff; padding:34px 24px 26px; border-bottom:5px solid var(--yuzu);
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  header.band h1{margin:0; font-size:40px; letter-spacing:1px}
+  header.band p{margin:8px 0 0; font-size:19px; color:#EAF6FF; max-width:820px}
+  .toolbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:22px 0 6px}
+  .search{flex:1 1 280px; display:flex; align-items:center; gap:8px;
+    background:var(--surface); border:2px solid var(--line); border-radius:999px; padding:8px 18px}
+  .search input{flex:1; border:none; outline:none; background:transparent; color:var(--ink);
+    font:inherit; font-size:18px}
+  .theme-btn{border:2px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:8px 18px; font:inherit; font-size:16px; font-weight:700; cursor:pointer}
+  nav.tabs{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 24px}
+  nav.tabs button{
+    border:2px solid var(--blue); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:7px 20px; font:inherit; font-size:17px; font-weight:700; cursor:pointer;
+  }
+  nav.tabs button[aria-selected="true"]{background:var(--navy); color:#fff; border-color:var(--navy);
+    box-shadow:inset 0 -4px 0 var(--yuzu)}
+  section.panel{display:none; padding-bottom:48px}
+  section.panel.active{display:block}
+  h2{font-size:30px; margin:10px 0 6px}
+  h2::after{content:""; display:block; width:72px; height:5px; border-radius:3px; margin-top:8px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan),var(--yuzu))}
+  .lead{color:var(--muted); margin:10px 0 20px; max-width:860px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px}
+  .card{background:var(--surface); border:1.5px solid var(--line); border-top:6px solid var(--blue);
+    border-radius:16px; padding:20px 22px; box-shadow:var(--shadow)}
+  .card.yuzu{border-top-color:var(--yuzu)}
+  .card h3{margin:0 0 6px; font-size:22px}
+  .card p{margin:0 0 12px; color:var(--muted); font-size:17px}
+  .card ul{margin:0; padding-left:1.2em; font-size:17px}
+  .card li{margin:4px 0}
+  .tag{display:inline-block; background:var(--box-bg); color:var(--ink); border-radius:999px;
+    padding:1px 12px; font-size:15px; font-weight:700; margin-bottom:10px}
+  .tag.yuzu{background:var(--yuzu-soft)}
+  .bars{background:var(--surface); border:1.5px solid var(--line); border-radius:16px;
+    padding:20px 22px; box-shadow:var(--shadow); margin-bottom:22px}
+  .bars h3{margin:0 0 14px; font-size:21px}
+  .bar-row{display:grid; grid-template-columns:190px 1fr 76px; gap:12px; align-items:center; margin:8px 0; font-size:17px}
+  .bar-track{background:var(--box-bg); border-radius:999px; height:20px; overflow:hidden}
+  .bar-fill{height:100%; border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan))}
+  .bar-fill.yuzu{background:linear-gradient(90deg,#D9A91F,var(--yuzu))}
+  .bar-num{text-align:right; font-weight:700}
+  .point{background:var(--cream); color:var(--cream-ink); font-weight:700;
+    border-left:6px solid #C9A227; border-radius:0 12px 12px 0; padding:14px 20px; margin:20px 0}
+  .empty{border:2.5px dashed var(--line); border-radius:16px; padding:28px 22px;
+    color:var(--muted); background:var(--surface); text-align:center}
+  .empty strong{color:var(--ink); font-size:20px}
+  footer{border-top:2px solid var(--line); padding:20px 0 34px; color:var(--muted); font-size:16px}
+  .hidden-by-search{display:none !important}
+  @media (max-width:640px){
+    header.band h1{font-size:27px; text-wrap:balance}
+    body{font-size:17px}
+    .bar-row{grid-template-columns:118px 1fr 62px; font-size:15px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>TOOLs — 全体の地図</h1>
+    <p>知識・考え・日記・趣味・ツール・勉強会を、公開できる形で構造化して残す場所。
+       MDはざっくりでよい。構造と導線はしっかりと。</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <label class="search">🔍
+      <input id="search" type="search" placeholder="カードを検索（例：実験台帳、デザイン、クイズ）" aria-label="カードを検索">
+    </label>
+    <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト切替</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="カテゴリ">
+    <button role="tab" aria-selected="true"  data-tab="all">全体</button>
+    <button role="tab" aria-selected="false" data-tab="knowledge">知識</button>
+    <button role="tab" aria-selected="false" data-tab="diary">日記</button>
+    <button role="tab" aria-selected="false" data-tab="hobbies">趣味</button>
+    <button role="tab" aria-selected="false" data-tab="family">family</button>
+    <button role="tab" aria-selected="false" data-tab="tools">ツール</button>
+    <button role="tab" aria-selected="false" data-tab="study">勉強会</button>
+    <button role="tab" aria-selected="false" data-tab="design">デザイン</button>
+  </nav>
+
+  <!-- 全体 -->
+  <section class="panel active" id="panel-all">
+    <h2>全体を1画面で</h2>
+    <p class="lead">いまTOOLsにあるものと、これから育てる置き場。カードから各フォルダへ進めます。</p>
+
+    <div class="bars" data-search="件数 可視化 フォルダ">
+      <h3>フォルダごとのファイル数（2026-12-23時点）</h3>
+      <div class="bar-row"><span>ai-credit（知識）</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">60件</span></div>
+      <div class="bar-row"><span>quiz-builder</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="bar-num">13件</span></div>
+      <div class="bar-row"><span>intro-quiz-builder</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><span class="bar-num">11件</span></div>
+      <div class="bar-row"><span>design</span><div class="bar-track"><div class="bar-fill yuzu" style="width:13%"></div></div><span class="bar-num">8件</span></div>
+      <div class="bar-row"><span>study-group</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="bar-num">7件</span></div>
+      <div class="bar-row"><span>training</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-num">1件</span></div>
+      <div class="bar-row"><span>knowledge / diary / hobbies / family</span><div class="bar-track"><div class="bar-fill yuzu" style="width:2%"></div></div><span class="bar-num">置き場</span></div>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-search="知識 ai-credit 暗黙知 クレジット">
+        <span class="tag">知識</span>
+        <h3><a href="ai-credit/README.md">ai-credit</a></h3>
+        <p>AI活用の第1歩（クレジット実証）と暗黙知集約。知識MD・調査・スライドの集積。</p>
+        <ul><li><a href="ai-credit/VISION.md">VISION.md</a></li>
+            <li><a href="knowledge/README.md">knowledge/ の置き場</a></li></ul>
+      </article>
+      <article class="card yuzu" data-search="日記 diary 記録">
+        <span class="tag yuzu">日記</span>
+        <h3><a href="diary/README.md">diary</a></h3>
+        <p>日々の記録の置き場。ざっくり書いて、後から見返せる形に。</p>
+      </article>
+      <article class="card yuzu" data-search="趣味 hobbies 旅行 グルメ ビール ゲーム">
+        <span class="tag yuzu">趣味</span>
+        <h3><a href="hobbies/README.md">hobbies</a></h3>
+        <p>旅行、ご当地グルメ、クラフトビール、ゲームなど。好きなものを集める場所。</p>
+      </article>
+      <article class="card yuzu" data-search="family 家族">
+        <span class="tag yuzu">family</span>
+        <h3><a href="family/README.md">family</a></h3>
+        <p>公開して楽しいものだけを置く場所。具体的な日程や生活の細部は入れない。</p>
+      </article>
+      <article class="card" data-search="ツール クイズ quiz intro イントロ">
+        <span class="tag">ツール</span>
+        <h3>自作ツール</h3>
+        <p>クイズとイントロクイズ。Windows EXEとして配布できる。</p>
+        <ul><li><a href="quiz-builder/README.md">quiz-builder</a></li>
+            <li><a href="intro-quiz-builder/README.md">intro-quiz-builder</a></li></ul>
+      </article>
+      <article class="card" data-search="勉強会 study-group DLC26 実験台帳 ワークショップ">
+        <span class="tag">勉強会</span>
+        <h3><a href="study-group/README.md">study-group</a></h3>
+        <p>DLC26の土台とナレッジ。ワークショップの型、実験台帳、来年の顔検出への導線。</p>
+        <ul><li><a href="study-group/experiment-ledger.md">実験台帳の型</a></li>
+            <li><a href="study-group/slides.md">みんなに見せるスライド</a></li></ul>
+      </article>
+      <article class="card yuzu" data-search="デザイン design DESIGN.md Marp テンプレート">
+        <span class="tag yuzu">デザイン</span>
+        <h3><a href="design/README.md">design</a></h3>
+        <p>ゆずの基本土台デザイン。Museが資料を作るときの正本。</p>
+        <ul><li><a href="design/DESIGN.md">DESIGN.md</a></li>
+            <li><a href="design/web-design.md">Webページ用デザイン</a></li></ul>
+      </article>
+      <article class="card" data-search="研修 training 学び">
+        <span class="tag">知識</span>
+        <h3>training</h3>
+        <p>研修の学びの記録。</p>
+        <ul><li><a href="training/2026-12/研修の学び_2026-12-16.md">研修の学び 2026-12-16</a></li></ul>
+      </article>
+    </div>
+
+    <div class="point">見返す仕組み：入口はこのページとルートREADME。Museは AGENTS.md → design/DESIGN.md の順に読んでから作業します。</div>
+  </section>
+
+  <!-- 知識 -->
+  <section class="panel" id="panel-knowledge">
+    <h2>知識</h2>
+    <p class="lead">学んだこと・調べたこと・考えたことを、後から引ける形で残す場所。</p>
+    <div class="grid">
+      <article class="card" data-search="ai-credit 暗黙知 知識">
+        <span class="tag">知識</span>
+        <h3><a href="ai-credit/README.md">ai-credit</a></h3>
+        <p>クレジット実証と暗黙知集約。知識MD60件の集積が現在の中心。</p>
+        <ul><li><a href="ai-credit/VISION.md">VISION.md</a></li>
+            <li><a href="ai-credit/template.md">知識MDの雛形</a></li></ul>
+      </article>
+      <article class="card" data-search="knowledge 置き場">
+        <span class="tag">知識</span>
+        <h3><a href="knowledge/README.md">knowledge/</a></h3>
+        <p>テーマ横断の知識の置き場。今後ここへ集約していく。</p>
+      </article>
+      <article class="card" data-search="training 研修">
+        <span class="tag">知識</span>
+        <h3>training</h3>
+        <p>研修ごとの学び。</p>
+        <ul><li><a href="training/2026-12/研修の学び_2026-12-16.md">研修の学び 2026-12-16</a></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 日記 -->
+  <section class="panel" id="panel-diary">
+    <h2>日記</h2>
+    <p class="lead">日々の記録。きれいに書かなくてよい。残すことが大事。</p>
+    <div class="empty" data-search="diary 日記">
+      <strong>まだ置き場だけ</strong><br>
+      書き方は <a href="diary/README.md">diary/README.md</a> にまとめてあります。
+    </div>
+  </section>
+
+  <!-- 趣味 -->
+  <section class="panel" id="panel-hobbies">
+    <h2>趣味</h2>
+    <p class="lead">好きなものを集めて、見返して楽しい場所にする。</p>
+    <div class="empty" data-search="hobbies 趣味">
+      <strong>まだ置き場だけ</strong><br>
+      置き方は <a href="hobbies/README.md">hobbies/README.md</a> にまとめてあります。
+    </div>
+  </section>
+
+  <!-- family -->
+  <section class="panel" id="panel-family">
+    <h2>family</h2>
+    <p class="lead">公開して楽しいものだけ。具体的な日程・住所・生活の細部は入れない。</p>
+    <div class="empty" data-search="family 家族">
+      <strong>まだ置き場だけ</strong><br>
+      公開ルールは <a href="family/README.md">family/README.md</a> にまとめてあります。
+    </div>
+  </section>
+
+  <!-- ツール -->
+  <section class="panel" id="panel-tools">
+    <h2>ツール</h2>
+    <p class="lead">自作ツール。EXEビルドは手動実行のみ（pushでは作られない）。</p>
+    <div class="grid">
+      <article class="card" data-search="quiz クイズ">
+        <span class="tag">ツール</span>
+        <h3><a href="quiz-builder/README.md">quiz-builder</a></h3>
+        <p>クイズ。問題は quiz.json、写真は image フォルダで管理。</p>
+      </article>
+      <article class="card" data-search="intro イントロクイズ 曲">
+        <span class="tag">ツール</span>
+        <h3><a href="intro-quiz-builder/README.md">intro-quiz-builder</a></h3>
+        <p>イントロクイズ。曲データは songs.json、YouTube接続が必要。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 勉強会 -->
+  <section class="panel" id="panel-study">
+    <h2>勉強会</h2>
+    <p class="lead">DLC26の土台。型と導線を残して、来年も回せる形に。</p>
+    <div class="grid">
+      <article class="card" data-search="study-group 勉強会 入口">
+        <span class="tag">勉強会</span>
+        <h3><a href="study-group/README.md">study-group 入口</a></h3>
+        <p>軸・導線・決まったことと未決定の地図。</p>
+      </article>
+      <article class="card" data-search="実験台帳 EXP ビューア">
+        <span class="tag">勉強会</span>
+        <h3><a href="study-group/experiment-ledger.md">実験台帳の型</a></h3>
+        <p>EXP自動採番、軽量記録と詳細分析の役割分担、ビューアで比較。</p>
+      </article>
+      <article class="card" data-search="顔検出 2027 来年">
+        <span class="tag">勉強会</span>
+        <h3><a href="study-group/face-detection-2027.md">来年の顔検出への導線</a></h3>
+        <p>6カ月メソッドを初学者に優しく広げる計画。</p>
+      </article>
+      <article class="card" data-search="知のカード ワークショップ ディスカッション">
+        <span class="tag">勉強会</span>
+        <h3><a href="study-group/workshop-knowledge-card.md">知のカード</a></h3>
+        <p>ディスカッションの出力を「決まったこと・割れた意見・次に試すこと・根拠」で残す型。</p>
+      </article>
+      <article class="card" data-search="スライド Marp みんなに見せる">
+        <span class="tag">勉強会</span>
+        <h3><a href="study-group/slides.md">みんなに見せるスライド</a></h3>
+        <p>Marp原稿。リポジトリでできることの紹介と、議題としての提案。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- デザイン -->
+  <section class="panel" id="panel-design">
+    <h2>デザイン</h2>
+    <p class="lead">ゆずの基本土台デザイン。スライド・文書・Webページの正本はここ。</p>
+    <div class="grid">
+      <article class="card yuzu" data-search="DESIGN.md 正本">
+        <span class="tag yuzu">デザイン</span>
+        <h3><a href="design/DESIGN.md">DESIGN.md</a></h3>
+        <p>色・文字・余白・部品・やってよいこと／ダメなことの正本。</p>
+      </article>
+      <article class="card yuzu" data-search="web デザイン ページ タブ カード">
+        <span class="tag yuzu">デザイン</span>
+        <h3><a href="design/web-design.md">Webページ用デザイン</a></h3>
+        <p>このページで洗練した、タブ・カード・可視化の部品とルール。</p>
+      </article>
+      <article class="card yuzu" data-search="Marp テンプレート 部品 見本">
+        <span class="tag yuzu">デザイン</span>
+        <h3>Marp一式</h3>
+        <p>テンプレート・図解部品集・見本スライド。</p>
+        <ul><li><a href="design/marp/template.md">template.md</a></li>
+            <li><a href="design/marp/components.md">components.md</a></li>
+            <li><a href="design/marp/example-slides.md">example-slides.md</a></li></ul>
+      </article>
+      <article class="card yuzu" data-search="画像 images プロンプト 企業 references">
+        <span class="tag yuzu">デザイン</span>
+        <h3>画像と参照集</h3>
+        <p>説明画像の使い方と、企業DESIGN.mdへの参照。</p>
+        <ul><li><a href="design/images/README.md">images/README.md</a></li>
+            <li><a href="design/references.md">references.md</a></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。
+    入口：<a href="README.md">README.md</a> ／ Muse向け：<a href="AGENTS.md">AGENTS.md</a>
+  </footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll("nav.tabs button");
+  const panels = document.querySelectorAll("section.panel");
+  function showTab(name){
+    tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+    history.replaceState(null, "", "#" + name);
+  }
+  tabs.forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  const initial = location.hash.replace("#", "");
+  if (document.getElementById("panel-" + initial)) showTab(initial);
+
+  const search = document.getElementById("search");
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    document.querySelectorAll("[data-search]").forEach(el => {
+      const hit = !q || (el.dataset.search + " " + el.textContent).toLowerCase().includes(q);
+      el.classList.toggle("hidden-by-search", !hit);
+    });
+  });
+
+  const root = document.documentElement;
+  function applyTheme(t){ root.dataset.theme = t; localStorage.setItem("tools-theme", t); }
+  const saved = localStorage.getItem("tools-theme");
+  if (saved) applyTheme(saved);
+  else if (matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  });
+</script>
+</body>
+</html>
