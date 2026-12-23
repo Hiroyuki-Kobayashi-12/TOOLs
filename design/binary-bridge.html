@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バイナリの繋ぎ方（PNG・PDFとMuse） — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>バイナリの繋ぎ方（PNG・PDFとMuse）</h1>
+    <p>binary-bridge.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#pngpdfmuse">バイナリの繋ぎ方（PNG・PDFとMuse）</a><ul>
+<li><a href="#_1">推奨の型（これで運用する）</a></li>
+<li><a href="#_2">案の検証結果</a></li>
+<li><a href="#_3">できないこと</a></li>
+<li><a href="#_4">本人の手作業が残る部分</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="pngpdfmuse">バイナリの繋ぎ方（PNG・PDFとMuse）</h1>
+<p>制約：GitHub連携ツールはUTF-8テキストしかpushできない。
+PNG・PDFなどのバイナリはそのままでは繋がらない。
+2026-12-23に案を検証し、型を決めた。</p>
+<h2 id="_1">推奨の型（これで運用する）</h2>
+<p><strong>正本はテキスト（MD・HTML・SVG）、バイナリは生成物か本人の手置き。</strong></p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>型</th>
+<th>本人の手作業</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>図形・帯・アイコン・マスコット</td>
+<td>SVG（テキスト）で持ってpush</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>写真・水彩・Canva書き出しPNG</td>
+<td>Canvaリンクをカタログに記録し、書き出しは本人がVS Codeで置く</td>
+<td>ファイルを置く</td>
+</tr>
+<tr>
+<td>PDF（スライド等）</td>
+<td>原稿（Marp/MD）をpushし、<code>build_pdf.bat</code> でローカル生成</td>
+<td>batを叩く</td>
+</tr>
+<tr>
+<td>HTML記事ページ</td>
+<td>MDをpushし、<code>build_pages.bat</code> で再生成</td>
+<td>batを叩く</td>
+</tr>
+</tbody>
+</table>
+<p>理由：正本がテキストなら差分が読めて、Museが直接直せる。
+バイナリは「いつでも作り直せる生成物」か「Canvaが正本の書き出し」に
+寄せることで、pushできない制約を運用で吸収できる。</p>
+<h2 id="_2">案の検証結果</h2>
+<ol>
+<li><strong>SVG化</strong>：図形・帯・アイコン系は可能で、実際に
+   <code>assets/img/yuzu-mascot.svg</code> をpushして実証済み。
+   写真・水彩イラストはSVG化すると巨大化・劣化するので不可。
+   線引きは「形が単純で色数が少ないものはSVG、質感が命のものはPNG」。</li>
+<li><strong>batでローカル生成</strong>：<code>build_pages.bat</code> と同じ発想で
+   <code>build_pdf.bat</code> を用意した（Marp原稿→PDF、要Node.js）。
+   PDFをリポジトリに置かないので容量も増えない。</li>
+<li><strong>GitHub Actionsで生成</strong>：技術的には可能だが、ワークフローは
+   連携ツールで作れず本人がVS Codeで置く必要がある。
+   EXE自動ビルド禁止の約束と混ざりやすいので、今は採用しない。
+   必要になったら手動実行（workflow_dispatch）限定で再検討する。</li>
+<li><strong>Canvaリンク＋手置き</strong>：現行方式。改善として、カタログに
+   置き場所とファイル名を必ず明記し、報告時にチェックリストで渡す。</li>
+<li><strong>ブラウザ経由アップロード</strong>：認証と手間の割に再現性が低く、
+   誤って別リポジトリへ上げる事故も起きやすい。不採用。</li>
+</ol>
+<h2 id="_3">できないこと</h2>
+<ul>
+<li>MuseからPNG・PDFを直接GitHubへpushすること</li>
+<li>Canvaの水彩イラストをSVGで再現すること</li>
+<li>ワークフローファイルの作成・変更（本人がVS Codeで置く）</li>
+</ul>
+<h2 id="_4">本人の手作業が残る部分</h2>
+<ul>
+<li>Canva書き出しPNGを <code>assets/img/</code> など決めた場所へ置くこと</li>
+<li>PDFが欲しいときに <code>build_pdf.bat &lt;原稿.md&gt;</code> を叩くこと
+  （初回はNode.jsとmarp-cliの取得が走る）</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="binary-bridge.md">binary-bridge.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>
