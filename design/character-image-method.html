@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キャラクター画像の手法記録（2026-12-23） — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">design</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>キャラクター画像の手法記録（2026-12-23）</h1>
+    <p>character-image-method.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#2026-12-23">キャラクター画像の手法記録（2026-12-23）</a><ul>
+<li><a href="#1">1. アバター参照生成で顔が似る</a></li>
+<li><a href="#2">2. 配置アスペクト比に合わせて作る</a><ul>
+<li><a href="#_1">顔が切れない表示</a></li>
+</ul>
+</li>
+<li><a href="#3-canva">3. Canva速報へ入れる方法（書き出し後合成）</a><ul>
+<li><a href="#_2">合成スクリプト</a></li>
+</ul>
+</li>
+<li><a href="#4">4. 素材の置き場と使い分け</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="2026-12-23">キャラクター画像の手法記録（2026-12-23）</h1>
+<p>ゆず・もふりん・おともだち・うさまる・オラフちゃんが一緒にいる画像を、
+本人に似せて作り、Canva速報やスペースへ配置するための実証済み手法。
+「完璧な手法が見つかったらちゃんと記録したい」という本人の希望で残す。</p>
+<h2 id="1">1. アバター参照生成で顔が似る</h2>
+<ul>
+<li>汎用的なレモン型マスコットや羊イラストでは本人に似ない。</li>
+<li><strong>実際のアバター画像を参照として生成に渡す</strong>と、顔が本人に似る。
+  本人確認済み（「似てるよん！顔」「イラストめっちゃかわいい」）。</li>
+<li>参照は登場人物ごとに1枚ずつ渡し、プロンプトで「1枚目がゆず、
+  2枚目がもふりん」のように位置で名指しする。</li>
+<li>守る見た目を毎回明記する：</li>
+<li>ゆずはゆず色で、おともだちを抱っこした姿そのまま</li>
+<li>おともだちはほっぺピンク、両目の隣の小さい点なし、おめめは残す、
+    元々の持ち方を変えない。見た目自体を変えない</li>
+<li>もふりん・うさまる・オラフちゃんも参照素材の姿のまま</li>
+<li>白背景、淡くかわいい水彩、文字なし、を基本にする。
+  会社名・ロゴなど誰が使っているか分かるものは入れない。</li>
+</ul>
+<h2 id="2">2. 配置アスペクト比に合わせて作る</h2>
+<p>表示場所の形に合わせて、生成時点でアスペクト比を指定する。
+あとから切り抜くと顔が切れるため、<strong>全員が完全に入り周囲に余白がある
+構図</strong>をプロンプトに明記する。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>形</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>細いヘッダー帯</td>
+<td>とても横長</td>
+<td>みんなでとことこ歩くバナー</td>
+</tr>
+<tr>
+<td>サムネイル</td>
+<td>正方形</td>
+<td>みんなで手を振る</td>
+</tr>
+<tr>
+<td>ヘッダー</td>
+<td>横長</td>
+<td>海辺を歩く</td>
+</tr>
+<tr>
+<td>カード</td>
+<td>横長（4:3寄り）</td>
+<td>日記・アルバムを囲む</td>
+</tr>
+<tr>
+<td>速報の隅・帯</td>
+<td>横長コンパクト</td>
+<td>音楽／スイーツ／旅行／日記</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">顔が切れない表示</h3>
+<ul>
+<li>表示側は全体が見える表示（<code>object-fit: contain</code> 相当）を基本にする。</li>
+<li><code>cover</code> で埋める場合は <code>object-position</code> で顔の位置を守り、
+  スマホ幅とデスクトップ幅の両方で目視確認する。</li>
+<li>画像は文字に重ねず、白い面に置く。装飾が文字を隠さない。</li>
+</ul>
+<h2 id="3-canva">3. Canva速報へ入れる方法（書き出し後合成）</h2>
+<p>実証結果：<strong>Canvaデザインの中へローカル画像を直接配置することは、
+現在のCanva連携ではできない。</strong> ローカルファイルの直接アップロード経路が
+なく、既存アセットのIDが必要なため。Canva内で新規生成すると
+似ていない汎用イラストに戻るリスクがある。</p>
+<p>正解は、Canvaで作って書き出したPNGへ後から合成する方法。</p>
+<ol>
+<li>Canvaで速報スライドを作る際、ブリーフに
+   「右上（横1525px以降・縦265px以内）には文字や装飾を置かず、
+   白い余白にする」と明記する（1920×1080前提）。</li>
+<li>PNG（1920×1080）で書き出す。</li>
+<li>その日の話題に合うキャラクター画像を選ぶ。</li>
+<li>合成スクリプトで右上隅へ角丸で貼り、目視確認する。</li>
+<li>合成後PNGを配布・埋め込みSVG化・PDF化の正とする。
+   PDFが必要な場合は合成後PNGから作る
+   （Canva書き出しPDFにはキャラクターが入らないため）。</li>
+</ol>
+<p>注意：Canva側のデザイン自体にはキャラクターが入らないので、
+Canvaリンクを開いた見た目と配布PNGの見た目が少し違う。
+配布物を正とする運用にする。</p>
+<h3 id="_2">合成スクリプト</h3>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;Canva書き出しPNGの右上ヘッダー隅に、ゆずともふりん画像を合成する。
+使い方: python3 composite_yuzu.py &lt;base.png&gt; &lt;character.webp&gt; &lt;out.png&gt;
+前提: 1920x1080、白背景、右上 (x&gt;=1525, y&lt;265) に文字を置かないレイアウト。
+&quot;&quot;&quot;
+import sys
+from PIL import Image, ImageDraw
+
+base_path, char_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
+base = Image.open(base_path).convert(&quot;RGB&quot;)
+img = Image.open(char_path).convert(&quot;RGB&quot;)
+w, h = img.size
+img = img.crop((int(w * 0.08), int(h * 0.02), int(w * 0.98), int(h * 0.99)))
+tw = 380
+th = int(tw * img.height / img.width)
+img = img.resize((tw, th), Image.LANCZOS)
+mask = Image.new(&quot;L&quot;, (tw, th), 0)
+ImageDraw.Draw(mask).rounded_rectangle([0, 0, tw, th], radius=28, fill=255)
+ImageDraw.Draw(base).rectangle([1540, 0, base.width, 250], fill=&quot;white&quot;)
+base.paste(img, (1525, 8), mask)
+base.save(out_path)
+print(out_path)
+</code></pre>
+<h2 id="4">4. 素材の置き場と使い分け</h2>
+<p>生成画像は軽量化（長辺1200px目安・JPEG品質85）して
+埋め込みSVG化し、<code>assets/img/</code> に置く。
+Markdownプレビューで相対パス表示できる。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assets/img/futari-music.svg</code></td>
+<td>音楽・ギター</td>
+<td>速報の隅、音楽ジャンル</td>
+</tr>
+<tr>
+<td><code>assets/img/futari-sweets.svg</code></td>
+<td>キャロットケーキ・チョコミント</td>
+<td>スイーツ</td>
+</tr>
+<tr>
+<td><code>assets/img/futari-travel.svg</code></td>
+<td>地図で旅行計画</td>
+<td>旅行・場所</td>
+</tr>
+<tr>
+<td><code>assets/img/futari-diary.svg</code></td>
+<td>日記を見返す</td>
+<td>日記</td>
+</tr>
+<tr>
+<td><code>assets/img/futari-walking-banner.svg</code></td>
+<td>みんなでとことこ歩く</td>
+<td>細いヘッダー帯</td>
+</tr>
+<tr>
+<td><code>assets/img/futari-square.svg</code></td>
+<td>みんなで手を振る</td>
+<td>正方形サムネイル</td>
+</tr>
+<tr>
+<td><code>assets/img/futari-seaside.svg</code></td>
+<td>海辺を歩く</td>
+<td>横長ヘッダー</td>
+</tr>
+<tr>
+<td><code>assets/img/futari-album.svg</code></td>
+<td>日記・アルバムを囲む</td>
+<td>カード</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="みんなでとことこ歩くバナー" src="../assets/img/futari-walking-banner.svg" /></p>
+<ul>
+<li>ヘッダーやスペース用に作った画像は<strong>アルバムに入れない</strong>。
+  アルバムの一括候補は、本人が作った画像にする。</li>
+<li>新しいバリエーションを作ったら、この表へ1行足す。</li>
+<li>公開リポジトリ前提：私的な詳細・個人情報・勤務先情報・
+  他人の名前は入れない。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="character-image-method.md">character-image-method.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

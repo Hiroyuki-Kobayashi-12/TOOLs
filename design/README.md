@@ -16,6 +16,8 @@
 - [images/README.md](images/README.md) — 説明画像の使い方
 - [images/prompts.md](images/prompts.md) — 説明画像のプロンプト雛形
 - [references.md](references.md) — 企業のDESIGN.mdへのリンクと参考にした点
+- [character-image-method.md](character-image-method.md) — キャラクター画像の手法記録。
+  アバター参照生成、配置アスペクト比、Canva書き出し後合成、素材一覧
 
 ## 使い方
 
