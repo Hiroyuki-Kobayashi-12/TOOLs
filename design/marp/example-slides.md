@@ -119,6 +119,15 @@ style: |
     box-shadow: 0 2px 6px rgba(14,40,65,0.10);
   }
   .card.yuzu { border-top-color: #f2c230; }
+  /* 淡いパレット（Canva試作と共通。面にだけ使い、文字は濃い色） */
+  .card.pale-blue { background: #dceff7; border-top-color: #7fb8d8; }
+  .card.pale-yuzu { background: #fff0c2; border-top-color: #f2c230; }
+  .card.pale-pink { background: #fbe3ea; border-top-color: #e79bb4; }
+  .card.pale-mint { background: #dff3e6; border-top-color: #8fc7a5; }
+  .card.pale-lavender { background: #e9e4f7; border-top-color: #b3a6dd; }
+  /* スポットイラスト：タイトル横・空状態・区切りに置く。本文には重ねない */
+  .spot { text-align: center; font-size: 64px; line-height: 1.2; }
+  .spot img { max-height: 180px; }
   .card h3 { margin: 0 0 8px 0; font-size: 28px; line-height: 1.35; }
   .lane { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .tag {
@@ -374,5 +383,24 @@ style: |
 - 読めることが最優先、白背景と大きな文字
 - 青基調にゆず色を少し、図解は大きくふんだんに
 - 1画面1メッセージ、下部に1行結論
+
+</div>
+
+---
+
+<!-- _header: "淡い感じ" -->
+<!-- _footer: "淡い色は面に、文字は濃く。かわいさはTPOで分ける" -->
+
+## 淡いパレットとスポットイラスト
+
+<div class="body">
+
+<div class="cards">
+<div class="card pale-pink"><h3>family・日記</h3>かわいさ濃いめ。飾りとイラスト多めでよい。</div>
+<div class="card pale-blue"><h3>勉強会・知識</h3>温かいが読みやすさ優先。白を多めに残す。</div>
+<div class="card pale-yuzu"><h3>全体・デザイン</h3>ゆず色は面と線の差し色だけ。</div>
+</div>
+
+<div class="spot">🍋 🐑 🐰</div>
 
 </div>

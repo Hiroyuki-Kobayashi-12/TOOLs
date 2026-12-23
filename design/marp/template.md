@@ -119,6 +119,15 @@ style: |
     box-shadow: 0 2px 6px rgba(14,40,65,0.10);
   }
   .card.yuzu { border-top-color: #f2c230; }
+  /* 淡いパレット（Canva試作と共通。面にだけ使い、文字は濃い色） */
+  .card.pale-blue { background: #dceff7; border-top-color: #7fb8d8; }
+  .card.pale-yuzu { background: #fff0c2; border-top-color: #f2c230; }
+  .card.pale-pink { background: #fbe3ea; border-top-color: #e79bb4; }
+  .card.pale-mint { background: #dff3e6; border-top-color: #8fc7a5; }
+  .card.pale-lavender { background: #e9e4f7; border-top-color: #b3a6dd; }
+  /* スポットイラスト：タイトル横・空状態・区切りに置く。本文には重ねない */
+  .spot { text-align: center; font-size: 64px; line-height: 1.2; }
+  .spot img { max-height: 180px; }
   .card h3 { margin: 0 0 8px 0; font-size: 28px; line-height: 1.35; }
   .lane { display: flex; align-items: stretch; gap: 10px; margin: 0; }
   .tag {

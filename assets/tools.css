@@ -112,3 +112,19 @@
   .file-list li{background:var(--surface); border:1.5px solid var(--line);
     border-radius:14px; padding:12px 18px; margin:10px 0; box-shadow:var(--shadow)}
   .file-list .desc{display:block; color:var(--muted); font-size:16px}
+
+/* 淡いパレット（Canva試作と共通。面にだけ使い、文字は濃い色） */
+:root{
+  --pale-blue:#DCEFF7; --pale-yuzu:#FFF0C2; --pale-pink:#FBE3EA;
+  --pale-mint:#DFF3E6; --pale-lavender:#E9E4F7;
+}
+html[data-theme="dark"]{
+  --pale-blue:#1D3444; --pale-yuzu:#3A331B; --pale-pink:#3D2731;
+  --pale-mint:#1E3529; --pale-lavender:#2C2742;
+}
+.card.pale-blue{background:linear-gradient(180deg,var(--pale-blue),var(--surface) 55%)}
+.card.pale-yuzu{background:linear-gradient(180deg,var(--pale-yuzu),var(--surface) 55%)}
+.card.pale-pink{background:linear-gradient(180deg,var(--pale-pink),var(--surface) 55%)}
+.card.pale-mint{background:linear-gradient(180deg,var(--pale-mint),var(--surface) 55%)}
+.card.pale-lavender{background:linear-gradient(180deg,var(--pale-lavender),var(--surface) 55%)}
+.empty{background:linear-gradient(180deg,var(--pale-yuzu),var(--surface) 70%)}
