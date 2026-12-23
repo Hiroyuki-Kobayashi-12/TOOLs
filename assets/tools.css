@@ -162,3 +162,20 @@ nav.tabs button[aria-selected="true"]{background:var(--navy); color:#fff}
 .point{border-radius:18px}
 .empty{border-radius:24px}
 h2{position:relative}
+
+/* spot画像（単体・透過・途切れなし）とファイル数の最下部配置（2026-12-23） */
+.spot-hero{display:flex;gap:18px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin:6px 0 22px}
+.spot-hero img{height:120px;width:auto;max-width:42vw}
+.spot-hero img.spot-hero-main{height:140px}
+.card-spot{display:block;height:110px;width:auto;max-width:100%;margin:0 auto 10px}
+.folder-spot{display:block;height:130px;width:auto;max-width:70vw;margin:0 auto 18px}
+.empty-spot{height:150px;width:auto;max-width:70vw}
+.bars.file-counts{margin-top:28px;margin-bottom:8px}
+@media (max-width:640px){
+  .spot-hero img{height:88px}
+  .spot-hero img.spot-hero-main{height:104px}
+  .card-spot{height:92px}
+  .folder-spot{height:104px}
+}
+/* spot端の小片を隠す（左右4.5%のみ。中央の絵柄は切れない） */
+.spot-hero img,.card-spot,.folder-spot,.empty-spot{clip-path:inset(0 4.5%)}

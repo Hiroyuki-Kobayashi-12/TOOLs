@@ -49,7 +49,7 @@
     <h2>全体を1画面で</h2>
     <p class="lead">いまTOOLsにあるものと、これから育てる置き場。カードから各フォルダへ進めます。</p>
 
-    <div style="display:flex;gap:18px;align-items:flex-end;justify-content:center;margin:6px 0 22px"><img src="assets/img/spot-yuzu.svg" alt="ゆず" style="height:120px;border-radius:18px"><img src="assets/img/spot-mofurin.svg" alt="もふりん" style="height:120px;border-radius:18px"><img src="assets/img/spot-otomodachi.svg" alt="おともだち" style="height:140px;border-radius:18px"></div>    <div class="grid">
+    <div class="spot-hero"><img src="assets/img/spot-yuzu.svg" alt="ゆず"><img src="assets/img/spot-mofurin.svg" alt="もふりん"><img class="spot-hero-main" src="assets/img/spot-otomodachi.svg" alt="おともだち"></div>    <div class="grid">
       <article class="card pale-blue" data-search="知識 ai-credit 暗黙知 クレジット">
         <img src="assets/img/panel-ai-credit.svg" alt="" style="width:100%;border-radius:14px;margin-bottom:10px"><span class="tag">知識</span>
         <h3><a href="ai-credit/README.html">ai-credit</a></h3>
@@ -68,11 +68,13 @@
         <p>旅行、ご当地グルメ、クラフトビール、ゲームなど。好きなものを集める場所。</p>
       </article>
       <article class="card pale-pink yuzu" data-search="family 家族">
+        <img class="card-spot" src="assets/img/spot-otomodachi.svg" alt="">
         <span class="tag yuzu">family</span>
         <h3><a href="family/index.html">family</a></h3>
         <p>公開して楽しいものだけを置く場所。具体的な日程や生活の細部は入れない。</p>
       </article>
       <article class="card pale-lavender" data-search="ツール クイズ quiz intro イントロ">
+        <img class="card-spot" src="assets/img/spot-guitar.svg" alt="">
         <span class="tag">ツール</span>
         <h3>自作ツール</h3>
         <p>クイズとイントロクイズ。Windows EXEとして配布できる。</p>
@@ -80,6 +82,7 @@
             <li><a href="intro-quiz-builder/README.html">intro-quiz-builder</a></li></ul>
       </article>
       <article class="card pale-blue" data-search="勉強会 study-group DLC26 実験台帳 ワークショップ">
+        <img class="card-spot" src="assets/img/spot-book.svg" alt="">
         <span class="tag">勉強会</span>
         <h3><a href="study-group/index.html">study-group</a></h3>
         <p>DLC26の土台とナレッジ。ワークショップの型、実験台帳、来年の顔検出への導線。</p>
@@ -87,6 +90,7 @@
             <li><a href="study-group/slides.html">みんなに見せるスライド</a></li></ul>
       </article>
       <article class="card pale-yuzu yuzu" data-search="デザイン design DESIGN.md Marp テンプレート">
+        <img class="card-spot" src="assets/img/spot-yuzu.svg" alt="">
         <span class="tag yuzu">デザイン</span>
         <h3><a href="design/index.html">design</a></h3>
         <p>ゆずの基本土台デザイン。Museが資料を作るときの正本。</p>
@@ -94,6 +98,7 @@
             <li><a href="design/web-design.html">Webページ用デザイン</a></li></ul>
       </article>
       <article class="card pale-blue" data-search="研修 training 学び">
+        <img class="card-spot" src="assets/img/spot-notebook.svg" alt="">
         <span class="tag">知識</span>
         <h3>training</h3>
         <p>研修の学びの記録。</p>
@@ -103,7 +108,8 @@
 
     <div class="point">見返す仕組み：入口はこのページとルートREADME。Museは AGENTS.md → design/DESIGN.md の順に読んでから作業します。</div>
   
-    <div class="bars" data-search="件数 可視化 フォルダ">
+    <!-- フォルダごとのファイル数は全体パネルの最下部に置く -->
+    <div class="bars file-counts" data-search="件数 可視化 フォルダ">
       <h3>フォルダごとのファイル数（2026-12-23時点）</h3>
       <div class="bar-row"><span>ai-credit（知識）</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">60件</span></div>
       <div class="bar-row"><span>quiz-builder</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="bar-num">13件</span></div>
@@ -146,7 +152,7 @@
   <section class="panel" id="panel-diary">
     <h2>日記</h2>
     <p class="lead">日々の記録。きれいに書かなくてよい。残すことが大事。</p>
-    <div class="empty" data-search="diary 日記"><img src="assets/img/spot-otomodachi.svg" alt="おともだち" style="height:150px;border-radius:16px"><br>
+    <div class="empty" data-search="diary 日記"><img class="empty-spot" src="assets/img/spot-otomodachi.svg" alt="おともだち"><br>
       <strong>まだ置き場だけ</strong><br>
       書き方は <a href="diary/index.html">diary/README.md</a> にまとめてあります。
     </div>
@@ -156,7 +162,7 @@
   <section class="panel" id="panel-hobbies">
     <h2>趣味</h2>
     <p class="lead">好きなものを集めて、見返して楽しい場所にする。</p>
-    <div class="empty" data-search="hobbies 趣味"><img src="assets/img/spot-otomodachi.svg" alt="おともだち" style="height:150px;border-radius:16px"><br>
+    <div class="empty" data-search="hobbies 趣味"><img class="empty-spot" src="assets/img/spot-otomodachi.svg" alt="おともだち"><br>
       <strong>まだ置き場だけ</strong><br>
       置き方は <a href="hobbies/index.html">hobbies/README.md</a> にまとめてあります。
     </div>
@@ -166,7 +172,7 @@
   <section class="panel" id="panel-family">
     <h2>family</h2>
     <p class="lead">公開して楽しいものだけ。具体的な日程・住所・生活の細部は入れない。</p>
-    <div class="empty" data-search="family 家族"><img src="assets/img/spot-otomodachi.svg" alt="おともだち" style="height:150px;border-radius:16px"><br>
+    <div class="empty" data-search="family 家族"><img class="empty-spot" src="assets/img/spot-otomodachi.svg" alt="おともだち"><br>
       <strong>まだ置き場だけ</strong><br>
       公開ルールは <a href="family/index.html">family/README.md</a> にまとめてあります。
     </div>
