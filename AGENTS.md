@@ -31,6 +31,9 @@ MD自体はざっくりでよいが、構造と導線はしっかりさせる。
 | `training/` | 研修の学び |
 | `design/` | デザインの正本（DESIGN.md、Marp、Web） |
 
+- 画像素材はまずSVGで作ってpushする（標準方式、2026-12-23確定）。
+  SVG化できない水彩・写真系だけ例外としてチェックリストで本人へ渡す。
+  PDFは原稿push＋build_pdf.bat生成。詳細は design/binary-bridge.md
 - MDを足したり直したりしたら `python scripts/build_pages.py` で
   見返し用HTMLを再生成する（HTMLは生成物なので手で編集しない）
 - 新しいフォルダを作るときは README.md を置いて、目的と置き方を書く

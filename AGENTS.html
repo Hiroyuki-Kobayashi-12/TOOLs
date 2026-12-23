@@ -105,6 +105,9 @@ MD自体はざっくりでよいが、構造と導線はしっかりさせる。
 </tbody>
 </table>
 <ul>
+<li>画像素材はまずSVGで作ってpushする（標準方式、2026-12-23確定）。
+  SVG化できない水彩・写真系だけ例外としてチェックリストで本人へ渡す。
+  PDFは原稿push＋build_pdf.bat生成。詳細は design/binary-bridge.md</li>
 <li>MDを足したり直したりしたら <code>python scripts/build_pages.py</code> で
   見返し用HTMLを再生成する（HTMLは生成物なので手で編集しない）</li>
 <li>新しいフォルダを作るときは README.md を置いて、目的と置き方を書く

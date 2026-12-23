@@ -36,6 +36,7 @@
 <li><a href="#_3">できないこと</a></li>
 <li><a href="#_4">本人の手作業が残る部分</a></li>
 <li><a href="#svg2026-12-23">SVG化の結果（2026-12-23）</a></li>
+<li><a href="#2026-12-23">標準方式（2026-12-23本人決定）</a></li>
 </ul>
 </li>
 </ul>
@@ -122,6 +123,14 @@ PNG・PDFなどのバイナリはそのままでは繋がらない。
 </ul>
 <p>HTMLの参照もSVGへ切り替え済み。<strong>本人の手置きPNGはゼロ</strong>になった。
 Canvaの水彩版を使いたい場面では、元リンクから書き出して置く。</p>
+<h2 id="2026-12-23">標準方式（2026-12-23本人決定）</h2>
+<p>「それでプッシュしちゃってほしいな。全部それで。で今後も」</p>
+<ul>
+<li>画像素材はまずSVGで作ってpushする。これが標準</li>
+<li>SVG化できない水彩・写真系だけ例外として、置き場所と
+  ファイル名のチェックリストで本人へ渡す</li>
+<li>PDFは原稿push＋<code>build_pdf.bat</code> 生成</li>
+</ul>
     <div class="point">このページは生成物です。直すときは <a href="binary-bridge.md">binary-bridge.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>
   </main>
