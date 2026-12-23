@@ -39,6 +39,7 @@
 <li><a href="#2026-12-23">標準方式（2026-12-23本人決定）</a></li>
 <li><a href="#canvasvg2026-12-23">Canvaの見た目そのままSVG（2026-12-23）</a></li>
 <li><a href="#2026-12-23_1">透過の扱い（2026-12-23）</a></li>
+<li><a href="#svgpng2026-12-23">SVG→PNG変換（2026-12-23）</a></li>
 </ul>
 </li>
 </ul>
@@ -151,6 +152,16 @@ Canvaの水彩版を使いたい場面では、元リンクから書き出して
   おともだちの姿は変えていない</li>
 <li>タイル系は淡い色の面がデザインの一部なので、面ごと残す場合もある。
   スポット配置で四角が出るものは透過版を使う</li>
+</ul>
+<h2 id="svgpng2026-12-23">SVG→PNG変換（2026-12-23）</h2>
+<ul>
+<li>Explorer単体ではSVGをPNGに変換できない（開く・プレビューはできる）</li>
+<li>HTML/MarkdownではSVGがそのまま使えるので、基本方針はSVGのまま使う</li>
+<li>PNGが必要な場面（資料へ貼る等）では、ルートの <code>svg_to_png.bat</code> を使う。
+  <code>svg_to_png.bat assets\img\spot-yuzu.svg 800</code> のように実行すると、
+  同じ場所に同じ名前のPNGができる。初回はcairosvgを自動インストールする</li>
+<li>ブラウザでSVGを開いて右クリック保存する方法もあるが、
+  画質と透過はbatの方が安定する</li>
 </ul>
     <div class="point">このページは生成物です。直すときは <a href="binary-bridge.md">binary-bridge.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>
