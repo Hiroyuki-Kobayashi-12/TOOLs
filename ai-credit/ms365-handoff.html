@@ -32,13 +32,18 @@
 <ul>
 <li><a href="#microsoft-365-copilot">Microsoft 365 Copilot 引き継ぎ・すり合わせパッケージ</a><ul>
 <li><a href="#_1">目的</a></li>
-<li><a href="#_2">渡す知識ファイル</a></li>
-<li><a href="#_3">進め方のルール</a></li>
-<li><a href="#_4">出力形式</a></li>
-<li><a href="#_5">クレジット節約の要点</a></li>
-<li><a href="#_6">記録の要求事項</a></li>
-<li><a href="#_7">役割分担</a></li>
-<li><a href="#_8">最初に貼るプロンプト（コピー用）</a></li>
+<li><a href="#2026-12-17">渡す知識ファイル（2026-12-17夜 更新）</a><ul>
+<li><a href="#16">第1階層：最初に必ず渡す（6点だけ）</a></li>
+<li><a href="#2">第2階層：話題が出たときに渡す</a></li>
+<li><a href="#3">第3階層：参照用（通常は渡さない）</a></li>
+</ul>
+</li>
+<li><a href="#_2">進め方のルール</a></li>
+<li><a href="#_3">出力形式</a></li>
+<li><a href="#_4">クレジット節約の要点</a></li>
+<li><a href="#_5">記録の要求事項</a></li>
+<li><a href="#_6">役割分担</a></li>
+<li><a href="#_7">最初に貼るプロンプト（コピー用）</a></li>
 </ul>
 </li>
 </ul>
@@ -48,21 +53,34 @@
 <h2 id="_1">目的</h2>
 <p>GitHub Copilot のクレジットを節約しながら積極的に使い、深層学習モデルの評価・精度向上の効率化を進める。あわせて、クレジットを無制限化する費用対効果を判断できる材料を残す。</p>
 <p>実務の文脈でのすり合わせは Microsoft 365 Copilot 側で行う。そちらにも蓄積された知識があるため、このパッケージと突き合わせて使う。</p>
-<h2 id="_2">渡す知識ファイル</h2>
-<p>まず <code>knowledge/INDEX.md</code> を読み、推奨順に参照する。</p>
+<h2 id="2026-12-17">渡す知識ファイル（2026-12-17夜 更新）</h2>
+<p>知識mdは29ファイルある。全部を一度に渡すと日次制限と文脈を圧迫するので、3階層で渡す。</p>
+<h3 id="16">第1階層：最初に必ず渡す（6点だけ）</h3>
 <ul>
-<li><code>knowledge/00-summary.md</code> — 全体要約</li>
-<li><code>knowledge/01-credits-and-saving.md</code> — クレジットと節約</li>
-<li><code>knowledge/02-evidence-roi.md</code> — 費用対効果のエビデンス</li>
-<li><code>knowledge/03-ml-agent-workflow.md</code> — ML作業への活用と役割分担</li>
-<li><code>knowledge/04-model-evaluation.md</code> — モデル評価の進め方</li>
-<li><code>knowledge/05-playbook.md</code> — 実践手順と記録の型</li>
-<li><code>knowledge/06-action-recognition-papers.md</code> — 関連論文</li>
-<li><code>knowledge/07-uncertainty-and-sources.md</code> — 不確実性と出典</li>
-<li><code>ai-credit-template.md</code> — すり合わせで埋める空の土台</li>
-<li><code>research-2026-12-17.md</code> — 調査レポート全文（必要なときだけ参照）</li>
+<li>このファイル（<code>ms365-handoff.md</code>）— 進め方と最初のプロンプト</li>
+<li><code>knowledge/INDEX.md</code> — 全29ファイルの索引と推奨読み順</li>
+<li><code>knowledge/00-summary.md</code> — 理論編の全体要約</li>
+<li><code>knowledge/10-practical-summary.md</code> — 実践編（Qiita・Zenn等）の結論</li>
+<li><code>knowledge/05-playbook.md</code> — 実践手順・AGENTS.md・記録の型</li>
+<li><code>template.md</code> — すり合わせで埋める空の土台（ローカル名は <code>ai-credit-template.md</code>）</li>
 </ul>
-<h2 id="_3">進め方のルール</h2>
+<h3 id="2">第2階層：話題が出たときに渡す</h3>
+<ul>
+<li>クレジット節約を詰める：<code>01-credits-and-saving.md</code>、<code>12-credit-saving-practice.md</code></li>
+<li>強制の仕組みを作る：<code>20-hooks.md</code>、<code>21-deny-permissions.md</code>、<code>25-enforcement-example.md</code>（コードつき具体例）</li>
+<li>評価の判定を決める：<code>27-evaluation-statistics.md</code>、<code>28-annotation-quality.md</code>、<code>04-model-evaluation.md</code></li>
+<li>月末報告を作る：<code>29-month-end-report.md</code>、<code>16-roi-measurement.md</code></li>
+<li>テンプレートが要る：<code>18-templates.md</code>、<code>13-agents-md-examples.md</code></li>
+<li>言葉が分からない：<code>24-glossary.md</code></li>
+</ul>
+<h3 id="3">第3階層：参照用（通常は渡さない）</h3>
+<ul>
+<li><code>02-evidence-roi.md</code>、<code>03-ml-agent-workflow.md</code>、<code>06-action-recognition-papers.md</code>、<code>07-uncertainty-and-sources.md</code></li>
+<li><code>11-agent-workflow.md</code>、<code>14-ml-agent-practice.md</code>、<code>15-ms365-copilot-practice.md</code>、<code>17-failure-patterns.md</code>、<code>19-unverified-and-sources.md</code></li>
+<li><code>22-skills-mcp-etc.md</code>、<code>23-context-engineering.md</code>、<code>26-hooks-unverified-sources.md</code></li>
+<li>調査レポート全文3点（<code>research-*.md</code>）は、根拠を確認するときだけ参照する</li>
+</ul>
+<h2 id="_2">進め方のルール</h2>
 <ul>
 <li>Microsoft 365 Copilot は無償版で日次制限があるため、往復を最小化する。質問は小出しにせず、1回の返信に番号付きでまとめる。</li>
 <li>業務の具体事情を推測で補わない。不明点は質問として出す。</li>
@@ -70,7 +88,7 @@
 <li>価格など変動する数値は、使う直前に公式情報で再確認する前提で扱う。</li>
 <li>一度に全部決めようとせず、決まったこと・未決定・次アクションを毎回分けて残す。</li>
 </ul>
-<h2 id="_4">出力形式</h2>
+<h2 id="_3">出力形式</h2>
 <p>すり合わせの返信は、原則として次の形にする。</p>
 <pre><code class="language-md">## 決まったこと
 - ...
@@ -85,7 +103,7 @@
 ## 食い違い・要確認
 - このパッケージと、そちらに蓄積された知識との差分
 </code></pre>
-<h2 id="_5">クレジット節約の要点</h2>
+<h2 id="_4">クレジット節約の要点</h2>
 <ul>
 <li>モデル単価の差が大きい。調査・計画は強いモデル、実装・定型作業は安いモデルに分ける。</li>
 <li>文脈を痩せさせる。関係ないファイルや長い履歴を引きずらない。話題が変わったらセッションを切り替える。</li>
@@ -93,10 +111,11 @@
 <li>大きな探索の前に小さい範囲で試し、結果を見てから広げる。</li>
 <li>同じ指示を繰り返さない。再利用できる指示・手順はファイルに残す。</li>
 <li>テスト・lint・集計などの決定論的な確認はスクリプトに任せ、エージェントに目視確認させない。</li>
-<li>AGENTS.md は人間が短く書く。コマンド・境界・落とし穴に絞る。</li>
+<li>AGENTS.md は人間が短く書く（200行未満目安）。コマンド・境界・落とし穴に絞る。文章は「お願い」で確率的に無視されるため、絶対に破ってはいけない規則（評価データの保護、コミット時のクレジット記録など）は hook／deny／CI で機械的に強制する。詳細は <code>knowledge/20-hooks.md</code>、<code>21-deny-permissions.md</code>、<code>25-enforcement-example.md</code>。</li>
 <li>配分の目安を先に決める（例：基盤づくり3割／日常5割／挑戦2割上限）。</li>
+<li>精度差の判定は全体の精度でなく、2モデルで判定が食い違った件数で決まる。小さい差（例：n=500で+1.4pt）は通常、誤差と区別できない。採用／棄却の判定ルールは作業前に決める。詳細は <code>knowledge/27-evaluation-statistics.md</code>。</li>
 </ul>
-<h2 id="_6">記録の要求事項</h2>
+<h2 id="_5">記録の要求事項</h2>
 <ul>
 <li>コミットする際に、使用したクレジットを書いて保持する。</li>
 <li>公式にはセッション単位の消費追跡が通常できないため、自前の台帳が必要。</li>
@@ -110,15 +129,15 @@ AI-Time: &lt;実時間&gt; (AIなし見積もり: &lt;時間&gt;)
 AI-Saving: &lt;節約の工夫を1行&gt;
 Human-Decision: &lt;自分が選定・判断したこと&gt;
 </code></pre>
-<h2 id="_7">役割分担</h2>
+<h2 id="_6">役割分担</h2>
 <ul>
 <li>エージェント：評価・集計・可視化・誤差分析の自動化、比較表と根拠の提示。</li>
 <li>人間：結果の選定、解釈、次の実験の決定。ここは自動化で置き換えない。</li>
 </ul>
-<h2 id="_8">最初に貼るプロンプト（コピー用）</h2>
+<h2 id="_7">最初に貼るプロンプト（コピー用）</h2>
 <pre><code class="language-text">GitHub Copilot のクレジット実証について、実務の文脈ですり合わせをしたいです。
 
-添付／参照する知識ベース（knowledge/INDEX.md から推奨順に読んでください）と、あなた側に蓄積されている知識を組み合わせて進めてください。食い違いがあれば、勝手に決めず「食い違い・要確認」として明示してください。
+添付するのは第1階層の6点だけです（ms365-handoff.md、knowledge/INDEX.md、00-summary.md、10-practical-summary.md、05-playbook.md、template.md）。残りの知識mdはINDEXに一覧があるので、必要になった話題ごとに「次に渡してほしいファイル」を番号で指定してください。あなた側に蓄積されている知識と組み合わせて進め、食い違いがあれば、勝手に決めず「食い違い・要確認」として明示してください。
 
 前提：
 - 目的は、クレジットを節約しながら積極的に使い、深層学習モデルの評価・精度向上を効率化すること。あわせて無制限化の費用対効果を判断できる材料を残すこと。

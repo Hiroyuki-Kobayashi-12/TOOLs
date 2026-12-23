@@ -12,3 +12,5 @@
   [training](../training/)（研修の学び）
 
 入口はルートの [index.html](../index.html) と [README.md](../README.md)。
+
+- [2026-12-23-decisions.md](2026-12-23-decisions.md)（判断記録：なぜ単体透過か、なぜ全部SVGか、なぜ3つに絞ったか）
