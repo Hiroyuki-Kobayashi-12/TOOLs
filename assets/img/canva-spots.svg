@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 619">
+<rect width="1100" height="619" rx="28" fill="#FDFDFE"/>
+<text x="60" y="70" font-family="Noto Sans JP, sans-serif" font-size="36" font-weight="800" fill="#14202E">スポットイラスト</text>
+<rect x="60" y="105" width="230" height="230" rx="24" fill="#DCEFF7"/>
+<text x="175" y="230" text-anchor="middle" font-size="92">🍋</text>
+<text x="175" y="300" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="24" font-weight="700" fill="#14202E">ゆずの子</text>
+<rect x="315" y="105" width="230" height="230" rx="24" fill="#FFF0C2"/>
+<text x="430" y="230" text-anchor="middle" font-size="92">🐑</text>
+<text x="430" y="300" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="24" font-weight="700" fill="#14202E">羊の子</text>
+<rect x="570" y="105" width="230" height="230" rx="24" fill="#FBE3EA"/>
+<text x="685" y="230" text-anchor="middle" font-size="92">🐰</text>
+<text x="685" y="300" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="24" font-weight="700" fill="#14202E">うさぎ耳ぬいぐるみ</text>
+<rect x="825" y="105" width="230" height="230" rx="24" fill="#DFF3E6"/>
+<text x="940" y="230" text-anchor="middle" font-size="92">📖</text>
+<text x="940" y="300" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="24" font-weight="700" fill="#14202E">本</text>
+<rect x="60" y="360" width="230" height="230" rx="24" fill="#FFF0C2"/>
+<text x="175" y="485" text-anchor="middle" font-size="92">🎸</text>
+<text x="175" y="555" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="24" font-weight="700" fill="#14202E">ギター</text>
+<rect x="315" y="360" width="230" height="230" rx="24" fill="#FBE3EA"/>
+<text x="430" y="485" text-anchor="middle" font-size="92">🍺</text>
+<text x="430" y="555" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="24" font-weight="700" fill="#14202E">ビールグラス</text>
+<rect x="570" y="360" width="230" height="230" rx="24" fill="#DFF3E6"/>
+<text x="685" y="485" text-anchor="middle" font-size="92">📷</text>
+<text x="685" y="555" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="24" font-weight="700" fill="#14202E">カメラ</text>
+<rect x="825" y="360" width="230" height="230" rx="24" fill="#DCEFF7"/>
+<text x="940" y="485" text-anchor="middle" font-size="92">📓</text>
+<text x="940" y="555" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="24" font-weight="700" fill="#14202E">ノート</text>
+</svg>

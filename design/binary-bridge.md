@@ -48,3 +48,16 @@ PNG・PDFなどのバイナリはそのままでは繋がらない。
 - Canva書き出しPNGを `assets/img/` など決めた場所へ置くこと
 - PDFが欲しいときに `build_pdf.bat <原稿.md>` を叩くこと
   （初回はNode.jsとmarp-cliの取得が走る）
+
+## SVG化の結果（2026-12-23）
+
+本人の「SVGにしちゃおうかな全部」を受けて、画像4点をSVGで作り直した。
+水彩の質感はフラットな図形に置き換わるが、淡い色とかわいさは保てる。
+
+- `assets/img/canva-cover.svg`（表紙3人）
+- `assets/img/canva-empty.svg`（空状態）
+- `assets/img/canva-spots.svg`（スポット8種）
+- `design/canva/preview-sheet.svg`（カテゴリバナー）
+
+HTMLの参照もSVGへ切り替え済み。**本人の手置きPNGはゼロ**になった。
+Canvaの水彩版を使いたい場面では、元リンクから書き出して置く。

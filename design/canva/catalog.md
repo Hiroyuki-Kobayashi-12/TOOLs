@@ -8,16 +8,16 @@ Canvaデザイン自体は正本にしません。淡いパレットの正本は
 
 - Canvaデザイン：TOOLs デザイン素材セット（8ページ、16:9）
 - 元リンク：https://canva.link/pm49kh57ax44mpf
-- プレビュー：[preview-sheet.png](preview-sheet.png)（全8ページの縮小一覧）
+- プレビュー：[preview-sheet.svg](preview-sheet.svg)（全8ページの縮小一覧）
 
 | ページ | 素材名 | 用途・TPO | 書き出しファイル |
 |---|---|---|---|
-| 1 | 表紙（3人並び） | 全体ページのバナー、スライド表紙 | `assets/img/canva-cover.png` |
+| 1 | 表紙（3人並び） | 全体ページのバナー、スライド表紙 | `assets/img/canva-cover.svg` |
 | 2 | カテゴリバナー8種 | タブ・カードの帯色の見本 | プレビューのみ |
-| 3 | スポットイラスト8種 | タイトル横・空状態・区切りのスポット配置 | `assets/img/canva-spots.png` |
+| 3 | スポットイラスト8種 | タイトル横・空状態・区切りのスポット配置 | `assets/img/canva-spots.svg` |
 | 4 | 水彩背景4色 | 背景・帯の面 | プレビューのみ |
 | 5 | 区切り「つぎへ」 | スライド区切り、ページ遷移 | プレビューのみ |
-| 6 | 空状態「まだ置き場だけ」 | diary／hobbies／familyの空状態 | `assets/img/canva-empty.png` |
+| 6 | 空状態「まだ置き場だけ」 | diary／hobbies／familyの空状態 | `assets/img/canva-empty.svg` |
 | 7 | family・趣味・日記 | かわいさ濃いめの見本 | プレビューのみ |
 | 8 | 勉強会・知識 | **文章ページの基準素材**（2026-12-23確定）。白背景、淡い色は面だけ、イラストは端に小さく | プレビューのみ |
 

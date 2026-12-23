@@ -35,6 +35,7 @@
 <li><a href="#_2">案の検証結果</a></li>
 <li><a href="#_3">できないこと</a></li>
 <li><a href="#_4">本人の手作業が残る部分</a></li>
+<li><a href="#svg2026-12-23">SVG化の結果（2026-12-23）</a></li>
 </ul>
 </li>
 </ul>
@@ -110,6 +111,17 @@ PNG・PDFなどのバイナリはそのままでは繋がらない。
 <li>PDFが欲しいときに <code>build_pdf.bat &lt;原稿.md&gt;</code> を叩くこと
   （初回はNode.jsとmarp-cliの取得が走る）</li>
 </ul>
+<h2 id="svg2026-12-23">SVG化の結果（2026-12-23）</h2>
+<p>本人の「SVGにしちゃおうかな全部」を受けて、画像4点をSVGで作り直した。
+水彩の質感はフラットな図形に置き換わるが、淡い色とかわいさは保てる。</p>
+<ul>
+<li><code>assets/img/canva-cover.svg</code>（表紙3人）</li>
+<li><code>assets/img/canva-empty.svg</code>（空状態）</li>
+<li><code>assets/img/canva-spots.svg</code>（スポット8種）</li>
+<li><code>design/canva/preview-sheet.svg</code>（カテゴリバナー）</li>
+</ul>
+<p>HTMLの参照もSVGへ切り替え済み。<strong>本人の手置きPNGはゼロ</strong>になった。
+Canvaの水彩版を使いたい場面では、元リンクから書き出して置く。</p>
     <div class="point">このページは生成物です。直すときは <a href="binary-bridge.md">binary-bridge.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>
   </main>

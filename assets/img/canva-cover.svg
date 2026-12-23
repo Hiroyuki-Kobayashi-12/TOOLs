@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 619">
+  <rect width="1100" height="619" rx="28" fill="#EAF5FB"/>
+  <circle cx="170" cy="150" r="46" fill="#FFF0C2"/>
+  <text x="90" y="190" font-family="Noto Sans JP, sans-serif" font-size="92" font-weight="800" fill="#33475C">TOOLs</text>
+  <text x="95" y="260" font-family="Noto Sans JP, sans-serif" font-size="44" font-weight="700" fill="#33475C">デザイン素材セット</text>
+  <rect x="95" y="282" width="300" height="7" rx="3" fill="#F2C230"/>
+  <!-- ゆず -->
+  <g transform="translate(560,330)">
+    <circle cx="0" cy="60" r="95" fill="#F7D54D" stroke="#D9A91F" stroke-width="5"/>
+    <path d="M0 -35 Q30 -80 75 -70 Q62 -28 8 -25 Z" fill="#1C9B62"/>
+    <circle cx="-32" cy="50" r="8" fill="#14202E"/><circle cx="32" cy="50" r="8" fill="#14202E"/>
+    <path d="M-18 82 Q0 98 18 82" fill="none" stroke="#14202E" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="-58" cy="76" r="15" fill="#F6A8B8" opacity=".8"/>
+    <circle cx="58" cy="76" r="15" fill="#F6A8B8" opacity=".8"/>
+  </g>
+  <!-- もふりん（羊） -->
+  <g transform="translate(790,330)">
+    <circle cx="-55" cy="10" r="42" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="4"/>
+    <circle cx="55" cy="10" r="42" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="4"/>
+    <circle cx="0" cy="-28" r="52" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="4"/>
+    <circle cx="0" cy="70" r="72" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="4"/>
+    <ellipse cx="0" cy="42" rx="46" ry="40" fill="#FBE3EA"/>
+    <circle cx="-16" cy="36" r="6" fill="#14202E"/><circle cx="16" cy="36" r="6" fill="#14202E"/>
+    <path d="M-9 56 Q0 64 9 56" fill="none" stroke="#14202E" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-32" cy="52" r="10" fill="#F6A8B8" opacity=".8"/>
+    <circle cx="32" cy="52" r="10" fill="#F6A8B8" opacity=".8"/>
+  </g>
+  <!-- おともだち（うさぎ耳ぬいぐるみ） -->
+  <g transform="translate(990,330)">
+    <ellipse cx="-30" cy="-78" rx="20" ry="62" fill="#FFF7F0" stroke="#E4D5C8" stroke-width="4"/>
+    <ellipse cx="30" cy="-78" rx="20" ry="62" fill="#FFF7F0" stroke="#E4D5C8" stroke-width="4"/>
+    <ellipse cx="-30" cy="-78" rx="9" ry="42" fill="#F6C6D2"/>
+    <ellipse cx="30" cy="-78" rx="9" ry="42" fill="#F6C6D2"/>
+    <circle cx="0" cy="8" r="58" fill="#FFF7F0" stroke="#E4D5C8" stroke-width="4"/>
+    <ellipse cx="0" cy="105" rx="52" ry="58" fill="#FFF7F0" stroke="#E4D5C8" stroke-width="4"/>
+    <circle cx="-20" cy="2" r="7" fill="#14202E"/><circle cx="20" cy="2" r="7" fill="#14202E"/>
+    <path d="M-8 24 Q0 31 8 24" fill="none" stroke="#14202E" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-38" cy="20" r="12" fill="#F6A8B8" opacity=".85"/>
+    <circle cx="38" cy="20" r="12" fill="#F6A8B8" opacity=".85"/>
+  </g>
+</svg>
