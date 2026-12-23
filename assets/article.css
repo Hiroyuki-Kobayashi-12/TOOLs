@@ -65,3 +65,12 @@ html{scroll-behavior:smooth}
 }
 
 .toc .toc{border:none; box-shadow:none; padding:0; position:static}
+
+/* 記事ページも淡く（文章ページは白背景＋勉強会・知識の感じが基準） */
+.article-band{background:linear-gradient(115deg,#DCEFF7,#FFF0C2 60%,#FBE3EA);
+  color:var(--ink)}
+.article-band p{color:#33475C}
+html[data-theme="dark"] .article-band{background:linear-gradient(115deg,#0E2841,#156082 60%,#0F9ED5); color:#fff}
+html[data-theme="dark"] .article-band p{color:#EAF6FF}
+.article h2::after{content:""; display:block; width:72px; height:5px; margin-top:6px;
+  border-radius:3px; background:linear-gradient(90deg,var(--cyan),var(--yuzu))}
