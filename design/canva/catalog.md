@@ -140,3 +140,18 @@ HTML反映：入口に小さな3人、空状態におともだち、シートの
 HTML・スペースの配置はこの2種類で統一する。
 シートのドーン表示はしない。TPOでかわいさの濃さを調整し、
 勉強会の分析まとめにぬいぐるみは使わない。
+
+## カテゴリ別パネル専用画像（2026-12-23）
+
+パネルごとに専用画像を作る。Canva「TOOLs-design素材/素材」に元デザイン、
+使える形は assets/img/panel-*.svg（埋め込みSVG）。
+
+- panel-ai-credit.svg（AI活用）
+- panel-diary.svg（日記）
+- panel-knowledge.svg（知識）
+- panel-hobbies.svg（趣味）
+
+残り（family、study-group、design、tools）は次回作る。
+スライド作成時・Canva作成時も、専用画像＋透過キャラクターの
+使い分けとTPOを意識する。HTMLはすんごい可愛く、ただし文章ページは
+白背景・読みやすさ優先、勉強会分析にぬいぐるみなし。
