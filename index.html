@@ -49,33 +49,21 @@
     <h2>全体を1画面で</h2>
     <p class="lead">いまTOOLsにあるものと、これから育てる置き場。カードから各フォルダへ進めます。</p>
 
-    <div style="display:flex;gap:18px;align-items:flex-end;justify-content:center;margin:6px 0 22px"><img src="assets/img/spot-yuzu.svg" alt="ゆず" style="height:120px;border-radius:18px"><img src="assets/img/spot-mofurin.svg" alt="もふりん" style="height:120px;border-radius:18px"><img src="assets/img/spot-otomodachi.svg" alt="おともだち" style="height:140px;border-radius:18px"></div>
-    <div class="bars" data-search="件数 可視化 フォルダ">
-      <h3>フォルダごとのファイル数（2026-12-23時点）</h3>
-      <div class="bar-row"><span>ai-credit（知識）</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">60件</span></div>
-      <div class="bar-row"><span>quiz-builder</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="bar-num">13件</span></div>
-      <div class="bar-row"><span>intro-quiz-builder</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><span class="bar-num">11件</span></div>
-      <div class="bar-row"><span>design</span><div class="bar-track"><div class="bar-fill yuzu" style="width:13%"></div></div><span class="bar-num">8件</span></div>
-      <div class="bar-row"><span>study-group</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="bar-num">7件</span></div>
-      <div class="bar-row"><span>training</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-num">1件</span></div>
-      <div class="bar-row"><span>knowledge / diary / hobbies / family</span><div class="bar-track"><div class="bar-fill yuzu" style="width:2%"></div></div><span class="bar-num">置き場</span></div>
-    </div>
-
-    <div class="grid">
+    <div style="display:flex;gap:18px;align-items:flex-end;justify-content:center;margin:6px 0 22px"><img src="assets/img/spot-yuzu.svg" alt="ゆず" style="height:120px;border-radius:18px"><img src="assets/img/spot-mofurin.svg" alt="もふりん" style="height:120px;border-radius:18px"><img src="assets/img/spot-otomodachi.svg" alt="おともだち" style="height:140px;border-radius:18px"></div>    <div class="grid">
       <article class="card pale-blue" data-search="知識 ai-credit 暗黙知 クレジット">
-        <span class="tag">知識</span>
+        <img src="assets/img/panel-ai-credit.svg" alt="" style="width:100%;border-radius:14px;margin-bottom:10px"><span class="tag">知識</span>
         <h3><a href="ai-credit/README.html">ai-credit</a></h3>
         <p>AI活用の第1歩（クレジット実証）と暗黙知集約。知識MD・調査・スライドの集積。</p>
         <ul><li><a href="ai-credit/VISION.html">VISION.md</a></li>
             <li><a href="knowledge/index.html">knowledge/ の置き場</a></li></ul>
       </article>
       <article class="card pale-pink yuzu" data-search="日記 diary 記録">
-        <span class="tag yuzu">日記</span>
+        <img src="assets/img/panel-diary.svg" alt="" style="width:100%;border-radius:14px;margin-bottom:10px"><span class="tag yuzu">日記</span>
         <h3><a href="diary/index.html">diary</a></h3>
         <p>日々の記録の置き場。ざっくり書いて、後から見返せる形に。</p>
       </article>
       <article class="card pale-mint yuzu" data-search="趣味 hobbies 旅行 グルメ ビール ゲーム">
-        <span class="tag yuzu">趣味</span>
+        <img src="assets/img/panel-hobbies.svg" alt="" style="width:100%;border-radius:14px;margin-bottom:10px"><span class="tag yuzu">趣味</span>
         <h3><a href="hobbies/index.html">hobbies</a></h3>
         <p>旅行、ご当地グルメ、クラフトビール、ゲームなど。好きなものを集める場所。</p>
       </article>
@@ -114,6 +102,18 @@
     </div>
 
     <div class="point">見返す仕組み：入口はこのページとルートREADME。Museは AGENTS.md → design/DESIGN.md の順に読んでから作業します。</div>
+  
+    <div class="bars" data-search="件数 可視化 フォルダ">
+      <h3>フォルダごとのファイル数（2026-12-23時点）</h3>
+      <div class="bar-row"><span>ai-credit（知識）</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">60件</span></div>
+      <div class="bar-row"><span>quiz-builder</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="bar-num">13件</span></div>
+      <div class="bar-row"><span>intro-quiz-builder</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><span class="bar-num">11件</span></div>
+      <div class="bar-row"><span>design</span><div class="bar-track"><div class="bar-fill yuzu" style="width:13%"></div></div><span class="bar-num">8件</span></div>
+      <div class="bar-row"><span>study-group</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="bar-num">7件</span></div>
+      <div class="bar-row"><span>training</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-num">1件</span></div>
+      <div class="bar-row"><span>knowledge / diary / hobbies / family</span><div class="bar-track"><div class="bar-fill yuzu" style="width:2%"></div></div><span class="bar-num">置き場</span></div>
+    </div>
+
   </section>
 
   <!-- 知識 -->
