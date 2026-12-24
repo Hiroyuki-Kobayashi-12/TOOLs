@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>news — 毎日のfamily速報 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">family / news</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>news — 毎日のfamily速報</h1>
+    <p>README.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#news-family">news — 毎日のfamily速報</a><ul>
+<li><a href="#_1">置き方</a></li>
+<li><a href="#_2">台帳</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="news-family">news — 毎日のfamily速報</h1>
+<p>日付ごとの速報の正本。1枚画像（埋め込みSVG）と、全ジャンルの本文・出典リンクを置く。公開して楽しいものだけ。</p>
+<h2 id="_1">置き方</h2>
+<ul>
+<li>毎日の速報の正本は <code>../news/YYYY-MM-DD.md</code>（画像SVGも同名でそちら）。ここには複製せず、日付・見出し・出典・正本への相対リンクを台帳として追記する</li>
+<li>報告はジャンル問わず混ぜて楽しく、残すときはここでジャンル別に辿れる形にする</li>
+<li>公開前提で、個人が特定できる情報や私的な詳細は入れない</li>
+</ul>
+<h2 id="_2">台帳</h2>
+<table>
+<thead>
+<tr>
+<th>日付</th>
+<th>見出し</th>
+<th>出典</th>
+<th>速報</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-23</td>
+<td>family速報（キャロットケーキ・チョコミント・イルミネーション・宮古島スイーツ）</td>
+<td>各話題の出典は本文参照</td>
+<td><a href="2026-12-23.html">2026-12-23</a></td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Family速報 12月24日🎄二人で楽しむイブのわくわく！</td>
+<td>各話題の出典は本文参照</td>
+<td><a href="2026-12-24.html">2026-12-24</a></td>
+</tr>
+</tbody>
+</table>
+    <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>
