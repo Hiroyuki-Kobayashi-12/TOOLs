@@ -44,3 +44,8 @@
   引用する前に原論文で再確認すること。
 - 精度比較は stream数・入力長・アンサンブル条件で変わる。
   表の数値を条件なしに引用しない。
+
+## Rust・キャリア
+
+- [ML & Inference in Rust](https://beyondabap.com/ai/rust-for-ai-engineering/10/)
+- [生成AI時代に需要が伸びるプログラミング言語](https://freelance-concierge.jp/articles/detail/445/)

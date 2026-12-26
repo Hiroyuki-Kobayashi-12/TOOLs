@@ -25,6 +25,9 @@ GitHubでも、MS Copilot / GitHub Copilotに読ませても
    自分の言葉で説明できる範囲を広げる。
 4. **勉強を実験とセットで進める。**
    知識量ではなく判断の質を上げる。後回しリストを守る。
+5. **Rustを第2言語として小さく育てる。**
+   学習はPython、推論・デプロイはRustという分担で、
+   軽量モデルを製品に届ける軸を太くする（[16](16-career-and-rust.md)）。
 
 ## 結論を先に（いまの見立て）
 
@@ -135,6 +138,7 @@ GitHubでも、MS Copilot / GitHub Copilotに読ませても
 | [13-cnn-progress.md](13-cnn-progress.md) | CNNベースの進展：座標CNN／ヒートマップ3D-CNN／軽量GCN |
 | [14-glossary.md](14-glossary.md) | 用語集 |
 | [15-verification-and-coding.md](15-verification-and-coding.md) | 検証・信頼性・説得力とAI時代のコーディング |
+| [16-career-and-rust.md](16-career-and-rust.md) | キャリアの進め方とRustの位置づけ |
 | [COPILOT.md](COPILOT.md) | MS Copilot / GitHub Copilotに読ませるための文脈と指示 |
 | [references.md](references.md) | 出典一覧 |
 

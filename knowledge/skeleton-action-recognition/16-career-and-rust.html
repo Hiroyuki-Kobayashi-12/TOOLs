@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16 キャリアの進め方とRustの位置づけ — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>16 キャリアの進め方とRustの位置づけ</h1>
+    <p>16-career-and-rust.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#16-rust">16 キャリアの進め方とRustの位置づけ</a><ul>
+<li><a href="#1">1. 現在地と軸</a></li>
+<li><a href="#2-rust">2. Rustは機械学習で何に使うのか</a></li>
+<li><a href="#3">3. なぜ今の自分と相性がよいか</a></li>
+<li><a href="#4">4. やらないこと・注意</a></li>
+<li><a href="#5-32">5. 小さく始める計画（3か月、週2時間まで）</a></li>
+<li><a href="#6">6. キャリア全体の進め方</a></li>
+<li><a href="#_1">出典</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="16-rust">16 キャリアの進め方とRustの位置づけ</h1>
+<blockquote>
+<p><strong>このファイルの結論</strong>
+軸は「軽量モデルを、検証まで含めて製品に届けられる人」。
+Rustはその軸を強くする第2言語として相性がよいが、
+学習の主戦場は当面Python。Rustは推論・デプロイ側から小さく始める。</p>
+</blockquote>
+<h2 id="1">1. 現在地と軸</h2>
+<ul>
+<li>Python / PyTorchでデータ構築から学習・評価・ONNX化まで
+  全工程を回せる。カメラ系CV、軽量化の経験がある。</li>
+<li>弱みとして自覚しているのは、検証と説明の追いつかなさ、
+  基礎の穴、AI生成コードへの支配感のなさ。</li>
+<li>だから軸は知識量ではなく、
+  <strong>「軽量モデルを、検証まで含めて製品に届けられる人」</strong>。
+  精度、計算量、検証、説明をセットで語れることが差別化になる。</li>
+</ul>
+<h2 id="2-rust">2. Rustは機械学習で何に使うのか</h2>
+<p>学習はほぼPython、実行はRustへ、という分担が現在の主流。
+Rustが強いのは推論、データ処理、サービング、
+エッジ配備、Pythonランタイムを置けない場所。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>代表的な道具</th>
+<th>成熟度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ONNX推論</td>
+<td>ort（ONNX Runtimeラッパー）</td>
+<td>本番利用が多い</td>
+</tr>
+<tr>
+<td>推論フレームワーク</td>
+<td>Candle（Hugging Face）</td>
+<td>活発、pre-1.0</td>
+</tr>
+<tr>
+<td>学習＋推論</td>
+<td>Burn</td>
+<td>進化中、API変更あり</td>
+</tr>
+<tr>
+<td>データ処理</td>
+<td>Polars、ndarray</td>
+<td>本番級</td>
+</tr>
+<tr>
+<td>組み込み・WASM</td>
+<td>no_std、wasm-bindgen</td>
+<td>強い</td>
+</tr>
+</tbody>
+</table>
+<p>求人の絶対数はPythonに劣るが、
+「Python＋推論最適化・基盤実装」の組み合わせは
+差別化しやすく、高難度案件で単価が上振れしやすいと観測されている。</p>
+<h2 id="3">3. なぜ今の自分と相性がよいか</h2>
+<ul>
+<li>カメラ搭載・軽量モデルという仕事の方向と、
+  Rustの強み（低レイテンシ、単一バイナリ、メモリ安全）が重なる。</li>
+<li>ONNX化の経験がそのまま入口になる。
+  学習はPythonのまま、推論だけRustに置き換える実験ができる。</li>
+<li>型と所有権の厳しさは、AI生成コードへの支配感を
+  取り戻す訓練にもなる。コンパイラが検証を手伝ってくれる。</li>
+<li>C++経験が少しあるため、概念の橋渡しが効く。</li>
+</ul>
+<h2 id="4">4. やらないこと・注意</h2>
+<ul>
+<li>Rustで学習を全部書き直さない。実験速度が落ちる。</li>
+<li>言語学習を目的化しない。作るものとセットにする。</li>
+<li>本業のロードマップ（検証・データ・モデル）と競合させない。
+  Rustは週の小さい枠（趣味寄り）で進める。</li>
+<li>求人の少なさを直視する。Rust単体で転職を狙わず、
+  Python×軽量化×Rust推論の組み合わせで語る。</li>
+</ul>
+<h2 id="5-32">5. 小さく始める計画（3か月、週2時間まで）</h2>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>やること</th>
+<th>成果物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1か月目</td>
+<td>Rust基礎（所有権、型、エラー処理、テスト）</td>
+<td>小さいCLIを1つ、テスト付き</td>
+</tr>
+<tr>
+<td>2か月目</td>
+<td>ortでONNXモデルを推論する</td>
+<td>Python版と出力一致・レイテンシ比較</td>
+</tr>
+<tr>
+<td>3か月目</td>
+<td>前処理込みのパイプライン化</td>
+<td>単一バイナリ化、ベンチマーク記録</td>
+</tr>
+</tbody>
+</table>
+<p>到達条件：「Pythonで学習し、Rustで推論する」構成を
+自分の言葉で説明し、数字（レイテンシ、サイズ）で比較できる。</p>
+<h2 id="6">6. キャリア全体の進め方</h2>
+<ol>
+<li><strong>本業の実績を数字と判断で残す。</strong>
+   精度、計算量、検証方法、限界まで書く。
+   これが昇進でも転職でも武器になる。</li>
+<li><strong>検証と説明を強みに変える。</strong>
+   <a href="15-verification-and-coding.html">15</a>の型を回し、
+   説明メモを積む。</li>
+<li><strong>市場を並行して見る。</strong>
+   条件の良さと年収のバランスは、外部の相場を知って初めて判断できる。</li>
+<li><strong>第2言語と周辺技術は小さく。</strong>
+   Rust推論、デプロイ、テスト基盤。
+   軸を太くする方向だけに投資する。</li>
+<li><strong>止める判断も含めて自分で決める。</strong>
+   忙しい時期は勉強を止めてよい。
+   止めた場所だけ記録し、再開はそこから。</li>
+</ol>
+<h2 id="_1">出典</h2>
+<ul>
+<li>Rust MLエコシステムの概観（2026-12時点のスナップショットとして読む）</li>
+<li>生成AI案件における言語需要の観測記事</li>
+<li>URLは <a href="references.html">references.md</a> を参照。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="16-career-and-rust.md">16-career-and-rust.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>
