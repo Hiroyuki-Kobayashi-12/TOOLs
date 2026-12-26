@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04. データセット（骨格行動認識） — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>04. データセット（骨格行動認識）</h1>
+    <p>04-datasets.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#04">04. データセット（骨格行動認識）</a><ul>
+<li><a href="#_1">一覧</a></li>
+<li><a href="#ntu-rgbd-60">NTU RGB+D 60</a></li>
+<li><a href="#ntu-rgbd-120">NTU RGB+D 120</a></li>
+<li><a href="#nw-uclanorthwestern-ucla">NW-UCLA（Northwestern-UCLA）</a></li>
+<li><a href="#kinetics-skeleton">Kinetics-Skeleton</a></li>
+<li><a href="#finegym">FineGYM</a></li>
+<li><a href="#uav-human">UAV-Human</a></li>
+<li><a href="#_2">スポーツ系（骨格なし・自前で骨格抽出が前提）</a><ul>
+<li><a href="#multisports">MultiSports</a></li>
+<li><a href="#finediving">FineDiving</a></li>
+<li><a href="#_3">その他スポーツ系（名前だけ）</a></li>
+</ul>
+</li>
+<li><a href="#_4">関節定義の違いに注意</a></li>
+<li><a href="#_5">転移学習の使い道まとめ</a></li>
+<li><a href="#_6">出典</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="04">04. データセット（骨格行動認識）</h1>
+<p>骨格行動認識で使われる公開データセットの規模・関節定義・評価プロトコル・
+ライセンス注意・転移学習への使い道のメモ。</p>
+<p><strong>ライセンスの原則</strong>：多くのデータセットは研究用途限定で、申請・同意書が必要。
+商用利用や再配布は原則不可のものが多い。使う前に必ず公式ページの条件を確認する。
+このメモのライセンス欄は「注意の方向性」で、正確な条件は未確認を含む。</p>
+<h2 id="_1">一覧</h2>
+<table>
+<thead>
+<tr>
+<th>データセット</th>
+<th>クラス</th>
+<th>サンプル数</th>
+<th>関節</th>
+<th>次元</th>
+<th>撮影</th>
+<th>主なプロトコル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NTU RGB+D 60</td>
+<td>60</td>
+<td>56,880</td>
+<td>25（Kinect v2）</td>
+<td>3D</td>
+<td>屋内、3視点</td>
+<td>X-Sub / X-View</td>
+</tr>
+<tr>
+<td>NTU RGB+D 120</td>
+<td>120</td>
+<td>114,480</td>
+<td>25（Kinect v2）</td>
+<td>3D</td>
+<td>屋内、32セットアップ</td>
+<td>X-Sub / X-Set</td>
+</tr>
+<tr>
+<td>NW-UCLA</td>
+<td>10</td>
+<td>1,494</td>
+<td>20（Kinect v1）</td>
+<td>3D</td>
+<td>屋内、3視点</td>
+<td>Cross-View</td>
+</tr>
+<tr>
+<td>Kinetics-Skeleton</td>
+<td>400</td>
+<td>学習240,436 / 評価19,794</td>
+<td>18（OpenPose推定）</td>
+<td>2D+信頼度</td>
+<td>Web動画</td>
+<td>Top-1 / Top-5</td>
+</tr>
+<tr>
+<td>FineGYM</td>
+<td>99※</td>
+<td>約29,000動画※</td>
+<td>推定骨格（PYSKL提供）</td>
+<td>2D</td>
+<td>体操競技映像</td>
+<td>Top-1</td>
+</tr>
+<tr>
+<td>UAV-Human</td>
+<td>155</td>
+<td>約23,031※</td>
+<td>17（推定）</td>
+<td>2D/3D※</td>
+<td>ドローン屋外</td>
+<td>CSv1 / CSv2</td>
+</tr>
+<tr>
+<td>MultiSports</td>
+<td>66</td>
+<td>3,200クリップ、37,701インスタンス</td>
+<td>骨格なし（bbox）</td>
+<td>-</td>
+<td>球技等4競技</td>
+<td>時空間検出 mAP</td>
+</tr>
+<tr>
+<td>FineDiving</td>
+<td>29サブアクション</td>
+<td>3,000</td>
+<td>骨格なし</td>
+<td>-</td>
+<td>飛込競技</td>
+<td>品質評価（回帰）</td>
+</tr>
+</tbody>
+</table>
+<p>※ FineGYM は元の注釈では10種目・530要素カテゴリ・32,697サブアクション
+インスタンス。骨格ベンチマークでは99クラス・約29,000動画の形で使われることが多い。
+UAV-Human のサンプル数・次元は出典により表記が揺れるため未確認を含む。</p>
+<h2 id="ntu-rgbd-60">NTU RGB+D 60</h2>
+<ul>
+<li>規模：60クラス、56,880系列、40被験者。日常動作40、健康関連9、対人11クラス。</li>
+<li>関節：Kinect v2 の25関節3D座標、30fps、最大2人。</li>
+<li>プロトコル：</li>
+<li>X-Sub：被験者20人で学習、残り20人で評価（学習40,320 / 評価16,560）</li>
+<li>X-View：カメラ2・3で学習、カメラ1（正面）で評価（学習37,920 / 評価18,960）</li>
+<li>ライセンス注意：申請制。研究用途が前提で、再配布・商用は要確認。</li>
+<li>転移への使い道：骨格行動認識の標準ベンチマーク。事前学習・初期化の第一候補。
+  ただし屋内・固定カメラ・きれいな3D骨格なので、実環境（推定骨格のノイズ、
+  遮蔽、視点変化）との差に注意。</li>
+</ul>
+<h2 id="ntu-rgbd-120">NTU RGB+D 120</h2>
+<ul>
+<li>規模：120クラス、114,480系列、106被験者。60の拡張で、32の撮影セットアップ。</li>
+<li>関節：同じく25関節3D。</li>
+<li>プロトコル：</li>
+<li>X-Sub：被験者を半分ずつ（53人 / 53人）</li>
+<li>X-Set：セットアップIDの偶数で学習、奇数で評価（環境・背景の汎化を見る）</li>
+<li>ライセンス注意：60と同様、申請制・研究用途前提。</li>
+<li>転移への使い道：60よりクラス・被験者・環境が多様で、事前学習の土台としてより強い。
+  モデル比較は120のX-Subが現在の主戦場。</li>
+</ul>
+<h2 id="nw-uclanorthwestern-ucla">NW-UCLA（Northwestern-UCLA）</h2>
+<ul>
+<li>規模：10クラス、1,494系列。Kinect v1、20関節3D、3視点。</li>
+<li>プロトコル：2視点で学習、残り1視点で評価する Cross-View。</li>
+<li>ライセンス注意：研究用途。配布条件は公式で要確認（未確認）。</li>
+<li>転移への使い道：小規模なので単独の事前学習には弱い。
+  視点汎化の確認や、手法の簡易検証に使う。精度は96〜98%台で飽和気味。</li>
+</ul>
+<h2 id="kinetics-skeleton">Kinetics-Skeleton</h2>
+<ul>
+<li>規模：Kinetics-400（Web動画約30万クリップ、400クラス）から
+  OpenPoseで推定した骨格。学習240,436 / 評価19,794系列。</li>
+<li>関節：18関節の2D座標＋信頼度。信頼度上位2人まで。</li>
+<li>プロトコル：Top-1 / Top-5 accuracy。骨格だけでは精度が低く
+  （ST-GCNでTop-1 30.7）、最新手法でも50%前後。</li>
+<li>ライセンス注意：元動画はYouTube由来で権利関係が複雑。
+  骨格データの配布・利用条件も含め、商用利用は特に要確認。</li>
+<li>転移への使い道：2D推定骨格・実環境ノイズ・多クラスという条件が実運用に近い。
+  2D骨格モデルの事前学習や、ノイズ頑健性の評価に向く。</li>
+</ul>
+<h2 id="finegym">FineGYM</h2>
+<ul>
+<li>規模：体操競技の細粒度行動。元注釈は10種目、530要素カテゴリ、
+  32,697サブアクションインスタンス。骨格版は99クラス・約29,000動画で
+  使われることが多い（PYSKL提供の推定骨格）。</li>
+<li>関節：姿勢推定による2D骨格（関節定義は提供元に依存、未確認）。</li>
+<li>プロトコル：Top-1 accuracy。似た動作の細かい違いを見分ける必要がある。</li>
+<li>ライセンス注意：CC BY-NC 4.0 とする整理がある（非商用）。公式で要確認。</li>
+<li>転移への使い道：細粒度・高速・回転を含むスポーツ動作の学習。
+  「似たクラス同士の識別」が課題のときに参考になる。</li>
+</ul>
+<h2 id="uav-human">UAV-Human</h2>
+<ul>
+<li>規模：155クラス、119被験者。ドローン撮影の屋外データ。
+  サンプル数は約23,031とする表がある（未確認）。</li>
+<li>関節：17関節の推定骨格とする表がある。2D/3Dの扱いは出典で揺れる（未確認）。</li>
+<li>プロトコル：Cross-Subject v1 / v2（学習89人 / 評価30人）。</li>
+<li>ライセンス注意：研究用途前提。公式条件を要確認（未確認）。</li>
+<li>転移への使い道：俯瞰視点・屋外・小さい人物という難しい条件。
+  視点変化・スケール変化への頑健性評価に向く。精度は40〜50%台でまだ難しい。</li>
+</ul>
+<h2 id="_2">スポーツ系（骨格なし・自前で骨格抽出が前提）</h2>
+<h3 id="multisports">MultiSports</h3>
+<ul>
+<li>規模：バスケットボール、バレーボール、サッカー、エアロビック体操の4競技。
+  3,200クリップ、66クラス、37,701アクションインスタンス、約90.2万bbox。</li>
+<li>注釈：時空間チューブ（bboxの系列）。骨格は含まれない。</li>
+<li>ライセンス注意：CC BY-NC 4.0 とする整理がある（非商用）。公式で要確認。</li>
+<li>使い道：多人数スポーツの時空間行動検出。骨格を使うなら姿勢推定で抽出する。
+  「誰の・いつ・何の動作か」を扱う課題の参考。</li>
+</ul>
+<h3 id="finediving">FineDiving</h3>
+<ul>
+<li>規模：飛び込み3,000サンプル。30のアクションタイプ、29サブアクションタイプ、
+  手順（ステップ）注釈と公式スコア付き。</li>
+<li>注釈：行動品質評価（AQA）用。分類ではなくスコア回帰が主タスク。骨格は含まれない。</li>
+<li>ライセンス注意：署名付き同意が必要とする整理がある。公式で要確認。</li>
+<li>使い道：手順分解・品質評価・細粒度スポーツ理解。骨格抽出して
+  「フォームの良し悪し」を扱う課題の参考。</li>
+</ul>
+<h3 id="_3">その他スポーツ系（名前だけ）</h3>
+<ul>
+<li>Diving48：飛び込み48クラス、細粒度分類。骨格版の自己教師あり評価でも使われる。</li>
+<li>Figure Skating / MIT-Figure Skating：フィギュアスケートの品質評価。</li>
+<li>SportsMOT、SoccerNet等：追跡・スポッティング寄り。骨格行動認識とは別タスク。</li>
+</ul>
+<h2 id="_4">関節定義の違いに注意</h2>
+<table>
+<thead>
+<tr>
+<th>定義</th>
+<th>関節数</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kinect v2</td>
+<td>25</td>
+<td>NTU 60/120</td>
+</tr>
+<tr>
+<td>Kinect v1</td>
+<td>20</td>
+<td>NW-UCLA</td>
+</tr>
+<tr>
+<td>OpenPose BODY_18</td>
+<td>18</td>
+<td>Kinetics-Skeleton</td>
+</tr>
+<tr>
+<td>COCO</td>
+<td>17</td>
+<td>UAV-Human、多くの姿勢推定</td>
+</tr>
+<tr>
+<td>MediaPipe Pose</td>
+<td>33</td>
+<td>実運用の姿勢推定で多い</td>
+</tr>
+</tbody>
+</table>
+<p>転移学習では、関節定義が違うとそのまま重みを使えない。
+共通関節への写像（マッピング）を作るか、入力層だけ学習し直すのが定石。
+指・顔の関節は多くの定義に含まれないため、手先の細かい動作は
+骨格だけでは区別できない場合がある。</p>
+<h2 id="_5">転移学習の使い道まとめ</h2>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>向いているデータ</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D骨格モデルの事前学習</td>
+<td>NTU 120</td>
+<td>大規模・多クラス・きれいな3D</td>
+</tr>
+<tr>
+<td>2D推定骨格への適応</td>
+<td>Kinetics-Skeleton</td>
+<td>実環境ノイズ・2D・多クラス</td>
+</tr>
+<tr>
+<td>視点汎化の確認</td>
+<td>NW-UCLA、NTU X-View/X-Set</td>
+<td>視点・環境を分けた評価</td>
+</tr>
+<tr>
+<td>細粒度スポーツ</td>
+<td>FineGYM、FineDiving</td>
+<td>似た動作の識別・手順</td>
+</tr>
+<tr>
+<td>俯瞰・屋外の頑健性</td>
+<td>UAV-Human</td>
+<td>ドローン視点</td>
+</tr>
+<tr>
+<td>多人数・検出</td>
+<td>MultiSports</td>
+<td>時空間チューブ注釈</td>
+</tr>
+<tr>
+<td>ラベルなし事前学習</td>
+<td>Kinetics、NTUのラベルなし利用</td>
+<td>自己教師あり（<a href="03-model-zoo.html">03-model-zoo.md</a>）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">出典</h2>
+<ul>
+<li>NTU 60/120、NW-UCLA、UAV-Human の規模・プロトコル表:
+  https://mdpi-res.com/d_attachment/applsci/applsci-16-09852/article_deploy/applsci-16-09852.pdf?version=1791122191</li>
+<li>NTU 60/120 の詳細（被験者分割、25関節、30fps）:
+  https://mdpi-res.com/d_attachment/computation/computation-13-00293/article_deploy/computation-13-00293.pdf?version=1765793745</li>
+<li>Kinetics-Skeleton（400クラス、18関節、240,436/19,794）:
+  https://arxiv.org/pdf/2108.04536</li>
+<li>FineGYM（99クラス、約29,000動画）、UAV-Human（155クラス、119被験者、CSv1/CSv2）:
+  https://arxiv.org/html/2511.22433v3</li>
+<li>FineGYM / MultiSports / FineDiving の規模表:
+  https://ar5iv.labs.arxiv.org/html/2204.03646</li>
+<li>MultiSports 詳細（3,200クリップ、37,701インスタンス、902k bbox）:
+  https://ar5iv.labs.arxiv.org/html/2105.07404</li>
+<li>ライセンスの整理（MultiSports/FineGym は CC BY-NC 4.0、FineDiving は署名同意）:
+  https://trainmatricx.com/blog/sports-computer-vision-datasets-tracking-pose-action-recognition</li>
+</ul>
+<p>未確認事項：各データセットの正確なライセンス条件（公式ページで要確認）、
+UAV-Human のサンプル数と骨格次元、FineGYM骨格版の関節定義。
+商用利用を考える場合は、利用前に必ず公式条件を確認すること。</p>
+    <div class="point">このページは生成物です。直すときは <a href="04-datasets.md">04-datasets.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

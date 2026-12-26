@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 実験計画 — ablation行列と進め方 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>12 実験計画 — ablation行列と進め方</h1>
+    <p>12-experiment-plan.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#12-ablation">12 実験計画 — ablation行列と進め方</a><ul>
+<li><a href="#_1">進め方の原則</a></li>
+<li><a href="#0">フェーズ0：基盤（最優先）</a></li>
+<li><a href="#1">フェーズ1：入力と前処理</a></li>
+<li><a href="#2augmentation1">フェーズ2：Augmentation（1つずつ）</a></li>
+<li><a href="#3">フェーズ3：学習レシピ</a></li>
+<li><a href="#4">フェーズ4：モデル</a></li>
+<li><a href="#5">フェーズ5：大きい手（必要なら）</a></li>
+<li><a href="#_2">記録テンプレート</a></li>
+<li><a href="#_3">止めどきの判断</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="12-ablation">12 実験計画 — ablation行列と進め方</h1>
+<p>09のバックログを、実行可能な順番に落としたもの。
+前提：軽量モデル（Ta-CNN系）、自前データ、カメラ搭載志向。</p>
+<h2 id="_1">進め方の原則</h2>
+<ol>
+<li>まず判定基盤（分割・評価・記録）を固定する。</li>
+<li>1実験1変更。効いたものだけ残して次へ積む。</li>
+<li>各実験は seed 3回以上、平均±sd。</li>
+<li>採用基準を事前に書く。後付けで基準を動かさない。</li>
+<li>レイテンシ（骨格推定込み）とモデルサイズを毎回記録する。</li>
+</ol>
+<h2 id="0">フェーズ0：基盤（最優先）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>実験</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-1</td>
+<td>被写体・セッション単位分割の固定、val/test分離</td>
+<td>分割表を保存</td>
+</tr>
+<tr>
+<td>0-2</td>
+<td>現行モデルの再現（seed3回）</td>
+<td>ベースライン数値±sd</td>
+</tr>
+<tr>
+<td>0-3</td>
+<td>誤り分析（分類と目視）</td>
+<td>誤りの内訳表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">フェーズ1：入力と前処理</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>実験</th>
+<th>仮説</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-1</td>
+<td>正規化の組み合わせ（中心化/スケール/回転整列）</td>
+<td>汎化改善</td>
+</tr>
+<tr>
+<td>1-2</td>
+<td>平滑化の有無と強度</td>
+<td>ノイズ低減 vs ピーク潰れ</td>
+</tr>
+<tr>
+<td>1-3</td>
+<td>T（フレーム数）16/32/64、サンプリング方法</td>
+<td>フェーズ保持と計算量</td>
+</tr>
+<tr>
+<td>1-4</td>
+<td>信頼度チャネル＋欠損マスク追加</td>
+<td>欠損への頑健化</td>
+</tr>
+<tr>
+<td>1-5</td>
+<td>bone / 角度特徴の追加</td>
+<td>形・角度情報の補完</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2augmentation1">フェーズ2：Augmentation（1つずつ）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>実験</th>
+<th>仮説</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2-1</td>
+<td>関節dropout / 部位欠損</td>
+<td>遮蔽頑健化</td>
+</tr>
+<tr>
+<td>2-2</td>
+<td>幾何Aug（回転・反転・スケール）</td>
+<td>視点カバレッジ</td>
+</tr>
+<tr>
+<td>2-3</td>
+<td>時間Aug（速度摂動・開始ジッタ）</td>
+<td>切り出し頑健化</td>
+</tr>
+<tr>
+<td>2-4</td>
+<td>SkeletonMix（適用確率・混合比）</td>
+<td>汎化。ラベル破壊に注意</td>
+</tr>
+<tr>
+<td>2-5</td>
+<td>効いたAugの組み合わせ</td>
+<td>相乗 or 干渉の確認</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">フェーズ3：学習レシピ</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>実験</th>
+<th>仮説</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-1</td>
+<td>label smoothing / EMA</td>
+<td>汎化の底上げ</td>
+</tr>
+<tr>
+<td>3-2</td>
+<td>optimizer・lr・epoch の再調整</td>
+<td>レシピ不足の解消</td>
+</tr>
+<tr>
+<td>3-3</td>
+<td>クラス不均衡対策</td>
+<td>macro F1改善</td>
+</tr>
+<tr>
+<td>3-4</td>
+<td>長時間学習＋early stopping見直し</td>
+<td>収束不足の解消</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">フェーズ4：モデル</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>実験</th>
+<th>仮説</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4-1</td>
+<td>multi-stream化（3〜4 stream）</td>
+<td>表現の多様化</td>
+</tr>
+<tr>
+<td>4-2</td>
+<td>時間dilation / multi-scale</td>
+<td>フェーズ構造</td>
+</tr>
+<tr>
+<td>4-3</td>
+<td>CAG/VAGグループ数・注意追加</td>
+<td>Ta-CNN固有の最適化</td>
+</tr>
+<tr>
+<td>4-4</td>
+<td>TTA / seedアンサンブル</td>
+<td>安定した底上げ（遅延と相談）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">フェーズ5：大きい手（必要なら）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>実験</th>
+<th>仮説</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5-1</td>
+<td>公開データ事前学習→fine-tune</td>
+<td>転移</td>
+</tr>
+<tr>
+<td>5-2</td>
+<td>自己教師あり事前学習</td>
+<td>ラベル不足対策</td>
+</tr>
+<tr>
+<td>5-3</td>
+<td>教師モデル蒸留</td>
+<td>軽量のまま上限引き上げ</td>
+</tr>
+<tr>
+<td>5-4</td>
+<td>物体座標の融合</td>
+<td>骨格の原理的限界の突破</td>
+</tr>
+<tr>
+<td>5-5</td>
+<td>データ追加収集（カバレッジ空白）</td>
+<td>最終手段にして本命</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">記録テンプレート</h2>
+<pre><code>## EXP-XXX タイトル
+- 日付 / データ版 / 分割seed
+- 仮説：
+- 変更点（1つ）：
+- 結果：val macro F1 = 平均±sd（ベースライン比）
+- 条件別で落ちた条件：
+- レイテンシ / サイズ：
+- 結論：採用 / 不採用 / 条件付き
+- 次の手：
+</code></pre>
+<h2 id="_3">止めどきの判断</h2>
+<ul>
+<li>フェーズ1〜3で誤り分析の主因が解消したら、
+  モデル改変よりデータ収集（5-5）に投資する方が
+  期待値が高いことが多い。</li>
+<li>逆に、データが十分で誤りがモデル起因に寄ったら
+  フェーズ4〜5へ。</li>
+<li>判断材料は常に 0-3 の誤り内訳の更新版。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="12-experiment-plan.md">12-experiment-plan.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 学習レシピ（骨格行動認識） — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>07 学習レシピ（骨格行動認識）</h1>
+    <p>07-training-recipes.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#07">07 学習レシピ（骨格行動認識）</a><ul>
+<li><a href="#1">1. まず固定する土台レシピ</a><ul>
+<li><a href="#sgdadamw">SGDかAdamWかの選び方</a></li>
+</ul>
+</li>
+<li><a href="#2">2. 学習率スケジュール</a></li>
+<li><a href="#3-batch-sizeepochweight-decay">3. batch size・epoch・weight decayの調整指針</a></li>
+<li><a href="#4">4. 損失設計</a><ul>
+<li><a href="#41">4.1 基本形</a></li>
+<li><a href="#42">4.2 不均衡への対処の順番</a></li>
+<li><a href="#43">4.3 補助損失</a></li>
+</ul>
+</li>
+<li><a href="#5-emaswa">5. EMA・SWA（重み平均）</a></li>
+<li><a href="#6">6. 知識蒸留</a></li>
+<li><a href="#7-fine-tune">7. 自己教師あり事前学習とfine-tune</a><ul>
+<li><a href="#fine-tune">fine-tuneのレシピ</a></li>
+</ul>
+</li>
+<li><a href="#8-ensemble">8. マルチストリームensemble</a></li>
+<li><a href="#9">9. 入力表現の設計</a></li>
+<li><a href="#10-t">10. フレーム数Tとサンプリング戦略</a></li>
+<li><a href="#11-seed">11. seed平均と再現性</a></li>
+<li><a href="#12-early-stopping">12. early stoppingの注意</a></li>
+<li><a href="#13">13. 過学習の診断と対処</a></li>
+<li><a href="#14-augmentation">14. 拡張（augmentation）の基本セット</a></li>
+<li><a href="#15">15. 精度が頭打ちになったときの優先順位</a></li>
+<li><a href="#_1">出典</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="07">07 学習レシピ（骨格行動認識）</h1>
+<p>骨格情報（関節座標の時系列）から行動を分類するモデルの学習レシピ集。
+ST-GCN系・CTR-GCN系などのグラフ畳み込み、時間方向CNN、Transformer系に共通する
+「まずこれで回す」推奨値と、精度が頭打ちになったときの打ち手を整理する。</p>
+<blockquote>
+<p>前提：公開ベンチマーク（NTU RGB+D 60/120など）で広く使われている設定を
+出発点にする。自前データでは規模・クラス数・ノイズが違うため、
+推奨値は「探索の中心」として使い、検証セットで必ず確認する。</p>
+</blockquote>
+<h2 id="1">1. まず固定する土台レシピ</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>GCN / 時間CNN系の推奨</th>
+<th>Transformer系の推奨</th>
+<th>根拠・備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>optimizer</td>
+<td>SGD（momentum 0.9、Nesterov可）</td>
+<td>AdamW（β1=0.9、β2=0.999）</td>
+<td>CTR-GCN系の標準はSGD。TransformerはAdamWが標準</td>
+</tr>
+<tr>
+<td>初期学習率</td>
+<td>0.1（batch 64時）</td>
+<td>1e-4〜1e-3</td>
+<td>batchを変えたら線形スケーリングを目安に</td>
+</tr>
+<tr>
+<td>lrスケジュール</td>
+<td>warmup 5 epoch → 35, 55 epochで×0.1（step decay）</td>
+<td>warmup 5〜10% → cosine decay</td>
+<td>どちらも実績あり。cosineは調整が楽</td>
+</tr>
+<tr>
+<td>batch size</td>
+<td>64（小規模データは16〜32）</td>
+<td>32〜64</td>
+<td>メモリと勾配ノイズのバランス</td>
+</tr>
+<tr>
+<td>epoch</td>
+<td>65（warmup込み）〜110</td>
+<td>100〜150</td>
+<td>データが小さいほど長め＋正則化強め</td>
+</tr>
+<tr>
+<td>weight decay</td>
+<td>4e-4〜5e-4</td>
+<td>0.01〜0.05（bias・Normは除外）</td>
+<td>AdamWでは分離して適用するのが要点</td>
+</tr>
+<tr>
+<td>入力フレーム数 T</td>
+<td>64フレームへリサイズ</td>
+<td>64〜128</td>
+<td>NTU系の標準は64</td>
+</tr>
+<tr>
+<td>損失</td>
+<td>cross-entropy（+ label smoothing 0.1）</td>
+<td>同左</td>
+<td>まずCE、次に平滑化を試す</td>
+</tr>
+</tbody>
+</table>
+<p>CTR-GCNを骨格エンコーダに使う研究では、SGD momentum 0.9、weight decay 4e-4、
+65 epoch（warmup 5 epoch）、初期lr 0.1を35・55 epochで×0.1、batch 64、
+全系列を64フレームへリサイズ、という設定が繰り返し使われている
+（<a href="https://arxiv.org/pdf/2303.03729">arXiv:2303.03729</a>、
+<a href="https://arxiv.org/pdf/2307.07977">arXiv:2307.07977</a>）。
+マルチモーダル化した派生でも、110 epoch・batch 200・warmup・
+90・100 epochでlr×0.1・weight decay 4e-4のように、
+「SGD＋warmup＋段階減衰」の骨格は共通している
+（<a href="https://arxiv.org/html/2407.15706v6">arXiv:2407.15706</a>）。
+cosine annealing＋warmup 5 epoch＋120 epochという組み合わせも報告されている
+（<a href="https://link-hkg.springer.com/article/10.1038/s41598-026-74313-w/tables/1">Scientific Reports</a>）。</p>
+<p>Transformer系ではAdamW＋cosineが標準的で、例えば骨格エンコーダに
+Temporal Transformerを使う設定ではAdamW、weight decay 1e-2、
+lr 1e-4→1e-6のcosine、batch 32、150 epoch、dropout 0.1が使われている
+（<a href="http://pmc.ncbi.nlm.nih.gov/articles/PMC13119877/table/sensors-26-02314-t004/">PMC表</a>）。</p>
+<h3 id="sgdadamw">SGDかAdamWかの選び方</h3>
+<table>
+<thead>
+<tr>
+<th>観点</th>
+<th>SGD（momentum）</th>
+<th>AdamW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>向くモデル</td>
+<td>GCN、CNN（BatchNormあり）</td>
+<td>Transformer、LayerNorm中心</td>
+</tr>
+<tr>
+<td>lrの感度</td>
+<td>高い（0.05〜0.2の探索が必要）</td>
+<td>低い（1e-4〜1e-3で概ね動く）</td>
+</tr>
+<tr>
+<td>最終精度</td>
+<td>チューニングできれば強い</td>
+<td>安定してそこそこ〜強い</td>
+</tr>
+<tr>
+<td>小データ</td>
+<td>過学習しにくい傾向</td>
+<td>weight decayを強めないと過学習</td>
+</tr>
+<tr>
+<td>まず試す順</td>
+<td>GCN/CNNなら先にSGD</td>
+<td>Transformerなら先にAdamW</td>
+</tr>
+</tbody>
+</table>
+<p>迷ったら両方を短いepochで回し、検証精度と学習曲線の安定性で決める。
+「optimizerを変えたらlrとweight decayもセットで変える」のが鉄則で、
+SGDのlr 0.1をAdamWにそのまま持ち込むと発散する。</p>
+<h2 id="2">2. 学習率スケジュール</h2>
+<table>
+<thead>
+<tr>
+<th>スケジュール</th>
+<th>形</th>
+<th>向く場面</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>warmup＋step decay</td>
+<td>線形に上げて、節目で×0.1</td>
+<td>GCN系の定番レシピ再現</td>
+<td>節目の位置がepoch数に依存</td>
+</tr>
+<tr>
+<td>warmup＋cosine</td>
+<td>線形に上げて、なめらかに0へ</td>
+<td>epoch数を変えて試すとき</td>
+<td>終盤lrが小さすぎると微調整が止まる</td>
+</tr>
+<tr>
+<td>warmup＋cosine＋最小lr</td>
+<td>cosineでlr_min（初期の1〜10%）まで</td>
+<td>長い学習・fine-tune</td>
+<td>lr_minを残すとEMAと相性が良い</td>
+</tr>
+<tr>
+<td>cyclic / triangular</td>
+<td>上下を繰り返す</td>
+<td>SWAのスナップショット収集</td>
+<td>単体では使いにくい</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>warmupは全epochの5〜10%（65 epochなら5 epoch）が目安。
+  大きなlr・大きなbatch・Transformerでは必須に近い。</li>
+<li>batch sizeを2倍にしたらlrも概ね2倍（線形スケーリング則）。
+  ただしbatch 128超ではwarmupを長くしないと不安定になる。</li>
+<li>「lrが大きすぎる」サイン：序盤にlossが跳ねる、検証精度が大きく振れる。
+  「小さすぎる」サイン：学習精度も検証精度も伸びない、曲線が直線的。</li>
+</ul>
+<h2 id="3-batch-sizeepochweight-decay">3. batch size・epoch・weight decayの調整指針</h2>
+<table>
+<thead>
+<tr>
+<th>状況</th>
+<th>batch</th>
+<th>epoch</th>
+<th>weight decay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大規模データ（数万系列）</td>
+<td>64〜128</td>
+<td>65〜110</td>
+<td>4e-4（SGD）</td>
+</tr>
+<tr>
+<td>中規模（数千系列）</td>
+<td>32〜64</td>
+<td>80〜150</td>
+<td>5e-4〜1e-3</td>
+</tr>
+<tr>
+<td>小規模（数百〜千系列）</td>
+<td>16〜32</td>
+<td>100〜200＋強い正則化</td>
+<td>1e-3〜5e-3、dropout併用</td>
+</tr>
+<tr>
+<td>事前学習済みからfine-tune</td>
+<td>32〜64</td>
+<td>20〜50</td>
+<td>小さめ（1e-4〜1e-2、層で差をつける）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>epochは「検証精度がピークを打ってから十分に下がるまで」回して
+  ピーク位置を把握し、本番はその少し先まで＋best checkpoint保存が安全。</li>
+<li>weight decayは「学習精度だけ伸びて検証が落ちる」なら強める。
+  逆に両方伸びないなら弱めるか、lrを上げる。</li>
+<li>BatchNormの統計はbatchが小さいと不安定になる。batch 16未満では
+  GroupNorm / LayerNormへの置換、またはBN凍結を検討する。</li>
+</ul>
+<h2 id="4">4. 損失設計</h2>
+<h3 id="41">4.1 基本形</h3>
+<table>
+<thead>
+<tr>
+<th>損失</th>
+<th>式・要点</th>
+<th>推奨値</th>
+<th>向く場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cross-entropy</td>
+<td>標準</td>
+<td>—</td>
+<td>まずこれ</td>
+</tr>
+<tr>
+<td>label smoothing</td>
+<td>正解ラベルを 1-ε、他を ε/(K-1) に分散</td>
+<td>ε=0.1</td>
+<td>過信・過学習の抑制、較正改善</td>
+</tr>
+<tr>
+<td>focal loss</td>
+<td>(1-p_t)^γ で易しい例の損失を減衰</td>
+<td>γ=1〜2</td>
+<td>難例・少数クラスに集中したいとき</td>
+</tr>
+<tr>
+<td>class-balanced loss</td>
+<td>有効サンプル数で重み付け</td>
+<td>β=0.999〜0.9999</td>
+<td>クラス不均衡</td>
+</tr>
+<tr>
+<td>クラス重み付きCE</td>
+<td>頻度の逆数などで重み付け</td>
+<td>sqrt逆数から開始</td>
+<td>軽い不均衡の手早い対処</td>
+</tr>
+</tbody>
+</table>
+<p>label smoothingは「正解に100%の自信を持たせる」学習をやめさせる正則化で、
+ε=0.1が広く使われる。ただし蒸留の教師として使うモデルや、
+確率の較正を別途行う場合は効果が重なることがあるため、単体で検証する。</p>
+<p>focal lossは、自信を持って正解している易しい例の寄与を (1-p_t)^γ で
+小さくし、難しい例に学習を集中させる。γ=2が古典的な推奨値だが、
+行動認識のような多クラス分類ではγが大きいとノイズラベルに引っ張られるため、
+γ=1から試すのが安全。</p>
+<p>class-balanced lossは、クラス c のサンプル数 n_c に対して
+有効サンプル数 E_n = (1-β^n)/(1-β) を定義し、その逆数で重み付ける。
+単純な頻度逆数は過剰に補正しがちで、有効サンプル数は
+「サンプルが増えるほど新しい情報は逓減する」ことを織り込む
+（<a href="https://sudo-kaneki.github.io/blog/cracking-the-ml-interview/class-imbalance/">Class Imbalance解説</a>）。</p>
+<h3 id="42">4.2 不均衡への対処の順番</h3>
+<ol>
+<li>まず指標を決める：accuracyではなく、クラス平均recall（balanced accuracy）、
+   macro-F1、クラス別recallを見る。少数クラスを無視してもaccuracyは高く出る。</li>
+<li>サンプリング：少数クラスのoversampling、またはクラス均等サンプラ。
+   ただし同じ系列の繰り返しは過学習を招くので拡張とセットで。</li>
+<li>損失：class-balanced / focal / 重み付きCEを1つずつ試す。
+   全部盛りは効いた要因が分からなくなる。</li>
+<li>閾値・事後調整：推論時にクラスごとのlogit補正（prior補正）をかける。
+   学習を変えずに少数クラスのrecallを上げられることがある。</li>
+</ol>
+<h3 id="43">4.3 補助損失</h3>
+<table>
+<thead>
+<tr>
+<th>補助損失</th>
+<th>内容</th>
+<th>期待効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>対照学習（contrastive）</td>
+<td>同クラス・同系列の別ビューを近づける</td>
+<td>表現の分離、少数クラスに効く</td>
+</tr>
+<tr>
+<td>中心損失（center loss）</td>
+<td>クラス中心へ特徴を引き寄せる</td>
+<td>クラス内分散の縮小</td>
+</tr>
+<tr>
+<td>速度・加速度の再構成</td>
+<td>motion特徴の自己教師あり</td>
+<td>時間方向の感度向上</td>
+</tr>
+<tr>
+<td>部位マスキング再構成</td>
+<td>隠した関節を復元</td>
+<td>欠損・オクルージョン耐性</td>
+</tr>
+</tbody>
+</table>
+<p>補助損失の重みは主損失の0.1〜0.5倍から始め、大きすぎると分類が疎かになる。</p>
+<h2 id="5-emaswa">5. EMA・SWA（重み平均）</h2>
+<table>
+<thead>
+<tr>
+<th>手法</th>
+<th>やり方</th>
+<th>推奨値</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EMA</td>
+<td>毎step、影の重みを θ_ema ← βθ_ema + (1-β)θ で更新</td>
+<td>β=0.999（総stepが少ないなら0.99〜0.999）</td>
+<td>検証・推論はEMA重みで行う</td>
+</tr>
+<tr>
+<td>SWA</td>
+<td>学習後半のcheckpointを等重み平均</td>
+<td>後半25%で数個〜十数個</td>
+<td>BN統計の再計算が必須</td>
+</tr>
+<tr>
+<td>checkpoint平均</td>
+<td>best近傍の数epochを平均</td>
+<td>3〜5個</td>
+<td>手軽だが効果は控えめ</td>
+</tr>
+</tbody>
+</table>
+<p>EMAは勾配ノイズによる重みの揺れを平均化し、より平坦な解に着地させる。
+系統的な研究でも、EMAは最終iterateより汎化・較正・ノイズラベル耐性で
+優れることが示されている
+（<a href="https://ar5iv.labs.arxiv.org/html/2411.18704">EMA研究</a>）。
+βは「およそ直近 1/(1-β) stepの平均」になるため、
+総step数が1万未満ならβ=0.9999は長すぎる。総stepの1/10程度の
+窓になるよう選ぶ（例：総step 5000ならβ≈0.998）。</p>
+<p>SWAは学習後半に一定または周期的なlrで集めたcheckpointの平均で、
+広い最適解の中心を狙う。BNがある場合は平均後の重みで
+学習データを1周させて統計を再計算しないと精度が落ちる。</p>
+<p>注意：EMA/SWAは「無料の精度」だが、lr減衰と役割が重なる。
+cosineでlrを0まで落とす設定では上乗せが小さいことがあり、
+最小lrを残す設定やstep decayの方が効きやすい。</p>
+<h2 id="6">6. 知識蒸留</h2>
+<table>
+<thead>
+<tr>
+<th>形</th>
+<th>教師</th>
+<th>生徒</th>
+<th>使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>マルチストリーム→単一</td>
+<td>joint+bone+motion等のensemble</td>
+<td>jointのみ等</td>
+<td>推論コストを1ストリーム分に圧縮</td>
+</tr>
+<tr>
+<td>大モデル→小モデル</td>
+<td>深い・広いGCN/Transformer</td>
+<td>浅い・狭いモデル</td>
+<td>軽量化（10章参照）</td>
+</tr>
+<tr>
+<td>マルチモーダル→骨格のみ</td>
+<td>RGB+骨格</td>
+<td>骨格のみ</td>
+<td>学習時だけRGBを使い推論を軽く</td>
+</tr>
+<tr>
+<td>自己蒸留</td>
+<td>同構造の学習済みモデル</td>
+<td>同構造</td>
+<td>正則化として、ラベルノイズ耐性</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>損失は「硬いラベルのCE」と「教師の軟らかい確率とのKL」の混合。
+  温度 T=2〜4、蒸留項の重み 0.5〜0.9 が出発点。</li>
+<li>教師のlogitは学習データ全体について事前に保存しておくと、
+  生徒の学習で教師を回すコストが消える。</li>
+<li>教師が過学習していると軟らかいラベルも歪む。教師は検証精度で選ぶ。</li>
+<li>ストリーム間の相互蒸留は自己教師ありでも使われ、
+  joint/bone/motionの合意を疑似ラベルとして各ストリームを教える形がある
+  （<a href="https://lacuna.tiptreesystems.com/work/cross-model-cross-stream-learning-for-self-supervised/version/art_bd8e27712aeea3fea5410be1c8b3d9ed">CMCS</a>）。</li>
+</ul>
+<h2 id="7-fine-tune">7. 自己教師あり事前学習とfine-tune</h2>
+<p>ラベル付きデータが少ないとき、ラベルなし骨格系列で表現を学んでから
+分類ヘッドを付けてfine-tuneする流れが有効。</p>
+<table>
+<thead>
+<tr>
+<th>手法</th>
+<th>考え方</th>
+<th>代表例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>対照学習</td>
+<td>同系列の別拡張ビューを近づけ、他系列を遠ざける</td>
+<td>SkeletonCLR / CrosSCLR</td>
+</tr>
+<tr>
+<td>BYOL型</td>
+<td>onlineがtarget（EMA）の出力を予測、負例なし</td>
+<td>SkeletonBYOL</td>
+</tr>
+<tr>
+<td>マスク再構成</td>
+<td>関節・フレームを隠して復元</td>
+<td>Masked modeling系</td>
+</tr>
+<tr>
+<td>クロスモーダル蒸留</td>
+<td>joint/bone/motion間で相互に教える</td>
+<td>CMD</td>
+</tr>
+</tbody>
+</table>
+<p>SkeletonBYOLはBYOLを骨格系列に拡張し、非対称な2系統の拡張と
+多視点サンプリングを用いる。半教師あり設定では幅広ネットワークからの
+蒸留でさらに伸びることが報告されている
+（<a href="https://ar5iv.labs.arxiv.org/html/2202.02232">SkeletonBYOL</a>）。
+CMDはモダリティ間の相互作用を双方向蒸留として定式化し、
+NTU 60/120やPKU-MMDで自己教師ありの記録を更新した
+（<a href="https://arxiv.org/pdf/2208.12448">CMD</a>）。</p>
+<h3 id="fine-tune">fine-tuneのレシピ</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>推奨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lr</td>
+<td>事前学習の1/10〜1/100から開始（例：SGDなら0.01、AdamWなら1e-4）</td>
+</tr>
+<tr>
+<td>層ごとのlr</td>
+<td>ヘッド大きめ、backbone小さめ（差は5〜10倍）</td>
+</tr>
+<tr>
+<td>epoch</td>
+<td>20〜50。長く回すと事前学習の利点が消えることがある</td>
+</tr>
+<tr>
+<td>凍結</td>
+<td>データが極小ならbackbone凍結→線形評価から始める</td>
+</tr>
+<tr>
+<td>拡張</td>
+<td>fine-tuneでは弱め、事前学習では強め</td>
+</tr>
+</tbody>
+</table>
+<p>評価の型として、backboneを凍結して線形分類器だけ学ぶ linear evaluation と、
+全体を学ぶ fine-tune の両方を見ると、表現の質と適応の効果を切り分けられる。</p>
+<h2 id="8-ensemble">8. マルチストリームensemble</h2>
+<p>入力表現（9章）を変えたモデルを複数学習し、確率の平均で統合するのが
+骨格行動認識の古典的かつ強力な手。</p>
+<table>
+<thead>
+<tr>
+<th>ストリーム</th>
+<th>入力</th>
+<th>捉えるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>joint</td>
+<td>関節座標そのもの</td>
+<td>姿勢・位置</td>
+</tr>
+<tr>
+<td>bone</td>
+<td>隣接関節の差分ベクトル</td>
+<td>骨の向き・長さ</td>
+</tr>
+<tr>
+<td>joint motion</td>
+<td>jointの時間差分</td>
+<td>速度</td>
+</tr>
+<tr>
+<td>bone motion</td>
+<td>boneの時間差分</td>
+<td>骨の向きの変化速度</td>
+</tr>
+</tbody>
+</table>
+<p>4ストリーム（joint / bone / joint motion / bone motion）の統合は
+MS-AAGCN以来の定番構成。ただし各ストリームが推論コストを
+そのまま増やす。NTU RGB+D 120での検証では、bone motionを外した
+3ストリームでも精度低下はごく小さく（89.11%→89.03%）、
+レイテンシは約24%下がったという報告がある
+（<a href="https://www.mdpi.com/2673-2688/7/10/419/pdf">Stream Reduction研究</a>）。
+つまり「4つ全部」が常に最適ではなく、寄与の小さいストリームは
+外す・蒸留で吸収するのが実務的。</p>
+<ul>
+<li>統合は単純平均が基本。検証セットで重みを最適化すると過適合しやすいので、
+  重み付けするなら粗いグリッド（0.5刻み程度）に留める。</li>
+<li>ストリーム追加の判断は「単体精度」ではなく「統合後の伸び」と
+  「レイテンシ増加」の比で見る。</li>
+</ul>
+<h2 id="9">9. 入力表現の設計</h2>
+<table>
+<thead>
+<tr>
+<th>表現</th>
+<th>定義</th>
+<th>長所</th>
+<th>短所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>joint</td>
+<td>関節座標 (x,y[,z])</td>
+<td>情報が全部ある</td>
+<td>位置・スケールに敏感</td>
+</tr>
+<tr>
+<td>bone</td>
+<td>親関節との差分</td>
+<td>平行移動に不変、向きが明示</td>
+<td>絶対位置の情報が消える</td>
+</tr>
+<tr>
+<td>motion</td>
+<td>時間差分</td>
+<td>速度が明示、静止と動作を区別</td>
+<td>ノイズが増幅される</td>
+</tr>
+<tr>
+<td>angle</td>
+<td>関節間の角度</td>
+<td>スケール・平行移動に不変</td>
+<td>計算と定義の手間</td>
+</tr>
+<tr>
+<td>相対座標</td>
+<td>中心関節（腰など）基準</td>
+<td>位置ずれに強い</td>
+<td>中心の推定誤差が全体に乗る</td>
+</tr>
+<tr>
+<td>正規化座標</td>
+<td>体幹長などで割る</td>
+<td>体格差を吸収</td>
+<td>正規化基準の誤差に敏感</td>
+</tr>
+</tbody>
+</table>
+<p>設計の指針：</p>
+<ul>
+<li>まず joint（中心基準＋スケール正規化）で土台を作り、
+  bone、motionをストリーム追加またはチャネル結合で足して効果を見る。</li>
+<li>motionは差分の取り方で性質が変わる。1フレーム差分はノイズに弱く、
+  数フレーム間隔の差分や平滑化後の差分が安定することが多い。</li>
+<li>角度表現は「腕を上げる」ような相対姿勢が本質のクラスに効くが、
+  全関節ペアだと次元が爆発する。解剖学的に意味のある三つ組みに絞る。</li>
+<li>信頼度（骨格推定器のconfidence）をチャネルとして足すと、
+  低信頼関節をモデルが割り引ける。欠損関節は0埋め＋マスクチャネルが定番。</li>
+</ul>
+<h2 id="10-t">10. フレーム数Tとサンプリング戦略</h2>
+<table>
+<thead>
+<tr>
+<th>戦略</th>
+<th>やり方</th>
+<th>向く場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>均一リサイズ</td>
+<td>系列全体をTフレームへ補間</td>
+<td>長さがばらつく分類（標準）</td>
+</tr>
+<tr>
+<td>均一サンプリング</td>
+<td>等間隔にT点を抜く</td>
+<td>補間の平滑化を避けたいとき</td>
+</tr>
+<tr>
+<td>ランダムクロップ（時間）</td>
+<td>学習時にランダムな区間を切る</td>
+<td>拡張として、開始位置の不変性</td>
+</tr>
+<tr>
+<td>マルチスケール</td>
+<td>T=32と64など複数解像度</td>
+<td>速い動作と遅い動作の混在</td>
+</tr>
+<tr>
+<td>重要フレーム選択</td>
+<td>速度の大きいフレームを優先</td>
+<td>長い系列の圧縮</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Tの目安：32（軽量・速い動作中心）、64（標準）、128（細かい時間変化）。
+  Tを2倍にすると計算量は概ね2倍（attentionは4倍）になる。</li>
+<li>学習時はランダムクロップ＋リサイズ、評価時は中心クロップまたは
+  全体リサイズ、という非対称が一般的。</li>
+<li>テスト時拡張（TTA）：複数のクロップ・反転で推論して平均する。
+  精度は上がるがレイテンシも倍増するので、デプロイ条件と相談（10章）。</li>
+<li>フレームレートが撮影条件で変わるデータでは、秒単位で揃える
+  （例：30fps換算で2秒＝60フレーム）方がT固定より頑健なことがある。</li>
+</ul>
+<h2 id="11-seed">11. seed平均と再現性</h2>
+<ul>
+<li>報告する精度は最低3 seedの平均±標準偏差。1 seedの差0.3%程度は
+  ノイズの範囲であることが多い。</li>
+<li>seed平均（ensemble）は精度も上がる。推論コストが許すなら
+  3〜5 seedの確率平均が費用対効果の良い手。</li>
+<li>固定すべきもの：seed、データ分割、拡張の乱数、cudnnの決定論設定。
+  ただし決定論モードは遅くなるため、探索中は非決定論＋複数seed、
+  最終確認で決定論、という使い分けもある。</li>
+<li>実験記録には「変えたものは1つだけ」を原則に、設定ファイルごと保存する。</li>
+</ul>
+<h2 id="12-early-stopping">12. early stoppingの注意</h2>
+<ul>
+<li>検証精度のピークで止めるのは自然だが、検証セットが小さいと
+  ピーク位置自体がノイズになる。patienceは10〜20 epoch程度を目安に。</li>
+<li>cosineスケジュールでは終盤に精度が伸びるため、途中で止めると
+  スケジュールの恩恵を受けられない。early stoppingより
+  「決めたepochまで回してbest checkpointを取る」方が安定しやすい。</li>
+<li>best checkpointの選択に検証セットを使い続けると、
+  検証セットへの過適合（選択バイアス）が起きる。
+  最終評価は触っていないテストセットで1回だけ行う。</li>
+<li>学習曲線は「学習loss / 検証loss / 検証精度」の3本を必ず残す。
+  後から診断できるかどうかは記録の質で決まる。</li>
+</ul>
+<h2 id="13">13. 過学習の診断と対処</h2>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>診断</th>
+<th>対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学習精度≫検証精度、検証loss上昇</td>
+<td>典型的な過学習</td>
+<td>拡張強化、weight decay↑、dropout、EMA、データ追加</td>
+</tr>
+<tr>
+<td>学習・検証とも低い</td>
+<td>過小適合／lr不足／表現不足</td>
+<td>lr↑、epoch↑、モデル拡大、入力表現の見直し</td>
+</tr>
+<tr>
+<td>検証精度が大きく振れる</td>
+<td>lr過大、batch過小、BN不安定</td>
+<td>lr↓、warmup延長、batch↑、Norm見直し</td>
+</tr>
+<tr>
+<td>特定クラスだけrecallが低い</td>
+<td>不均衡、類似クラスとの混同</td>
+<td>損失・サンプリング、混同行列で原因特定</td>
+</tr>
+<tr>
+<td>学習序盤で発散</td>
+<td>lr過大、初期化、勾配爆発</td>
+<td>warmup、勾配クリッピング（norm 1.0〜5.0）</td>
+</tr>
+<tr>
+<td>途中から突然悪化</td>
+<td>不安定な更新、データの外れ値</td>
+<td>クリッピング、異常系列の除外、EMA</td>
+</tr>
+</tbody>
+</table>
+<p>骨格データ特有の過学習要因：</p>
+<ul>
+<li>被写体・撮影環境への過適合。分割は系列単位ではなく
+  被写体単位・セッション単位で行い、同一人物が学習と検証に
+  またがらないようにする（cross-subject評価の考え方）。</li>
+<li>骨格推定器の癖への過適合。推定器を変えると精度が落ちる場合は、
+  座標ノイズ拡張（ジッタ、関節ドロップアウト）で頑健化する。</li>
+<li>背景・位置の手がかり。中心基準化とランダム平行移動で消す。</li>
+</ul>
+<h2 id="14-augmentation">14. 拡張（augmentation）の基本セット</h2>
+<table>
+<thead>
+<tr>
+<th>拡張</th>
+<th>内容</th>
+<th>強さの目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左右反転</td>
+<td>関節の左右入れ替え＋x反転</td>
+<td>確率0.5（左右で意味が変わるクラスは除外）</td>
+</tr>
+<tr>
+<td>回転</td>
+<td>3D回転／2D回転</td>
+<td>±10〜30度</td>
+</tr>
+<tr>
+<td>スケール</td>
+<td>全体を拡縮</td>
+<td>0.8〜1.2倍</td>
+</tr>
+<tr>
+<td>平行移動</td>
+<td>全体をずらす</td>
+<td>座標範囲の±10%</td>
+</tr>
+<tr>
+<td>時間クロップ</td>
+<td>区間を切ってリサイズ</td>
+<td>全体の70〜100%</td>
+</tr>
+<tr>
+<td>時間伸縮</td>
+<td>速度を変える</td>
+<td>0.8〜1.25倍</td>
+</tr>
+<tr>
+<td>関節ジッタ</td>
+<td>座標にガウスノイズ</td>
+<td>標準偏差は座標スケールの1〜3%</td>
+</tr>
+<tr>
+<td>関節ドロップアウト</td>
+<td>一部関節を0/補間に</td>
+<td>確率0.05〜0.1</td>
+</tr>
+<tr>
+<td>フレームドロップアウト</td>
+<td>一部フレームを落とす</td>
+<td>確率0.05〜0.1</td>
+</tr>
+</tbody>
+</table>
+<p>拡張は「実運用で起こりうる変化」に対応させるのが原則。
+起こらない変化まで入れると、モデルが本質的な手がかりを捨ててしまう。</p>
+<h2 id="15">15. 精度が頭打ちになったときの優先順位</h2>
+<p>費用対効果の高い順の目安。1つずつ入れて検証で確認する。</p>
+<ol>
+<li>学習曲線と混同行列の確認（原因特定なしに手法を足さない）</li>
+<li>EMAの導入（ほぼ無料）</li>
+<li>label smoothing 0.1</li>
+<li>拡張の見直し（左右反転・時間クロップ・ジッタ）</li>
+<li>Tの見直し（32→64、サンプリング戦略）</li>
+<li>入力表現の追加（bone / motionストリーム）</li>
+<li>lr・epochの再調整（cosine化、長めの学習）</li>
+<li>seed平均 / マルチストリームensemble</li>
+<li>蒸留（ensembleの知識を単一モデルへ）</li>
+<li>自己教師あり事前学習（ラベルなしデータがある場合）</li>
+<li>モデル構造の変更（最後の手段。比較条件を揃える）</li>
+</ol>
+<h2 id="_1">出典</h2>
+<ul>
+<li>CTR-GCN系の学習設定（SGD、65 epoch、warmup、step decay、batch 64、T=64）:
+  https://arxiv.org/pdf/2303.03729</li>
+<li>同上（CTR-GCN backboneの学習設定）:
+  https://arxiv.org/pdf/2307.07977</li>
+<li>マルチモーダル派生の学習設定（110 epoch、batch 200、warmup）:
+  https://arxiv.org/html/2407.15706v6</li>
+<li>cosine annealing＋warmup 5 epoch＋120 epochの設定例:
+  https://link-hkg.springer.com/article/10.1038/s41598-026-74313-w/tables/1</li>
+<li>Transformer系のAdamW設定例:
+  http://pmc.ncbi.nlm.nih.gov/articles/PMC13119877/table/sensors-26-02314-t004/</li>
+<li>class-balanced lossと有効サンプル数:
+  https://sudo-kaneki.github.io/blog/cracking-the-ml-interview/class-imbalance/</li>
+<li>EMAの系統的研究:
+  https://ar5iv.labs.arxiv.org/html/2411.18704</li>
+<li>SkeletonBYOL（自己教師あり）:
+  https://ar5iv.labs.arxiv.org/html/2202.02232</li>
+<li>CMD（クロスモーダル相互蒸留）:
+  https://arxiv.org/pdf/2208.12448</li>
+<li>ストリーム削減とレイテンシの検証:
+  https://www.mdpi.com/2673-2688/7/10/419/pdf</li>
+<li>ストリーム間協調学習（CMCS）:
+  https://lacuna.tiptreesystems.com/work/cross-model-cross-stream-learning-for-self-supervised/version/art_bd8e27712aeea3fea5410be1c8b3d9ed</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="07-training-recipes.md">07-training-recipes.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

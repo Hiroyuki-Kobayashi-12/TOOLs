@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08 評価設計と誤り分析 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>08 評価設計と誤り分析</h1>
+    <p>08-evaluation-error-analysis.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#08">08 評価設計と誤り分析</a><ul>
+<li><a href="#_1">分割の原則（リーク防止）</a></li>
+<li><a href="#_2">指標</a></li>
+<li><a href="#_3">統計的な判定</a></li>
+<li><a href="#_4">誤り分析の型</a></li>
+<li><a href="#_5">可視化で見るもの</a></li>
+<li><a href="#_6">実験記録の最低項目</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="08">08 評価設計と誤り分析</h1>
+<p>精度向上の議論は、評価が正しくないと全部無駄になる。
+ここは「改善を判定できる状態」を作るための型。</p>
+<h2 id="_1">分割の原則（リーク防止）</h2>
+<ul>
+<li><strong>被写体単位</strong>で train / val / test を分ける。
+  同じ人の別クリップが両側にあると精度は過大評価になる。</li>
+<li>同じ動画・同じセッション由来のクリップは同じ側に置く。
+  連続動画を細切れにしたクリップ同士は特に危険。</li>
+<li>撮影条件（視点・場所・カメラ）が複数あるなら、
+  「未知の視点」「未知の場所」での評価も別に持つ
+  （NTUの X-Sub / X-View / X-Set に対応する考え方）。</li>
+<li>test は最後まで触らない。調整は val で。
+  val で何十回も選ぶと val への過適合が起きるため、
+  最終確認用に test を温存する。</li>
+<li>データが少ない場合は被写体単位の交差検証（Group K-Fold）。
+  分割のseedを固定し、実験間で同じ分割を使う。</li>
+</ul>
+<h2 id="_2">指標</h2>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top-1 accuracy</td>
+<td>基本。ただしクラス不均衡では不十分</td>
+</tr>
+<tr>
+<td>クラス別 precision / recall / F1</td>
+<td>どのクラスが弱いか</td>
+</tr>
+<tr>
+<td>混同行列</td>
+<td>似たクラス同士の取り違え発見</td>
+</tr>
+<tr>
+<td>macro F1</td>
+<td>少数クラスを重視する場合</td>
+</tr>
+<tr>
+<td>条件別精度</td>
+<td>視点・被写体・速度・骨格品質で割る</td>
+</tr>
+<tr>
+<td>誤検出/分、検出遅延</td>
+<td>連続検出として使う場合</td>
+</tr>
+<tr>
+<td>推論レイテンシ（骨格推定込み）</td>
+<td>デプロイ可否の判定</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">統計的な判定</h2>
+<ul>
+<li>seedを変えて最低3回。平均±標準偏差で報告する。
+  0.3pt以下の差は、通常ノイズと区別できない。</li>
+<li>比較は同じ分割・同じ前処理・同じ評価コードで。
+  「前処理を変えたら上がった」と「モデルを変えたら上がった」を
+  混ぜない。</li>
+<li>改善の採用基準を事前に決める
+  （例：val macro F1 が標準偏差を超えて改善し、
+  条件別で大きく落ちる条件がない）。</li>
+</ul>
+<h2 id="_4">誤り分析の型</h2>
+<p>誤りを「なんとなく難しい」で終わらせず、分類して数える。</p>
+<ol>
+<li><strong>データ起因</strong>
+   ラベル誤り、境界の曖昧さ、骨格推定の失敗
+   （関節の飛び、左右入れ替わり、別人物への乗り移り）。</li>
+<li><strong>条件起因</strong>
+   特定視点・特定被写体・高速動作・遮蔽で集中して落ちる。</li>
+<li><strong>クラス起因</strong>
+   特定ペアの混同。定義が重なっている可能性。
+   骨格だけでは原理的に区別できないペアか検討する。</li>
+<li><strong>時間起因</strong>
+   クリップの切り出し位置で結果が変わる。
+   動作の一部しか入っていない／前後の動作が混入。</li>
+<li><strong>モデル起因</strong>
+   上記を除いても残る誤り。ここで初めてモデル改変の出番。</li>
+</ol>
+<p>誤りサンプルは動画・骨格描画とセットで目視する。
+数値だけ見ていると、ラベル誤りや骨格破綻に気づけない。</p>
+<h2 id="_5">可視化で見るもの</h2>
+<ul>
+<li>骨格アニメーション（関節の飛び・欠損の確認）</li>
+<li>クラス別・条件別の精度表（ヒートマップ）</li>
+<li>混同行列</li>
+<li>Grad-CAM / 注意の可視化
+  （モデルがどの関節・どの時間を見ているか。
+  想定と違う場所を見ていたら、データの偏りを疑う）</li>
+<li>信頼度（softmax最大値）と正誤の関係
+  （自信満々に間違えるサンプルはラベル誤りの候補）</li>
+</ul>
+<h2 id="_6">実験記録の最低項目</h2>
+<ul>
+<li>データ版（収集範囲、分割seed、クラス定義の版）</li>
+<li>前処理（正規化、T、サンプリング方法）</li>
+<li>Augmentation構成と強度</li>
+<li>モデル構成、stream数、パラメータ数</li>
+<li>学習条件（optimizer、lr、epoch、batch、seed）</li>
+<li>結果（val/test、クラス別、seed平均±sd）</li>
+<li>仮説と結論（効いた／効かなかった／条件付き）</li>
+</ul>
+<p>記録がない実験は、なかったことになる。</p>
+    <div class="point">このページは生成物です。直すときは <a href="08-evaluation-error-analysis.md">08-evaluation-error-analysis.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

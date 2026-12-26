@@ -1,0 +1,42 @@
+# 出典一覧
+
+各ファイル末尾の出典が正本。ここは主要論文の入口。
+
+## 中心
+
+- Ta-CNN: Xu et al., AAAI 2022.
+  https://arxiv.org/abs/2112.04178
+
+## GCN系
+
+- ST-GCN: Yan et al., AAAI 2018.
+- 2s-AGCN: Shi et al., CVPR 2019.
+- MS-G3D: Liu et al., CVPR 2020.
+- CTR-GCN: Chen et al., ICCV 2021.
+- InfoGCN: Chi et al., CVPR 2022.
+  https://arxiv.org/abs/2204.03646
+- HD-GCN: Lee et al., ICCV 2023.
+- BlockGCN: Zhou et al., CVPR 2024.
+  https://openaccess.thecvf.com/content/CVPR2024/papers/Zhou_BlockGCN_Redefine_Topology_Awareness_for_Skeleton-Based_Action_Recognition_CVPR_2024_paper.pdf
+
+## Transformer・自己教師あり
+
+- SkateFormer: Do & Kim, ECCV 2024.
+- MotionBERT: Zhu et al., ICCV 2023.
+  https://arxiv.org/abs/2210.06551
+- SkeletonMAE: Yan et al., 2023.
+
+## データセット
+
+- NTU RGB+D: Shahroudy et al., CVPR 2016.
+- NTU RGB+D 120: Liu et al., IEEE TPAMI 2020.
+- Kinetics-Skeleton（ST-GCN論文で提示）
+- FineGYM: Shao et al., CVPR 2020.
+- UAV-Human: Li et al., CVPR 2021.
+
+## 注意
+
+- arXiv IDや数値の一部は各ファイル作成時の検索に基づく。
+  引用する前に原論文で再確認すること。
+- 精度比較は stream 数・入力長・アンサンブル条件で変わる。
+  表の数値を条件なしに引用しない。

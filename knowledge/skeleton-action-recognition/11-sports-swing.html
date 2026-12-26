@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 スポーツ動作（スイング等）特有の論点 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>11 スポーツ動作（スイング等）特有の論点</h1>
+    <p>11-sports-swing.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#11">11 スポーツ動作（スイング等）特有の論点</a><ul>
+<li><a href="#_1">スイング動作の性質</a></li>
+<li><a href="#_2">設計の選択肢</a><ul>
+<li><a href="#_3">クリップの切り方</a></li>
+<li><a href="#_4">負例の設計</a></li>
+<li><a href="#_5">物体座標の追加</a></li>
+<li><a href="#_6">速度情報の保持</a></li>
+<li><a href="#_7">視点</a></li>
+</ul>
+</li>
+<li><a href="#_8">評価の追加観点</a></li>
+<li><a href="#_9">データ収集のカバレッジ表（例）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="11">11 スポーツ動作（スイング等）特有の論点</h1>
+<p>一般論として、スポーツのスイング系動作を
+骨格で認識するときの論点をまとめる。</p>
+<h2 id="_1">スイング動作の性質</h2>
+<ul>
+<li><strong>高速</strong>：インパクト前後は数フレームしかない。
+  fps不足だと決定的瞬間がサンプリングから漏れる。
+  時間リサンプリングで潰さない設計が要る。</li>
+<li><strong>フェーズ構造</strong>：構え→テイクバック→切り返し→
+  インパクト→フォロースルー。フェーズの順序と
+  相対タイミングが本質。時間モデリングが効く。</li>
+<li><strong>左右・利き手</strong>：左右反転Augは
+  「右打ち/左打ち」を同一クラスに寄せる。
+  クラス定義が利き手を区別するなら使えない。</li>
+<li><strong>道具とボール</strong>：ラケット・バット・クラブの軌道と
+  ボールとの関係が意味を持つ。骨格だけでは
+  「素振り」と「打撃」の区別が原理的に難しい場合がある。</li>
+<li><strong>体幹の回転</strong>：肩と腰の回転差（捻転）が重要特徴。
+  2D骨格では奥行き方向の回転が見えにくい。
+  角度特徴や3D化の価値が上がる場面。</li>
+<li><strong>個人差</strong>：フォームの個人差が大きい。
+  被写体単位分割で評価しないと実力が分からない。</li>
+</ul>
+<h2 id="_2">設計の選択肢</h2>
+<h3 id="_3">クリップの切り方</h3>
+<ul>
+<li>動作中心（インパクト等）にそろえた固定長窓。
+  そろえ方が悪いとフェーズ位置がばらつき、学習が難しくなる。</li>
+<li>開始・終了の定義をラベル仕様として文書化する。
+  アノテーター間の一致率を測る。</li>
+</ul>
+<h3 id="_4">負例の設計</h3>
+<ul>
+<li>「スイングでない動き」：歩行、構えだけ、素振り、
+  似た別動作、他競技の動作。</li>
+<li>連続検出で使うなら、実動画の非対象区間から
+  hard negative を掘るのが効く。</li>
+</ul>
+<h3 id="_5">物体座標の追加</h3>
+<ul>
+<li>ボール・道具先端の座標を「追加関節」として入力。
+  人体関節との相対位置・距離・速度も特徴化できる。</li>
+<li>物体検出が失敗するフレームの扱い（欠損マスク）を決める。</li>
+<li>物体情報を分けて持つか、骨格と混ぜるかはablationで。
+  混ぜると骨格側の汎化が物体検出品質に引きずられる。</li>
+</ul>
+<h3 id="_6">速度情報の保持</h3>
+<ul>
+<li>時間リサンプリングで速度差を消すか残すか。
+  「速いスイング」と「ゆっくりした素振り」を
+  区別したいなら、実時間長・関節速度のピーク等を
+  補助特徴として残す。</li>
+</ul>
+<h3 id="_7">視点</h3>
+<ul>
+<li>正面・側面・斜めで見え方が大きく変わる。
+  運用視点を先に決め、その視点のデータを厚くする。
+  全視点対応を狙うと必要データ量が跳ね上がる。</li>
+</ul>
+<h2 id="_8">評価の追加観点</h2>
+<ul>
+<li>被写体別・視点別・速度帯別の精度。</li>
+<li>連続動画での誤検出回数／時間、検出遅延
+  （インパクトから何ms後に判定できるか）。</li>
+<li>骨格推定が失敗しやすい条件
+  （高速回転時のモーションブラー、遮蔽、画面端）
+  での精度低下幅。</li>
+</ul>
+<h2 id="_9">データ収集のカバレッジ表（例）</h2>
+<table>
+<thead>
+<tr>
+<th>軸</th>
+<th>水準の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>被写体</td>
+<td>経験者／初心者、体格、利き手</td>
+</tr>
+<tr>
+<td>視点</td>
+<td>正面／側面／斜め、距離、高さ</td>
+</tr>
+<tr>
+<td>環境</td>
+<td>屋内／屋外、背景、照明</td>
+</tr>
+<tr>
+<td>動作条件</td>
+<td>速度、強さ、素振り／実打、成功／失敗</td>
+</tr>
+<tr>
+<td>服装</td>
+<td>袖の長さ、色（骨格推定への影響）</td>
+</tr>
+</tbody>
+</table>
+<p>空白セルを可視化してから収集計画を立てる。
+「なんとなく増やす」より、空白を埋める方が効く。</p>
+    <div class="point">このページは生成物です。直すときは <a href="11-sports-swing.md">11-sports-swing.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

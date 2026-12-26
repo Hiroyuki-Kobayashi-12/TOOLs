@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出典一覧 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>出典一覧</h1>
+    <p>references.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#_1">出典一覧</a><ul>
+<li><a href="#_2">中心</a></li>
+<li><a href="#gcn">GCN系</a></li>
+<li><a href="#transformer">Transformer・自己教師あり</a></li>
+<li><a href="#_3">データセット</a></li>
+<li><a href="#_4">注意</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="_1">出典一覧</h1>
+<p>各ファイル末尾の出典が正本。ここは主要論文の入口。</p>
+<h2 id="_2">中心</h2>
+<ul>
+<li>Ta-CNN: Xu et al., AAAI 2022.
+  https://arxiv.org/abs/2112.04178</li>
+</ul>
+<h2 id="gcn">GCN系</h2>
+<ul>
+<li>ST-GCN: Yan et al., AAAI 2018.</li>
+<li>2s-AGCN: Shi et al., CVPR 2019.</li>
+<li>MS-G3D: Liu et al., CVPR 2020.</li>
+<li>CTR-GCN: Chen et al., ICCV 2021.</li>
+<li>InfoGCN: Chi et al., CVPR 2022.
+  https://arxiv.org/abs/2204.03646</li>
+<li>HD-GCN: Lee et al., ICCV 2023.</li>
+<li>BlockGCN: Zhou et al., CVPR 2024.
+  https://openaccess.thecvf.com/content/CVPR2024/papers/Zhou_BlockGCN_Redefine_Topology_Awareness_for_Skeleton-Based_Action_Recognition_CVPR_2024_paper.pdf</li>
+</ul>
+<h2 id="transformer">Transformer・自己教師あり</h2>
+<ul>
+<li>SkateFormer: Do &amp; Kim, ECCV 2024.</li>
+<li>MotionBERT: Zhu et al., ICCV 2023.
+  https://arxiv.org/abs/2210.06551</li>
+<li>SkeletonMAE: Yan et al., 2023.</li>
+</ul>
+<h2 id="_3">データセット</h2>
+<ul>
+<li>NTU RGB+D: Shahroudy et al., CVPR 2016.</li>
+<li>NTU RGB+D 120: Liu et al., IEEE TPAMI 2020.</li>
+<li>Kinetics-Skeleton（ST-GCN論文で提示）</li>
+<li>FineGYM: Shao et al., CVPR 2020.</li>
+<li>UAV-Human: Li et al., CVPR 2021.</li>
+</ul>
+<h2 id="_4">注意</h2>
+<ul>
+<li>arXiv IDや数値の一部は各ファイル作成時の検索に基づく。
+  引用する前に原論文で再確認すること。</li>
+<li>精度比較は stream 数・入力長・アンサンブル条件で変わる。
+  表の数値を条件なしに引用しない。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="references.md">references.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

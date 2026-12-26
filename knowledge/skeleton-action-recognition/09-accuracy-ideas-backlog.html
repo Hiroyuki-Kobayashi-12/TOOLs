@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09 精度向上アイデア集（バックログ） — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>09 精度向上アイデア集（バックログ）</h1>
+    <p>09-accuracy-ideas-backlog.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#09">09 精度向上アイデア集（バックログ）</a><ul>
+<li><a href="#p0">P0：まずやる（判定基盤とデータ品質）</a><ul>
+<li><a href="#1">1. 分割と評価の固定</a></li>
+<li><a href="#2">2. 誤り分析（誤りの分類と目視）</a></li>
+<li><a href="#3">3. 骨格品質の前処理</a></li>
+<li><a href="#4">4. 正規化の見直し</a></li>
+</ul>
+</li>
+<li><a href="#p1">P1：低コストで効きやすい</a><ul>
+<li><a href="#5-dropout-aug">5. 関節dropout / 部位欠損Aug</a></li>
+<li><a href="#6-aug">6. 幾何Aug（回転・反転・スケール・せん断）</a></li>
+<li><a href="#7-augcropdrop">7. 時間Aug（速度摂動・時間crop・フレームdrop）</a></li>
+<li><a href="#8-bone">8. 入力表現の追加（bone / 角度 / 信頼度）</a></li>
+<li><a href="#9">9. 学習レシピの標準化</a></li>
+<li><a href="#10-ttaaugmentation">10. TTA（推論時Augmentation）</a></li>
+</ul>
+</li>
+<li><a href="#p2">P2：中コスト・中期待</a><ul>
+<li><a href="#11-multi-stream">11. multi-stream化と融合方法の比較</a></li>
+<li><a href="#12">12. 時間モデリング強化</a></li>
+<li><a href="#13">13. クラス不均衡対策</a></li>
+<li><a href="#14-hard-negative-mining">14. hard negative mining</a></li>
+<li><a href="#15-fine-tune">15. 自己教師あり事前学習→fine-tune</a></li>
+<li><a href="#16">16. 公開データからの転移</a></li>
+</ul>
+</li>
+<li><a href="#p3">P3：大きい手</a><ul>
+<li><a href="#17">17. 教師モデルからの蒸留</a></li>
+<li><a href="#18">18. モデル置換・ハイブリッド化</a></li>
+<li><a href="#19">19. 物体情報の融合</a></li>
+<li><a href="#20">20. データ収集の拡大・設計変更</a></li>
+</ul>
+</li>
+<li><a href="#_1">やらない方がよいこと（アンチパターン）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="09">09 精度向上アイデア集（バックログ）</h1>
+<p>「ひたすら考える」ための置き場。
+各アイデアに 仮説 / 期待効果 / コスト / リスク を付ける。
+期待効果は一般論としての目安で、保証ではない。
+実施したら結果を追記し、効かなかったものも消さずに残す。</p>
+<p>優先度は「データが自前収集・規模は中程度・
+軽量モデル（Ta-CNN系）・カメラ搭載志向」という前提での順位。</p>
+<h2 id="p0">P0：まずやる（判定基盤とデータ品質）</h2>
+<h3 id="1">1. 分割と評価の固定</h3>
+<ul>
+<li>仮説：現在の数値がリークで膨らんでいる／条件差を隠している。</li>
+<li>期待：改善判定が可能になる。見かけ精度は下がるかもしれない。</li>
+<li>コスト：小。リスク：なし。08参照。</li>
+</ul>
+<h3 id="2">2. 誤り分析（誤りの分類と目視）</h3>
+<ul>
+<li>仮説：誤りの主因はモデル以外（骨格破綻、ラベル、条件偏り）。</li>
+<li>期待：次の一手が決まる。コスト：小〜中。</li>
+</ul>
+<h3 id="3">3. 骨格品質の前処理</h3>
+<ul>
+<li>内容：信頼度の低い関節の補間・平滑化（移動平均、
+  Savitzky-Golay、One Euro Filter等）、
+  関節の飛び（外れ値）の検出と修正、欠損マスク付与。</li>
+<li>仮説：推定ノイズがmotion特徴を汚し、精度を下げている。</li>
+<li>リスク：平滑化しすぎると高速動作のピークが潰れる。
+  強度はablationで。</li>
+</ul>
+<h3 id="4">4. 正規化の見直し</h3>
+<ul>
+<li>内容：中心化・スケール・回転整列の有無を組み合わせ比較。</li>
+<li>仮説：視点・体格・距離差の吸収不足が汎化を妨げている。</li>
+<li>リスク：判別情報（向き、移動量）まで消す可能性。</li>
+</ul>
+<h2 id="p1">P1：低コストで効きやすい</h2>
+<h3 id="5-dropout-aug">5. 関節dropout / 部位欠損Aug</h3>
+<ul>
+<li>内容：ランダムに関節・部位・時間区間を落とす。
+  遮蔽や推定失敗への頑健化。</li>
+<li>仮説：実環境の欠損に弱い。近年の遮蔽頑健化研究でも
+  masking系が有効と報告されている。</li>
+<li>リスク：落としすぎると学習が不安定。</li>
+</ul>
+<h3 id="6-aug">6. 幾何Aug（回転・反転・スケール・せん断）</h3>
+<ul>
+<li>内容：3Dなら軸回転、2Dなら回転・左右反転
+  （左右反転はラベルの左右意味を確認してから）。</li>
+<li>仮説：視点のカバレッジ不足を補う。</li>
+</ul>
+<h3 id="7-augcropdrop">7. 時間Aug（速度摂動・時間crop・フレームdrop）</h3>
+<ul>
+<li>内容：再生速度の伸縮、開始位置のジッタ。</li>
+<li>仮説：切り出し位置・速度差への過適合を防ぐ。</li>
+<li>リスク：速度自体が判別要因のクラスでは逆効果。</li>
+</ul>
+<h3 id="8-bone">8. 入力表現の追加（bone / 角度 / 信頼度）</h3>
+<ul>
+<li>内容：02のA参照。stream追加 or チャネル追加。</li>
+<li>仮説：座標だけでは形・角度の情報が取りにくい。</li>
+</ul>
+<h3 id="9">9. 学習レシピの標準化</h3>
+<ul>
+<li>内容：label smoothing、EMA、cosine+warmup、
+  weight decay調整、長めの学習＋early stopping見直し。</li>
+<li>仮説：レシピ不足で数pt損している可能性。
+  07参照。</li>
+</ul>
+<h3 id="10-ttaaugmentation">10. TTA（推論時Augmentation）</h3>
+<ul>
+<li>内容：反転・微小回転・時間シフトの平均。</li>
+<li>仮説：計算量と引き換えに安定して少し上がる。</li>
+<li>リスク：レイテンシ増。カメラ搭載では要相談。</li>
+</ul>
+<h2 id="p2">P2：中コスト・中期待</h2>
+<h3 id="11-multi-stream">11. multi-stream化と融合方法の比較</h3>
+<ul>
+<li>内容：joint/bone/motion/bone-motion の4-stream、
+  後段融合 vs 中盤融合、重み付き融合。</li>
+<li>仮説：GCN系で実績のある伸びがCNNでも再現する。</li>
+</ul>
+<h3 id="12">12. 時間モデリング強化</h3>
+<ul>
+<li>内容：dilation、multi-scale時間分岐、時間注意。</li>
+<li>仮説：フェーズ構造の把握不足。</li>
+</ul>
+<h3 id="13">13. クラス不均衡対策</h3>
+<ul>
+<li>内容：class-balanced loss、focal loss、
+  少数クラスのoversampling、しきい値調整。</li>
+<li>仮説：macro F1が少数クラスに引っ張られている。</li>
+</ul>
+<h3 id="14-hard-negative-mining">14. hard negative mining</h3>
+<ul>
+<li>内容：誤検出しやすい負例（似た非対象動作）を
+  重点収集・重点学習。</li>
+<li>仮説：連続検出での誤検出が実用上の壁。</li>
+</ul>
+<h3 id="15-fine-tune">15. 自己教師あり事前学習→fine-tune</h3>
+<ul>
+<li>内容：ラベルなし骨格（自前＋公開）で
+  masked modeling / 対照学習の事前学習。</li>
+<li>仮説：ラベル付きデータ不足を補う。</li>
+<li>コスト：中〜大。実装の手間がかかる。</li>
+</ul>
+<h3 id="16">16. 公開データからの転移</h3>
+<ul>
+<li>内容：NTU等で事前学習し、自前データでfine-tune。
+  関節定義の写像が必要（04参照）。</li>
+<li>仮説：汎用的な動き特徴が転移する。</li>
+<li>リスク：ドメイン差（日常動作 vs スポーツ）で効かない可能性。</li>
+</ul>
+<h2 id="p3">P3：大きい手</h2>
+<h3 id="17">17. 教師モデルからの蒸留</h3>
+<ul>
+<li>内容：CTR-GCN / BlockGCN / SkateFormer等を教師に
+  Ta-CNNへ蒸留。教師は推論に使わない。</li>
+<li>仮説：軽量モデルのまま精度の上限を引き上げる。</li>
+</ul>
+<h3 id="18">18. モデル置換・ハイブリッド化</h3>
+<ul>
+<li>内容：Ta-CNNにGCNブロックや時間Transformerを足す、
+  あるいは軽量GCNへ乗り換える。</li>
+<li>リスク：デプロイ性・実装コストとのトレードオフ。</li>
+</ul>
+<h3 id="19">19. 物体情報の融合</h3>
+<ul>
+<li>内容：ボール・道具の座標を関節として追加、
+  相対位置・距離・速度を特徴化。</li>
+<li>仮説：骨格だけでは原理的に区別できないクラスがある。
+  11参照。</li>
+</ul>
+<h3 id="20">20. データ収集の拡大・設計変更</h3>
+<ul>
+<li>内容：被写体・視点・環境のカバレッジ表を作り、
+  空白セルを狙って収集する。</li>
+<li>仮説：最終的にはこれが一番効く。ただしコスト最大。</li>
+</ul>
+<h2 id="_1">やらない方がよいこと（アンチパターン）</h2>
+<ul>
+<li>分割を変えながらモデル比較する（比較不能になる）。</li>
+<li>testで調整する。</li>
+<li>Augを全部盛りにして、どれが効いたか分からなくする。
+  1つずつ足し、効かないものは外す。</li>
+<li>精度だけ見てレイテンシ・メモリを見ない
+  （搭載前提なら最初から制約に入れる）。</li>
+<li>ラベル定義が曖昧なままデータだけ増やす。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="09-accuracy-ideas-backlog.md">09-accuracy-ideas-backlog.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

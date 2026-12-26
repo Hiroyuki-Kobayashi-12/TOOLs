@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 Ta-CNN 精読と最適化の考え方 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>02 Ta-CNN 精読と最適化の考え方</h1>
+    <p>02-ta-cnn.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#02-ta-cnn">02 Ta-CNN 精読と最適化の考え方</a><ul>
+<li><a href="#_1">一言で</a></li>
+<li><a href="#_2">構成</a></li>
+<li><a href="#ntu-rgbd-x-sub">論文の数値（NTU RGB+D X-Sub）</a></li>
+<li><a href="#_3">弱点・限界（自分の考察）</a></li>
+<li><a href="#_4">最適化の方向性（優先順の仮説）</a><ul>
+<li><a href="#a">A. 入力表現の追加（低コスト・高期待）</a></li>
+<li><a href="#b">B. 時間モデリングの強化</a></li>
+<li><a href="#c-cagvag">C. CAG/VAG の微改変</a></li>
+<li><a href="#d">D. 蒸留・アンサンブル</a></li>
+<li><a href="#e">E. 学習側</a></li>
+</ul>
+</li>
+<li><a href="#_5">検証時の注意</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="02-ta-cnn">02 Ta-CNN 精読と最適化の考え方</h1>
+<p>出典：Xu et al., "Topology-aware Convolutional Neural Network
+for Efficient Skeleton-based Action Recognition", AAAI 2022.
+arXiv:2112.04178 https://arxiv.org/abs/2112.04178</p>
+<h2 id="_1">一言で</h2>
+<p>「CNNは骨格のトポロジーを扱えない」という通説に対し、
+関節次元をチャネルとして扱えばグラフ畳み込みは
+通常の畳み込みの特殊ケースになることを示し、
+座標レベル（CAG）と関節レベル（VAG）の
+チャネル注意＋グループ畳み込みでトポロジー特徴を強めた
+純CNNモデル。軽量さが最大の売り。</p>
+<h2 id="_2">構成</h2>
+<ul>
+<li>入力：骨格系列と motion（時間差分）の2-stream。
+  中盤で融合。複数人物は後段で element-wise max 融合。</li>
+<li>土台は HCN 系（関節ごとの座標特徴 → 人物ごとの関節特徴）。
+  最初の畳み込み後にBN追加、最初の全結合を mean に置換。</li>
+<li><strong>CAG（Coordinate Aware Grouping）</strong>
+  map（特徴写像）→ attend（SE型チャネル注意）→
+  group（双対の座標方向グループ畳み込み：3×1 と 1×1）→ map。
+  「どの座標軸が重要かは動作と視点で変わる」を学習させる。</li>
+<li><strong>VAG（Virtual-part Aware Grouping）</strong>
+  関節をチャネルに転置した後、仮想パーツ単位の
+  グループ畳み込みで部位内の関係を強める。</li>
+<li><strong>SkeletonMix</strong>
+  2人の上半身／下半身をランダムに組み替えるAugmentation。
+  画像のmixupは骨格では不自然な変形になるため、
+  部位単位の組み替えにした点が肝。</li>
+</ul>
+<h2 id="ntu-rgbd-x-sub">論文の数値（NTU RGB+D X-Sub）</h2>
+<table>
+<thead>
+<tr>
+<th>構成</th>
+<th style="text-align: right;">Params</th>
+<th style="text-align: right;">GFLOPs</th>
+<th style="text-align: right;">精度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HCN</td>
+<td style="text-align: right;">0.78M</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">86.5%</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td style="text-align: right;">0.54M</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">87.4%</td>
+</tr>
+<tr>
+<td>+VAG</td>
+<td style="text-align: right;">0.53M</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">87.8%</td>
+</tr>
+<tr>
+<td>+VAG+CAG</td>
+<td style="text-align: right;">0.53M</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">88.7%</td>
+</tr>
+<tr>
+<td>+SkeletonMix（Ta-CNN）</td>
+<td style="text-align: right;">0.53M</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">88.8%</td>
+</tr>
+<tr>
+<td>Ta-CNN+（アンサンブル）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">89.6%</td>
+</tr>
+</tbody>
+</table>
+<p>読み方：
+- CAG の寄与が最大（+0.9pt）、VAG +0.4pt、
+  SkeletonMix +0.1pt（NTU60 X-Sub）。
+  ただし SkeletonMix は cross-setup 等の
+  汎化条件でより効くと報告されている。
+- 同時期のGCN（MS-G3D 89.4%、3.20M、24.4 GFLOPs）と比べ、
+  精度は約0.6pt差で計算量は約300分の1。
+- 現在のGCN/Transformer系（93%前後、4-stream）とは
+  4pt以上の差がある。ただし条件（stream数、入力長、
+  アンサンブル）が違うため単純比較はできない。</p>
+<h2 id="_3">弱点・限界（自分の考察）</h2>
+<ol>
+<li><strong>関節順序への依存</strong>
+   関節をチャネル化する以上、関節の並び順が
+   暗黙のトポロジーになる。関節定義が変わる
+   （推定器変更、関節数変更）と再学習が必須。
+   欠損関節の扱いも設計が要る。</li>
+<li><strong>長距離の時間依存</strong>
+   畳み込みの受容野次第。長い動作・フェーズ構造
+   （構え→振り→フォロー等）では
+   時間方向の dilation / multi-scale が効くはず。</li>
+<li><strong>視点不変性は学習任せ</strong>
+   CAGの注意で吸収する設計だが、学習データにない視点は
+   保証されない。回転Augとセットで考える。</li>
+<li><strong>2D入力への適用</strong>
+   論文は3D骨格が主。2D（画像座標）では奥行き情報がなく、
+   CAGの「座標軸の重要度」の意味も変わる。
+   2Dなら角度・相対位置の追加が効く可能性が高い。</li>
+<li><strong>信頼度を使っていない</strong>
+   骨格推定のconfidenceを入力に足す余地がある。</li>
+</ol>
+<h2 id="_4">最適化の方向性（優先順の仮説）</h2>
+<p>詳細は 09 のバックログ。Ta-CNN固有のものだけ抜粋。</p>
+<h3 id="a">A. 入力表現の追加（低コスト・高期待）</h3>
+<ul>
+<li>bone stream の追加（2→3 or 4-stream化）。
+  GCN系で実績のある構成をCNNに持ち込む。</li>
+<li>角度特徴（肘・膝・肩・腰など主要関節）の追加。
+  特に2D入力で有効なはず。</li>
+<li>信頼度チャネルの追加＋欠損マスク。</li>
+</ul>
+<h3 id="b">B. 時間モデリングの強化</h3>
+<ul>
+<li>時間方向 dilation 畳み込みの多段化（受容野拡大）。</li>
+<li>multi-scale 時間分岐（短い窓と長い窓の融合）。</li>
+<li>フレーム数Tの最適化：短すぎるとフェーズが潰れ、
+  長すぎるとノイズと計算量が増える。T=16/32/64で比較。
+  サンプリング方法（等間隔 vs 連続窓）も分けて検証。</li>
+</ul>
+<h3 id="c-cagvag">C. CAG/VAG の微改変</h3>
+<ul>
+<li>グループ数（論文の VAG(6)/(10)、CAG(10)）の再調整。
+  関節数が違う場合は最適値も変わる。</li>
+<li>注意の置き場所追加（融合後、時間方向の注意）。</li>
+<li>残差接続・正規化（BN→GroupNorm等）の見直し。
+  小さいbatchではBNが不安定になる。</li>
+</ul>
+<h3 id="d">D. 蒸留・アンサンブル</h3>
+<ul>
+<li>大きいGCN/Transformerを教師に、Ta-CNNへ蒸留。
+  推論は軽いまま精度を取りに行く王道。</li>
+<li>seed違い・stream違いのアンサンブルは
+  計算量が許す範囲で確実に効く。</li>
+</ul>
+<h3 id="e">E. 学習側</h3>
+<ul>
+<li>SkeletonMix の適用確率・混合比の再調整
+  （論文では混合比αの重要性が指摘されている）。
+  ただし上半身が本質の動作（スイング等）では
+  下半身組み替えがラベルを壊す可能性がある。要検証。</li>
+<li>label smoothing、EMA、cosine schedule の標準装備化。</li>
+</ul>
+<h2 id="_5">検証時の注意</h2>
+<ul>
+<li>論文数値は NTU の3D骨格・特定の前処理条件。
+  自前データの数値と直接比べない。</li>
+<li>改変は1つずつ、seed複数で。0.1〜0.3pt差は
+  ノイズの範囲であることが多い（08参照）。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="02-ta-cnn.md">02-ta-cnn.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

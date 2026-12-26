@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 Augmentation：骨格データ拡張の網羅と使い分け — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>06 Augmentation：骨格データ拡張の網羅と使い分け</h1>
+    <p>06-augmentation.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#06-augmentation">06 Augmentation：骨格データ拡張の網羅と使い分け</a><ul>
+<li><a href="#0">0. 大原則</a></li>
+<li><a href="#1">1. 幾何変換（空間系）</a></li>
+<li><a href="#2">2. 時間変換</a></li>
+<li><a href="#3">3. ノイズ・欠損系</a></li>
+<li><a href="#4-mixup-cutmix-skeletonmix">4. 混合系（Mixup / CutMix / SkeletonMix）</a></li>
+<li><a href="#5-bone-motion-stream-multi-stream">5. 入力表現の拡張：bone / motion stream と multi-stream 融合</a></li>
+<li><a href="#6-ttatest-time-augmentation">6. TTA（Test-Time Augmentation）</a></li>
+<li><a href="#7">7. 組み合わせ方と導入順序</a><ul>
+<li><a href="#71">7.1 推奨する導入順序</a></li>
+<li><a href="#72">7.2 強度チューニングの進め方</a></li>
+<li><a href="#73">7.3 やってはいけないこと</a></li>
+</ul>
+</li>
+<li><a href="#8">8. チェックリスト</a></li>
+<li><a href="#_1">出典</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="06-augmentation">06 Augmentation：骨格データ拡張の網羅と使い分け</h1>
+<p>骨格行動認識のデータ拡張（Augmentation）は、画像の拡張とは勝手が違う。
+骨格は「関節座標の時系列」であり、<strong>解剖学的な構造（骨長・関節の接続）と
+時間的な意味（動作の順序・速度）</strong>を壊すと、ラベルが成立しなくなる。</p>
+<p>本ファイルは各Augmentationについて
+「効く条件・壊す条件・推奨強度」をセットで整理する。
+強度の数値は一般的な出発点であり、最終的には自前データのvalで決める。</p>
+<p>関連：<a href="05-data-engineering.html">05 データエンジニアリング</a></p>
+<h2 id="0">0. 大原則</h2>
+<table>
+<thead>
+<tr>
+<th>原則</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ラベルが保存される変換だけを使う</td>
+<td>左右・向き・順序が意味を持つクラスでは、反転・逆再生が別クラスになる</td>
+</tr>
+<tr>
+<td>変換は系列全体に一貫して適用する</td>
+<td>フレームごとに違う回転をかけると動作そのものが壊れる（ノイズ系を除く）</td>
+</tr>
+<tr>
+<td>強度は「本番で起きる変動の範囲」に合わせる</td>
+<td>起きない変動まで学習させると、判別に必要な感度まで失う</td>
+</tr>
+<tr>
+<td>分割の後に、学習データだけに適用する</td>
+<td>Augmentation複製が評価側に漏れるとリークになる</td>
+</tr>
+<tr>
+<td>1つずつ入れて効果を測る</td>
+<td>同時投入すると、どれが効いたか・壊したか分からない</td>
+</tr>
+<tr>
+<td>可視化して目で確認する</td>
+<td>数値の前に、骨格アニメーションが「その動作に見えるか」を確認する</td>
+</tr>
+</tbody>
+</table>
+<p>骨格Augmentationの研究史でも、ランダム移動・ランダムサンプリングから始まり、
+系列単位のランダム回転が標準手法として定着し、近年は部位単位の混合系へ
+発展している（<a href="https://dl.acm.org/doi/10.1145/3700878">Joint Mixing Data Augmentation</a>）。</p>
+<h2 id="1">1. 幾何変換（空間系）</h2>
+<p>座標全体にアフィン変換をかける系。系列全体に同じ変換を適用するのが基本。</p>
+<table>
+<thead>
+<tr>
+<th>Augmentation</th>
+<th>効く条件</th>
+<th>壊す条件</th>
+<th>推奨強度（出発点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平行移動（translation）</td>
+<td>中心化していない入力、画面内位置がばらつく本番</td>
+<td>位置自体が意味を持つ課題（移動先で判定等）</td>
+<td>骨格サイズの±10〜20%程度。中心化済みなら不要なことが多い</td>
+</tr>
+<tr>
+<td>スケール（等方）</td>
+<td>距離・体格のばらつきが大きい、スケール正規化なし</td>
+<td>動作の大きさの絶対量が判別に効く場合</td>
+<td>0.8〜1.25倍程度。スケール正規化済みなら弱め〜不要</td>
+</tr>
+<tr>
+<td>スケール（異方：x/y別）</td>
+<td>カメラのアスペクト比差、視点の圧縮を模擬したいとき</td>
+<td>強すぎると体型が不自然になり骨長比が壊れる</td>
+<td>各軸0.9〜1.1倍程度の弱めから</td>
+</tr>
+<tr>
+<td>回転（画面内、2D）</td>
+<td>カメラの傾き、体の傾きのばらつき</td>
+<td>重力方向が意味を持つ動作（転倒、起き上がり等）では上下が手がかり</td>
+<td>±10〜30°程度。重力が効く課題では±10°以下</td>
+</tr>
+<tr>
+<td>回転（3D、方位角）</td>
+<td>3D骨格で視点汎化を狙うとき。標準手法として定着</td>
+<td>2D骨格には適用不可（奥行きがない）</td>
+<td>全方位が本番なら大きく、視点が限られるならその範囲で</td>
+</tr>
+<tr>
+<td>左右反転（mirror）</td>
+<td>左右を区別しないクラス。実質データ2倍</td>
+<td>利き手・左右で意味が違うクラス（右手で振る等）。関節の左右対応表が必須</td>
+<td>確率0.5。左右ラベルがある場合はラベルも反転させる</td>
+</tr>
+<tr>
+<td>せん断（shear）</td>
+<td>視点変化による見かけの歪みの模擬。自己教師あり学習でも使われる</td>
+<td>強すぎると解剖学的にあり得ない姿勢になる</td>
+<td>係数±0.1〜0.2程度の弱めから</td>
+</tr>
+<tr>
+<td>透視変換的な歪み</td>
+<td>カメラ位置の違いを模擬したいとき</td>
+<td>骨長の整合が崩れやすい</td>
+<td>弱め。回転＋せん断で代替できることが多い</td>
+</tr>
+</tbody>
+</table>
+<p>補足：</p>
+<ul>
+<li><strong>正規化とAugmentationは役割が重なる</strong>。中心化・スケール正規化で消した変動を
+  Augmentationで戻しても意味がない。どちらで吸収するか設計を決める（05 §7）。</li>
+<li>3D骨格のランダム回転は、視点不変性を学ばせる代表的手法である。
+  2D骨格では回転で視点変化を完全には模擬できないため、
+  視点の多様性は収集側で確保する比重が大きい。</li>
+<li>反転は最も費用対効果が高いAugmentationの1つだが、
+  「左右を区別しないか」をクラス定義で先に決めておく必要がある（05 §2.1）。</li>
+</ul>
+<h2 id="2">2. 時間変換</h2>
+<table>
+<thead>
+<tr>
+<th>Augmentation</th>
+<th>効く条件</th>
+<th>壊す条件</th>
+<th>推奨強度（出発点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度摂動（時間リサンプリング）</td>
+<td>動作の速さに個人差・条件差がある</td>
+<td>速度自体がクラス判別に効く（速い／遅いが意味を持つ）</td>
+<td>0.8〜1.25倍程度の速度変化から</td>
+</tr>
+<tr>
+<td>ランダムクロップ（時間）</td>
+<td>切り出し境界のずれへの頑健性、開始位置のばらつき</td>
+<td>動作の必須部分が切れる、部分動作が別クラスになる</td>
+<td>全長の70〜100%を切り出して固定長にリサイズ。必須区間は残す</td>
+</tr>
+<tr>
+<td>ランダムサンプリング（フレーム間引き）</td>
+<td>フレームレート差、長さのばらつき</td>
+<td>速い動作で重要フレームが落ちる</td>
+<td>固定長へのランダムな間引き。古典的手法</td>
+</tr>
+<tr>
+<td>開始位置ジッタ</td>
+<td>クリップ境界の前後マージンが不安定なとき</td>
+<td>前後の無関係な動きが大きく混ざる</td>
+<td>数フレーム〜全長の10%程度</td>
+</tr>
+<tr>
+<td>時間反転（reverse）</td>
+<td>往復対称な動作、自己教師ありの対照学習</td>
+<td>ほとんどの動作は順序に意味がある（座る↔立つ、拾う↔置く）</td>
+<td>原則使わない。使うなら対称性を確認したクラス限定</td>
+</tr>
+<tr>
+<td>フレームドロップ</td>
+<td>フレーム落ち・通信欠落が本番で起きる</td>
+<td>欠落率が高いと動作が断片化する</td>
+<td>ランダムに5〜15%程度。補間と組み合わせる</td>
+</tr>
+<tr>
+<td>時間ワーピング（非線形）</td>
+<td>動作内部の位相ずれ（準備が長い等）</td>
+<td>位相の順序・比率が判別に効く場合</td>
+<td>弱めの単調ワーピングから。実装コストは高め</td>
+</tr>
+</tbody>
+</table>
+<p>補足：</p>
+<ul>
+<li><strong>temporal crop-resize</strong>（ランダムな区間を切り出して固定長にリサンプリング）は、
+  速度変化と境界ずれを同時に模擬できるため、自己教師あり学習でも
+  標準的な時間Augmentationとして使われている
+  （<a href="https://arxiv.org/pdf/2108.03656">Skeleton-Contrastive 3D Action Representation Learning</a>）。</li>
+<li>固定長化の方法（リサンプリング／ループパディング／ゼロパディング）は
+  速度情報の残り方が違う。Augmentationの前に固定長化方式を決める。</li>
+<li>時間反転は「ラベルが変わるか」をクラスごとに表で確認してから使う。
+  変わるクラス同士でラベルを付け替えて使う方法もあるが、誤りの元になりやすい。</li>
+</ul>
+<h2 id="3">3. ノイズ・欠損系</h2>
+<p>骨格推定の誤差を模擬する系。本番の入力品質が悪いほど効く。</p>
+<table>
+<thead>
+<tr>
+<th>Augmentation</th>
+<th>効く条件</th>
+<th>壊す条件</th>
+<th>推奨強度（出発点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>関節ノイズ（ガウス）</td>
+<td>推定ジッタが大きい、推定器が学習時と推論時で違う</td>
+<td>細かい手先の動きが判別に効く場合、強すぎると骨長が壊れる</td>
+<td>骨格サイズの1〜3%程度の標準偏差から</td>
+</tr>
+<tr>
+<td>関節ジッタリング（部位単位の摂動）</td>
+<td>一部の関節だけ推定が不安定な条件の模擬</td>
+<td>摂動が大きいと解剖学的に不自然</td>
+<td>対象関節を絞り、弱めの摂動。自己教師ありでも使用例あり</td>
+</tr>
+<tr>
+<td>関節dropout（ランダム欠損）</td>
+<td>遮蔽・推定失敗で関節が欠ける本番</td>
+<td>判別に必須の関節が落ちるとラベルが成立しない</td>
+<td>関節ごとに5〜20%程度。欠損表現（0埋め／補間／マスク）は推論時と揃える</td>
+</tr>
+<tr>
+<td>部位欠損（腕・脚まるごと）</td>
+<td>体の一部が画面外・遮蔽される条件</td>
+<td>その部位が動作の主体であるクラス</td>
+<td>確率低め（5〜10%）から。主体部位は除外する設計も</td>
+</tr>
+<tr>
+<td>時間区間欠損</td>
+<td>人物検出が数フレーム途切れる条件</td>
+<td>動作の山場が消える</td>
+<td>短い区間（数フレーム）から</td>
+</tr>
+<tr>
+<td>信頼度劣化の模擬</td>
+<td>信頼度を入力に使うモデルで、低信頼区間の扱いを学ばせる</td>
+<td>信頼度の分布が本番と大きくずれる</td>
+<td>実データの信頼度分布に合わせてサンプリング</td>
+</tr>
+<tr>
+<td>骨長摂動</td>
+<td>体格差の模擬</td>
+<td>骨長比が判別に効く場合、関節位置の整合が崩れる</td>
+<td>弱め。スケール変換で代替できることが多い</td>
+</tr>
+</tbody>
+</table>
+<p>補足：</p>
+<ul>
+<li>ノイズ・欠損系は「推定器の失敗モード」を模擬するのが目的である。
+  実データで欠損率・ジッタ量を測り（05 §12）、その範囲に強度を合わせると無駄がない。</li>
+<li>欠損の表現方法は推論時の前処理と一致させる。学習時だけ0埋めで
+  推論時は補間、という不一致は分布差になる。</li>
+<li>関節dropoutは正則化としても働くが、必須関節を落としすぎると
+  「見えない情報で当てる」学習になり、かえって精度が落ちる。</li>
+</ul>
+<h2 id="4-mixup-cutmix-skeletonmix">4. 混合系（Mixup / CutMix / SkeletonMix）</h2>
+<p>2つのサンプルを混ぜて中間ラベルで学習させる系。
+画像では定番だが、骨格では素朴な線形補間（Mixup）が
+骨格のトポロジーを大きく壊すことが指摘されており、部位単位で混ぜる
+SkeletonMix が提案された経緯がある
+（<a href="https://dl.acm.org/doi/10.1145/3700878">Joint Mixing Data Augmentation</a>）。</p>
+<table>
+<thead>
+<tr>
+<th>Augmentation</th>
+<th>内容</th>
+<th>効く条件</th>
+<th>壊す条件</th>
+<th>推奨強度（出発点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mixup（座標の線形補間）</td>
+<td>2系列の座標を $\lambda$ で混ぜ、ラベルも混ぜる</td>
+<td>データが少なく過適合が強いとき、弱めなら正則化になる</td>
+<td>骨格が二重写し・中間姿勢になり解剖学的に破綻しやすい</td>
+<td>使うなら $\lambda$ を端寄り（弱い混合）にし、確率も低めから</td>
+</tr>
+<tr>
+<td>SkeletonMix</td>
+<td>上半身と下半身など、部位単位で2サンプルを接合</td>
+<td>Ta-CNNで提案され、骨格の構造を保ちながら混合できる</td>
+<td>接合部の不整合、上半身と下半身で意味が矛盾する組み合わせ</td>
+<td>確率0.3〜0.5程度から。接合位置は腰など自然な境界で</td>
+</tr>
+<tr>
+<td>部位単位Mix（一般化）</td>
+<td>腕・脚・体幹などの部分集合単位で混ぜる</td>
+<td>部位の組み合わせ多様性を増やしたいとき</td>
+<td>混ぜる部位が多いと意味が壊れる</td>
+<td>1部位の交換から始める</td>
+</tr>
+<tr>
+<td>TemporalMix</td>
+<td>時間方向に2サンプルを継ぐ／時間リサイズして混ぜる</td>
+<td>動作の前後文脈の多様化</td>
+<td>継ぎ目で不連続になり、順序の意味が壊れる</td>
+<td>継ぎ目を動作境界に合わせる工夫とセットで</td>
+</tr>
+<tr>
+<td>SpatialMix</td>
+<td>投影した空間情報同士を混ぜる方式</td>
+<td>3D骨格の空間多様化</td>
+<td>実装と検証のコスト</td>
+<td>研究段階の手法として位置づけ、まず基本系から</td>
+</tr>
+</tbody>
+</table>
+<p>補足：</p>
+<ul>
+<li>SkeletonMix は Ta-CNN（Topology-aware CNN）の論文で提案された手法で、
+  2人の骨格を独特の方法で混ぜることで性能を押し上げることが報告されている
+  （<a href="https://arxiv.org/abs/2112.04178">Ta-CNN 論文</a>）。</li>
+<li>混合系はラベルがソフトになる（2クラスの混合比）ため、
+  損失・評価の扱いを通常のハードラベルと分けて考える。</li>
+<li>混合相手の選び方（同クラス同士／異クラス同士）で効果が変わる。
+  異クラス混合は決定境界を滑らかにし、同クラス混合は多様性追加に近い。</li>
+<li>混合系は基本Augmentation（幾何・時間・欠損）が整った後に足すのが安全である。</li>
+</ul>
+<h2 id="5-bone-motion-stream-multi-stream">5. 入力表現の拡張：bone / motion stream と multi-stream 融合</h2>
+<p>Augmentationとは少し違うが、「入力表現を増やす」ことも精度向上の定番である。</p>
+<table>
+<thead>
+<tr>
+<th>stream</th>
+<th>定義</th>
+<th>得意なこと</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>joint</td>
+<td>関節座標そのもの</td>
+<td>姿勢・位置関係</td>
+<td>位置・体格の変動に敏感（正規化で対処）</td>
+</tr>
+<tr>
+<td>bone</td>
+<td>隣接関節の差分ベクトル（骨の向きと長さ）</td>
+<td>体の向き、部位の角度</td>
+<td>基準関節の誤差が伝播する</td>
+</tr>
+<tr>
+<td>joint motion</td>
+<td>関節座標の時間差分（速度）</td>
+<td>動きの速さ・方向</td>
+<td>ジッタが増幅される。平滑化とセット</td>
+</tr>
+<tr>
+<td>bone motion</td>
+<td>boneベクトルの時間差分</td>
+<td>部位の回転・振りの速さ</td>
+<td>ノイズに最も敏感</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>joint＋bone の2stream、さらにmotion系を加えた4streamの融合は、
+  骨格行動認識の標準的な構成として広く使われている
+  （<a href="https://www.techscience.com/cmc/v83n1/60088/download">multi-stream 融合の例</a>）。</li>
+<li>融合方法は、スコアの単純平均、重み付き平均、特徴レベル融合などがある。
+  streamごとに別モデルを学習してスコア融合する方式は実装が単純で効果も安定するが、
+  推論コストはstream数倍になる。</li>
+<li>各streamの寄与はデータで変わる。1streamずつ評価し、融合の上乗せを測ってから採用する。</li>
+<li>Augmentationは全streamに一貫して適用する（座標に変換をかけてから
+  bone/motionを再計算する）。streamごとに独立にAugmentationをかけると整合が壊れる。</li>
+</ul>
+<h2 id="6-ttatest-time-augmentation">6. TTA（Test-Time Augmentation）</h2>
+<p>推論時に変換をかけた複数バージョンで予測し、平均する手法。</p>
+<table>
+<thead>
+<tr>
+<th>TTA</th>
+<th>内容</th>
+<th>効く条件</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左右反転TTA</td>
+<td>反転版と通常版の平均</td>
+<td>左右を区別しないクラス</td>
+<td>左右ラベルがある場合は予測を付け替えて平均</td>
+</tr>
+<tr>
+<td>時間クロップTTA</td>
+<td>複数の開始位置・長さで切り出して平均</td>
+<td>境界ずれに弱いモデル、長いクリップ</td>
+<td>推論コストが本数倍になる</td>
+</tr>
+<tr>
+<td>速度TTA</td>
+<td>速度を少し変えた版の平均</td>
+<td>速度ばらつきが大きい本番</td>
+<td>速度が判別に効く場合は逆効果</td>
+</tr>
+<tr>
+<td>回転TTA</td>
+<td>小さい回転をかけた版の平均</td>
+<td>カメラ傾きのばらつき</td>
+<td>重力方向が効く課題では使わない</td>
+</tr>
+<tr>
+<td>multi-stream融合</td>
+<td>§5のstream間平均</td>
+<td>stream間の誤りが相関していないとき</td>
+<td>学習・推論コストとのトレードオフ</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>TTAは学習を変えずに精度を少し上げる手段だが、推論コストと引き換えである。
+  リアルタイム要件がある場合は、本数を絞るか蒸留を検討する。</li>
+<li>TTAで使う変換は、学習時Augmentationでモデルが不変性を学んでいる変換に限る。
+  学習で見ていない変換を推論時だけかけても、予測が安定するとは限らない。</li>
+<li>TTAの効果はvalで測り、コストに見合うか判断する。</li>
+</ul>
+<h2 id="7">7. 組み合わせ方と導入順序</h2>
+<h3 id="71">7.1 推奨する導入順序</h3>
+<table>
+<thead>
+<tr>
+<th>順序</th>
+<th>入れるもの</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>左右反転（左右不区別の場合）</td>
+<td>費用対効果が最大。まずこれ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>時間クロップ／速度摂動（弱め）</td>
+<td>境界・速度のばらつきはほぼ常にある</td>
+</tr>
+<tr>
+<td>3</td>
+<td>回転・スケール・平行移動（正規化と役割分担して）</td>
+<td>視点・距離のばらつき対策</td>
+</tr>
+<tr>
+<td>4</td>
+<td>関節ノイズ・関節dropout（実測の欠損・ジッタに合わせて）</td>
+<td>推定誤差への頑健性</td>
+</tr>
+<tr>
+<td>5</td>
+<td>部位欠損・せん断などの強め系</td>
+<td>本番条件が厳しい場合に追加</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SkeletonMix等の混合系</td>
+<td>基本系が整った後の上乗せ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>multi-stream融合、TTA</td>
+<td>推論コストと相談して最後に</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72">7.2 強度チューニングの進め方</h3>
+<ul>
+<li>強度は「弱・中・強」の3水準で振り、val性能の山を探す。
+  強すぎるAugmentationは学習を難しくしすぎて精度を落とす。</li>
+<li>Augmentationの効果はデータ量と相互作用する。データが増えるほど
+  強いAugmentationの必要性は下がることが多い。学習曲線（05 §10）と合わせて見直す。</li>
+<li>条件別評価（視点別・被写体別など）で、狙った条件の性能が上がっているか確認する。
+  全体精度だけ見ると、効いた条件と壊れた条件が相殺して見えなくなる。</li>
+<li>学習の後半でAugmentationを弱める（あるいは切る）スケジュールも選択肢になる。
+  最終的には本番分布そのもので仕上げる発想である。</li>
+</ul>
+<h3 id="73">7.3 やってはいけないこと</h3>
+<ul>
+<li>評価データにAugmentationをかけて水増しし、性能を測る（TTAとは別物）</li>
+<li>分割前にAugmentationして複製が両側に漏れる</li>
+<li>ラベルが変わる変換（左右・逆再生）を無確認で入れる</li>
+<li>可視化確認なしに強い変換を入れる（骨格が壊れていても損失は下がることがある）</li>
+<li>全Augmentationを同時に投入して、効果の切り分けができない状態にする</li>
+</ul>
+<h2 id="8">8. チェックリスト</h2>
+<table>
+<thead>
+<tr>
+<th>確認</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ラベル保存</td>
+<td>各変換でクラスが変わらないか、クラスごとに確認したか</td>
+</tr>
+<tr>
+<td>左右対応表</td>
+<td>反転時の関節対応とラベル付け替えが正しいか</td>
+</tr>
+<tr>
+<td>一貫性</td>
+<td>変換が系列全体・全streamに一貫して適用されているか</td>
+</tr>
+<tr>
+<td>強度の根拠</td>
+<td>本番の変動範囲（実測）に合わせたか</td>
+</tr>
+<tr>
+<td>可視化</td>
+<td>変換後の骨格アニメーションがその動作に見えるか</td>
+</tr>
+<tr>
+<td>分割</td>
+<td>分割後に学習データだけへ適用しているか</td>
+</tr>
+<tr>
+<td>効果測定</td>
+<td>1つずつ入れて、条件別性能まで見たか</td>
+</tr>
+<tr>
+<td>推論整合</td>
+<td>欠損表現・正規化が推論時前処理と一致しているか</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">出典</h2>
+<ul>
+<li>Ta-CNN と SkeletonMix の提案:
+  https://arxiv.org/abs/2112.04178</li>
+<li>Joint Mixing Data Augmentation（Mixupの問題点、SpatialMix / TemporalMix）:
+  https://dl.acm.org/doi/10.1145/3700878</li>
+<li>Skeleton-Contrastive（pose augmentation、joint jittering、temporal crop-resize）:
+  https://arxiv.org/pdf/2108.03656</li>
+<li>PYSKL（前処理・空間／時間Augmentationの良い実践）:
+  https://arxiv.org/pdf/2205.09443</li>
+<li>joint / bone / motion の multi-stream 融合の例:
+  https://www.techscience.com/cmc/v83n1/60088/download</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="06-augmentation.md">06-augmentation.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>
