@@ -52,6 +52,7 @@
 | [12-experiment-plan.md](12-experiment-plan.md) | 実験計画：ablation行列と進め方 |
 | [13-cnn-progress.md](13-cnn-progress.md) | CNNベースの進展：座標CNN／ヒートマップ3D-CNN／軽量GCN |
 | [14-glossary.md](14-glossary.md) | 用語集 |
+| [15-verification-and-coding.md](15-verification-and-coding.md) | 検証・信頼性・説得力とAI時代のコーディング |
 | [references.md](references.md) | 出典一覧 |
 
 ## 使い方

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 検証・信頼性・説得力と、AI時代のコーディング — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>15 検証・信頼性・説得力と、AI時代のコーディング</h1>
+    <p>15-verification-and-coding.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#15-ai">15 検証・信頼性・説得力と、AI時代のコーディング</a><ul>
+<li><a href="#1-3">1. 検証とは何か（3層で考える）</a></li>
+<li><a href="#2">2. コードにテストを組み込む（機械学習版）</a><ul>
+<li><a href="#21-shape">2.1 shape・値域テスト（最優先、安い）</a></li>
+<li><a href="#22">2.2 不変条件テスト（性質を固定する）</a></li>
+<li><a href="#23">2.3 ゴールデンテスト（既知の答えと比べる）</a></li>
+<li><a href="#24">2.4 データテスト</a></li>
+<li><a href="#25">2.5 過学習テスト（学習コードの健全性）</a></li>
+</ul>
+</li>
+<li><a href="#3">3. 実験の信頼性を上げる型</a></li>
+<li><a href="#4-ai">4. AIが書いたコードとの向き合い方</a><ul>
+<li><a href="#41">4.1 境界で支配する</a></li>
+<li><a href="#42">4.2 小さく受け取る</a></li>
+<li><a href="#43">4.3 説明させて、疑う</a></li>
+<li><a href="#44">4.4 自分の手で書く部分を残す</a></li>
+<li><a href="#45">4.5 削除できる状態を保つ</a></li>
+</ul>
+</li>
+<li><a href="#5">5. スキルアップの測り方</a></li>
+<li><a href="#6">6. 最初の一歩（今週やること）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="15-ai">15 検証・信頼性・説得力と、AI時代のコーディング</h1>
+<blockquote>
+<p>このファイルの結論：
+説得力は「精度が上がった」ではなく
+「疑いを先に潰した記録」から生まれる。
+AIが書いたコードは量で圧倒してくるので、
+全部読むのではなく、境界と不変条件をテストで固定して支配する。</p>
+</blockquote>
+<h2 id="1-3">1. 検証とは何か（3層で考える）</h2>
+<table>
+<thead>
+<tr>
+<th>層</th>
+<th>問い</th>
+<th>手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コードの正しさ</td>
+<td>意図した計算をしているか</td>
+<td>ユニットテスト、shape/値域チェック</td>
+</tr>
+<tr>
+<td>実験の正しさ</td>
+<td>比較は公平か、リークはないか</td>
+<td>分割固定、seed違い、条件別評価</td>
+</tr>
+<tr>
+<td>主張の正しさ</td>
+<td>結論はデータから言える範囲か</td>
+<td>誤り分析、限界の明記、反証の検討</td>
+</tr>
+</tbody>
+</table>
+<p>説得力がある報告は、この3層すべてに
+「どう確認したか」が書いてある。
+精度の数字だけが大きい報告より、
+疑いどころを先に潰した報告の方が信頼される。</p>
+<h2 id="2">2. コードにテストを組み込む（機械学習版）</h2>
+<p>通常のWeb開発のテストをそのまま持ち込む必要はない。
+機械学習コードで効くのは次の5種類。</p>
+<h3 id="21-shape">2.1 shape・値域テスト（最優先、安い）</h3>
+<ul>
+<li>入力 <code>[B, C, T, V]</code> が各段で期待shapeになるか。</li>
+<li>正規化後の座標が想定範囲に収まるか。</li>
+<li>確率の合計が1、NaN/Infが出ないか。</li>
+<li>小さいダミーテンソルで1ステップ回るか（smoke test）。</li>
+</ul>
+<h3 id="22">2.2 不変条件テスト（性質を固定する）</h3>
+<ul>
+<li>左右反転Augを2回かけると元に戻る。</li>
+<li>時間方向を反転してもshapeが変わらない。</li>
+<li>同じseedで同じ結果になる（再現性）。</li>
+<li>関節dropoutで落とした関節以外は変わらない。</li>
+</ul>
+<h3 id="23">2.3 ゴールデンテスト（既知の答えと比べる）</h3>
+<ul>
+<li>小さい固定データで前処理結果を保存し、変更後に一致するか。</li>
+<li>評価指標の計算を手計算できる小例で検証する
+  （混同行列、F1、APなど。ここが間違うと全部が崩れる）。</li>
+</ul>
+<h3 id="24">2.4 データテスト</h3>
+<ul>
+<li>分割の重なりチェック（train/val/testに同じ被写体・動画がない）。</li>
+<li>ラベルの分布、欠損率、関節定義の一致。</li>
+<li>クラスごとの件数が想定通りか。</li>
+</ul>
+<h3 id="25">2.5 過学習テスト（学習コードの健全性）</h3>
+<ul>
+<li>小さいデータ（数十件）に過学習できるか。
+  できないなら学習コードかラベルにバグがある。</li>
+<li>これは地味だが、原因切り分けで一番強い。</li>
+</ul>
+<p>置き場所は <code>tests/</code> に分け、学習前に全部回る形にする。
+全部を書く必要はない。まず 2.1 と 2.4 から。
+「壊れたら気づける」状態が目標で、カバレッジ率は目標にしない。</p>
+<h2 id="3">3. 実験の信頼性を上げる型</h2>
+<ol>
+<li><strong>仮説を先に書く。</strong>「何が、なぜ、どれくらい良くなるはずか」。
+   後付けの説明は説得力を下げる。</li>
+<li><strong>1実験1変更。</strong> 同時変更したら寄与は言えない、と明記する。</li>
+<li><strong>seed違い3回以上、平均±sd。</strong>
+   差がsdの範囲内なら「差があるとは言えない」と言う。
+   言えることが信頼になる。</li>
+<li><strong>条件別に割る。</strong> 全体が上がっても、特定条件で落ちていたら書く。</li>
+<li><strong>誤りを見せる。</strong> 失敗例を分類して数える。
+   成功例だけの報告は疑われる。</li>
+<li><strong>限界を書く。</strong>「この条件では未検証」「この範囲でしか言えない」。</li>
+<li><strong>再現手順を残す。</strong> データ版、分割、seed、設定、コミット。
+   後から自分が再現できない実験は、無かったのと同じ。</li>
+</ol>
+<p>報告の型：</p>
+<pre><code>仮説 → 方法（変更点1つ）→ 結果（平均±sd、条件別）
+→ 誤り分析 → 限界 → 次の手
+</code></pre>
+<h2 id="4-ai">4. AIが書いたコードとの向き合い方</h2>
+<p>問題の本質：生成速度が理解速度を超えると、
+コードが「自分のもの」でなくなる。
+対策は読む量を増やすことではなく、支配の仕方を変えること。</p>
+<h3 id="41">4.1 境界で支配する</h3>
+<ul>
+<li>全部の行を読まない。入力・出力・副作用の境界を決め、
+  そこをテストで固定する。中身は後から差し替えられる。</li>
+<li>「この関数は何を受け取り、何を返し、何を壊さないか」を
+  自分の言葉で言える単位に分ける。言えない単位は大きすぎる。</li>
+</ul>
+<h3 id="42">4.2 小さく受け取る</h3>
+<ul>
+<li>AIには1ファイル・1機能ずつ出させる。
+  大量のコードを一度に受け取ると検証が追いつかない。</li>
+<li>受け取る前に「何をどう検証するか」を決める。
+  検証方法が思いつかないコードは、まだ受け取る段階にない。</li>
+</ul>
+<h3 id="43">4.3 説明させて、疑う</h3>
+<ul>
+<li>AIの説明を鵜呑みにしない。「なぜそうしたか」
+  「壊れる条件は何か」「代替案は」を聞き、自分の判断で選ぶ。</li>
+<li>説明を読んで分かった気になるのが一番危ない。
+  テストか小実験で裏を取る。</li>
+</ul>
+<h3 id="44">4.4 自分の手で書く部分を残す</h3>
+<ul>
+<li>核心部分（評価指標、分割、前処理の要）は
+  一度自分の手で書くか、行単位で読み直す。
+  ここが「自分の言葉で説明できる」範囲になる。</li>
+<li>周辺（可視化、入出力、定型処理）はAIに任せてよい。</li>
+</ul>
+<h3 id="45">4.5 削除できる状態を保つ</h3>
+<ul>
+<li>理解できないコードは、消しても困らない形にしておく。
+  消せないほど依存したら、それは負債になっている。</li>
+<li>定期的に「このコード、説明できる？」と棚卸しする。</li>
+</ul>
+<h2 id="5">5. スキルアップの測り方</h2>
+<p>不安の正体は「AIなしでできるか」ではなく
+「判断の質が上がっているか」だと思う。
+測る指標を変える。</p>
+<table>
+<thead>
+<tr>
+<th>旧い測り方</th>
+<th>新しい測り方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コードを何行書けたか</td>
+<td>仮説を何個、検証まで回せたか</td>
+</tr>
+<tr>
+<td>手法を何個知っているか</td>
+<td>手法の使い分けを説明できるか</td>
+</tr>
+<tr>
+<td>精度が何%上がったか</td>
+<td>誤りの主因を特定できたか</td>
+</tr>
+<tr>
+<td>AIなしで書けるか</td>
+<td>AIの出力を疑って直せるか</td>
+</tr>
+</tbody>
+</table>
+<p>週に1回、説明メモを書く：
+「今週分かったこと、判断したこと、まだ分からないこと」。
+これが積み上がると、不安は具体的な課題リストに変わる。
+具体的な課題は、漠然とした不安よりずっと扱いやすい。</p>
+<h2 id="6">6. 最初の一歩（今週やること）</h2>
+<ol>
+<li>評価指標の計算を小例で検証するテストを1つ書く。</li>
+<li>分割の重なりチェックを自動化する。</li>
+<li>次の実験から仮説を先に書く。</li>
+<li>AIにコードを出させるとき、検証方法を先に決める。</li>
+</ol>
+<p>全部やらなくてよい。1つでよい。
+「壊れたら気づける」状態を1か所作ることが始まり。</p>
+    <div class="point">このページは生成物です。直すときは <a href="15-verification-and-coding.md">15-verification-and-coding.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>
