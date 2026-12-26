@@ -1,5 +1,9 @@
 # 出典一覧
 
+> **このファイルの結論**
+> 各ファイル末尾の出典が正本で、ここは主要論文への入口。
+> 数値を引用する前に原論文で条件（stream数・入力長・アンサンブル）を確認する。
+
 各ファイル末尾の出典が正本。ここは主要論文の入口。
 
 ## 中心
@@ -18,6 +22,15 @@
 - HD-GCN: Lee et al., ICCV 2023.
 - BlockGCN: Zhou et al., CVPR 2024.
   https://openaccess.thecvf.com/content/CVPR2024/papers/Zhou_BlockGCN_Redefine_Topology_Awareness_for_Skeleton-Based_Action_Recognition_CVPR_2024_paper.pdf
+
+## CNN系
+
+- HCN: Li et al., IJCAI 2018.
+  https://arxiv.org/pdf/1804.06055
+- PoseC3D: Duan et al., CVPR 2022.
+  http://arxiv.org/pdf/2104.13586v1
+- TCTE-Net: Luo et al., 2023.
+  https://arxiv.org/abs/2302.12967
 
 ## Transformer・自己教師あり
 

@@ -46,6 +46,12 @@
 </div>
 </aside>
   <main class="article reveal"><h1 id="12-ablation">12 実験計画 — ablation行列と進め方</h1>
+<blockquote>
+<p><strong>このファイルの結論</strong>
+実験は判定基盤（フェーズ0）→入力・前処理→Augmentation→学習レシピ→モデル→大きい手の順に進める。
+1実験1変更、seed 3回以上、採用基準は事前に書く。
+止めどきは誤り分析の内訳で判断し、主因がデータなら収集へ投資する。</p>
+</blockquote>
 <p>09のバックログを、実行可能な順番に落としたもの。
 前提：軽量モデル（Ta-CNN系）、自前データ、カメラ搭載志向。</p>
 <h2 id="_1">進め方の原則</h2>

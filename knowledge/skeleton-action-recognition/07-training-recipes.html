@@ -49,7 +49,7 @@
 <li><a href="#fine-tune">fine-tuneのレシピ</a></li>
 </ul>
 </li>
-<li><a href="#8-ensemble">8. マルチストリームensemble</a></li>
+<li><a href="#8-multi-stream">8. multi-streamアンサンブル</a></li>
 <li><a href="#9">9. 入力表現の設計</a></li>
 <li><a href="#10-t">10. フレーム数Tとサンプリング戦略</a></li>
 <li><a href="#11-seed">11. seed平均と再現性</a></li>
@@ -64,6 +64,12 @@
 </div>
 </aside>
   <main class="article reveal"><h1 id="07">07 学習レシピ（骨格行動認識）</h1>
+<blockquote>
+<p><strong>このファイルの結論</strong>
+土台レシピ（optimizer・lr・warmup・label smoothing・EMA）を固定してから個別調整に入る。
+推奨値は公開ベンチマーク由来の探索の中心であり、自前データで必ず検証する。
+頭打ち時はレシピ微調整より、誤り分析に基づくデータ・入力側の改善を優先する。</p>
+</blockquote>
 <p>骨格情報（関節座標の時系列）から行動を分類するモデルの学習レシピ集。
 ST-GCN系・CTR-GCN系などのグラフ畳み込み、時間方向CNN、Transformer系に共通する
 「まずこれで回す」推奨値と、精度が頭打ちになったときの打ち手を整理する。</p>
@@ -434,10 +440,10 @@ cosineでlrを0まで落とす設定では上乗せが小さいことがあり�
 </thead>
 <tbody>
 <tr>
-<td>マルチストリーム→単一</td>
-<td>joint+bone+motion等のensemble</td>
+<td>multi-stream→単一</td>
+<td>joint+bone+motion等のアンサンブル</td>
 <td>jointのみ等</td>
-<td>推論コストを1ストリーム分に圧縮</td>
+<td>推論コストを1-stream分に圧縮</td>
 </tr>
 <tr>
 <td>大モデル→小モデル</td>
@@ -465,8 +471,8 @@ cosineでlrを0まで落とす設定では上乗せが小さいことがあり�
 <li>教師のlogitは学習データ全体について事前に保存しておくと、
   生徒の学習で教師を回すコストが消える。</li>
 <li>教師が過学習していると軟らかいラベルも歪む。教師は検証精度で選ぶ。</li>
-<li>ストリーム間の相互蒸留は自己教師ありでも使われ、
-  joint/bone/motionの合意を疑似ラベルとして各ストリームを教える形がある
+<li>stream間の相互蒸留は自己教師ありでも使われ、
+  joint/bone/motionの合意を疑似ラベルとして各streamを教える形がある
   （<a href="https://lacuna.tiptreesystems.com/work/cross-model-cross-stream-learning-for-self-supervised/version/art_bd8e27712aeea3fea5410be1c8b3d9ed">CMCS</a>）。</li>
 </ul>
 <h2 id="7-fine-tune">7. 自己教師あり事前学習とfine-tune</h2>
@@ -543,13 +549,13 @@ NTU 60/120やPKU-MMDで自己教師ありの記録を更新した
 </table>
 <p>評価の型として、backboneを凍結して線形分類器だけ学ぶ linear evaluation と、
 全体を学ぶ fine-tune の両方を見ると、表現の質と適応の効果を切り分けられる。</p>
-<h2 id="8-ensemble">8. マルチストリームensemble</h2>
+<h2 id="8-multi-stream">8. multi-streamアンサンブル</h2>
 <p>入力表現（9章）を変えたモデルを複数学習し、確率の平均で統合するのが
 骨格行動認識の古典的かつ強力な手。</p>
 <table>
 <thead>
 <tr>
-<th>ストリーム</th>
+<th>stream</th>
 <th>入力</th>
 <th>捉えるもの</th>
 </tr>
@@ -577,18 +583,16 @@ NTU 60/120やPKU-MMDで自己教師ありの記録を更新した
 </tr>
 </tbody>
 </table>
-<p>4ストリーム（joint / bone / joint motion / bone motion）の統合は
-MS-AAGCN以来の定番構成。ただし各ストリームが推論コストを
-そのまま増やす。NTU RGB+D 120での検証では、bone motionを外した
-3ストリームでも精度低下はごく小さく（89.11%→89.03%）、
-レイテンシは約24%下がったという報告がある
-（<a href="https://www.mdpi.com/2673-2688/7/10/419/pdf">Stream Reduction研究</a>）。
-つまり「4つ全部」が常に最適ではなく、寄与の小さいストリームは
+<p>4-stream（joint / bone / joint motion / bone motion）の統合は
+2s-AGCN以降の定番構成。ただし各streamが推論コストを
+そのまま増やす。寄与の小さいstreamを外しても精度低下が小さい
+という検証例は <a href="10-lightweight-deployment.html">10-lightweight-deployment.md</a> 参照。
+つまり「4つ全部」が常に最適ではなく、寄与の小さいstreamは
 外す・蒸留で吸収するのが実務的。</p>
 <ul>
 <li>統合は単純平均が基本。検証セットで重みを最適化すると過適合しやすいので、
   重み付けするなら粗いグリッド（0.5刻み程度）に留める。</li>
-<li>ストリーム追加の判断は「単体精度」ではなく「統合後の伸び」と
+<li>stream追加の判断は「単体精度」ではなく「統合後の伸び」と
   「レイテンシ増加」の比で見る。</li>
 </ul>
 <h2 id="9">9. 入力表現の設計</h2>
@@ -643,7 +647,7 @@ MS-AAGCN以来の定番構成。ただし各ストリームが推論コストを
 <p>設計の指針：</p>
 <ul>
 <li>まず joint（中心基準＋スケール正規化）で土台を作り、
-  bone、motionをストリーム追加またはチャネル結合で足して効果を見る。</li>
+  bone、motionをstream追加またはチャネル結合で足して効果を見る。</li>
 <li>motionは差分の取り方で性質が変わる。1フレーム差分はノイズに弱く、
   数フレーム間隔の差分や平滑化後の差分が安定することが多い。</li>
 <li>角度表現は「腕を上げる」ような相対姿勢が本質のクラスに効くが、
@@ -702,7 +706,7 @@ MS-AAGCN以来の定番構成。ただし各ストリームが推論コストを
 <ul>
 <li>報告する精度は最低3 seedの平均±標準偏差。1 seedの差0.3%程度は
   ノイズの範囲であることが多い。</li>
-<li>seed平均（ensemble）は精度も上がる。推論コストが許すなら
+<li>seed平均（アンサンブル）は精度も上がる。推論コストが許すなら
   3〜5 seedの確率平均が費用対効果の良い手。</li>
 <li>固定すべきもの：seed、データ分割、拡張の乱数、cudnnの決定論設定。
   ただし決定論モードは遅くなるため、探索中は非決定論＋複数seed、
@@ -840,10 +844,10 @@ MS-AAGCN以来の定番構成。ただし各ストリームが推論コストを
 <li>label smoothing 0.1</li>
 <li>拡張の見直し（左右反転・時間クロップ・ジッタ）</li>
 <li>Tの見直し（32→64、サンプリング戦略）</li>
-<li>入力表現の追加（bone / motionストリーム）</li>
+<li>入力表現の追加（bone / motionstream）</li>
 <li>lr・epochの再調整（cosine化、長めの学習）</li>
-<li>seed平均 / マルチストリームensemble</li>
-<li>蒸留（ensembleの知識を単一モデルへ）</li>
+<li>seed平均 / multi-streamアンサンブル</li>
+<li>蒸留（アンサンブルの知識を単一モデルへ）</li>
 <li>自己教師あり事前学習（ラベルなしデータがある場合）</li>
 <li>モデル構造の変更（最後の手段。比較条件を揃える）</li>
 </ol>
@@ -867,9 +871,9 @@ MS-AAGCN以来の定番構成。ただし各ストリームが推論コストを
   https://ar5iv.labs.arxiv.org/html/2202.02232</li>
 <li>CMD（クロスモーダル相互蒸留）:
   https://arxiv.org/pdf/2208.12448</li>
-<li>ストリーム削減とレイテンシの検証:
+<li>stream削減とレイテンシの検証:
   https://www.mdpi.com/2673-2688/7/10/419/pdf</li>
-<li>ストリーム間協調学習（CMCS）:
+<li>stream間協調学習（CMCS）:
   https://lacuna.tiptreesystems.com/work/cross-model-cross-stream-learning-for-self-supervised/version/art_bd8e27712aeea3fea5410be1c8b3d9ed</li>
 </ul>
     <div class="point">このページは生成物です。直すときは <a href="07-training-recipes.md">07-training-recipes.md</a>（MD）を直して、

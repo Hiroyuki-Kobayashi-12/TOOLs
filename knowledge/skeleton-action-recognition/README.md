@@ -9,6 +9,8 @@
 業務の具体的内容・数値、勤務先を特定できる情報は入れない。
 一般論・公開論文の知見・自分で考えた仮説として書く。
 
+![パイプライン図](pipeline.svg)
+
 ## 結論を先に（いまの見立て）
 
 1. **精度の天井はモデルより入力品質で決まることが多い。**
@@ -35,6 +37,7 @@
 
 | ファイル | 中身 |
 |---|---|
+| [00-study-roadmap.md](00-study-roadmap.md) | 勉強ロードマップ：3か月の進め方と後回しリスト |
 | [01-overview.md](01-overview.md) | 全体像：タスク定義、入力表現、手法の分類 |
 | [02-ta-cnn.md](02-ta-cnn.md) | Ta-CNN精読：CAG / VAG / SkeletonMix、数値、弱点、改変案 |
 | [03-model-zoo.md](03-model-zoo.md) | モデル系譜と精度・計算量の比較表 |
@@ -48,6 +51,7 @@
 | [11-sports-swing.md](11-sports-swing.md) | スポーツ動作（スイング等）特有の論点 |
 | [12-experiment-plan.md](12-experiment-plan.md) | 実験計画：ablation行列と進め方 |
 | [13-cnn-progress.md](13-cnn-progress.md) | CNNベースの進展：座標CNN／ヒートマップ3D-CNN／軽量GCN |
+| [14-glossary.md](14-glossary.md) | 用語集 |
 | [references.md](references.md) | 出典一覧 |
 
 ## 使い方

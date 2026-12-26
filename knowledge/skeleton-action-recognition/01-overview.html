@@ -44,6 +44,12 @@
 </div>
 </aside>
   <main class="article reveal"><h1 id="01">01 全体像 — 骨格行動認識とは</h1>
+<blockquote>
+<p><strong>このファイルの結論</strong>
+骨格行動認識はクリップ分類・連続検出・早期認識に分け、指標も分けて見る。
+入力表現（joint / bone / motion / 角度 / 信頼度）と正規化の設計が、モデル選択と同じくらい精度を決める。
+比較時はstream数と評価条件を必ずそろえる。</p>
+</blockquote>
 <h2 id="_1">タスク定義</h2>
 <p>入力は関節座標の時系列 <code>X ∈ R^(C × T × V)</code>
 （C=座標次元 2 or 3、T=フレーム数、V=関節数）。
@@ -157,7 +163,8 @@ Ta-CNN論文は skeleton + motion の2-stream構成。</p>
    補助入力として残す。</li>
 </ol>
 <p>正規化は「何を不変にし、何を残すか」の設計判断。
-全部消すと判別情報まで消える。ablationで決める。</p>
+全部消すと判別情報まで消える。ablationで決める。
+詳細は <a href="05-data-engineering.html">05-data-engineering.md</a> 7章。</p>
 <h2 id="_5">手法の分類</h2>
 <table>
 <thead>

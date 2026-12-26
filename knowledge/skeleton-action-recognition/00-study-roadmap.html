@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>00 勉強ロードマップ — 何を、どの順で学ぶか — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>00 勉強ロードマップ — 何を、どの順で学ぶか</h1>
+    <p>00-study-roadmap.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#00">00 勉強ロードマップ — 何を、どの順で学ぶか</a><ul>
+<li><a href="#_1">大原則</a></li>
+<li><a href="#11">フェーズ1（最初の1か月）：判定基盤と統計の最低限</a></li>
+<li><a href="#22">フェーズ2（2か月目）：入力とデータ</a></li>
+<li><a href="#33">フェーズ3（3か月目）：モデルと比較</a></li>
+<li><a href="#_2">その先（必要になったら）</a></li>
+<li><a href="#_3">後回しリスト（今はやらない）</a></li>
+<li><a href="#_4">週のリズム（案）</a></li>
+<li><a href="#_5">資料の読み方（このフォルダ）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="00">00 勉強ロードマップ — 何を、どの順で学ぶか</h1>
+<p>前提（2026-12-27時点の自己認識として置く）：
+Python / PyTorch でモデル開発の全工程を回せる。
+ST-GCNとTa-CNNは論文輪講で読んだ。
+カメラ系CVが専門で、軽量化・ONNX化の経験がある。
+不安は「自分の言葉で説明できるか」と基礎の穴。</p>
+<p>このロードマップの狙いは知識量ではなく、
+<strong>「判断を自分の言葉で説明できる」</strong>状態を作ること。
+読むだけの勉強は最小限にし、手を動かす課題とセットにする。</p>
+<h2 id="_1">大原則</h2>
+<ol>
+<li><strong>実験とセットで学ぶ。</strong>
+   読んだ手法は、小さくても再現・ablationして初めて自分のものになる。</li>
+<li><strong>1テーマ2週間まで。</strong>
+   深掘りしすぎると全体が止まる。疑問はメモして次へ。</li>
+<li><strong>説明メモを残す。</strong>
+   各テーマの終わりに「何が分かったか、仕事にどう使うか」を
+   5〜10行で書く。これがそのまま実績の言語化になる。</li>
+<li><strong>やらないことを決める。</strong>
+   下の「後回し」リストは、必要になるまで触らない。</li>
+</ol>
+<h2 id="11">フェーズ1（最初の1か月）：判定基盤と統計の最低限</h2>
+<p>一番の伸びしろはモデル知識ではなく、
+「改善が本物か判定する力」だと考える。</p>
+<table>
+<thead>
+<tr>
+<th>週</th>
+<th>テーマ</th>
+<th>手を動かす課題</th>
+<th>読む場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>評価設計：分割リーク、条件別評価</td>
+<td>自分の評価を被写体・セッション単位で見直し、条件別表を作る</td>
+<td>08</td>
+</tr>
+<tr>
+<td>2</td>
+<td>統計の最低限：平均±sd、信頼区間、有意差の直感</td>
+<td>seed違い3回の結果で「差があると言えるか」を判定文にする</td>
+<td>08、統計検定2級の該当範囲だけ</td>
+</tr>
+<tr>
+<td>3</td>
+<td>誤り分析の型</td>
+<td>誤りを5分類して数え、主因を1つ特定する</td>
+<td>08、11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>実験記録の型</td>
+<td>記録テンプレートを自分の環境に組み込む</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>到達条件：実験結果を見て「これは本物の改善か、
+ノイズか、条件依存か」を根拠付きで言える。</p>
+<h2 id="22">フェーズ2（2か月目）：入力とデータ</h2>
+<table>
+<thead>
+<tr>
+<th>週</th>
+<th>テーマ</th>
+<th>課題</th>
+<th>読む場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>骨格品質：信頼度、欠損、平滑化</td>
+<td>平滑化強度と欠損マスクのablation</td>
+<td>05、06</td>
+</tr>
+<tr>
+<td>6</td>
+<td>正規化と入力表現</td>
+<td>中心化・スケール・回転整列、bone/角度追加の比較</td>
+<td>01、05</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Augmentation設計</td>
+<td>関節dropout、幾何、時間Augを1つずつ検証</td>
+<td>06</td>
+</tr>
+<tr>
+<td>8</td>
+<td>データ設計</td>
+<td>カバレッジ表を作り、空白セルを特定する</td>
+<td>05、11</td>
+</tr>
+</tbody>
+</table>
+<p>到達条件：「精度が上がらない理由はデータ側かモデル側か」を
+誤り内訳から切り分けて言える。</p>
+<h2 id="33">フェーズ3（3か月目）：モデルと比較</h2>
+<table>
+<thead>
+<tr>
+<th>週</th>
+<th>テーマ</th>
+<th>課題</th>
+<th>読む場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>Ta-CNN再精読</td>
+<td>CAG/VAG/SkeletonMixを自分の言葉で図解する</td>
+<td>02</td>
+</tr>
+<tr>
+<td>10</td>
+<td>軽量GCNとの比較</td>
+<td>Shift系等を1つ実装 or 既存実装で同条件比較</td>
+<td>03、13</td>
+</tr>
+<tr>
+<td>11</td>
+<td>学習レシピ</td>
+<td>label smoothing、EMA、scheduleのablation</td>
+<td>07</td>
+</tr>
+<tr>
+<td>12</td>
+<td>蒸留と軽量化</td>
+<td>教師→Ta-CNN蒸留の小実験、レイテンシ実測</td>
+<td>07、10</td>
+</tr>
+</tbody>
+</table>
+<p>到達条件：「なぜこのモデル構成なのか」を
+計算量・精度・デプロイ制約の3点で説明できる。</p>
+<h2 id="_2">その先（必要になったら）</h2>
+<ul>
+<li>Transformer系（SkateFormer、MotionBERT）：
+  長距離依存や事前学習が課題になったとき。</li>
+<li>PoseC3D系：精度上限の確認や教師候補として。</li>
+<li>自己教師あり：ラベルなしデータが大量にあるとき。</li>
+<li>Mamba系：長い系列・ストリーミングが要件になったとき。</li>
+<li>統計検定2級・基本情報：資格として必要になった時点で
+  集中して取る。日常の勉強とは分ける
+  （どちらも現在は停止中で、再開は自分の申し出から）。</li>
+</ul>
+<h2 id="_3">後回しリスト（今はやらない）</h2>
+<ul>
+<li>最新モデルの網羅的な追跡（月1回の棚卸しで十分）。</li>
+<li>数学の厳密な証明の追跡（直感と実験で代替する）。</li>
+<li>NLP・生成AIの深掘り（仕事の軸が固まるまで）。</li>
+<li>資格勉強の並行開始（フェーズ1〜3と競合する）。</li>
+</ul>
+<h2 id="_4">週のリズム（案）</h2>
+<ul>
+<li>平日：30分だけ。読む15分＋メモ15分。
+  できない日は失敗扱いしない。翌日に倍やらない。</li>
+<li>週末：2時間。手を動かす課題を1つ進める。</li>
+<li>月末：説明メモを1枚にまとめ、次月のテーマを決める。</li>
+</ul>
+<p>忙しい時期はフェーズを止めてよい。
+止めたら「どこで止めたか」だけ記録し、再開はそこから。</p>
+<h2 id="_5">資料の読み方（このフォルダ）</h2>
+<table>
+<thead>
+<tr>
+<th>時間</th>
+<th>読む順</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30分</td>
+<td>README → 02（Ta-CNN）→ 09のP0〜P1</td>
+</tr>
+<tr>
+<td>2時間</td>
+<td>01 → 02 → 08 → 12</td>
+</tr>
+<tr>
+<td>深掘り</td>
+<td>03〜07、10、11、13をテーマごとに</td>
+</tr>
+</tbody>
+</table>
+    <div class="point">このページは生成物です。直すときは <a href="00-study-roadmap.md">00-study-roadmap.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

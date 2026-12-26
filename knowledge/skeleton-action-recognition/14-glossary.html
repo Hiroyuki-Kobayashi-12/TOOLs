@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 用語集 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>14 用語集</h1>
+    <p>14-glossary.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#14">14 用語集</a></li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="14">14 用語集</h1>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>骨格（skeleton）</td>
+<td>関節座標の集合。2D（画像座標）か3D（実空間座標）</td>
+</tr>
+<tr>
+<td>関節（joint）</td>
+<td>肩・肘・腰など体の部位の位置</td>
+</tr>
+<tr>
+<td>bone</td>
+<td>隣接関節を結ぶベクトル。姿勢の形を表す</td>
+</tr>
+<tr>
+<td>motion</td>
+<td>関節座標の時間差分。速度に相当</td>
+</tr>
+<tr>
+<td>stream</td>
+<td>入力表現ごとの分岐。joint/bone/motion等を別々に学習して融合する</td>
+</tr>
+<tr>
+<td>トポロジー</td>
+<td>関節同士のつながり方（骨格の構造）</td>
+</tr>
+<tr>
+<td>CAG</td>
+<td>Ta-CNNの座標レベル注意＋グループ畳み込み</td>
+</tr>
+<tr>
+<td>VAG</td>
+<td>Ta-CNNの関節（仮想パーツ）レベル注意＋グループ畳み込み</td>
+</tr>
+<tr>
+<td>SkeletonMix</td>
+<td>2人の上半身／下半身を組み替えるAugmentation</td>
+</tr>
+<tr>
+<td>GCN</td>
+<td>グラフ畳み込みネットワーク。関節をノード、骨をエッジとして扱う</td>
+</tr>
+<tr>
+<td>TCN</td>
+<td>時間方向の畳み込み</td>
+</tr>
+<tr>
+<td>X-Sub / X-View / X-Set</td>
+<td>NTUの評価分割。被写体／視点／撮影条件で分ける</td>
+</tr>
+<tr>
+<td>ablation</td>
+<td>要素を1つずつ足す・外す比較実験</td>
+</tr>
+<tr>
+<td>リーク</td>
+<td>評価データの情報が学習側に漏れること。精度が過大評価になる</td>
+</tr>
+<tr>
+<td>hard negative</td>
+<td>対象に似ていて誤検出しやすい負例</td>
+</tr>
+<tr>
+<td>EMA</td>
+<td>学習中の重みの指数移動平均。汎化が安定しやすい</td>
+</tr>
+<tr>
+<td>蒸留</td>
+<td>大きい教師モデルの出力を小さい生徒モデルに学ばせる手法</td>
+</tr>
+<tr>
+<td>TTA</td>
+<td>推論時にAugmentationをかけて平均する手法</td>
+</tr>
+<tr>
+<td>ONNX</td>
+<td>モデル交換フォーマット。デプロイ先で実行するために変換する</td>
+</tr>
+<tr>
+<td>FLOPs</td>
+<td>演算量の目安。実レイテンシとは別に実測が必要</td>
+</tr>
+<tr>
+<td>ヒートマップ</td>
+<td>関節位置をガウス分布の山として描いた画像表現</td>
+</tr>
+<tr>
+<td>スポッティング</td>
+<td>連続動画から動作区間を検出すること</td>
+</tr>
+</tbody>
+</table>
+    <div class="point">このページは生成物です。直すときは <a href="14-glossary.md">14-glossary.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

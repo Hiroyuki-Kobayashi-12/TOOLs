@@ -1,5 +1,10 @@
 # 02 Ta-CNN 精読と最適化の考え方
 
+> **このファイルの結論**
+> Ta-CNNは座標CNN系統の到達点で、NTU60 X-Sub 88.8%・0.53M params・0.08 GFLOPs（単体、論文値）。
+> 伸ばす手は入力表現の追加（bone / 角度 / 信頼度）、時間モデリング強化、蒸留の順が仮説。
+> SkeletonMixは上半身が本質の動作でラベルを壊す可能性があり、要検証。
+
 出典：Xu et al., "Topology-aware Convolutional Neural Network
 for Efficient Skeleton-based Action Recognition", AAAI 2022.
 arXiv:2112.04178 https://arxiv.org/abs/2112.04178
@@ -40,7 +45,7 @@ arXiv:2112.04178 https://arxiv.org/abs/2112.04178
 | +VAG | 0.53M | 0.09 | 87.8% |
 | +VAG+CAG | 0.53M | 0.08 | 88.7% |
 | +SkeletonMix（Ta-CNN） | 0.53M | 0.08 | 88.8% |
-| Ta-CNN+（アンサンブル） | — | — | 89.6% |
+| Ta-CNN+（アンサンブル、論文の構成） | — | — | 89.6% |
 
 読み方：
 - CAG の寄与が最大（+0.9pt）、VAG +0.4pt、
@@ -49,6 +54,9 @@ arXiv:2112.04178 https://arxiv.org/abs/2112.04178
   汎化条件でより効くと報告されている。
 - 同時期のGCN（MS-G3D 89.4%、3.20M、24.4 GFLOPs）と比べ、
   精度は約0.6pt差で計算量は約300分の1。
+- アンサンブル値は構成で変わる。論文の Ta-CNN+ は 89.6%、
+  後続論文の比較表では4モダリティアンサンブルで 90.4% と引用される。
+  どちらも「単体の 88.8%」とは条件が違う。
 - 現在のGCN/Transformer系（93%前後、4-stream）とは
   4pt以上の差がある。ただし条件（stream数、入力長、
   アンサンブル）が違うため単純比較はできない。

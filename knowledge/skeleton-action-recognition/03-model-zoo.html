@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>03. モデル動物園（骨格行動認識） — TOOLs</title>
+<title>03 モデル動物園（骨格行動認識） — TOOLs</title>
 <link rel="stylesheet" href="../../assets/tools.css">
 <link rel="stylesheet" href="../../assets/article.css">
 </head>
@@ -23,14 +23,14 @@
 <header class="band article-band">
   <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
-    <h1>03. モデル動物園（骨格行動認識）</h1>
+    <h1>03 モデル動物園（骨格行動認識）</h1>
     <p>03-model-zoo.md を見返し用に整えたページです。正本はMDです。</p>
   </div>
 </header>
 <div class="wrap article-layout">
   <aside class="toc"><h2>目次</h2><div class="toc">
 <ul>
-<li><a href="#03">03. モデル動物園（骨格行動認識）</a><ul>
+<li><a href="#03">03 モデル動物園（骨格行動認識）</a><ul>
 <li><a href="#_1">系譜の全体像</a></li>
 <li><a href="#ntu60-ntu120">精度比較表（NTU60 / NTU120）</a></li>
 <li><a href="#gcn">GCN系</a><ul>
@@ -61,8 +61,14 @@
 </ul>
 </div>
 </aside>
-  <main class="article reveal"><h1 id="03">03. モデル動物園（骨格行動認識）</h1>
-<p>骨格（スケルトン）情報から行動を分類するモデルの系譜と代表手法のメモ。
+  <main class="article reveal"><h1 id="03">03 モデル動物園（骨格行動認識）</h1>
+<blockquote>
+<p><strong>このファイルの結論</strong>
+精度の主流はGCN系とTransformer系で、NTU60 X-Sub 93%前後は4-streamアンサンブル前提の数値。
+単一streamでは3〜5pt下がるため、stream数をそろえない比較は意味を持たない。
+軽量・移植性ではTa-CNN、精度最優先ではBlockGCN / SkateFormer系が候補。</p>
+</blockquote>
+<p>骨格情報から行動を分類するモデルの系譜と代表手法のメモ。
 精度は公開ベンチマーク NTU RGB+D 60 / 120 の top-1 accuracy（%）。
 <strong>stream 数で精度が大きく変わる</strong>ので、比較するときは必ず stream 数をそろえる。</p>
 <ul>
@@ -108,8 +114,8 @@
 <tr>
 <td>2021</td>
 <td>CTR-GCN</td>
-<td>チャンネルごとにトポロジーを精錬</td>
-<td>全チャンネル共通トポロジーの限界</td>
+<td>チャネルごとにトポロジーを精錬</td>
+<td>全チャネル共通トポロジーの限界</td>
 </tr>
 <tr>
 <td>2022</td>
@@ -215,11 +221,11 @@
 <tr>
 <td>Ta-CNN</td>
 <td>AAAI 2022</td>
-<td>骨格+motion融合※</td>
-<td>90.4</td>
-<td>94.8</td>
-<td>85.4</td>
-<td>86.8</td>
+<td>単体（骨格+motion融合）※</td>
+<td>88.8</td>
+<td>93.6</td>
+<td>82.4</td>
+<td>84.0</td>
 <td>[3]</td>
 </tr>
 <tr>
@@ -304,8 +310,10 @@
 </tr>
 </tbody>
 </table>
-<p>※ MS-G3D は出典により 2s / 4s の表記が揺れる。Ta-CNN は joint と motion を
+<p>※ MS-G3D の表の値は4-stream条件。Ta-CNN は joint と motion を
 ネットワーク内部で融合する方式で、GCN系の stream 数と単純比較できない。
+Ta-CNN の4モダリティアンサンブル値は NTU60 90.4 / 94.8、NTU120 85.4 / 86.8
+（SkateFormer論文の比較表による）。表の値は単体モデルのもの。
 HD-GCN の 4s は J+B+J'+B'（プライムは別表現）とする出典がある。
 ProtoGCN は出典により 93.5/97.5/90.4/91.9（4s）と書かれる場合もあり、
 stream 条件の詳細は未確認。原論文で要確認。</p>
@@ -329,7 +337,7 @@ CTR-GCN 84.9、InfoGCN 85.1、HD-GCN 85.7、BlockGCN 86.9 [7]。
 <li>核心：隣接行列を「固定＋学習可能＋データ依存attention」の3つに分解して
   end-to-endに学習。joint stream と bone stream の2stream融合を定番化した。</li>
 <li>長所：固定グラフの制約を緩め、大幅に精度向上。bone情報の有効性を示した。</li>
-<li>短所：学習トポロジーは全チャンネル共通。2stream分の計算・学習コスト。</li>
+<li>短所：学習トポロジーは全チャネル共通。2stream分の計算・学習コスト。</li>
 <li>計算量感：1streamあたり約1.4Mパラメータ級、2streamで約2倍（目安、未確認）。</li>
 </ul>
 <h3 id="ms-g3d2020">MS-G3D（2020）</h3>
@@ -343,7 +351,7 @@ CTR-GCN 84.9、InfoGCN 85.1、HD-GCN 85.7、BlockGCN 86.9 [7]。
 </ul>
 <h3 id="ctr-gcn2021">CTR-GCN（2021）</h3>
 <ul>
-<li>核心：チャンネルごとに異なるトポロジーを学習する
+<li>核心：チャネルごとに異なるトポロジーを学習する
   Channel-wise Topology Refinement。特徴の種類ごとに「どの関節とつながるか」を変える。
   時間方向はマルチスケールTCN（MS-TCN）。</li>
 <li>長所：少ないパラメータ増で表現力が上がる。実装・再現の土台として広く使われる。</li>
@@ -393,15 +401,15 @@ CTR-GCN 84.9、InfoGCN 85.1、HD-GCN 85.7、BlockGCN 86.9 [7]。
 <h3 id="ta-cnn2022">Ta-CNN（2022）</h3>
 <p>正式名は Topology-aware CNN。「Temporal Aggregation」ではない点に注意。</p>
 <ul>
-<li>核心：純CNNで骨格トポロジーを扱う。関節次元をチャンネルとみなすと
+<li>核心：純CNNで骨格トポロジーを扱う。関節次元をチャネルとみなすと
   グラフ畳み込みは通常畳み込みの特殊ケースになる、という理論的橋渡しを示した。
   cross-channel feature augmentation（map-attend-group-map）を
   座標レベル（CAG）と関節レベル（VAG、仮想部位）に順に適用する。
   2人の上半身・下半身を混ぜる SkeletonMix 拡張も提案。</li>
 <li>入力：骨格系列と motion（時間差分）情報を融合する方式。</li>
-<li>精度：NTU60 X-Sub 90.4 / X-View 94.8、NTU120 X-Sub 85.4 / X-Set 86.8、
-  NW-UCLA 96.1 [3]。単一モデル条件の NTU60 X-Sub は 88.8、
-  アンサンブル版 Ta-CNN+ は 89.6 という報告もある（条件差に注意）。</li>
+<li>精度（単体）：NTU60 X-Sub 88.8 / X-View 93.6、NTU120 X-Sub 82.4 / X-Set 84.0。
+  4モダリティアンサンブルでは NTU60 90.4 / 94.8、NTU120 85.4 / 86.8。
+  NW-UCLA 96.1 は条件（単体かアンサンブルか）が出典表で判別できないため要確認 [3]。</li>
 <li>長所：極めて軽量。約0.53Mパラメータ、約0.08 GFLOPs [3]。
   通常のCNN演算なので最適化・移植（ONNX等）がしやすい。</li>
 <li>短所：GCN最新手法と比べると精度は数pt低い。関節順序・定義への依存は残る。</li>
@@ -436,7 +444,7 @@ CTR-GCN 84.9、InfoGCN 85.1、HD-GCN 85.7、BlockGCN 86.9 [7]。
 <td>MotionBERT</td>
 <td>2023</td>
 <td>ノイズ付き部分2D観測から3Dモーションを復元する事前学習。DSTformer（双流時空間Transformer）。Human3.6M、AMASS、PoseTrack等で学習</td>
-<td>2D骨格入力の行動認識、3D姿勢推定への転移。one-shotで強い報告</td>
+<td>2D骨格入力の行動認識、3D骨格推定への転移。one-shotで強い報告</td>
 </tr>
 <tr>
 <td>SkeletonMAE</td>

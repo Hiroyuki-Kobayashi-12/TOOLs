@@ -58,6 +58,12 @@
 </div>
 </aside>
   <main class="article reveal"><h1 id="10">10 軽量化とデプロイ（骨格行動認識）</h1>
+<blockquote>
+<p><strong>このファイルの結論</strong>
+軽量化は測ってから削る。パラメータ・FLOPs・実機レイテンシは別物として記録する。
+削減はstream数・フレーム数・チャネル幅の順に、寄与の小さい部分から外す。
+カメラ搭載では骨格推定込みのパイプライン全体で遅延を見積もる。</p>
+</blockquote>
 <p>学習済みの骨格行動認識モデルを、カメラ搭載デバイスやエッジ環境で
 リアルタイムに動かすための軽量化とデプロイの整理。
 骨格推定器（pose estimation）込みの全体パイプラインで考えるのが要点。</p>
@@ -183,7 +189,7 @@
 <tbody>
 <tr>
 <td>構造を小さく</td>
-<td>チャネル数↓、層数↓、T↓、ストリーム削減</td>
+<td>チャネル数↓、層数↓、T↓、stream削減</td>
 <td>計算量に比例</td>
 <td>学習し直せば小さい</td>
 </tr>
@@ -226,9 +232,9 @@
 </thead>
 <tbody>
 <tr>
-<td>ストリーム数</td>
+<td>stream数</td>
 <td>4→3→2→1、蒸留で吸収</td>
-<td>寄与の小さいストリームから外す</td>
+<td>寄与の小さいstreamから外す</td>
 </tr>
 <tr>
 <td>フレーム数T</td>
@@ -262,8 +268,8 @@
 </tr>
 </tbody>
 </table>
-<p>ストリーム削減の実例：NTU RGB+D 120で4ストリームからbone motionを
-外した3ストリームは、精度低下がごく小さい（89.11%→89.03%）一方で
+<p>stream削減の実例：NTU RGB+D 120で4-streamからbone motionを
+外した3-streamは、精度低下がごく小さい（89.11%→89.03%）一方で
 レイテンシが約24%下がった
 （<a href="https://www.mdpi.com/2673-2688/7/10/419/pdf">Stream Reduction研究</a>）。
 「全部入り」から始めて寄与の小さい部分を外す検証が有効。</p>
@@ -352,8 +358,8 @@
 </ul>
 <h2 id="6">6. 蒸留による軽量化</h2>
 <ul>
-<li>教師：マルチストリームensemble、大モデル、RGB併用モデル。</li>
-<li>生徒：単一ストリーム、小モデル、骨格のみモデル。</li>
+<li>教師：multi-streamアンサンブル、大モデル、RGB併用モデル。</li>
+<li>生徒：単一stream、小モデル、骨格のみモデル。</li>
 <li>損失：硬いラベルCE＋温度付きKL（温度2〜4、蒸留重み0.5〜0.9）。</li>
 <li>教師の出力は事前計算して保存すると生徒学習が軽い。</li>
 <li>軽量化の文脈では「構造を小さくする」とセットで使う。
@@ -616,7 +622,7 @@
   https://labs.deboistech.in/learn/04-computer-vision/15-real-time-edge</li>
 <li>TensorRT最適化、FP16/INT8、構造化pruning、明示的量子化への移行:
   https://app.skillstechtalk.com/lessons/robotics-edge-model-optimization/read</li>
-<li>ストリーム削減とレイテンシ・精度の検証:
+<li>stream削減とレイテンシ・精度の検証:
   https://www.mdpi.com/2673-2688/7/10/419/pdf</li>
 </ul>
     <div class="point">このページは生成物です。直すときは <a href="10-lightweight-deployment.md">10-lightweight-deployment.md</a>（MD）を直して、

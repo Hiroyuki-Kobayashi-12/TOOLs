@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="sans-serif">
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#14202E">骨格行動認識パイプラインと精度のレバー</text>
+<g font-size="16" fill="#14202E">
+<rect x="20" y="80" width="150" height="80" rx="14" fill="#DCEFF7"/>
+<text x="95" y="112" text-anchor="middle" font-weight="bold">動画</text>
+<text x="95" y="138" text-anchor="middle" font-size="13">撮影条件・視点</text>
+<rect x="210" y="80" width="170" height="80" rx="14" fill="#DCEFF7"/>
+<text x="295" y="112" text-anchor="middle" font-weight="bold">骨格推定</text>
+<text x="295" y="138" text-anchor="middle" font-size="13">信頼度・欠損・ノイズ</text>
+<rect x="420" y="80" width="170" height="80" rx="14" fill="#FFF0C2"/>
+<text x="505" y="112" text-anchor="middle" font-weight="bold">前処理・入力表現</text>
+<text x="505" y="138" text-anchor="middle" font-size="13">正規化・bone・角度</text>
+<rect x="630" y="80" width="150" height="80" rx="14" fill="#DFF3E6"/>
+<text x="705" y="112" text-anchor="middle" font-weight="bold">認識モデル</text>
+<text x="705" y="138" text-anchor="middle" font-size="13">Ta-CNN等</text>
+<rect x="810" y="80" width="130" height="80" rx="14" fill="#FBE3EA"/>
+<text x="875" y="112" text-anchor="middle" font-weight="bold">判定</text>
+<text x="875" y="138" text-anchor="middle" font-size="13">分類・検出</text>
+<g stroke="#156082" stroke-width="3" fill="none">
+<path d="M170 120 L205 120"/><path d="M380 120 L415 120"/>
+<path d="M590 120 L625 120"/><path d="M780 120 L805 120"/>
+</g>
+<text x="480" y="215" text-anchor="middle" font-size="15">精度のレバー：データの質と分割 ＞ Augmentation ＞ 入力表現 ＞ 学習レシピ ＞ モデル微改変</text>
+<text x="480" y="248" text-anchor="middle" font-size="14" fill="#555555">評価（被写体・セッション単位分割、条件別内訳、seed違い）が全工程の土台</text>
+</g>
+</svg>

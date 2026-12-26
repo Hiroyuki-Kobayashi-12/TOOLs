@@ -1,9 +1,12 @@
 # 13 CNNベース骨格行動認識の進展
 
-2026-12-27時点の調査メモ。
-結論：進展はある。ただし「座標を直接入れる軽量CNN」と
-「ヒートマップ化して3D-CNNで読む重いCNN」の2系統に分かれ、
-精度競争の主戦場は後者とGCN/Transformer系に移っている。
+> **このファイルの結論**
+> CNNベースの進展はあるが、座標直接入力の軽量CNN（Ta-CNN系譜）とヒートマップ＋3D-CNN（PoseC3D系譜）に分かれる。
+> 精度競争の主戦場は後者とGCN / Transformer系で、計算量条件がTa-CNNとは桁違いに異なる。
+> 実用上は軽量GCNにCNNの軽量化技法を持ち込む流れが一番参考になる。
+
+2026-12-27時点の調査メモ。数値は各論文の報告値で、
+stream数・clip数・アンサンブル条件は手法ごとに異なる。
 
 ## 系統1：座標直接入力の軽量CNN（Ta-CNNの系譜）
 
@@ -30,7 +33,7 @@
   PoseC3D系の骨格に、Temporal-Channel Focusと
   Dynamic Channel Topology Attentionを追加。
   NTU60 X-Sub 93.8%、NTU120 X-Sub 86.6% / X-Set 89.9%、
-  FineGYM 93.8%（論文値）。
+  FineGYM 93.8%（論文値。stream数・clip数の条件は原論文で要確認）。
   「CNNでトポロジーを学ぶ」という問題意識はTa-CNNと共通だが、
   入力はヒートマップ、骨格はSlowOnly 3D-CNN。
 - 以降もCBAM等の注意追加、RGB融合で精度を積む研究が続く。
@@ -48,7 +51,7 @@
 - **Shift-GCN / Shift-GCN++**：シフト演算で軽量化。
 - **EfficientGCN**：CNNの効率化設計をGCNへ移植。
 - **LA-SGCN**（2023）：注意付きShift-GCN、
-  0.46M params、2.8 GFLOPs、NTU60 X-Sub 90.5%（論文値）。
+  0.46M params、2.8 GFLOPs、NTU60 X-Sub 90.5%（論文値。stream条件は原論文で要確認）。
   Ta-CNNと同規模のパラメータで精度は上。
   ただしGFLOPsはTa-CNNより大きい。
 - **ASTM-Net**（2025）等、軽量GCNの改良は継続中。
