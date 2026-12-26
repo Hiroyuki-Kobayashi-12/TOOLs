@@ -31,6 +31,7 @@ CTR-GCNを骨格エンコーダに使う研究では、SGD momentum 0.9、weight
 全系列を64フレームへリサイズ、という設定が繰り返し使われている
 （[arXiv:2303.03729](https://arxiv.org/pdf/2303.03729)、
 [arXiv:2307.07977](https://arxiv.org/pdf/2307.07977)）。
+
 マルチモーダル化した派生でも、110 epoch・batch 200・warmup・
 90・100 epochでlr×0.1・weight decay 4e-4のように、
 「SGD＋warmup＋段階減衰」の骨格は共通している
@@ -379,3 +380,9 @@ NTU 60/120やPKU-MMDで自己教師ありの記録を更新した
   https://www.mdpi.com/2673-2688/7/10/419/pdf
 - stream間協調学習（CMCS）:
   https://lacuna.tiptreesystems.com/work/cross-model-cross-stream-learning-for-self-supervised/version/art_bd8e27712aeea3fea5410be1c8b3d9ed
+
+---
+
+## 関連ファイル
+
+前：[06 Augmentation](06-augmentation.md) ／ 次：[08 評価設計と誤り分析](08-evaluation-error-analysis.md) ／ 入口：[README](README.md)

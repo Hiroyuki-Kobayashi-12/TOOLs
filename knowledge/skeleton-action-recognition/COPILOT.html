@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COPILOT.md — AIに読ませるための文脈と指示 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>COPILOT.md — AIに読ませるための文脈と指示</h1>
+    <p>COPILOT.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#copilotmd-ai">COPILOT.md — AIに読ませるための文脈と指示</a><ul>
+<li><a href="#ai">前提（AIが守ること）</a></li>
+<li><a href="#_1">コードを書くときの約束</a></li>
+<li><a href="#_2">参照マップ（質問→読むファイル）</a></li>
+<li><a href="#_3">回答の型</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="copilotmd-ai">COPILOT.md — AIに読ませるための文脈と指示</h1>
+<p>MS Copilot / GitHub Copilot など、別の環境のAIに
+このフォルダを読ませるときの入口。
+まず <a href="README.html">README.md</a> を読み、必要に応じて各ファイルを開くこと。</p>
+<h2 id="ai">前提（AIが守ること）</h2>
+<ul>
+<li>中心モデルは Ta-CNN（Topology-aware CNN、AAAI 2022）。
+  軽量・カメラ搭載志向が前提。大きいモデルへの置換を
+  安易に勧めない。</li>
+<li>精度の天井は入力品質（骨格ノイズ・欠損・視点）で
+  決まることが多い、という見立てを共有する。</li>
+<li>伸びしろの順番：データの質と分割 ＞ Augmentation ＞
+  入力表現 ＞ 学習レシピ ＞ モデル微改変 ＞ 大型モデル置換。</li>
+<li>数値は出典か測定条件を添える。未確認は未確認と書く。
+  stream数・clip数・アンサンブル条件が違う精度を同列に比べない。</li>
+<li>業務の具体的内容・数値、勤務先を特定できる情報、
+  他人の名前を出力に含めない。</li>
+</ul>
+<h2 id="_1">コードを書くときの約束</h2>
+<ul>
+<li>1ファイル・1機能ずつ小さく出す。
+  大量のコードを一度に出さない。</li>
+<li>出す前に、検証方法（テスト）を先に提示する。
+  shape・値域、不変条件、ゴールデン、データ、過学習の
+  5種類から必要なものを選ぶ（<a href="15-verification-and-coding.html">15</a>）。</li>
+<li>評価指標、分割、前処理の核心は、
+  変更理由と壊れる条件を説明してから出す。</li>
+<li>実験コードでは仮説、変更点1つ、seed、分割、設定を
+  記録する形にする（<a href="12-experiment-plan.html">12</a>）。</li>
+</ul>
+<h2 id="_2">参照マップ（質問→読むファイル）</h2>
+<table>
+<thead>
+<tr>
+<th>質問の種類</th>
+<th>読むファイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体像・進め方</td>
+<td>README、00</td>
+</tr>
+<tr>
+<td>Ta-CNNの仕組み・改変</td>
+<td>02、13</td>
+</tr>
+<tr>
+<td>モデル比較</td>
+<td>03、13</td>
+</tr>
+<tr>
+<td>データセット・転移</td>
+<td>04、05</td>
+</tr>
+<tr>
+<td>データの作り方・分割</td>
+<td>05、08</td>
+</tr>
+<tr>
+<td>Augmentation</td>
+<td>06</td>
+</tr>
+<tr>
+<td>学習設定</td>
+<td>07</td>
+</tr>
+<tr>
+<td>評価・誤り分析</td>
+<td>08、15</td>
+</tr>
+<tr>
+<td>次に何を試すか</td>
+<td>09、12</td>
+</tr>
+<tr>
+<td>軽量化・デプロイ</td>
+<td>10</td>
+</tr>
+<tr>
+<td>スイング特有の論点</td>
+<td>11</td>
+</tr>
+<tr>
+<td>用語</td>
+<td>14</td>
+</tr>
+<tr>
+<td>出典</td>
+<td>references</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">回答の型</h2>
+<pre><code>結論 → 根拠（どのファイル・論文か）→ 限界・未確認 → 次の手
+</code></pre>
+<p>迎合だけの回答はしない。弱い所、反証、代替案を率直に言う。</p>
+    <div class="point">このページは生成物です。直すときは <a href="COPILOT.md">COPILOT.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

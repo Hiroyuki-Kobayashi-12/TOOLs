@@ -58,6 +58,7 @@
 <li><a href="#14-augmentation">14. 拡張（augmentation）の基本セット</a></li>
 <li><a href="#15">15. 精度が頭打ちになったときの優先順位</a></li>
 <li><a href="#_1">出典</a></li>
+<li><a href="#_2">関連ファイル</a></li>
 </ul>
 </li>
 </ul>
@@ -143,8 +144,8 @@ ST-GCN系・CTR-GCN系などのグラフ畳み込み、時間方向CNN、Transfo
 65 epoch（warmup 5 epoch）、初期lr 0.1を35・55 epochで×0.1、batch 64、
 全系列を64フレームへリサイズ、という設定が繰り返し使われている
 （<a href="https://arxiv.org/pdf/2303.03729">arXiv:2303.03729</a>、
-<a href="https://arxiv.org/pdf/2307.07977">arXiv:2307.07977</a>）。
-マルチモーダル化した派生でも、110 epoch・batch 200・warmup・
+<a href="https://arxiv.org/pdf/2307.07977">arXiv:2307.07977</a>）。</p>
+<p>マルチモーダル化した派生でも、110 epoch・batch 200・warmup・
 90・100 epochでlr×0.1・weight decay 4e-4のように、
 「SGD＋warmup＋段階減衰」の骨格は共通している
 （<a href="https://arxiv.org/html/2407.15706v6">arXiv:2407.15706</a>）。
@@ -876,6 +877,9 @@ NTU 60/120やPKU-MMDで自己教師ありの記録を更新した
 <li>stream間協調学習（CMCS）:
   https://lacuna.tiptreesystems.com/work/cross-model-cross-stream-learning-for-self-supervised/version/art_bd8e27712aeea3fea5410be1c8b3d9ed</li>
 </ul>
+<hr />
+<h2 id="_2">関連ファイル</h2>
+<p>前：<a href="06-augmentation.html">06 Augmentation</a> ／ 次：<a href="08-evaluation-error-analysis.html">08 評価設計と誤り分析</a> ／ 入口：<a href="README.html">README</a></p>
     <div class="point">このページは生成物です。直すときは <a href="07-training-recipes.md">07-training-recipes.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>
   </main>

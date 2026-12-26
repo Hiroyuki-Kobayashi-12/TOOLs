@@ -31,11 +31,11 @@
   <aside class="toc"><h2>目次</h2><div class="toc">
 <ul>
 <li><a href="#02-ta-cnn">02 Ta-CNN 精読と最適化の考え方</a><ul>
-<li><a href="#_1">一言で</a></li>
-<li><a href="#_2">構成</a></li>
-<li><a href="#ntu-rgbd-x-sub">論文の数値（NTU RGB+D X-Sub）</a></li>
-<li><a href="#_3">弱点・限界（自分の考察）</a></li>
-<li><a href="#_4">最適化の方向性（優先順の仮説）</a><ul>
+<li><a href="#1">1. 一言で</a></li>
+<li><a href="#2">2. 構成</a></li>
+<li><a href="#3-ntu-rgbd-x-sub">3. 論文の数値（NTU RGB+D X-Sub）</a></li>
+<li><a href="#4">4. 弱点・限界（自分の考察）</a></li>
+<li><a href="#5">5. 最適化の方向性（優先順の仮説）</a><ul>
 <li><a href="#a">A. 入力表現の追加（低コスト・高期待）</a></li>
 <li><a href="#b">B. 時間モデリングの強化</a></li>
 <li><a href="#c-cagvag">C. CAG/VAG の微改変</a></li>
@@ -43,7 +43,8 @@
 <li><a href="#e">E. 学習側</a></li>
 </ul>
 </li>
-<li><a href="#_5">検証時の注意</a></li>
+<li><a href="#6">6. 検証時の注意</a></li>
+<li><a href="#_1">関連ファイル</a></li>
 </ul>
 </li>
 </ul>
@@ -59,14 +60,14 @@ SkeletonMixは上半身が本質の動作でラベルを壊す可能性があり
 <p>出典：Xu et al., "Topology-aware Convolutional Neural Network
 for Efficient Skeleton-based Action Recognition", AAAI 2022.
 arXiv:2112.04178 https://arxiv.org/abs/2112.04178</p>
-<h2 id="_1">一言で</h2>
+<h2 id="1">1. 一言で</h2>
 <p>「CNNは骨格のトポロジーを扱えない」という通説に対し、
 関節次元をチャネルとして扱えばグラフ畳み込みは
 通常の畳み込みの特殊ケースになることを示し、
 座標レベル（CAG）と関節レベル（VAG）の
 チャネル注意＋グループ畳み込みでトポロジー特徴を強めた
 純CNNモデル。軽量さが最大の売り。</p>
-<h2 id="_2">構成</h2>
+<h2 id="2">2. 構成</h2>
 <ul>
 <li>入力：骨格系列と motion（時間差分）の2-stream。
   中盤で融合。複数人物は後段で element-wise max 融合。</li>
@@ -84,7 +85,7 @@ arXiv:2112.04178 https://arxiv.org/abs/2112.04178</p>
   画像のmixupは骨格では不自然な変形になるため、
   部位単位の組み替えにした点が肝。</li>
 </ul>
-<h2 id="ntu-rgbd-x-sub">論文の数値（NTU RGB+D X-Sub）</h2>
+<h2 id="3-ntu-rgbd-x-sub">3. 論文の数値（NTU RGB+D X-Sub）</h2>
 <table>
 <thead>
 <tr>
@@ -146,7 +147,7 @@ arXiv:2112.04178 https://arxiv.org/abs/2112.04178</p>
 - 現在のGCN/Transformer系（93%前後、4-stream）とは
   4pt以上の差がある。ただし条件（stream数、入力長、
   アンサンブル）が違うため単純比較はできない。</p>
-<h2 id="_3">弱点・限界（自分の考察）</h2>
+<h2 id="4">4. 弱点・限界（自分の考察）</h2>
 <ol>
 <li><strong>関節順序への依存</strong>
    関節をチャネル化する以上、関節の並び順が
@@ -167,7 +168,7 @@ arXiv:2112.04178 https://arxiv.org/abs/2112.04178</p>
 <li><strong>信頼度を使っていない</strong>
    骨格推定のconfidenceを入力に足す余地がある。</li>
 </ol>
-<h2 id="_4">最適化の方向性（優先順の仮説）</h2>
+<h2 id="5">5. 最適化の方向性（優先順の仮説）</h2>
 <p>詳細は 09 のバックログ。Ta-CNN固有のものだけ抜粋。</p>
 <h3 id="a">A. 入力表現の追加（低コスト・高期待）</h3>
 <ul>
@@ -208,13 +209,16 @@ arXiv:2112.04178 https://arxiv.org/abs/2112.04178</p>
   下半身組み替えがラベルを壊す可能性がある。要検証。</li>
 <li>label smoothing、EMA、cosine schedule の標準装備化。</li>
 </ul>
-<h2 id="_5">検証時の注意</h2>
+<h2 id="6">6. 検証時の注意</h2>
 <ul>
 <li>論文数値は NTU の3D骨格・特定の前処理条件。
   自前データの数値と直接比べない。</li>
 <li>改変は1つずつ、seed複数で。0.1〜0.3pt差は
-  ノイズの範囲であることが多い（08参照）。</li>
+  ノイズの範囲であることが多い（<a href="08-evaluation-error-analysis.html">08</a>参照）。</li>
 </ul>
+<hr />
+<h2 id="_1">関連ファイル</h2>
+<p>前：<a href="01-overview.html">01 全体像</a> ／ 次：<a href="03-model-zoo.html">03 モデル動物園</a> ／ 入口：<a href="README.html">README</a></p>
     <div class="point">このページは生成物です。直すときは <a href="02-ta-cnn.md">02-ta-cnn.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>
   </main>

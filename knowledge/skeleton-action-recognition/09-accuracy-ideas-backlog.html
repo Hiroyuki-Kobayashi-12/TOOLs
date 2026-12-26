@@ -39,9 +39,9 @@
 </ul>
 </li>
 <li><a href="#p1">P1：低コストで効きやすい</a><ul>
-<li><a href="#5-dropout-aug">5. 関節dropout / 部位欠損Aug</a></li>
-<li><a href="#6-aug">6. 幾何Aug（回転・反転・スケール・せん断）</a></li>
-<li><a href="#7-augcropdrop">7. 時間Aug（速度摂動・時間crop・フレームdrop）</a></li>
+<li><a href="#5-dropoutaugmentation">5. 関節dropout／部位欠損Augmentation</a></li>
+<li><a href="#6-augmentation">6. 幾何Augmentation（回転・反転・スケール・せん断）</a></li>
+<li><a href="#7-augmentationcropdrop">7. 時間Augmentation（速度摂動・時間crop・フレームdrop）</a></li>
 <li><a href="#8-bone">8. 入力表現の追加（bone / 角度 / 信頼度）</a></li>
 <li><a href="#9">9. 学習レシピの標準化</a></li>
 <li><a href="#10-ttaaugmentation">10. TTA（推論時Augmentation）</a></li>
@@ -72,14 +72,12 @@
   <main class="article reveal"><h1 id="09">09 精度向上アイデア集（バックログ）</h1>
 <blockquote>
 <p><strong>このファイルの結論</strong>
-優先順位は判定基盤とデータ品質（P0）→低コストなAug・入力表現（P1）→multi-stream・事前学習（P2）→蒸留・データ拡大（P3）。
+優先順位は判定基盤とデータ品質（P0）→低コストなAugmentation・入力表現（P1）→multi-stream・事前学習（P2）→蒸留・データ拡大（P3）。
 各案は仮説・期待効果・コスト付きで、実施結果は効かなかったものも消さずに残す。
 期待効果は一般論としての目安で、保証ではない。</p>
 </blockquote>
 <p>「ひたすら考える」ための置き場。
-各アイデアに 仮説 / 期待効果 / コスト / リスク を付ける。
-期待効果は一般論としての目安で、保証ではない。
-実施したら結果を追記し、効かなかったものも消さずに残す。</p>
+各アイデアに仮説／期待効果／コスト／リスクを付ける。</p>
 <p>優先度は「データが自前収集・規模は中程度・
 軽量モデル（Ta-CNN系）・カメラ搭載志向」という前提での順位。</p>
 <h2 id="p0">P0：まずやる（判定基盤とデータ品質）</h2>
@@ -87,7 +85,7 @@
 <ul>
 <li>仮説：現在の数値がリークで膨らんでいる／条件差を隠している。</li>
 <li>期待：改善判定が可能になる。見かけ精度は下がるかもしれない。</li>
-<li>コスト：小。リスク：なし。08参照。</li>
+<li>コスト：小。リスク：なし。<a href="08-evaluation-error-analysis.html">08 評価設計と誤り分析</a>参照。</li>
 </ul>
 <h3 id="2">2. 誤り分析（誤りの分類と目視）</h3>
 <ul>
@@ -110,7 +108,7 @@
 <li>リスク：判別情報（向き、移動量）まで消す可能性。</li>
 </ul>
 <h2 id="p1">P1：低コストで効きやすい</h2>
-<h3 id="5-dropout-aug">5. 関節dropout / 部位欠損Aug</h3>
+<h3 id="5-dropoutaugmentation">5. 関節dropout／部位欠損Augmentation</h3>
 <ul>
 <li>内容：ランダムに関節・部位・時間区間を落とす。
   遮蔽や推定失敗への頑健化。</li>
@@ -118,13 +116,13 @@
   masking系が有効と報告されている。</li>
 <li>リスク：落としすぎると学習が不安定。</li>
 </ul>
-<h3 id="6-aug">6. 幾何Aug（回転・反転・スケール・せん断）</h3>
+<h3 id="6-augmentation">6. 幾何Augmentation（回転・反転・スケール・せん断）</h3>
 <ul>
 <li>内容：3Dなら軸回転、2Dなら回転・左右反転
   （左右反転はラベルの左右意味を確認してから）。</li>
 <li>仮説：視点のカバレッジ不足を補う。</li>
 </ul>
-<h3 id="7-augcropdrop">7. 時間Aug（速度摂動・時間crop・フレームdrop）</h3>
+<h3 id="7-augmentationcropdrop">7. 時間Augmentation（速度摂動・時間crop・フレームdrop）</h3>
 <ul>
 <li>内容：再生速度の伸縮、開始位置のジッタ。</li>
 <li>仮説：切り出し位置・速度差への過適合を防ぐ。</li>
@@ -132,7 +130,7 @@
 </ul>
 <h3 id="8-bone">8. 入力表現の追加（bone / 角度 / 信頼度）</h3>
 <ul>
-<li>内容：02のA参照。stream追加 or チャネル追加。</li>
+<li>内容：<a href="02-ta-cnn.html">02 Ta-CNN精読</a>の改変案参照。stream追加 or チャネル追加。</li>
 <li>仮説：座標だけでは形・角度の情報が取りにくい。</li>
 </ul>
 <h3 id="9">9. 学習レシピの標準化</h3>
@@ -140,7 +138,7 @@
 <li>内容：label smoothing、EMA、cosine+warmup、
   weight decay調整、長めの学習＋early stopping見直し。</li>
 <li>仮説：レシピ不足で数pt損している可能性。
-  07参照。</li>
+  <a href="07-training-recipes.html">07 学習レシピ</a>参照。</li>
 </ul>
 <h3 id="10-ttaaugmentation">10. TTA（推論時Augmentation）</h3>
 <ul>
@@ -182,7 +180,7 @@
 <h3 id="16">16. 公開データからの転移</h3>
 <ul>
 <li>内容：NTU等で事前学習し、自前データでfine-tune。
-  関節定義の写像が必要（04参照）。</li>
+  関節定義の写像が必要（<a href="04-datasets.html">04 データセット</a>参照）。</li>
 <li>仮説：汎用的な動き特徴が転移する。</li>
 <li>リスク：ドメイン差（日常動作 vs スポーツ）で効かない可能性。</li>
 </ul>
@@ -204,7 +202,7 @@
 <li>内容：ボール・道具の座標を関節として追加、
   相対位置・距離・速度を特徴化。</li>
 <li>仮説：骨格だけでは原理的に区別できないクラスがある。
-  11参照。</li>
+  <a href="11-sports-swing.html">11 スポーツ動作</a>参照。</li>
 </ul>
 <h3 id="20">20. データ収集の拡大・設計変更</h3>
 <ul>
@@ -216,7 +214,7 @@
 <ul>
 <li>分割を変えながらモデル比較する（比較不能になる）。</li>
 <li>testで調整する。</li>
-<li>Augを全部盛りにして、どれが効いたか分からなくする。
+<li>Augmentationを全部盛りにして、どれが効いたか分からなくする。
   1つずつ足し、効かないものは外す。</li>
 <li>精度だけ見てレイテンシ・メモリを見ない
   （搭載前提なら最初から制約に入れる）。</li>

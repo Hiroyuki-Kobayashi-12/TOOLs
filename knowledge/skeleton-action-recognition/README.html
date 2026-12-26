@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>骨格行動認識 — 知識集約 — TOOLs</title>
+<title>骨格行動認識 — ロードマップと知識集約 — TOOLs</title>
 <link rel="stylesheet" href="../../assets/tools.css">
 <link rel="stylesheet" href="../../assets/article.css">
 </head>
@@ -23,54 +23,179 @@
 <header class="band article-band">
   <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
-    <h1>骨格行動認識 — 知識集約</h1>
+    <h1>骨格行動認識 — ロードマップと知識集約</h1>
     <p>README.md を見返し用に整えたページです。正本はMDです。</p>
   </div>
 </header>
 <div class="wrap article-layout">
   <aside class="toc"><h2>目次</h2><div class="toc">
 <ul>
-<li><a href="#_1">骨格行動認識 — 知識集約</a><ul>
-<li><a href="#_2">結論を先に（いまの見立て）</a></li>
-<li><a href="#_3">ファイル一覧</a></li>
-<li><a href="#_4">使い方</a></li>
+<li><a href="#_1">骨格行動認識 — ロードマップと知識集約</a><ul>
+<li><a href="#_2">やりたいこと（全体像）</a></li>
+<li><a href="#_3">結論を先に（いまの見立て）</a></li>
+<li><a href="#3">ロードマップ（3か月）</a><ul>
+<li><a href="#11">フェーズ1（1か月目）：判定基盤と検証</a></li>
+<li><a href="#22">フェーズ2（2か月目）：入力とデータ</a></li>
+<li><a href="#33">フェーズ3（3か月目）：モデルと比較</a></li>
+<li><a href="#_4">後回し（今はやらない）</a></li>
+</ul>
+</li>
+<li><a href="#_5">精度向上の優先順位</a></li>
+<li><a href="#_6">検証とコーディングの約束</a></li>
+<li><a href="#_7">資料一覧</a></li>
+<li><a href="#_8">読み方</a></li>
+<li><a href="#_9">運用ルール</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </aside>
-  <main class="article reveal"><h1 id="_1">骨格行動認識 — 知識集約</h1>
+  <main class="article reveal"><h1 id="_1">骨格行動認識 — ロードマップと知識集約</h1>
 <p>骨格情報（関節座標の時系列）をもとにした行動認識について、
-論文・手法・データ・学習・評価・軽量化を集約する場所。
-中心モデルは Ta-CNN（Topology-aware CNN）で、
-「精度を上げるために次に何を試すか」を決める材料として使う。</p>
+「やりたいこと全部」を1か所にまとめた入口。
+中心モデルは Ta-CNN（Topology-aware CNN）。
+GitHubでも、MS Copilot / GitHub Copilotに読ませても
+そのまま使えるよう、Markdownと相対リンクだけで構成する。</p>
 <p>作成開始：2026-12-27。公開リポジトリのため、
 業務の具体的内容・数値、勤務先を特定できる情報は入れない。
 一般論・公開論文の知見・自分で考えた仮説として書く。</p>
 <p><img alt="パイプライン図" src="pipeline.svg" /></p>
-<h2 id="_2">結論を先に（いまの見立て）</h2>
+<h2 id="_2">やりたいこと（全体像）</h2>
+<ol>
+<li><strong>Ta-CNNを最適化して精度を上げる。</strong>
+   学習方法、データセットの作り方、入力表現、Augmentationを
+   順番に詰める。</li>
+<li><strong>検証方法と説得力を身につける。</strong>
+   「精度が上がった」ではなく「疑いを先に潰した記録」で
+   説明できるようになる。コードにテストを組み込む。</li>
+<li><strong>AI時代のコーディングと向き合う。</strong>
+   AIの生成量に圧倒されず、境界とテストで支配し、
+   自分の言葉で説明できる範囲を広げる。</li>
+<li><strong>勉強を実験とセットで進める。</strong>
+   知識量ではなく判断の質を上げる。後回しリストを守る。</li>
+</ol>
+<h2 id="_3">結論を先に（いまの見立て）</h2>
 <ol>
 <li><strong>精度の天井はモデルより入力品質で決まることが多い。</strong>
    骨格推定のノイズ・欠損・視点の偏りが残ったまま
-   モデルだけ大きくしても伸びは鈍る。
-   前処理（正規化・平滑化・信頼度の活用）と
-   欠損に強い学習（関節dropout等）が先。</li>
+   モデルだけ大きくしても伸びは鈍る。</li>
 <li><strong>Ta-CNNは「小さいのに強い」位置づけ。</strong>
-   NTU RGB+D X-Sub 88.8%、0.53M params、0.08 GFLOPs
-   （論文値）。GCN系の最新（93%前後、数M〜十数M params、
-   multi-stream）とは精度差があるが、計算量は桁違いに小さい。
-   カメラ搭載を狙うなら Ta-CNN 系を土台に、
-   multi-stream化・蒸留・入力表現の追加で詰めるのが現実的。</li>
+   NTU RGB+D X-Sub 88.8%、0.53M params、0.08 GFLOPs（論文値）。
+   最新GCN系（93%前後）とは精度差があるが計算量は桁違いに小さい。
+   カメラ搭載を狙うなら土台として妥当。</li>
 <li><strong>伸びしろの順番（仮説）</strong>
    データの質と分割の正しさ ＞ Augmentation ＞ 入力表現
-   （bone / motion / 角度）＞ 学習レシピ ＞ モデル微改変
-   ＞ 大型モデルへの置換。
-   詳細は <a href="09-accuracy-ideas-backlog.html">09-accuracy-ideas-backlog.md</a>。</li>
-<li><strong>評価を先に固める。</strong>
-   被写体・セッション単位の分割、クラス別・条件別の内訳、
-   信頼区間（seed違い）がないと、改善が本物か判定できない。</li>
+   （bone / motion / 角度 / 信頼度）＞ 学習レシピ
+   ＞ モデル微改変 ＞ 大型モデルへの置換。</li>
+<li><strong>評価と検証を先に固める。</strong>
+   分割、条件別内訳、seed違い、テストがないと
+   改善が本物か判定できない。説得力はここから生まれる。</li>
 </ol>
-<h2 id="_3">ファイル一覧</h2>
+<h2 id="3">ロードマップ（3か月）</h2>
+<p>詳細は <a href="00-study-roadmap.html">00-study-roadmap.md</a>。</p>
+<h3 id="11">フェーズ1（1か月目）：判定基盤と検証</h3>
+<ul>
+<li>評価設計：被写体・セッション単位分割、条件別評価（<a href="08-evaluation-error-analysis.html">08</a>）</li>
+<li>統計の最低限：平均±sd、差があると言えるかの判定</li>
+<li>誤り分析：誤りを分類して数え、主因を特定する</li>
+<li>テストの型：評価指標と分割のテストを書く（<a href="15-verification-and-coding.html">15</a>）</li>
+<li>実験記録の型を環境に組み込む（<a href="12-experiment-plan.html">12</a>）</li>
+</ul>
+<p>到達条件：結果を見て「本物の改善か、ノイズか、条件依存か」を
+根拠付きで言える。</p>
+<h3 id="22">フェーズ2（2か月目）：入力とデータ</h3>
+<ul>
+<li>骨格品質：信頼度、欠損、平滑化のablation（<a href="05-data-engineering.html">05</a>）</li>
+<li>正規化と入力表現の比較（<a href="01-overview.html">01</a>、<a href="05-data-engineering.html">05</a>）</li>
+<li>Augmentationを1つずつ検証（<a href="06-augmentation.html">06</a>）</li>
+<li>データのカバレッジ表を作り、空白を特定（<a href="05-data-engineering.html">05</a>、<a href="11-sports-swing.html">11</a>）</li>
+</ul>
+<p>到達条件：「上がらない理由はデータ側かモデル側か」を
+誤り内訳から切り分けて言える。</p>
+<h3 id="33">フェーズ3（3か月目）：モデルと比較</h3>
+<ul>
+<li>Ta-CNN再精読と自分の言葉での図解（<a href="02-ta-cnn.html">02</a>）</li>
+<li>軽量GCNとの同条件比較（<a href="03-model-zoo.html">03</a>、<a href="13-cnn-progress.html">13</a>）</li>
+<li>学習レシピのablation（<a href="07-training-recipes.html">07</a>）</li>
+<li>蒸留と軽量化、レイテンシ実測（<a href="07-training-recipes.html">07</a>、<a href="10-lightweight-deployment.html">10</a>）</li>
+</ul>
+<p>到達条件：「なぜこの構成なのか」を計算量・精度・
+デプロイ制約の3点で説明できる。</p>
+<h3 id="_4">後回し（今はやらない）</h3>
+<ul>
+<li>最新モデルの網羅追跡、証明の追跡、NLP深掘り、資格の並行開始。</li>
+<li>Transformer / PoseC3D / 自己教師あり / Mambaは
+  必要になった時点で着手する。</li>
+</ul>
+<h2 id="_5">精度向上の優先順位</h2>
+<p>詳細は <a href="09-accuracy-ideas-backlog.html">09-accuracy-ideas-backlog.md</a>、
+実験の順番は <a href="12-experiment-plan.html">12-experiment-plan.md</a>。</p>
+<table>
+<thead>
+<tr>
+<th>優先</th>
+<th>やること</th>
+<th>仮説</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>分割と評価の固定、誤り分析</td>
+<td>判定基盤がないと改善が分からない</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>骨格品質の前処理、正規化見直し</td>
+<td>入力品質が天井を決めている</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>関節dropout、幾何・時間Aug</td>
+<td>欠損・視点・速度への頑健化</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>bone / 角度 / 信頼度の入力追加</td>
+<td>座標だけでは形が取りにくい</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>学習レシピ標準化、TTA</td>
+<td>レシピ不足で損している可能性</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>multi-stream、時間モデリング、不均衡対策</td>
+<td>表現とフェーズ構造の補完</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>事前学習、転移</td>
+<td>ラベル不足を補う</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>蒸留、モデル置換、物体情報融合、データ拡大</td>
+<td>大きい手。必要性を見てから</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">検証とコーディングの約束</h2>
+<p>詳細は <a href="15-verification-and-coding.html">15-verification-and-coding.md</a>。</p>
+<ul>
+<li>仮説を先に書く。1実験1変更。seed違い3回以上、平均±sd。</li>
+<li>条件別に割り、誤りを見せ、限界を書く。</li>
+<li>テストは5種類：shape・値域、不変条件、ゴールデン、
+  データ、過学習。まず評価指標と分割から。</li>
+<li>AIのコードは1ファイル・1機能ずつ小さく受け取る。
+  検証方法が思いつかないコードは受け取らない。</li>
+<li>核心部分（評価指標、分割、前処理の要）は自分の手で書くか
+  行単位で読み直す。周辺はAIに任せてよい。</li>
+<li>週1回、説明メモを書く：
+  「分かったこと、判断したこと、まだ分からないこと」。</li>
+</ul>
+<h2 id="_7">資料一覧</h2>
 <table>
 <thead>
 <tr>
@@ -144,18 +269,47 @@
 <td>検証・信頼性・説得力とAI時代のコーディング</td>
 </tr>
 <tr>
+<td><a href="COPILOT.html">COPILOT.md</a></td>
+<td>MS Copilot / GitHub Copilotに読ませるための文脈と指示</td>
+</tr>
+<tr>
 <td><a href="references.html">references.md</a></td>
 <td>出典一覧</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_4">使い方</h2>
+<h2 id="_8">読み方</h2>
+<table>
+<thead>
+<tr>
+<th>時間</th>
+<th>読む順</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30分</td>
+<td>このREADME → <a href="02-ta-cnn.html">02</a> → <a href="09-accuracy-ideas-backlog.html">09</a>のP0〜P1</td>
+</tr>
+<tr>
+<td>2時間</td>
+<td><a href="01-overview.html">01</a> → <a href="02-ta-cnn.html">02</a> → <a href="08-evaluation-error-analysis.html">08</a> → <a href="12-experiment-plan.html">12</a> → <a href="15-verification-and-coding.html">15</a></td>
+</tr>
+<tr>
+<td>深掘り</td>
+<td>テーマごとに <a href="03-model-zoo.html">03</a>〜<a href="07-training-recipes.html">07</a>、<a href="10-lightweight-deployment.html">10</a>、<a href="11-sports-swing.html">11</a>、<a href="13-cnn-progress.html">13</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9">運用ルール</h2>
 <ul>
-<li>新しい論文を読んだら、まず 03 の表に1行足し、
-  使えそうな要素を 09 のバックログに仮説として入れる。</li>
-<li>実験をしたら 12 の行列に結果を書き、
+<li>新しい論文を読んだら <a href="03-model-zoo.html">03</a> の表に1行足し、
+  使えそうな要素を <a href="09-accuracy-ideas-backlog.html">09</a> に仮説として入れる。</li>
+<li>実験をしたら <a href="12-experiment-plan.html">12</a> の行列に結果を書き、
   「効いた／効かなかった／条件付き」を明記する。</li>
 <li>数値は必ず出典か測定条件を添える。未確認は未確認と書く。</li>
+<li>業務の具体的内容・数値、勤務先を特定できる情報、
+  他人の名前は入れない。</li>
 </ul>
     <div class="point">このページは生成物です。直すときは <a href="README.md">README.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>05 データエンジニアリング：骨格行動認識のデータセット作り方 — TOOLs</title>
+<title>05 データエンジニアリング — 骨格行動認識のデータセットの作り方 — TOOLs</title>
 <link rel="stylesheet" href="../../assets/tools.css">
 <link rel="stylesheet" href="../../assets/article.css">
 </head>
@@ -23,14 +23,14 @@
 <header class="band article-band">
   <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
-    <h1>05 データエンジニアリング：骨格行動認識のデータセット作り方</h1>
+    <h1>05 データエンジニアリング — 骨格行動認識のデータセットの作り方</h1>
     <p>05-data-engineering.md を見返し用に整えたページです。正本はMDです。</p>
   </div>
 </header>
 <div class="wrap article-layout">
   <aside class="toc"><h2>目次</h2><div class="toc">
 <ul>
-<li><a href="#05">05 データエンジニアリング：骨格行動認識のデータセット作り方</a><ul>
+<li><a href="#05">05 データエンジニアリング — 骨格行動認識のデータセットの作り方</a><ul>
 <li><a href="#0">0. 全体像：データパイプライン</a></li>
 <li><a href="#1">1. 撮影条件の設計</a><ul>
 <li><a href="#11">1.1 まず「本番分布表」を作る</a></li>
@@ -83,12 +83,13 @@
 <li><a href="#12_1">12. データ品質チェックリスト</a></li>
 <li><a href="#13">13. まとめ：優先順位</a></li>
 <li><a href="#_1">出典</a></li>
+<li><a href="#_2">関連ファイル</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </aside>
-  <main class="article reveal"><h1 id="05">05 データエンジニアリング：骨格行動認識のデータセット作り方</h1>
+  <main class="article reveal"><h1 id="05">05 データエンジニアリング — 骨格行動認識のデータセットの作り方</h1>
 <blockquote>
 <p><strong>このファイルの結論</strong>
 精度の上限はモデルよりデータの作り方（撮影条件・ラベル定義・分割・骨格品質）で決まることが多い。
@@ -293,7 +294,7 @@
 <li>可変長を固定長に揃える方法（リサンプリング／パディング／ランダムクロップ）は
   速度情報の扱いに直結する。リサンプリングは「速さ」を消すので、
   速度がクラスの手がかりなら注意する。</li>
-<li>切り出しの開始位置をランダムにずらすAugmentationは、境界への過適合を防ぐ（06参照）。</li>
+<li>切り出しの開始位置をランダムにずらすAugmentationは、境界への過適合を防ぐ（<a href="06-augmentation.html">06</a>参照）。</li>
 </ul>
 <h3 id="23-hard-negative">2.3 負例と hard negative</h3>
 <p>「対象動作ではない」サンプルの設計は、正例と同じくらい重要である。</p>
@@ -380,7 +381,7 @@
 RTMPoseは座標分類（SimCC）で高速・高精度を狙う方式、
 MediaPipe Poseは33点＋世界座標系ランドマークを出す軽量モデル、
 ViTPoseは精度上限寄りのTransformer系、という位置づけが一般的である
-（<a href="https://kyutech.repo.nii.ac.jp/record/2002593/files/10474285.pdf">姿勢推定モデルの比較例</a>）。</p>
+（<a href="https://kyutech.repo.nii.ac.jp/record/2002593/files/10474285.pdf">骨格推定モデルの比較例</a>）。</p>
 <h3 id="32">3.2 選定の実務手順</h3>
 <ol>
 <li>候補推定器を<strong>自前の代表動画</strong>（条件の端を含む）で回し、骨格を可視化して目視確認する。</li>
@@ -461,7 +462,7 @@ ViTPoseは精度上限寄りのTransformer系、という位置づけが一般�
 <li>補間した区間は「作ったデータ」である。補間区間が長いクリップは
   ラベルとの対応が弱くなるので、補間率をメタデータに残し、品質フィルタに使う。</li>
 <li>学習時にランダムな関節欠損をAugmentationとして入れておくと、
-  本番の欠損に対する頑健性が上がる（06参照）。</li>
+  本番の欠損に対する頑健性が上がる（<a href="06-augmentation.html">06</a>参照）。</li>
 </ul>
 <h3 id="43">4.3 平滑化（ジッタ除去）</h3>
 <table>
@@ -916,7 +917,7 @@ cross-view（カメラ2・3で学習、カメラ1でテスト）が標準であ�
   https://deepwiki.com/kenziyuliu/MS-G3D/7.1-ntu-rgb+d-60</li>
 <li>PYSKL（前処理・Augmentationの良い実践の整理）:
   https://arxiv.org/pdf/2205.09443</li>
-<li>姿勢推定モデル比較（RTMPose / ViTPose / YOLO-pose / MediaPipe）:
+<li>骨格推定モデル比較（RTMPose / ViTPose / YOLO-pose / MediaPipe）:
   https://kyutech.repo.nii.ac.jp/record/2002593/files/10474285.pdf</li>
 <li>信頼度マスク・補間を含む骨格前処理の例:
   https://www.mdpi.com/1424-8220/26/15/4956/pdf</li>
@@ -925,6 +926,9 @@ cross-view（カメラ2・3で学習、カメラ1でテスト）が標準であ�
 <li>動画アクティブラーニング（不確実性＋多様性）:
   https://www.crcv.ucf.edu/wp-content/uploads/2018/11/Paper_hybrid_AL_final_camera_ready.pdf</li>
 </ul>
+<hr />
+<h2 id="_2">関連ファイル</h2>
+<p>前：<a href="04-datasets.html">04 データセット</a> ／ 次：<a href="06-augmentation.html">06 Augmentation</a> ／ 入口：<a href="README.html">README</a></p>
     <div class="point">このページは生成物です。直すときは <a href="05-data-engineering.md">05-data-engineering.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>
   </main>

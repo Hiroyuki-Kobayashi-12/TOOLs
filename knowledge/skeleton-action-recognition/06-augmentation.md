@@ -1,4 +1,4 @@
-# 06 Augmentation：骨格データ拡張の網羅と使い分け
+# 06 Augmentation — 骨格データ拡張の網羅と使い分け
 
 > **このファイルの結論**
 > Augmentationは骨格の解剖学的構造と時間的な意味を壊さない範囲で効く。
@@ -225,3 +225,9 @@ Augmentationとは少し違うが、「入力表現を増やす」ことも精�
   https://arxiv.org/pdf/2205.09443
 - joint / bone / motion の multi-stream 融合の例:
   https://www.techscience.com/cmc/v83n1/60088/download
+
+---
+
+## 関連ファイル
+
+前：[05 データエンジニアリング](05-data-engineering.md) ／ 次：[07 学習レシピ](07-training-recipes.md) ／ 入口：[README](README.md)

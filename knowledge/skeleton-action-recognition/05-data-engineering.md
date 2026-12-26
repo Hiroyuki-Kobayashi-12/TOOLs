@@ -1,4 +1,4 @@
-# 05 データエンジニアリング：骨格行動認識のデータセット作り方
+# 05 データエンジニアリング — 骨格行動認識のデータセットの作り方
 
 > **このファイルの結論**
 > 精度の上限はモデルよりデータの作り方（撮影条件・ラベル定義・分割・骨格品質）で決まることが多い。
@@ -96,7 +96,7 @@
 - 可変長を固定長に揃える方法（リサンプリング／パディング／ランダムクロップ）は
   速度情報の扱いに直結する。リサンプリングは「速さ」を消すので、
   速度がクラスの手がかりなら注意する。
-- 切り出しの開始位置をランダムにずらすAugmentationは、境界への過適合を防ぐ（06参照）。
+- 切り出しの開始位置をランダムにずらすAugmentationは、境界への過適合を防ぐ（[06](06-augmentation.md)参照）。
 
 ### 2.3 負例と hard negative
 
@@ -134,7 +134,7 @@
 RTMPoseは座標分類（SimCC）で高速・高精度を狙う方式、
 MediaPipe Poseは33点＋世界座標系ランドマークを出す軽量モデル、
 ViTPoseは精度上限寄りのTransformer系、という位置づけが一般的である
-（[姿勢推定モデルの比較例](https://kyutech.repo.nii.ac.jp/record/2002593/files/10474285.pdf)）。
+（[骨格推定モデルの比較例](https://kyutech.repo.nii.ac.jp/record/2002593/files/10474285.pdf)）。
 
 ### 3.2 選定の実務手順
 
@@ -182,7 +182,7 @@ ViTPoseは精度上限寄りのTransformer系、という位置づけが一般�
 - 補間した区間は「作ったデータ」である。補間区間が長いクリップは
   ラベルとの対応が弱くなるので、補間率をメタデータに残し、品質フィルタに使う。
 - 学習時にランダムな関節欠損をAugmentationとして入れておくと、
-  本番の欠損に対する頑健性が上がる（06参照）。
+  本番の欠損に対する頑健性が上がる（[06](06-augmentation.md)参照）。
 
 ### 4.3 平滑化（ジッタ除去）
 
@@ -420,7 +420,7 @@ cross-view（カメラ2・3で学習、カメラ1でテスト）が標準であ�
   https://deepwiki.com/kenziyuliu/MS-G3D/7.1-ntu-rgb+d-60
 - PYSKL（前処理・Augmentationの良い実践の整理）:
   https://arxiv.org/pdf/2205.09443
-- 姿勢推定モデル比較（RTMPose / ViTPose / YOLO-pose / MediaPipe）:
+- 骨格推定モデル比較（RTMPose / ViTPose / YOLO-pose / MediaPipe）:
   https://kyutech.repo.nii.ac.jp/record/2002593/files/10474285.pdf
 - 信頼度マスク・補間を含む骨格前処理の例:
   https://www.mdpi.com/1424-8220/26/15/4956/pdf
@@ -428,3 +428,9 @@ cross-view（カメラ2・3で学習、カメラ1でテスト）が標準であ�
   https://sudo-kaneki.github.io/blog/cracking-the-ml-interview/class-imbalance/
 - 動画アクティブラーニング（不確実性＋多様性）:
   https://www.crcv.ucf.edu/wp-content/uploads/2018/11/Paper_hybrid_AL_final_camera_ready.pdf
+
+---
+
+## 関連ファイル
+
+前：[04 データセット](04-datasets.md) ／ 次：[06 Augmentation](06-augmentation.md) ／ 入口：[README](README.md)

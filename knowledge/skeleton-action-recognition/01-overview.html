@@ -31,13 +31,14 @@
   <aside class="toc"><h2>目次</h2><div class="toc">
 <ul>
 <li><a href="#01">01 全体像 — 骨格行動認識とは</a><ul>
-<li><a href="#_1">タスク定義</a></li>
-<li><a href="#_2">なぜ骨格か</a></li>
-<li><a href="#_3">入力表現の選択肢</a></li>
-<li><a href="#_4">正規化（地味だが効く）</a></li>
-<li><a href="#_5">手法の分類</a></li>
-<li><a href="#_6">精度を決める要素の分解</a></li>
-<li><a href="#_7">出典</a></li>
+<li><a href="#1">1. タスク定義</a></li>
+<li><a href="#2">2. なぜ骨格か</a></li>
+<li><a href="#3">3. 入力表現の選択肢</a></li>
+<li><a href="#4">4. 正規化（地味だが効く）</a></li>
+<li><a href="#5">5. 手法の分類</a></li>
+<li><a href="#6">6. 精度を決める要素の分解</a></li>
+<li><a href="#_1">出典</a></li>
+<li><a href="#_2">関連ファイル</a></li>
 </ul>
 </li>
 </ul>
@@ -50,7 +51,7 @@
 入力表現（joint / bone / motion / 角度 / 信頼度）と正規化の設計が、モデル選択と同じくらい精度を決める。
 比較時はstream数と評価条件を必ずそろえる。</p>
 </blockquote>
-<h2 id="_1">タスク定義</h2>
+<h2 id="1">1. タスク定義</h2>
 <p>入力は関節座標の時系列 <code>X ∈ R^(C × T × V)</code>
 （C=座標次元 2 or 3、T=フレーム数、V=関節数）。
 出力は行動クラス（分類）か、区間検出（いつ始まっていつ終わるか）。</p>
@@ -85,7 +86,7 @@
 まずクリップ分類で精度を作り、スライディングウィンドウ＋
 後処理（非最大抑制、しきい値、ヒステリシス）で検出に広げるのが定石。
 分類精度と検出性能（誤検出/分、検出遅延）は別指標で見ること。</p>
-<h2 id="_2">なぜ骨格か</h2>
+<h2 id="2">2. なぜ骨格か</h2>
 <ul>
 <li>RGBより情報量が少なく、背景・照明・服装に頑健。
   プライバシー面でも有利。</li>
@@ -94,9 +95,9 @@
   表情などは骨格だけでは取れない。
   「骨格で足りるか」はクラス定義次第。
   物体関係が本質なら、物体座標を1関節として追加する等の
-  拡張が効く（11参照）。</li>
+  拡張が効く（<a href="11-sports-swing.html">11</a>参照）。</li>
 </ul>
-<h2 id="_3">入力表現の選択肢</h2>
+<h2 id="3">3. 入力表現の選択肢</h2>
 <p>同じ骨格でも、モデルへの渡し方で精度が大きく変わる。</p>
 <table>
 <thead>
@@ -148,7 +149,7 @@
 （joint / bone / joint motion / bone motion）のアンサンブル」が前提。
 単体モデルの比較では stream 数を必ず確認すること。
 Ta-CNN論文は skeleton + motion の2-stream構成。</p>
-<h2 id="_4">正規化（地味だが効く）</h2>
+<h2 id="4">4. 正規化（地味だが効く）</h2>
 <ol>
 <li><strong>中心化</strong>：腰中心（左右腰の中点）を原点に。
    ただし「移動そのものが意味を持つ動作」では
@@ -165,7 +166,7 @@ Ta-CNN論文は skeleton + motion の2-stream構成。</p>
 <p>正規化は「何を不変にし、何を残すか」の設計判断。
 全部消すと判別情報まで消える。ablationで決める。
 詳細は <a href="05-data-engineering.html">05-data-engineering.md</a> 7章。</p>
-<h2 id="_5">手法の分類</h2>
+<h2 id="5">5. 手法の分類</h2>
 <table>
 <thead>
 <tr>
@@ -202,8 +203,8 @@ Ta-CNN論文は skeleton + motion の2-stream構成。</p>
 </tr>
 </tbody>
 </table>
-<h2 id="_6">精度を決める要素の分解</h2>
-<pre><code>最終精度 ≈ f(骨格品質, データの多様性と量, ラベル品質,
+<h2 id="6">6. 精度を決める要素の分解</h2>
+<pre><code class="language-text">最終精度 ≈ f(骨格品質, データの多様性と量, ラベル品質,
               入力表現, Augmentation, モデル, 学習レシピ,
               アンサンブル/TTA, 評価の正しさ)
 </code></pre>
@@ -211,12 +212,15 @@ Ta-CNN論文は skeleton + motion の2-stream構成。</p>
 モデル改変より大きく効くことが多い。
 特に実データ（自前収集）では、被写体・視点・環境の
 カバレッジ不足が誤りの主因になりやすい。</p>
-<h2 id="_7">出典</h2>
+<h2 id="_1">出典</h2>
 <ul>
 <li>Ta-CNN論文（arXiv:2112.04178）：
   https://arxiv.org/abs/2112.04178</li>
-<li>モデル精度の比較は 03-model-zoo.md と references.md 参照。</li>
+<li>モデル精度の比較は <a href="03-model-zoo.html">03-model-zoo.md</a> と <a href="references.html">references.md</a> 参照。</li>
 </ul>
+<hr />
+<h2 id="_2">関連ファイル</h2>
+<p>次：<a href="02-ta-cnn.html">02 Ta-CNN</a> ／ 入口：<a href="README.html">README</a></p>
     <div class="point">このページは生成物です。直すときは <a href="01-overview.md">01-overview.md</a>（MD）を直して、
     <code>python scripts/build_pages.py</code> で再生成してください。</div>
   </main>
