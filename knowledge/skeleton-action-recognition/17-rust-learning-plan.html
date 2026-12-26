@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17 Rust学習計画 — スキルとして書けるまで — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>17 Rust学習計画 — スキルとして書けるまで</h1>
+    <p>17-rust-learning-plan.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#17-rust">17 Rust学習計画 — スキルとして書けるまで</a><ul>
+<li><a href="#1">1. コンパイルが保証すること／しないこと</a><ul>
+<li><a href="#safe-rust">保証されること（safe Rustの範囲）</a></li>
+<li><a href="#_1">保証されないこと</a></li>
+<li><a href="#_2">説得力としての言い方</a></li>
+</ul>
+</li>
+<li><a href="#2">2. スキルとして書ける水準の定義</a></li>
+<li><a href="#3-2">3. 学習計画（週2時間まで、本業ロードマップと競合させない）</a><ul>
+<li><a href="#r11cli">フェーズR1（1か月目）：基礎とCLI</a></li>
+<li><a href="#r22">フェーズR2（2か月目）：推論</a></li>
+<li><a href="#r33">フェーズR3（3か月目）：パイプラインと説明</a></li>
+</ul>
+</li>
+<li><a href="#4">4. 学び方の約束</a></li>
+<li><a href="#_3">関連</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="17-rust">17 Rust学習計画 — スキルとして書けるまで</h1>
+<blockquote>
+<p><strong>このファイルの結論</strong>
+Rustのコンパイル通過は「複数のテストの代わり」になる部分と
+ならない部分がある。保証される範囲を正確に言えることが、
+安全性と説得力の両方に効く。</p>
+</blockquote>
+<h2 id="1">1. コンパイルが保証すること／しないこと</h2>
+<h3 id="safe-rust">保証されること（safe Rustの範囲）</h3>
+<ul>
+<li>メモリ安全：解放済みメモリへのアクセス、二重解放、
+  バッファオーバーランが起きない。</li>
+<li>データ競合がない：スレッド間で競合するアクセスは弾かれる。</li>
+<li>nullがない：値があるかないかは <code>Option</code> 型で表し、
+  処理を書かないとコンパイルが通らない。</li>
+<li>エラーの握りつぶしが起きにくい：失敗しうる処理は
+  <code>Result</code> 型で返り、扱わないと警告・エラーになる。</li>
+<li>型の取り違えがない：関節座標とフレーム番号のような
+  意味の違う値を、別の型にすれば混同できない。</li>
+</ul>
+<p>これは「実行時にたまたま通った」ではなく
+「構造上、起きえない」という保証。
+テストで網羅しにくい安全性の部分を、型が肩代わりする。</p>
+<h3 id="_1">保証されないこと</h3>
+<ul>
+<li>ロジックの正しさ：計算式の間違い、正規化の向き、
+  ラベルの対応ミスはコンパイルを通る。</li>
+<li>モデルの精度、データの質、分割の公平さ。</li>
+<li>性能：遅いコードもコンパイルは通る。</li>
+<li>unsafeブロックの中、外部ライブラリ内部の安全性。</li>
+</ul>
+<h3 id="_2">説得力としての言い方</h3>
+<p>悪い例：「Rustだから安全です」
+良い例：「メモリ安全とデータ競合は型で保証される範囲です。
+ロジックの正しさはテストで、精度は条件別評価で別に示します」</p>
+<p>保証の境界を正確に言えることが信頼になる。
+テストが不要になるのではなく、
+テストはロジックと主張に集中できるようになる。</p>
+<h2 id="2">2. スキルとして書ける水準の定義</h2>
+<table>
+<thead>
+<tr>
+<th>水準</th>
+<th>できること</th>
+<th>書ける表現</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入門</td>
+<td>基礎文法、所有権の説明</td>
+<td>学習中</td>
+</tr>
+<tr>
+<td>実用</td>
+<td>CLIをテスト付きで作れる、エラー処理を型で書ける</td>
+<td>Rustでツール開発が可能</td>
+</tr>
+<tr>
+<td>応用</td>
+<td>ONNX推論パイプライン、ベンチマーク比較</td>
+<td>Rustによる推論実装・性能評価が可能</td>
+</tr>
+<tr>
+<td>強み</td>
+<td>安全性の保証範囲を設計と説明に組み込める</td>
+<td>型による安全性設計、検証プロセス構築</td>
+</tr>
+</tbody>
+</table>
+<p>目標はまず「実用」、次に「応用」。
+成果物と数字があって初めてスキルとして書ける。</p>
+<h2 id="3-2">3. 学習計画（週2時間まで、本業ロードマップと競合させない）</h2>
+<h3 id="r11cli">フェーズR1（1か月目）：基礎とCLI</h3>
+<ul>
+<li>所有権・借用、型、<code>Option</code> / <code>Result</code>、テストの書き方。</li>
+<li>成果物：小さいCLIを1つ、テスト付き。
+  候補は骨格データ検査、実験結果集計。</li>
+<li>到達条件：所有権を自分の言葉で説明でき、
+  テストが緑の状態で公開できる。</li>
+</ul>
+<h3 id="r22">フェーズR2（2か月目）：推論</h3>
+<ul>
+<li>ortでONNXモデルを読み、推論する。</li>
+<li>Python版と出力一致を確認し、レイテンシを比較する。</li>
+<li>到達条件：数字（レイテンシ、バイナリサイズ）で
+  Python版と比較して説明できる。</li>
+</ul>
+<h3 id="r33">フェーズR3（3か月目）：パイプラインと説明</h3>
+<ul>
+<li>前処理込みで単一バイナリ化する。</li>
+<li>安全性の保証範囲、テスト範囲、精度評価範囲を
+  1枚にまとめて説明できる形にする。</li>
+<li>到達条件：「なぜRustなのか」を
+  安全性・性能・配備の3点で説明できる。</li>
+</ul>
+<h2 id="4">4. 学び方の約束</h2>
+<ul>
+<li>AIに書かせる場合も、型とテストを先に決める。
+  コンパイラのエラーは自分で読んで直す練習にする。</li>
+<li>週1回の説明メモに、Rustで分かったことを1行入れる。</li>
+<li>忙しい時期は止めてよい。止めた場所だけ記録する。</li>
+<li>本業の検証・データ・モデルのロードマップが優先。
+  Rustは軸を太くする補助として進める。</li>
+</ul>
+<h2 id="_3">関連</h2>
+<ul>
+<li><a href="16-career-and-rust.html">16-career-and-rust.md</a></li>
+<li><a href="15-verification-and-coding.html">15-verification-and-coding.md</a></li>
+<li><a href="README.html">README.md</a></li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="17-rust-learning-plan.md">17-rust-learning-plan.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

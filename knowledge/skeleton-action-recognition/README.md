@@ -139,6 +139,7 @@ GitHubでも、MS Copilot / GitHub Copilotに読ませても
 | [14-glossary.md](14-glossary.md) | 用語集 |
 | [15-verification-and-coding.md](15-verification-and-coding.md) | 検証・信頼性・説得力とAI時代のコーディング |
 | [16-career-and-rust.md](16-career-and-rust.md) | キャリアの進め方とRustの位置づけ |
+| [17-rust-learning-plan.md](17-rust-learning-plan.md) | Rust学習計画：保証範囲とスキル水準 |
 | [COPILOT.md](COPILOT.md) | MS Copilot / GitHub Copilotに読ませるための文脈と指示 |
 | [references.md](references.md) | 出典一覧 |
 
