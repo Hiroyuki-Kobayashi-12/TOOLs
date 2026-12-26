@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13 CNNベース骨格行動認識の進展 — TOOLs</title>
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge / skeleton-action-recognition</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>13 CNNベース骨格行動認識の進展</h1>
+    <p>13-cnn-progress.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#13-cnn">13 CNNベース骨格行動認識の進展</a><ul>
+<li><a href="#1cnnta-cnn">系統1：座標直接入力の軽量CNN（Ta-CNNの系譜）</a></li>
+<li><a href="#23d-cnnposec3d">系統2：ヒートマップ＋3D-CNN（PoseC3Dの系譜）</a></li>
+<li><a href="#3gcncnn">系統3：GCNにCNNの軽量化技法を持ち込む流れ</a></li>
+<li><a href="#4mambacnn">系統4：Mamba等の新系列モデル（CNNではないが近接）</a></li>
+<li><a href="#_1">自分たちへの含意（考察）</a></li>
+<li><a href="#_2">出典</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="13-cnn">13 CNNベース骨格行動認識の進展</h1>
+<p>2026-12-27時点の調査メモ。
+結論：進展はある。ただし「座標を直接入れる軽量CNN」と
+「ヒートマップ化して3D-CNNで読む重いCNN」の2系統に分かれ、
+精度競争の主戦場は後者とGCN/Transformer系に移っている。</p>
+<h2 id="1cnnta-cnn">系統1：座標直接入力の軽量CNN（Ta-CNNの系譜）</h2>
+<ul>
+<li>HCN（2018）→ VA-CNN（2019、視点適応）
+  → Ta-CNN（AAAI 2022、CAG/VAG/SkeletonMix）。</li>
+<li>Ta-CNN以降、この系統でNTUの精度を大きく更新した
+  代表作は見当たらない。研究の重心はGCN系と
+  Transformer系に移り、座標CNNは
+  「軽量・実装容易」という実用価値で残っている。</li>
+<li>つまり Ta-CNN はこの系統の到達点に近く、
+  伸ばすなら自前で要素を足す（09のバックログ）か、
+  他系統の要素を移植する形になる。</li>
+</ul>
+<h2 id="23d-cnnposec3d">系統2：ヒートマップ＋3D-CNN（PoseC3Dの系譜）</h2>
+<p>関節座標を2Dヒートマップに描き、時間方向に積んで
+3D-CNN（SlowOnly等）で読む方式。</p>
+<ul>
+<li><strong>PoseC3D / PoseConv3D</strong>（CVPR 2022）
+  NTU60 X-Sub 94.1%（joint+limbアンサンブル、10-clip）。
+  骨格推定ノイズに強く、クロスデータセット汎化も良いと報告。
+  ただし計算量は大きい（SlowOnly-R50系で十数GFLOPs級）。</li>
+<li><strong>TCTE-Net</strong>（2023）
+  PoseC3D系の骨格に、Temporal-Channel Focusと
+  Dynamic Channel Topology Attentionを追加。
+  NTU60 X-Sub 93.8%、NTU120 X-Sub 86.6% / X-Set 89.9%、
+  FineGYM 93.8%（論文値）。
+  「CNNでトポロジーを学ぶ」という問題意識はTa-CNNと共通だが、
+  入力はヒートマップ、骨格はSlowOnly 3D-CNN。</li>
+<li>以降もCBAM等の注意追加、RGB融合で精度を積む研究が続く。</li>
+</ul>
+<p>注意：この系統の精度は
+「高品質な2D骨格推定＋大きい3D-CNN＋アンサンブル＋多clip評価」
+が前提のことが多く、Ta-CNN（0.53M params、0.08 GFLOPs）と
+同条件の比較ではない。カメラ搭載の計算量制約では
+そのままは使えないことが多い。</p>
+<h2 id="3gcncnn">系統3：GCNにCNNの軽量化技法を持ち込む流れ</h2>
+<p>境界が曖昧になっている領域。実用上はここが一番参考になる。</p>
+<ul>
+<li><strong>Shift-GCN / Shift-GCN++</strong>：シフト演算で軽量化。</li>
+<li><strong>EfficientGCN</strong>：CNNの効率化設計をGCNへ移植。</li>
+<li><strong>LA-SGCN</strong>（2023）：注意付きShift-GCN、
+  0.46M params、2.8 GFLOPs、NTU60 X-Sub 90.5%（論文値）。
+  Ta-CNNと同規模のパラメータで精度は上。
+  ただしGFLOPsはTa-CNNより大きい。</li>
+<li><strong>ASTM-Net</strong>（2025）等、軽量GCNの改良は継続中。</li>
+</ul>
+<p>読み方：「純CNN vs GCN」の二択ではなく、
+軽量演算（shift、depthwise、group conv）＋注意＋
+トポロジー学習をどう組み合わせるかが現在の設計空間。</p>
+<h2 id="4mambacnn">系統4：Mamba等の新系列モデル（CNNではないが近接）</h2>
+<ul>
+<li>TSkel-Mamba（2025）、Gamba（CVPR 2026）など、
+  状態空間モデルで時間方向を効率よく読む研究が増加。</li>
+<li>長い系列・ストリーミング推論では将来の候補。
+  ただし実装・デプロイの成熟度はCNN/GCNに劣る。</li>
+</ul>
+<h2 id="_1">自分たちへの含意（考察）</h2>
+<ol>
+<li>Ta-CNNを土台にする判断は今も妥当。
+   座標CNN系統の到達点であり、計算量の小ささは別格。</li>
+<li>精度をさらに取りに行くなら候補は3つ。
+   - Ta-CNNに要素追加（bone/角度/信頼度、時間multi-scale、
+     注意追加）。低コスト。
+   - 軽量GCN（Shift系）との比較実験。
+     同規模パラメータで精度差が出るか実測する価値がある。
+   - 教師モデル（大きいGCN/Transformer）からの蒸留。</li>
+<li>PoseC3D系は精度の上限確認・教師候補としては有用だが、
+   ヒートマップ生成＋3D-CNNの計算量が
+   カメラ搭載制約に合うか先に見積もること。</li>
+<li>論文数値は条件（stream数、clip数、アンサンブル、
+   骨格推定器）で大きく変わる。比較表を読むときは
+   条件を必ずそろえる。</li>
+</ol>
+<h2 id="_2">出典</h2>
+<ul>
+<li>Ta-CNN: https://arxiv.org/abs/2112.04178</li>
+<li>PoseC3D: http://arxiv.org/pdf/2104.13586v1</li>
+<li>TCTE-Net: https://arxiv.org/abs/2302.12967</li>
+<li>LA-SGCN等の数値は検索結果に基づく。引用前に原論文で再確認すること。</li>
+</ul>
+    <div class="point">このページは生成物です。直すときは <a href="13-cnn-progress.md">13-cnn-progress.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../../assets/tools.js"></script>
+<script src="../../assets/article.js"></script>
+</body>
+</html>

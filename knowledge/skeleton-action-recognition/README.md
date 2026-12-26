@@ -47,6 +47,7 @@
 | [10-lightweight-deployment.md](10-lightweight-deployment.md) | 軽量化・ONNX・カメラ搭載の考え方 |
 | [11-sports-swing.md](11-sports-swing.md) | スポーツ動作（スイング等）特有の論点 |
 | [12-experiment-plan.md](12-experiment-plan.md) | 実験計画：ablation行列と進め方 |
+| [13-cnn-progress.md](13-cnn-progress.md) | CNNベースの進展：座標CNN／ヒートマップ3D-CNN／軽量GCN |
 | [references.md](references.md) | 出典一覧 |
 
 ## 使い方
