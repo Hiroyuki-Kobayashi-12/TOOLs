@@ -14,3 +14,5 @@
 |---|---|---|---|
 | 2026-12-23 | 銀座でイタリアンクラフトビール TAP TAKEOVER（12/26・27予定） | https://note.com/cool_quail3275/n/n20d6b081c118 | [2026-12-23](../news/2026-12-23.md) |
 | 2026-12-24 | 12月26日からCOUNTDOWN JAPAN 26/27、初日は羊文学・アジカン・ヨルシカ | https://mora.jp/topics/news/cdj2627/ | [2026-12-24](../news/2026-12-24.md) |
+| 2026-12-26 | IBREW新橋で年末忘年会、約25種のクラフトビールとおでん | https://note.com/ibrew_shinbashi/n/nd3e8a1cb3463 | [2026-12-26](../news/2026-12-26.md) |
+| 2026-12-27 | クラフトビアフェスinいたばし、2027年1月23・24日開催 | https://itabashi-times.com/archives/craftbeer-fes2027.html | [2026-12-27](../news/2026-12-27.md) |

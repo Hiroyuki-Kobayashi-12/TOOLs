@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-27 の判断記録 — ロードマップと保証の範囲 — TOOLs</title>
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<nav class="glass-nav">
+  <a class="brand" href="../index.html"><svg class="mascot" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="36" r="24" fill="#F2C230"/>
+<circle cx="32" cy="36" r="24" fill="none" stroke="#D9A91F" stroke-width="3"/>
+<path d="M32 12 Q40 2 50 6 Q46 16 34 15 Z" fill="#1C9B62"/>
+<circle cx="24" cy="34" r="3" fill="#14202E"/><circle cx="40" cy="34" r="3" fill="#14202E"/>
+<path d="M26 43 Q32 48 38 43" fill="none" stroke="#14202E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="18" cy="41" r="4" fill="#F6A8B8" opacity=".8"/>
+<circle cx="46" cy="41" r="4" fill="#F6A8B8" opacity=".8"/></svg><span>TOOLs</span></a>
+  <span class="crumb">knowledge</span>
+  <button class="theme-btn" id="themeBtn" type="button">ダーク／ライト</button>
+</nav>
+<header class="band article-band">
+  <div class="yuzu-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h1>2026-12-27 の判断記録 — ロードマップと保証の範囲</h1>
+    <p>2026-12-27-decisions.md を見返し用に整えたページです。正本はMDです。</p>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="toc"><h2>目次</h2><div class="toc">
+<ul>
+<li><a href="#2026-12-27">2026-12-27 の判断記録 — ロードマップと保証の範囲</a><ul>
+<li><a href="#_1">決まったこと</a></li>
+<li><a href="#_2">なぜそうしたか（判断と意図）</a><ul>
+<li><a href="#_3">なぜ入口をロードマップにするか</a></li>
+<li><a href="#3">なぜ検証を3層に分けるか</a></li>
+<li><a href="#_4">なぜ測り方を変えるか</a></li>
+<li><a href="#_5">なぜ小さい枠にするか</a></li>
+<li><a href="#_6">なぜ保証の範囲を分けるか</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <main class="article reveal"><h1 id="2026-12-27">2026-12-27 の判断記録 — ロードマップと保証の範囲</h1>
+<p>日記だけではなく、技術的なことと「考えてやったこと」を残すための記録。
+決まったことと、その理由（意図）を分けて書く。</p>
+<h2 id="_1">決まったこと</h2>
+<ol>
+<li>知識集約の入口（README）は、資料一覧ではなく
+   ロードマップにする。やりたいこと、結論、進め方、
+   優先順位、約束を入口に置く</li>
+<li>検証はコード・実験・主張の3層で捉える。
+   テストは壊れたら気づける最小限（shape・値域、不変条件、
+   ゴールデン、データ、過学習）から始める</li>
+<li>AI生成コードは境界をテストで固定し、
+   1ファイル・1機能ずつ受け取る</li>
+<li>新しい言語（Rust）は週2時間までの小さい枠で、
+   本業のロードマップと競合させない。小さなCLIから始める</li>
+<li>保証できる範囲とできない範囲は分けて言う。
+   コンパイルが通ることはメモリ安全などの保証であって、
+   ロジックや精度の保証ではない</li>
+</ol>
+<h2 id="_2">なぜそうしたか（判断と意図）</h2>
+<h3 id="_3">なぜ入口をロードマップにするか</h3>
+<p>資料が増えるほど、入口で「何を、どの順でやるか」が
+分からないと読まれなくなる。
+集約は量の仕事、ロードマップは順番の仕事。
+別の環境（GitHubやCopilot）で読む前提なら、
+前提・約束・参照マップまで入口に置く。</p>
+<h3 id="3">なぜ検証を3層に分けるか</h3>
+<p>「テストを書く」だけでは、実験の再現性や
+主張の根拠までは守れない。
+コードが壊れていないこと、実験が比べられること、
+主張が証拠に支えられていることは別の疑い。
+説得力は、疑いを先に潰した記録から生まれる。</p>
+<h3 id="_4">なぜ測り方を変えるか</h3>
+<p>AI時代のスキルは「AIなしで書けるか」だけでは測れない。
+出力を疑って直せるか、仮説を検証まで回せたか、
+誤りの主因を特定できたか。
+この3つが見えれば、コード量に圧倒されずに済む。</p>
+<h3 id="_5">なぜ小さい枠にするか</h3>
+<p>新しい言語も勉強も、本業と競合すると続かない。
+週2時間まで、できない日は失敗扱いしない。
+後回しリストを先に書いておくと、
+やらないことが不安にならない。</p>
+<h3 id="_6">なぜ保証の範囲を分けるか</h3>
+<p>強い言葉で言い切るより、効く範囲と効かない範囲を
+分ける方が、聞く側は判断できる。
+正直な留保は弱さではなく、説得力そのもの。
+論文の総括で限界と留保まで書いたのも同じ理由。</p>
+    <div class="point">このページは生成物です。直すときは <a href="2026-12-27-decisions.md">2026-12-27-decisions.md</a>（MD）を直して、
+    <code>python scripts/build_pages.py</code> で再生成してください。</div>
+  </main>
+</div>
+<div class="wrap"><footer>TOOLs は公開リポジトリです。個人情報・勤務先を特定できる情報・他人の名前は入れません。</footer></div>
+<script src="../assets/tools.js"></script>
+<script src="../assets/article.js"></script>
+</body>
+</html>

@@ -16,3 +16,6 @@
 | 2026-12-23 | 銀座でイタリアンクラフトビール TAP TAKEOVER（12/26・27予定） | https://note.com/cool_quail3275/n/n20d6b081c118 | [2026-12-23](../news/2026-12-23.md) |
 | 2026-12-24 | 東京限定「ムラカミセブンの謎」発売、日米共同醸造 | https://media.kirinholdings.com/articles/20261215_forecast/ | [2026-12-24](../news/2026-12-24.md) |
 | 2026-12-24 | 上野に二郎系の新店「ラーメン 龍村」が12月16日オープン | https://ikemen3.blog.jp/archives/1083871904.html | [2026-12-24](../news/2026-12-24.md) |
+| 2026-12-25 | 高円寺に家系「横浜家系ラーメン 藤崎家」がオープン、ライス終日無料 | https://suginami.goguynet.jp/2026/12/22/fujisakiya-koenji/ | [2026-12-25](../news/2026-12-25.md) |
+| 2026-12-26 | 下総中山駅前に家系「野中家」オープン、ライス150円食べ放題 | https://funabashi-tsushin.com/42522.html | [2026-12-26](../news/2026-12-26.md) |
+| 2026-12-27 | 麺屋武蔵 道貫が12月29日に芝浦へ移転オープン | https://otakuma.net/archives/prtimes/202612216080112.html | [2026-12-27](../news/2026-12-27.md) |

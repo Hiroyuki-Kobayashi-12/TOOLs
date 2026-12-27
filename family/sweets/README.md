@@ -15,3 +15,7 @@
 | 2026-12-23 | キャロットケーキのホリデーボックス（予約終了、来年のメモ） | https://www.asahi.com/and/pressrelease/17064516 | [2026-12-23](../news/2026-12-23.md) |
 | 2026-12-23 | 3COINS 冬のチョコミントシリーズ（在庫未確認） | https://www.threads.com/@3coins_official/post/DgJ1gyfgR_4 | [2026-12-23](../news/2026-12-23.md) |
 | 2026-12-24 | ピエール・エルメの聖夜ケーキは明日まで、ミニビュッシュで食べ比べ | https://www.sankei.com/pressrelease/prtimes/CEMFFOD7UBPHLHZWXJGSFSQG4E/ | [2026-12-24](../news/2026-12-24.md) |
+| 2026-12-25 | 苺×チョコミント尽くし！ヒルトン東京のアフタヌーンティーが12月27日スタート | https://www.sankei.com/pressrelease/prtimes/YER5DIXEIJMV7GDKZU6DPSADFM/ | [2026-12-25](../news/2026-12-25.md) |
+| 2026-12-25 | グランスタ「HAPPY MEEEE YEAR 2027」未年ひつじスイーツ大集合 | https://resemom.jp/release/prtimes/20261210/238938.html | [2026-12-25](../news/2026-12-25.md) |
+| 2026-12-26 | 苺シーズン到来！Afternoon Teaの新作が12月28日から順次登場 | https://www.oricon.co.jp/pressrelease/3136454/ | [2026-12-26](../news/2026-12-26.md) |
+| 2026-12-27 | チューリップローズの迎春ボックス、紅白のお花スイーツ発売中 | https://www.sankei.com/pressrelease/prtimes/HFKTWAEFH5KARAANGMN5AUJUHM/ | [2026-12-27](../news/2026-12-27.md) |

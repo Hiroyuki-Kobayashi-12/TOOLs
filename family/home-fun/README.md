@@ -13,3 +13,5 @@
 | 日付 | 見出し | 出典 | 速報 |
 |---|---|---|---|
 | 2026-12-24 | イブのおうち映画は新作「サンタクロースと魔法の袋」配信中 | https://mantan-web.jp/pr_vod/20261216pr_vod001.html | [2026-12-24](../news/2026-12-24.md) |
+| 2026-12-26 | おうち映画候補、映画「Michael／マイケル」配信開始 | https://www.chinanago.jp/live/amazon-prime/ | [2026-12-26](../news/2026-12-26.md) |
+| 2026-12-27 | Netflix新春映画『フジヤマBOY』は2027年1月21日配信予定 | https://hollywoodreporter.jp/movies/235714/ | [2026-12-27](../news/2026-12-27.md) |

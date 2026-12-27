@@ -6,3 +6,9 @@
 |---|---|---|---|
 | 2026-12-24 | cottaのデーツ入りキャロットケーキ手作りキット発売 | https://www.sankei.com/pressrelease/prtimes/WM42ZWP66ZKJZG5ZLRTXNXDXWI/ | [2026-12-24](../news/2026-12-24.md) |
 | 2026-12-24 | 冬のチョコミントはペパーミントモカフロート950円 | https://stylemargin.com/news/153939 | [2026-12-24](../news/2026-12-24.md) |
+| 2026-12-25 | 明日から！ディズニーシーにチョコミントココア750円 | https://www.tokyodisneyresort.jp/food/5125/ | [2026-12-25](../news/2026-12-25.md) |
+| 2026-12-25 | 北浦和cinqの冬キャロットケーキは林檎とメイプル | https://cinqcafe.com/blog/december/ | [2026-12-25](../news/2026-12-25.md) |
+| 2026-12-25 | 今日が最終日！グランスタ東京のクリスマスケーキ | https://www.sankei.com/pressrelease/prtimes/BMY56BQRAZIVNHDZMLNGRUAPPU/ | [2026-12-25](../news/2026-12-25.md) |
+| 2026-12-26 | ローソン×ゴディバ、今日からモンブランとムース餅 | https://www.lawson.co.jp/lab/uchicafe/art/1535275_4787.html?utm_term= | [2026-12-26](../news/2026-12-26.md) |
+| 2026-12-26 | 絵本『おまえうまそうだな』のラムネ缶が新発売 | https://resemom.jp/release/prtimes/20261223/243304.html | [2026-12-26](../news/2026-12-26.md) |
+| 2026-12-27 | ANAインターコンチネンタル東京の苺アフタヌーンティーが今日から | https://anaintercontinental-tokyo.jp/pdf/release/2026/20261125.pdf | [2026-12-27](../news/2026-12-27.md) |
