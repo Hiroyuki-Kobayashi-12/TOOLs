@@ -19,3 +19,4 @@
 | 2026-12-25 | グランスタ「HAPPY MEEEE YEAR 2027」未年ひつじスイーツ大集合 | https://resemom.jp/release/prtimes/20261210/238938.html | [2026-12-25](../news/2026-12-25.md) |
 | 2026-12-26 | 苺シーズン到来！Afternoon Teaの新作が12月28日から順次登場 | https://www.oricon.co.jp/pressrelease/3136454/ | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-27 | チューリップローズの迎春ボックス、紅白のお花スイーツ発売中 | https://www.sankei.com/pressrelease/prtimes/HFKTWAEFH5KARAANGMN5AUJUHM/ | [2026-12-27](../news/2026-12-27.md) |
+| 2026-12-28 | あさぎり牛乳2027年福袋、人気6種＋保冷バッグで2,160円 | https://news.infoseek.co.jp/article/20261225bgmania20262704511/ | [2026-12-28](../news/2026-12-28.md) |

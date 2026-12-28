@@ -20,3 +20,5 @@
 | 2026-12-26 | Steamウィンターセール開催中、1月5日午前3時まで | https://www.itmedia.co.jp/pcuser/spv/2612/22/news093.html | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-27 | SF6プリキュアコラボ開催中、ティファは2027年1月26日参戦予定 | https://mantan-web.jp/prtimes/article/20261217prt00m200001040a.html | [2026-12-27](../news/2026-12-27.md) |
 | 2026-12-27 | 太鼓の達人に新曲「技神闇鬼」「LUMINΔ」が12月26日から追加 | https://www.youtube.com/watch?v=LYY-kx3Foe4 | [2026-12-27](../news/2026-12-27.md) |
+| 2026-12-28 | SF6プリキュアコラボ特別ストーリー第2話が今日から | https://xokura.com/fr/news/sf6-precure-detective-story | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-28 | 太鼓の達人ドンダフルフェスティバル新春体験会、1月2・3日に新宿で無料 | https://www.yodobashi.com/ec/news/2000104808/?kind=0002&store=0013 | [2026-12-28](../news/2026-12-28.md) |

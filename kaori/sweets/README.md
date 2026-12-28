@@ -12,3 +12,6 @@
 | 2026-12-26 | ローソン×ゴディバ、今日からモンブランとムース餅 | https://www.lawson.co.jp/lab/uchicafe/art/1535275_4787.html?utm_term= | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-26 | 絵本『おまえうまそうだな』のラムネ缶が新発売 | https://resemom.jp/release/prtimes/20261223/243304.html | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-27 | ANAインターコンチネンタル東京の苺アフタヌーンティーが今日から | https://anaintercontinental-tokyo.jp/pdf/release/2026/20261125.pdf | [2026-12-27](../news/2026-12-27.md) |
+| 2026-12-28 | FLO迎春タルトは12月30日から、2027年福袋は1月1〜11日 | https://topics.smt.docomo.ne.jp/article/bgmania/trend/bgmania-704583 | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-28 | GIN NO MORI年始限定セット、GINZA SIXで1月3日から | https://www.ginza6.tokyo/news/detail/shopnews/224630/ | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-28 | NOMUキャロットケーキボックス受渡しは今日まで、冬メニューは1月13日予定まで | https://www.asahi.com/and/pressrelease/17064516 | [2026-12-28](../news/2026-12-28.md) |

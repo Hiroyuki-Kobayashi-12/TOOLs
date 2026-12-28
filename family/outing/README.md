@@ -20,3 +20,5 @@
 | 2026-12-26 | 宮古島の夜は星空候補！来間島「MIYAKO GALAXY-DOME」 | https://prtimes.jp/main/html/rd/p/000000037.000063234.html | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-27 | 東京スカイツリータウンのお正月イベント、12月26日から | https://www.sankei.com/pressrelease/prtimes/JLKDQZGFRNK55CDXTPT2BE3C7I/ | [2026-12-27](../news/2026-12-27.md) |
 | 2026-12-27 | 宮古島の3月中旬は平均20.2℃、撮影にもちょうどいい季節 | https://miyako-tour.com/en/column/march | [2026-12-27](../news/2026-12-27.md) |
+| 2026-12-28 | お台場TokyoBay Light Wishは12月31日まで、大晦日カウントダウンも | https://www.enjoytokyo.jp/article/107723/?ud=20261212 | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-28 | 宮古島メモ：宿泊税が2027年2月1日宿泊分から始まります | https://www.soumu.go.jp/main_content/001055674.pdf | [2026-12-28](../news/2026-12-28.md) |

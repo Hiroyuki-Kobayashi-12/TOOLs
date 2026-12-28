@@ -16,3 +16,4 @@
 | 2026-12-24 | 12月26日からCOUNTDOWN JAPAN 26/27、初日は羊文学・アジカン・ヨルシカ | https://mora.jp/topics/news/cdj2627/ | [2026-12-24](../news/2026-12-24.md) |
 | 2026-12-26 | IBREW新橋で年末忘年会、約25種のクラフトビールとおでん | https://note.com/ibrew_shinbashi/n/nd3e8a1cb3463 | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-27 | クラフトビアフェスinいたばし、2027年1月23・24日開催 | https://itabashi-times.com/archives/craftbeer-fes2027.html | [2026-12-27](../news/2026-12-27.md) |
+| 2026-12-28 | 太鼓の達人ドンダフルフェスティバル新春体験会、1月2・3日に新宿で無料 | https://www.yodobashi.com/ec/news/2000104808/?kind=0002&store=0013 | [2026-12-28](../news/2026-12-28.md) |
