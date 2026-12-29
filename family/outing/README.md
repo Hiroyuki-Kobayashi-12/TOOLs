@@ -22,3 +22,7 @@
 | 2026-12-27 | 宮古島の3月中旬は平均20.2℃、撮影にもちょうどいい季節 | https://miyako-tour.com/en/column/march | [2026-12-27](../news/2026-12-27.md) |
 | 2026-12-28 | お台場TokyoBay Light Wishは12月31日まで、大晦日カウントダウンも | https://www.enjoytokyo.jp/article/107723/?ud=20261212 | [2026-12-28](../news/2026-12-28.md) |
 | 2026-12-28 | 宮古島メモ：宿泊税が2027年2月1日宿泊分から始まります | https://www.soumu.go.jp/main_content/001055674.pdf | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-29 | 六本木ヒルズのお正月2027、1月2・3日に福袋と獅子舞・和太鼓 | https://prtimes.jp/main/html/rd/p/000000457.000048109.html | [2026-12-29](../news/2026-12-29.md) |
+| 2026-12-29 | 初詣は混雑ピークを外して | https://tokyosensei.com/ja/plan/new-year/ | [2026-12-29](../news/2026-12-29.md) |
+| 2026-12-29 | 宮古島の寄り道候補メモ | https://domestic-tour.his-j.com/tour/detail/?code=OZ-F300055-35C&roomType=fourPerRoom | [2026-12-29](../news/2026-12-29.md) |
+| 2026-12-29 | けやき坂 冬のイルミネーション | https://prtimes.jp/main/html/rd/p/000000457.000048109.html | [2026-12-29](../news/2026-12-29.md) |

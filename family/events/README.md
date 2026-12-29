@@ -16,3 +16,5 @@
 | 2026-12-25 | 大晦日は夜の遊園地で年越し！浅草花やしきカウントダウン13機種乗り放題 | https://en.hanayashiki.net/events/event/countdown20262027/ | [2026-12-25](../news/2026-12-25.md) |
 | 2026-12-26 | 今日が最終日！お台場の砂浜が光る「TOKYO BEACH REFLECTIONS」 | https://www.sankei.com/pressrelease/prtimes/F22PYPBIVJO2VD44ZARG6HRCLM/ | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-28 | お台場TokyoBay Light Wishは12月31日まで、大晦日カウントダウンも | https://www.enjoytokyo.jp/article/107723/?ud=20261212 | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-29 | 六本木ヒルズのお正月2027 | https://prtimes.jp/main/html/rd/p/000000457.000048109.html | [2026-12-29](../news/2026-12-29.md) |
+| 2026-12-29 | けやき坂 冬のイルミネーション | https://prtimes.jp/main/html/rd/p/000000457.000048109.html | [2026-12-29](../news/2026-12-29.md) |

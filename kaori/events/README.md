@@ -9,3 +9,4 @@
 | 2026-12-26 | 青の洞窟 SHIBUYA、約50万球の青い光は明日まで | https://home.kingsoft.jp/news/pr/prwire/202610268658.html?from=homepage_month_rank | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-27 | ヤーレンズ単独「一万人に漫才 in 日本武道館」2次先行は1月11日まで | https://event.1242.com/events/yarlens_budokan/ | [2026-12-27](../news/2026-12-27.md) |
 | 2026-12-28 | ライブ締切チェック：サカナクションNF一次は1月5日まで、ヤーレンズ2次先行は1月11日まで | https://event.1242.com/events/yarlens_budokan/ | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-29 | ヤーレンズは今日、浅草で演芸会 | https://livepocket.jp/event/search?new_event=1&page=48&sort=1&timespec=1 | [2026-12-29](../news/2026-12-29.md) |

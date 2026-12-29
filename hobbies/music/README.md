@@ -18,3 +18,4 @@
 | 2026-12-25 | MAN WITH A MISSION、約4年半ぶりフルアルバム『THE CIRCUS』発売 | https://barks.jp/news/1112066 | [2026-12-25](../news/2026-12-25.md) |
 | 2026-12-26 | BUMPドーム公演の公式チケットトレードがスタート | https://www.bumpofchicken.com/news/news/4413 | [2026-12-26](../news/2026-12-26.md) |
 | 2026-12-28 | BUMPカセットコレクション追加受注は2月10日まで、U-NEXTライブ一挙配信も | https://www.bumpofchicken.com/news/news/4411 | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-29 | OAU新曲「さんかくしかく」配信中、ビルボードライブ東京は1月16日 | https://acousticguitarmagazine.jp/2026-1218-oau-billboard-tour-2027/ | [2026-12-29](../news/2026-12-29.md) |

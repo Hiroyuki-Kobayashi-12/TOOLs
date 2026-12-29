@@ -15,3 +15,6 @@
 | 2026-12-28 | FLO迎春タルトは12月30日から、2027年福袋は1月1〜11日 | https://topics.smt.docomo.ne.jp/article/bgmania/trend/bgmania-704583 | [2026-12-28](../news/2026-12-28.md) |
 | 2026-12-28 | GIN NO MORI年始限定セット、GINZA SIXで1月3日から | https://www.ginza6.tokyo/news/detail/shopnews/224630/ | [2026-12-28](../news/2026-12-28.md) |
 | 2026-12-28 | NOMUキャロットケーキボックス受渡しは今日まで、冬メニューは1月13日予定まで | https://www.asahi.com/and/pressrelease/17064516 | [2026-12-28](../news/2026-12-28.md) |
+| 2026-12-29 | 京王バレンタインにチョコミントソフト、1月26日から新宿で861円 | https://www.ama-dan.com/news/358288 | [2026-12-29](../news/2026-12-29.md) |
+| 2026-12-29 | 下高井戸ダーティースプーンのキャロットケーキ650円 | https://madamefigaro.jp/lifestyle/261129-tokyo-tea-time-sweets/ | [2026-12-29](../news/2026-12-29.md) |
+| 2026-12-29 | 2027年はカルダモンスイーツ？ | https://toyokeizai.net/articles/-/967720?page=2 | [2026-12-29](../news/2026-12-29.md) |
