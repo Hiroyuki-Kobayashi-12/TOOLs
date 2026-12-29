@@ -16,7 +16,7 @@ except ImportError:
     sys.exit("markdown が必要です: pip install markdown")
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_DIRS = ["knowledge", "diary", "hobbies", "family", "study-group",
+TARGET_DIRS = ["knowledge", "diary", "hobbies", "kaori", "family", "study-group",
                "design", "training", "ai-credit", "quiz-builder", "intro-quiz-builder"]
 ROOT_MDS = ["README.md", "AGENTS.md"]
 
